@@ -1,0 +1,174 @@
+{
+  "commands": {
+    "baseline": "python3 tools/establish_baseline.py",
+    "hash_equivalents": [
+      "sha256sum bin/TroyHDPlatinum_v1_3_0.bin",
+      "md5sum bin/TroyHDPlatinum_v1_3_0.bin"
+    ],
+    "tests": "python3 -m unittest discover -s tests -v",
+    "verify": "python3 tools/establish_baseline.py --verify"
+  },
+  "environment": {
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python_version": "3.11.2"
+  },
+  "evidence_copy": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "mode": "0444",
+    "mtime_epoch_ns": 1796755887589028919,
+    "mtime_utc": "2026-12-08T18:51:27.589028919Z",
+    "path": "evidence/original/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "expected": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "generated_at_utc": "2026-12-08T18:56:30Z",
+  "git": {
+    "branch": "arena/dc87e8e1-thdpl-1-3-0",
+    "commit": "605e024e3f38e0995cdcfea2c5c993c88420f141",
+    "input_blob": "1439f04611d3a45a6cda45607f3e0f2f78f0d615",
+    "remote_url": "https://github.com/havaianasdestruido/THDPl-1.3.0.git"
+  },
+  "input": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "mode": "0644",
+    "mtime_epoch_ns": 1796755887589028919,
+    "mtime_utc": "2026-12-08T18:51:27.589028919Z",
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+  "input_unchanged": true,
+  "notes": [
+    "The repository input is treated as read-only evidence and was not modified.",
+    "The evidence copy is byte-identical and has mode 0444.",
+    "The working copy is byte-identical, disposable, and has mode 0644.",
+    "No firmware format, architecture, decryption, or decompilation claim is made in Phase 00.",
+    "Binary evidence/working copies are generated locally and ignored by Git to avoid duplicating the 13 MB input."
+  ],
+  "outputs": {
+    "evidence_copy": "evidence/original/TroyHDPlatinum_v1_3_0.bin",
+    "reports": {
+      "reports/analysis-log.md": "3a53d69b79b40ae71d9ba60f9c5f9984ddcaa14ed9cebff657e2569ea25255d7",
+      "reports/baseline.md": "76ea3c53b429a472d4185367b34bee1a085ca6978b2f7882d5272f2e63d2ad98",
+      "reports/hashes.txt": "76b6c3801feb0761ccb994e7a6f32268c196ed68bdb885e5c20a98373f59c84f"
+    },
+    "working_copy": "evidence/working/TroyHDPlatinum_v1_3_0.bin"
+  },
+  "phase": "00",
+  "provenance": {
+    "download_url": null,
+    "public_listing_note": "Context from PLAN.md only; not proof of the artifact's internal format.",
+    "public_listing_url": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum",
+    "repository_path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "source": "Supplied by the user in the repository; exact external download URL was not provided."
+  },
+  "reproduction_command": "python3 tools/establish_baseline.py",
+  "schema_version": 1,
+  "script": {
+    "path": "tools/establish_baseline.py",
+    "sha256": "7133dfabbd87e93fd67603d97aa22058765553bb17edce65c697053cde25bc3a"
+  },
+  "status": "pass",
+  "tools": [
+    {
+      "available": true,
+      "exit_code": 0,
+      "name": "python3",
+      "note": null,
+      "path": "/usr/bin/python3",
+      "version": "Python 3.11.2",
+      "version_command": "/usr/bin/python3 --version"
+    },
+    {
+      "available": true,
+      "exit_code": 0,
+      "name": "git",
+      "note": null,
+      "path": "/usr/bin/git",
+      "version": "git version 2.39.5",
+      "version_command": "git --version"
+    },
+    {
+      "available": false,
+      "name": "file",
+      "note": "not installed or not on PATH",
+      "path": null,
+      "version": null,
+      "version_command": "file --version"
+    },
+    {
+      "available": true,
+      "exit_code": 0,
+      "name": "strings",
+      "note": null,
+      "path": "/usr/bin/strings",
+      "version": "GNU strings (GNU Binutils for Debian) 2.40",
+      "version_command": "strings --version"
+    },
+    {
+      "available": true,
+      "exit_code": 0,
+      "name": "sha256sum",
+      "note": null,
+      "path": "/usr/bin/sha256sum",
+      "version": "sha256sum (GNU coreutils) 9.1",
+      "version_command": "sha256sum --version"
+    },
+    {
+      "available": true,
+      "exit_code": 0,
+      "name": "md5sum",
+      "note": null,
+      "path": "/usr/bin/md5sum",
+      "version": "md5sum (GNU coreutils) 9.1",
+      "version_command": "md5sum --version"
+    },
+    {
+      "available": false,
+      "name": "binwalk",
+      "note": "not installed or not on PATH",
+      "path": null,
+      "version": null,
+      "version_command": "binwalk --version"
+    },
+    {
+      "available": false,
+      "name": "rizin",
+      "note": "not installed or not on PATH",
+      "path": null,
+      "version": null,
+      "version_command": "rizin -v"
+    },
+    {
+      "available": false,
+      "name": "rz-bin",
+      "note": "not installed or not on PATH",
+      "path": null,
+      "version": null,
+      "version_command": "rz-bin -v"
+    },
+    {
+      "available": false,
+      "name": "analyzeHeadless",
+      "note": "not installed or not on PATH",
+      "path": null,
+      "version": null,
+      "version_command": "analyzeHeadless"
+    }
+  ],
+  "working_copy": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "mode": "0644",
+    "mtime_epoch_ns": 1796755887589028919,
+    "mtime_utc": "2026-12-08T18:51:27.589028919Z",
+    "path": "evidence/working/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  }
+}

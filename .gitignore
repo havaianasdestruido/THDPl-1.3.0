@@ -1,0 +1,12 @@
+# Generated binary copies; the canonical input remains in bin/.
+/evidence/original/*.bin
+/evidence/working/*.bin
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Local test/tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/

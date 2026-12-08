@@ -1,0 +1,2024 @@
+{
+  "schema": "thdpl/platform-probe/v1",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "platform_header": {
+    "offset": 13344768,
+    "offset_hex": "0x0CBA000",
+    "occurrences": 1,
+    "marker": "SPHE15",
+    "header_magic_bytes": "214d6429",
+    "header_magic_ascii": "!Md)",
+    "region_length_field": 12820480,
+    "region_length_field_hex": "0x00C3A000",
+    "date_block_hex": "e907031811072f3223106200",
+    "ff_marker_offset": 13344851,
+    "marker_is_unique": true
+  },
+  "loader_structure": {
+    "offset": 346744,
+    "offset_hex": "0x0054A78",
+    "occurrences": 1,
+    "length": 79,
+    "magic": "LOADER",
+    "date_block_hex": "e907031811072f3223106200",
+    "date_block_matches_header": true,
+    "test_pattern_offset": 346787,
+    "test_pattern_hex": "1122334455667788",
+    "fields": {
+      "version_word": "0x0000010A",
+      "reserved_word": "0x00010000",
+      "value_0e": "0x358E66DF",
+      "value_12": "0x0002E678",
+      "tail_word_22": "0x00130062",
+      "tail_word_26": "0xFF04FF00"
+    },
+    "ff_marker_offset": 346783
+  },
+  "segment_records": [
+    {
+      "record_offset": 65536,
+      "record_offset_hex": "0x0010000",
+      "header_size": 1024,
+      "primary": {
+        "offset": 66560,
+        "offset_hex": "0x0010400",
+        "length": 90000,
+        "length_hex": "0x0015F90",
+        "address_field": "0x8FF00000",
+        "size_field": "0x00015F90"
+      },
+      "table_entries": [],
+      "populated_segments": [],
+      "secondary": null
+    },
+    {
+      "record_offset": 156672,
+      "record_offset_hex": "0x0026400",
+      "header_size": 1024,
+      "primary": {
+        "offset": 157696,
+        "offset_hex": "0x0026800",
+        "length": 86104,
+        "length_hex": "0x0015058",
+        "address_field": "0x81600000",
+        "size_field": "0x0002F460"
+      },
+      "table_entries": [
+        {
+          "index": 0,
+          "id": "0x80000001",
+          "word_04": "0x00000000",
+          "value_08": "0xFB91043A",
+          "offset": 244736,
+          "offset_hex": "0x003BC00",
+          "length": 102008,
+          "length_hex": "0x0018E78",
+          "address": 2171308864,
+          "address_hex": "0x816B8B40",
+          "size": 257560,
+          "size_hex": "0x0003EE18"
+        },
+        {
+          "index": 1,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x80EFD916",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 2,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 3,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 4,
+          "id": "0x00000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 4294967295,
+          "offset_hex": "0xFFFFFFFF",
+          "length": 4294967295,
+          "length_hex": "0xFFFFFFFF",
+          "address": 4294967295,
+          "address_hex": "0xFFFFFFFF",
+          "size": 4294967295,
+          "size_hex": "0xFFFFFFFF"
+        }
+      ],
+      "populated_segments": [
+        {
+          "entry_index": 0,
+          "offset": 244736,
+          "offset_hex": "0x003BC00",
+          "length": 102008,
+          "length_hex": "0x0018E78",
+          "end": 346744,
+          "end_hex": "0x0054A78",
+          "end_followed_by": "structured bytes",
+          "address_field": "0x816B8B40",
+          "size_field": "0x0003EE18"
+        }
+      ],
+      "secondary": {
+        "entry_index": 0,
+        "offset": 244736,
+        "offset_hex": "0x003BC00",
+        "length": 102008,
+        "length_hex": "0x0018E78",
+        "end": 346744,
+        "end_hex": "0x0054A78",
+        "end_followed_by": "structured bytes",
+        "address_field": "0x816B8B40",
+        "size_field": "0x0003EE18"
+      }
+    },
+    {
+      "record_offset": 524288,
+      "record_offset_hex": "0x0080000",
+      "header_size": 4096,
+      "primary": {
+        "offset": 528384,
+        "offset_hex": "0x0081000",
+        "length": 1559640,
+        "length_hex": "0x017CC58",
+        "address_field": "0x80010000",
+        "size_field": "0x003E5538"
+      },
+      "table_entries": [
+        {
+          "index": 0,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x969A46B2",
+          "offset": 2088960,
+          "offset_hex": "0x01FE000",
+          "length": 11251304,
+          "length_hex": "0x0ABAE68",
+          "address": 2179711344,
+          "address_hex": "0x81EBC170",
+          "size": 65712784,
+          "size_hex": "0x03EAB290"
+        },
+        {
+          "index": 1,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0xA645B9CC",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 2,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 3,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 4,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 5,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 6,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 7,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 8,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 9,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 10,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 11,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 12,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 13,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 14,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 15,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 16,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 17,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 18,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 19,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 20,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 21,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 22,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 23,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 24,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 25,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 26,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 27,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 28,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 29,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 30,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 31,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 32,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 33,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 34,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 35,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 36,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 37,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 38,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 39,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 40,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 41,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 42,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 43,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 44,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 45,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 46,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 47,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 48,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 49,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 50,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 51,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 52,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 53,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 54,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 55,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 56,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 57,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 58,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 59,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 60,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 61,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 62,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 63,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 64,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 65,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 66,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 67,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 68,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 69,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 70,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 71,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 72,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 73,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 74,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 0,
+          "offset_hex": "0x0000000",
+          "length": 0,
+          "length_hex": "0x0000000",
+          "address": 0,
+          "address_hex": "0x00000000",
+          "size": 0,
+          "size_hex": "0x00000000"
+        },
+        {
+          "index": 75,
+          "id": "0x80000002",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 13340672,
+          "offset_hex": "0x0CB9000",
+          "length": 1288,
+          "length_hex": "0x0000508",
+          "address": 2245424128,
+          "address_hex": "0x85D67400",
+          "size": 1024,
+          "size_hex": "0x00000400"
+        },
+        {
+          "index": 76,
+          "id": "0x80000000",
+          "word_04": "0x00000000",
+          "value_08": "0x00000000",
+          "offset": 13344768,
+          "offset_hex": "0x0CBA000",
+          "length": 8192,
+          "length_hex": "0x0002000",
+          "address": 2650800128,
+          "address_hex": "0x9E000000",
+          "size": 8192,
+          "size_hex": "0x00002000"
+        }
+      ],
+      "populated_segments": [
+        {
+          "entry_index": 0,
+          "offset": 2088960,
+          "offset_hex": "0x01FE000",
+          "length": 11251304,
+          "length_hex": "0x0ABAE68",
+          "end": 13340264,
+          "end_hex": "0x0CB8E68",
+          "end_followed_by": "408 bytes of 0xFF padding",
+          "address_field": "0x81EBC170",
+          "size_field": "0x03EAB290"
+        },
+        {
+          "entry_index": 75,
+          "offset": 13340672,
+          "offset_hex": "0x0CB9000",
+          "length": 1288,
+          "length_hex": "0x0000508",
+          "end": 13341960,
+          "end_hex": "0x0CB9508",
+          "end_followed_by": "2808 bytes of 0xFF padding",
+          "address_field": "0x85D67400",
+          "size_field": "0x00000400"
+        },
+        {
+          "entry_index": 76,
+          "offset": 13344768,
+          "offset_hex": "0x0CBA000",
+          "length": 8192,
+          "length_hex": "0x0002000",
+          "end": 13352960,
+          "end_hex": "0x0CBC000",
+          "end_followed_by": "structured bytes",
+          "address_field": "0x9E000000",
+          "size_field": "0x00002000"
+        }
+      ],
+      "secondary": {
+        "entry_index": 0,
+        "offset": 2088960,
+        "offset_hex": "0x01FE000",
+        "length": 11251304,
+        "length_hex": "0x0ABAE68",
+        "end": 13340264,
+        "end_hex": "0x0CB8E68",
+        "end_followed_by": "408 bytes of 0xFF padding",
+        "address_field": "0x81EBC170",
+        "size_field": "0x03EAB290"
+      }
+    }
+  ],
+  "address_fields": {
+    "structured_fields": [
+      {
+        "record": "0x0010000",
+        "field": "header+0x18",
+        "value": "0x8FF00000"
+      },
+      {
+        "record": "0x0026400",
+        "field": "header+0x18",
+        "value": "0x81600000"
+      },
+      {
+        "record": "0x0026400",
+        "field": "entry0.address",
+        "value": "0x816B8B40"
+      },
+      {
+        "record": "0x0080000",
+        "field": "header+0x18",
+        "value": "0x80010000"
+      },
+      {
+        "record": "0x0080000",
+        "field": "entry0.address",
+        "value": "0x81EBC170"
+      },
+      {
+        "record": "0x0080000",
+        "field": "entry75.address",
+        "value": "0x85D67400"
+      },
+      {
+        "record": "0x0080000",
+        "field": "entry76.address",
+        "value": "0x9E000000"
+      }
+    ],
+    "distinct_structured_values": [
+      "0x80010000",
+      "0x81600000",
+      "0x816B8B40",
+      "0x81EBC170",
+      "0x85D67400",
+      "0x8FF00000",
+      "0x9E000000"
+    ],
+    "sequence_markers": [
+      {
+        "record": "0x0026400",
+        "field": "entry0.id",
+        "value": "0x80000001"
+      },
+      {
+        "record": "0x0026400",
+        "field": "entry1.id",
+        "value": "0x80000002"
+      },
+      {
+        "record": "0x0080000",
+        "field": "entry0.id",
+        "value": "0x80000002"
+      },
+      {
+        "record": "0x0080000",
+        "field": "entry76.id",
+        "value": "0x80000000"
+      }
+    ],
+    "ambiguous_fields": [
+      {
+        "record": "0x0026400",
+        "field": "entry1.word2",
+        "value": "0x80EFD916"
+      },
+      {
+        "record": "0x0080000",
+        "field": "entry0.word2",
+        "value": "0x969A46B2"
+      }
+    ],
+    "distinct_ambiguous_values": [
+      "0x80EFD916",
+      "0x969A46B2"
+    ],
+    "whole_file_count": 411078,
+    "chance_expectation": 417280.4,
+    "whole_file_is_chance_level": true,
+    "window": "[0x80000000, 0xA0000000)"
+  },
+  "payload_uniformity": [
+    {
+      "name": "0x0010000-primary",
+      "offset_hex": "0x0010400",
+      "length": 90000,
+      "entropy": 7.9969,
+      "chi2": 390.5,
+      "chi2_ratio": 0.004339,
+      "uniform": true
+    },
+    {
+      "name": "0x0026400-primary",
+      "offset_hex": "0x0026800",
+      "length": 86104,
+      "entropy": 7.9978,
+      "chi2": 258.1,
+      "chi2_ratio": 0.002998,
+      "uniform": true
+    },
+    {
+      "name": "0x0026400-secondary",
+      "offset_hex": "0x003BC00",
+      "length": 102008,
+      "entropy": 7.9983,
+      "chi2": 242.3,
+      "chi2_ratio": 0.002375,
+      "uniform": true
+    },
+    {
+      "name": "0x0080000-primary",
+      "offset_hex": "0x0081000",
+      "length": 1559640,
+      "entropy": 7.9999,
+      "chi2": 255.0,
+      "chi2_ratio": 0.000163,
+      "uniform": true
+    },
+    {
+      "name": "0x0080000-secondary",
+      "offset_hex": "0x01FE000",
+      "length": 11251304,
+      "entropy": 8.0,
+      "chi2": 295.4,
+      "chi2_ratio": 2.6e-05,
+      "uniform": true
+    }
+  ],
+  "structured_reference": {
+    "offset_hex": "0x0007E00",
+    "end_hex": "0x000FE00",
+    "length": 32768,
+    "entropy": 6.9523,
+    "chi2": 106475.6,
+    "note": "most skewed region of the image; repetition-driven, not code"
+  },
+  "instruction_control": [
+    {
+      "name": "0x0010000-primary",
+      "halfwords": 45000,
+      "chance_expectation": 0.69,
+      "counts": {
+        "mips_addiu_sp_sp": 1,
+        "mips_sw_ra": 0,
+        "mips_lui_gp": 1,
+        "arm_push_lr": 0
+      },
+      "at_chance_level": true
+    },
+    {
+      "name": "0x0026400-primary",
+      "halfwords": 43052,
+      "chance_expectation": 0.66,
+      "counts": {
+        "mips_addiu_sp_sp": 0,
+        "mips_sw_ra": 0,
+        "mips_lui_gp": 0,
+        "arm_push_lr": 0
+      },
+      "at_chance_level": true
+    },
+    {
+      "name": "0x0026400-secondary",
+      "halfwords": 51004,
+      "chance_expectation": 0.78,
+      "counts": {
+        "mips_addiu_sp_sp": 0,
+        "mips_sw_ra": 0,
+        "mips_lui_gp": 0,
+        "arm_push_lr": 1
+      },
+      "at_chance_level": true
+    },
+    {
+      "name": "0x0080000-primary",
+      "halfwords": 779820,
+      "chance_expectation": 11.9,
+      "counts": {
+        "mips_addiu_sp_sp": 12,
+        "mips_sw_ra": 15,
+        "mips_lui_gp": 22,
+        "arm_push_lr": 13
+      },
+      "at_chance_level": true
+    },
+    {
+      "name": "0x0080000-secondary",
+      "halfwords": 5625652,
+      "chance_expectation": 85.84,
+      "counts": {
+        "mips_addiu_sp_sp": 78,
+        "mips_sw_ra": 91,
+        "mips_lui_gp": 85,
+        "arm_push_lr": 73
+      },
+      "at_chance_level": true
+    }
+  ],
+  "repeated_blocks": {
+    "top_blocks": [
+      {
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "count": 1064,
+        "first_offset_hex": "0x0001010",
+        "all_16_aligned": true
+      },
+      {
+        "block_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+        "count": 37,
+        "first_offset_hex": "0x0001340",
+        "all_16_aligned": true
+      },
+      {
+        "block_hex": "00000000000000000200008000000000",
+        "count": 20,
+        "first_offset_hex": "0x0026450",
+        "all_16_aligned": false
+      },
+      {
+        "block_hex": "00000000020000800000000000000000",
+        "count": 20,
+        "first_offset_hex": "0x0026454",
+        "all_16_aligned": false
+      },
+      {
+        "block_hex": "02000080000000000000000000000000",
+        "count": 18,
+        "first_offset_hex": "0x0026458",
+        "all_16_aligned": false
+      },
+      {
+        "block_hex": "00000000000000000000000002000080",
+        "count": 18,
+        "first_offset_hex": "0x002644C",
+        "all_16_aligned": false
+      },
+      {
+        "block_hex": "e745314ad760123b85263224fd7eb21d",
+        "count": 15,
+        "first_offset_hex": "0x0008120",
+        "all_16_aligned": true
+      },
+      {
+        "block_hex": "d3cf326fc991d5393a3dc06bfa5942ab",
+        "count": 15,
+        "first_offset_hex": "0x00105C0",
+        "all_16_aligned": true
+      }
+    ],
+    "leading_block": {
+      "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+      "count": 1064,
+      "first_offset_hex": "0x0001010",
+      "all_16_aligned": true
+    },
+    "aligned_repeats_are_evidence": true
+  },
+  "signatures": [
+    {
+      "signature": "ELF",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "uImage",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "xz",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "bzip2",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "zstd",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "squashfs",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "UBIFS",
+      "occurrences": 0,
+      "first_offset_hex": null
+    },
+    {
+      "signature": "devicetree",
+      "occurrences": 0,
+      "first_offset_hex": null
+    }
+  ],
+  "strings": {
+    "absent_keywords": {
+      "eCos": 0,
+      "ecos": 0,
+      "ECOS": 0,
+      "Linux": 0,
+      "linux": 0,
+      "uclibc": 0,
+      "uClibc": 0,
+      "glibc": 0,
+      "pthread": 0,
+      "MIPS": 0,
+      "mips": 0,
+      "ARM": 0,
+      "Cortex": 0,
+      "SuperH": 0,
+      "VxWorks": 0,
+      "Nucleus": 0,
+      "ThreadX": 0,
+      "ITRON": 0,
+      "4KEc": 0,
+      "GNU C": 0,
+      "GCC:": 0
+    },
+    "all_absent": true,
+    "incidental_hits": [
+      {
+        "keyword": "gcc",
+        "occurrences": 3,
+        "offsets_hex": [
+          "0x00E68C4",
+          "0x074994B",
+          "0x07C958B"
+        ],
+        "note": "short substring inside high-entropy payload; no version-string structure"
+      },
+      {
+        "keyword": "g++",
+        "occurrences": 1,
+        "offsets_hex": [
+          "0x07516A9"
+        ],
+        "note": "short substring inside high-entropy payload; no version-string structure"
+      },
+      {
+        "keyword": "4Kc",
+        "occurrences": 1,
+        "offsets_hex": [
+          "0x0465C65"
+        ],
+        "note": "short substring inside high-entropy payload; no version-string structure"
+      },
+      {
+        "keyword": "x86",
+        "occurrences": 2,
+        "offsets_hex": [
+          "0x0284D69",
+          "0x04103E3"
+        ],
+        "note": "short substring inside high-entropy payload; no version-string structure"
+      }
+    ]
+  },
+  "candidates": [
+    {
+      "dimension": "ISA",
+      "candidate": "MIPS32",
+      "confidence": "probable",
+      "evidence": "external: Sunplus licensed MIPS32 (4KEc/4Kp) cores for set-top-box products in 2003 and the SPHE15 datasheet listing states 'MIPS 32-bit'; internal: the structured address fields (`0x80010000`, `0x81600000`, `0x816B8B40`, `0x81EBC170`, `0x85D67400`, `0x8FF00000`, `0x9E000000`) all sit in 0x80000000-0x9FFFFFFF, the MIPS32 kseg0 window; no contradicting byte evidence exists because no plaintext instruction stream is visible",
+      "status": "selected provisionally for PHASE 05 (validate on the first decoded instruction stream after PHASE 04)"
+    },
+    {
+      "dimension": "ISA",
+      "candidate": "ARM (ARM9-class)",
+      "confidence": "hypothesis",
+      "evidence": "one low-trust secondary buying guide claims SPHE1506 = 'ARM9 + DSP'; no ELF/vector/prologue evidence supports it and the same guide is consistent with generated marketing copy",
+      "status": "not selected; keep as the runner-up if decoded bytes disagree with MIPS"
+    },
+    {
+      "dimension": "ISA",
+      "candidate": "vendor-specific / other (SH, S+Core, ...)",
+      "confidence": "unresolved",
+      "evidence": "no instruction stream, no toolchain strings, no vector table in the image; only the SPHE15 marker constrains the family",
+      "status": "no evidence for or against"
+    },
+    {
+      "dimension": "endianness",
+      "candidate": "little-endian",
+      "confidence": "probable",
+      "evidence": "every structured field in the descriptor chain and both header structures decodes coherently little-endian (next-record pointers, payload offsets, the 0x8xxxxxxx address fields); external research says the device itself reads the offset-0x10000 tables to partition flash, so table fields are consumed in the CPU's own byte order",
+      "status": "selected provisionally; re-check against the first decoded instructions"
+    },
+    {
+      "dimension": "endianness",
+      "candidate": "big-endian",
+      "confidence": "hypothesis",
+      "evidence": "classic MIPS set-top boxes are often big-endian; no byte evidence favors it, but the payloads are encrypted so no plaintext word order can refute it yet",
+      "status": "not selected"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x8FF00000 (primary segment at 0x0010400)",
+      "confidence": "hypothesis",
+      "evidence": "descriptor 0x0010000 field +0x18; record has no segment table; 0x8FF00000 sits at the very top of the kseg0 window, so a RAM-limit/config reading is equally possible",
+      "status": "candidate load/destination address for the primary segment"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x81600000 (primary segment at 0x0026800)",
+      "confidence": "probable",
+      "evidence": "descriptor 0x0026400 field +0x18; paired with a size-like field and corroborated by the kseg0 window",
+      "status": "candidate load/destination address for the primary segment"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x816B8B40 (segment at 0x003BC00)",
+      "confidence": "hypothesis",
+      "evidence": "segment-table entry 0 field +0x14 of descriptor 0x0026400; standard checksum algorithms (CRC-32/Adler-32/sums) were tested against the segment and did not match, so a checksum reading is weakened but not excluded",
+      "status": "candidate destination address for the segment"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x80010000 (primary segment at 0x0081000)",
+      "confidence": "probable",
+      "evidence": "descriptor 0x0080000 field +0x18; paired with a size-like field and corroborated by the kseg0 window",
+      "status": "candidate load/destination address for the primary segment"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x81EBC170 (segment at 0x01FE000)",
+      "confidence": "hypothesis",
+      "evidence": "segment-table entry 0 field +0x14 of descriptor 0x0080000; standard checksum algorithms (CRC-32/Adler-32/sums) were tested against the segment and did not match, so a checksum reading is weakened but not excluded",
+      "status": "candidate destination address for the segment"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x85D67400 (segment at 0x0CB9000)",
+      "confidence": "hypothesis",
+      "evidence": "segment-table entry 75 field +0x14 of descriptor 0x0080000; standard checksum algorithms (CRC-32/Adler-32/sums) were tested against the segment and did not match, so a checksum reading is weakened but not excluded",
+      "status": "candidate destination address for the segment"
+    },
+    {
+      "dimension": "load address",
+      "candidate": "0x9E000000 (segment at 0x0CBA000)",
+      "confidence": "hypothesis",
+      "evidence": "segment-table entry 76 field +0x14 of descriptor 0x0080000; standard checksum algorithms (CRC-32/Adler-32/sums) were tested against the segment and did not match, so a checksum reading is weakened but not excluded",
+      "status": "candidate destination address for the segment"
+    },
+    {
+      "dimension": "entry point",
+      "candidate": "none recoverable from the image as supplied",
+      "confidence": "unresolved",
+      "evidence": "no ELF/uImage header, no vector table, no entry-point field in the LOADER structure or the descriptor records; every payload segment is statistically uniform (encrypted or transformed), so instruction-level entry analysis is blocked until PHASE 04 decodes a segment",
+      "status": "blocked on PHASE 03/04; revisit with the decoded boot segment"
+    },
+    {
+      "dimension": "OS/RTOS",
+      "candidate": "eCos",
+      "confidence": "hypothesis",
+      "evidence": "external: the SPHE15 datasheet listing and community reverse-engineering threads name eCos for this family; internal: zero eCos signatures in the image (payloads are encrypted), so there is no direct byte evidence yet",
+      "status": "test after PHASE 04: eCos leaves distinctive kernel strings and cyg_hal_* symbols once a segment is decoded"
+    },
+    {
+      "dimension": "OS/RTOS",
+      "candidate": "Linux (uClibc/uClinux)",
+      "confidence": "unresolved",
+      "evidence": "no Linux, uClibc or pthread strings anywhere in the image; a low-trust secondary source claims Linux for SPHE1506 receivers",
+      "status": "no supporting byte evidence"
+    },
+    {
+      "dimension": "OS/RTOS",
+      "candidate": "proprietary RTOS or bare-metal application",
+      "confidence": "unresolved",
+      "evidence": "absence of OS strings is uninformative while payloads are encrypted; the LOADER structure shows a hand-built boot path but names no OS",
+      "status": "test after PHASE 04"
+    },
+    {
+      "dimension": "SoC family",
+      "candidate": "Sunplus SPHE15 family (ASCII marker SPHE15 at 0x0CBA000)",
+      "confidence": "probable",
+      "evidence": "the SPHE15 marker, the demo_1500 model token, and the external SPHE15 datasheet listing all point at the SPHE15xx family; the exact part number (SPHE1500/1502/1503/1506...) is not recorded in the image",
+      "status": "exact part number unresolved; do not assert a specific SKU"
+    }
+  ],
+  "checks": [
+    {
+      "test": "SPHE15 platform marker present exactly once",
+      "expected": "1 occurrence at 0x0CBA000",
+      "observed": "1 occurrence(s) at 0x0CBA000",
+      "verified": true,
+      "note": "the six-byte marker anchors the platform header (PHASE 01)"
+    },
+    {
+      "test": "LOADER structure found with the shared date block",
+      "expected": "1 structure at 0x0054A78, length 79, date block matching the SPHE15 header",
+      "observed": "1 at 0x0054A78, length 79, date_match=True",
+      "verified": true,
+      "note": "boot-adjacent structure cross-anchored to the platform header"
+    },
+    {
+      "test": "record 2 secondary segment ends exactly on the LOADER structure",
+      "expected": "0x0054A78",
+      "observed": "0x0054A78",
+      "verified": true,
+      "note": "0x3BC00 + 0x18E78 lands on the LOADER magic: the segment-table offset/length fields are exact (PHASE 01 left them hypothesis)"
+    },
+    {
+      "test": "record 3 secondary segment ends on erased-flash padding",
+      "expected": "0x0CB8E68 followed by 0xFF",
+      "observed": "0x0CB8E68 followed by 408 bytes of 0xFF padding",
+      "verified": true,
+      "note": "0x1FE000 + 0xABAE68 lands on the padding before the tail structure"
+    },
+    {
+      "test": "address-slot kseg0 field set is unchanged",
+      "expected": "0x80010000, 0x81600000, 0x816B8B40, 0x81EBC170, 0x85D67400, 0x8FF00000, 0x9E000000",
+      "observed": "0x80010000, 0x81600000, 0x816B8B40, 0x81EBC170, 0x85D67400, 0x8FF00000, 0x9E000000",
+      "verified": true,
+      "note": "the kseg0-window cluster of address slots that motivates the MIPS candidate"
+    },
+    {
+      "test": "segment-table id values are classified, not addresses",
+      "expected": "0x80000000, 0x80000001, 0x80000002",
+      "observed": "0x80000000, 0x80000001, 0x80000002",
+      "verified": true,
+      "note": "0x8000000x ids head every 28-byte table entry"
+    },
+    {
+      "test": "checksum-like in-window entry words are classified separately",
+      "expected": "0x80EFD916, 0x969A46B2",
+      "observed": "0x80EFD916, 0x969A46B2",
+      "verified": true,
+      "note": "control: entry word2 is a checksum/flag slot; two of them land in kseg0 by chance and must not be cited as addresses"
+    },
+    {
+      "test": "whole-image kseg0 dword count is chance level",
+      "expected": "within 15% of n_dwords/8 (raw counts are not evidence)",
+      "observed": "411,078 vs 417,280.4",
+      "verified": true,
+      "note": "control: only the structured cluster counts, not the raw histogram"
+    },
+    {
+      "test": "segment 0x0010000-primary shows no plaintext structure",
+      "expected": "chi2 < 1000 (uniform-like)",
+      "observed": "chi2=390.5 (ratio 0.004339)",
+      "verified": true,
+      "note": "uniform bytes are consistent with encryption; they cannot be disassembled until PHASE 04 decodes them"
+    },
+    {
+      "test": "segment 0x0026400-primary shows no plaintext structure",
+      "expected": "chi2 < 1000 (uniform-like)",
+      "observed": "chi2=258.1 (ratio 0.002998)",
+      "verified": true,
+      "note": "uniform bytes are consistent with encryption; they cannot be disassembled until PHASE 04 decodes them"
+    },
+    {
+      "test": "segment 0x0026400-secondary shows no plaintext structure",
+      "expected": "chi2 < 1000 (uniform-like)",
+      "observed": "chi2=242.3 (ratio 0.002375)",
+      "verified": true,
+      "note": "uniform bytes are consistent with encryption; they cannot be disassembled until PHASE 04 decodes them"
+    },
+    {
+      "test": "segment 0x0080000-primary shows no plaintext structure",
+      "expected": "chi2 < 1000 (uniform-like)",
+      "observed": "chi2=255.0 (ratio 0.000163)",
+      "verified": true,
+      "note": "uniform bytes are consistent with encryption; they cannot be disassembled until PHASE 04 decodes them"
+    },
+    {
+      "test": "segment 0x0080000-secondary shows no plaintext structure",
+      "expected": "chi2 < 1000 (uniform-like)",
+      "observed": "chi2=295.4 (ratio 2.6e-05)",
+      "verified": true,
+      "note": "uniform bytes are consistent with encryption; they cannot be disassembled until PHASE 04 decodes them"
+    },
+    {
+      "test": "structured reference region is far from uniform",
+      "expected": "chi2 > 10000 (repetition-driven contrast row)",
+      "observed": "0x0007E00-0x000FE00 chi2=106475.6",
+      "verified": true,
+      "note": "anchors the contrast between 'uniform payload' and 'structured but not code' in measured numbers"
+    },
+    {
+      "test": "segment 0x0010000-primary prologue counts at chance level",
+      "expected": "each pattern within 5 sigma of n/65536",
+      "observed": "mips_addiu_sp_sp=1, mips_sw_ra=0, mips_lui_gp=1, arm_push_lr=0",
+      "verified": true,
+      "note": "no instruction stream is visible in this segment"
+    },
+    {
+      "test": "segment 0x0026400-primary prologue counts at chance level",
+      "expected": "each pattern within 5 sigma of n/65536",
+      "observed": "mips_addiu_sp_sp=0, mips_sw_ra=0, mips_lui_gp=0, arm_push_lr=0",
+      "verified": true,
+      "note": "no instruction stream is visible in this segment"
+    },
+    {
+      "test": "segment 0x0026400-secondary prologue counts at chance level",
+      "expected": "each pattern within 5 sigma of n/65536",
+      "observed": "mips_addiu_sp_sp=0, mips_sw_ra=0, mips_lui_gp=0, arm_push_lr=1",
+      "verified": true,
+      "note": "no instruction stream is visible in this segment"
+    },
+    {
+      "test": "segment 0x0080000-primary prologue counts at chance level",
+      "expected": "each pattern within 5 sigma of n/65536",
+      "observed": "mips_addiu_sp_sp=12, mips_sw_ra=15, mips_lui_gp=22, arm_push_lr=13",
+      "verified": true,
+      "note": "no instruction stream is visible in this segment"
+    },
+    {
+      "test": "segment 0x0080000-secondary prologue counts at chance level",
+      "expected": "each pattern within 5 sigma of n/65536",
+      "observed": "mips_addiu_sp_sp=78, mips_sw_ra=91, mips_lui_gp=85, arm_push_lr=73",
+      "verified": true,
+      "note": "no instruction stream is visible in this segment"
+    },
+    {
+      "test": "leading repeated 16-byte block is 16-aligned everywhere",
+      "expected": "556db9bb92d37f2d9464a989b6ac7902 x1064, all aligned",
+      "observed": "556db9bb92d37f2d9464a989b6ac7902 x1064, all_16_aligned=True",
+      "verified": true,
+      "note": "position-independent block transform over repeated plaintext (AES-ECB-like); corroborates the encryption hypothesis"
+    },
+    {
+      "test": "no ELF signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no uImage signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no xz signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no bzip2 signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no zstd signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no squashfs signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no UBIFS signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no devicetree signature",
+      "expected": "0 occurrences",
+      "observed": "0 occurrence(s)",
+      "verified": true,
+      "note": "PHASE 02 needs a raw executable header to claim a code region"
+    },
+    {
+      "test": "no OS/ISA keyword strings",
+      "expected": "0 occurrences for every absent keyword",
+      "observed": "all zero",
+      "verified": true,
+      "note": "an unencrypted firmware would expose its OS/toolchain here"
+    },
+    {
+      "test": "candidate table covers every PHASE 02 dimension",
+      "expected": "ISA, endianness, load address, entry point and OS rows present",
+      "observed": "17 rows",
+      "verified": true,
+      "note": "PLAN.md deliverable: a table of candidates with evidence"
+    },
+    {
+      "test": "no candidate is asserted from the SPHE15 marker alone",
+      "expected": "every row carries a non-marker reason and a confidence level",
+      "observed": "ok",
+      "verified": true,
+      "note": "PHASE 02 exit criterion"
+    }
+  ]
+}

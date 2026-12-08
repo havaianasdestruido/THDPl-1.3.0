@@ -112,6 +112,19 @@ Findings from this phase (all re-derived from the bytes, none assumed):
 
 **Objective:** determine which disassembler and runtime model are valid for this firmware.
 
+**Status: in progress.** The target and a pinned third-party SPHE15xx reference
+make MIPS32 Release 2 / little-endian / MIPS24KEc-class the leading *family-level*
+architecture candidate. This is not yet validated against executable target bytes. The
+exact SoC, receiver board revision, entry point, memory map, and runtime remain
+unresolved. See [`reports/platform-identification.md`](reports/platform-identification.md)
+for the evidence, confidence ratings, pinned references, and open questions. Reproduce
+with `make phase02`.
+
+Current guardrail: do not choose disassembler settings or label a target range as
+code until PHASE 03/04 identifies a payload and instruction-level validation agrees
+with the family-level hypothesis. In particular, `0x80010000` is a possible load
+address only, not a confirmed entry point.
+
 **Tasks**
 
 - Treat `SPHE15` as a Sunplus-family clue, not a complete chip identifier. Search for board IDs, revision strings, known-good dumps, service manuals, tool output, or hardware markings that identify the specific receiver board and SoC.

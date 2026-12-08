@@ -13,7 +13,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
-| 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **02** | Platform / ISA identification | **in progress** — likely SPHE15xx / MIPS32-LE family candidate; target code and exact SoC remain unvalidated; see [`reports/platform-identification.md`](reports/platform-identification.md) |
+| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start
 
@@ -29,6 +30,9 @@ make verify01  # PHASE 01: re-check the region map invariants
 make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
+make scan02    # PHASE 02: platform/ISA evidence report
+make verify02  # PHASE 02: re-check evidence and report reproducibility
+make phase02   # scan02, verify02, test
 ```
 
 Then:
@@ -38,6 +42,7 @@ python3 tools/baseline.py status     # short summary of the case state
 python3 tools/scan_image summary     # container summary (regions, descriptors, checks)
 python3 tools/scan_image markers     # documented anchor offsets
 python3 tools/scan_image regions     # byte-accurate region map
+python3 tools/identify_platform summary  # leading family/ISA candidate and unresolved fields
 ```
 
 ## Layout
@@ -85,6 +90,23 @@ Every byte of the 13.35 MB image is assigned to exactly one documented range.
 Payload *content* is deliberately left `unresolved`: identifying it is PHASE
 03/04 work, and high entropy alone is not evidence of compression or encryption.
 
+## What PHASE 02 has established so far
+
+The evidence makes **Sunplus SPHE15xx** the leading platform-family candidate.
+A pinned, third-party Linux port for the SPHE15xx family uses MIPS32 Release 2,
+identifies a MIPS24KEc-class CPU, and has a kernel load-address rule whose low
+32 bits match the unexplained descriptor value `0x80010000`. The three
+`+0x18` descriptor values sit in a MIPS32 KSEG0 address window if interpreted
+as addresses.
+
+These are family-level clues, **not proof of the Troy receiver's exact silicon,
+board revision, executable ISA, instruction endianness, or load address**. The
+payloads are still unidentified; no entry point or OS has been established, and
+no disassembler model has been selected. The detailed evidence, pinned source
+links, confidence ratings, and follow-up questions are in
+[`reports/platform-identification.md`](reports/platform-identification.md).
+Reproduce it with `make scan02` and check it with `make verify02`.
+
 ## Verification
 
 ```sh
@@ -97,5 +119,5 @@ $ python3 tools/scan_image verify
 8/8 checks passed
 
 $ python3 -m unittest discover -s tests -v
-Ran 80 tests … OK
+Ran 100 tests … OK
 ```

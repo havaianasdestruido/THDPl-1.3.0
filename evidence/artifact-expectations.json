@@ -45,5 +45,22 @@
       }
     ],
     "note": "PHASE 01 maps structure only; payload content is unresolved until PHASE 03/04."
+  },
+  "phase_02": {
+    "status": "complete",
+    "report": "reports/platform-identification.md",
+    "evidence": "reports/platform-evidence.json",
+    "scanner": "tools/identify_platform",
+    "sphe_marker": "0x0CBA000",
+    "verdict": "Sunplus SPHE family; MIPS32 LE 4KEc-class probable, ARM/Xtensa hypothesis, entry point unresolved",
+    "isa_first_try": "MIPS:LE:32:default (or MIPS:LE:32:4Kc)",
+    "ghidra_fallbacks": [
+      "MIPS:BE:32:default",
+      "ARM:LE:32:v7",
+      "Xtensa:LE:32:default (custom Sleigh if vendor-specific)"
+    ],
+    "os": "bare-metal / proprietary RTOS probable; eCos/Linux unresolved (no plaintext markers)",
+    "load_address": "unresolved; candidates 0x60000000, 0xB0000268, 0x00E00000 are hypotheses from header",
+    "note": "Exact SoC (SPHE1502 vs 1506 vs 1508) not asserted from SPHE15 alone; needs board markings or trusted loader log."
   }
 }

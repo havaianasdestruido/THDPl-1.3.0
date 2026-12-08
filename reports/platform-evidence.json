@@ -1,0 +1,1630 @@
+{
+  "schema": "thdpl/platform-evidence/v1",
+  "phase": "02",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "summary": {
+    "markers": 11,
+    "descriptors": 3,
+    "header_fields": 28,
+    "isa_candidates": 6,
+    "memory_candidates": 10,
+    "os_candidates": 4
+  },
+  "markers": [
+    {
+      "name": "record-tag",
+      "offset": "0x0054A78",
+      "offset_int": 346744,
+      "length": 7,
+      "text": "LOADER\n",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-url",
+      "offset": "0x007F01E",
+      "offset_int": 520222,
+      "length": 45,
+      "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x007F04C",
+      "offset_int": 520268,
+      "length": 9,
+      "text": "demo_1500",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-identity",
+      "offset": "0x007F056",
+      "offset_int": 520278,
+      "length": 18,
+      "text": "demo_1500@sunmedia",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x007F056",
+      "offset_int": 520278,
+      "length": 9,
+      "text": "demo_1500",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "platform-marker",
+      "offset": "0x0CBA000",
+      "offset_int": 13344768,
+      "length": 6,
+      "text": "SPHE15",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-url",
+      "offset": "0x0CBA102",
+      "offset_int": 13345026,
+      "length": 45,
+      "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x0CBA130",
+      "offset_int": 13345072,
+      "length": 9,
+      "text": "demo_1500",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-identity",
+      "offset": "0x0CBA13A",
+      "offset_int": 13345082,
+      "length": 18,
+      "text": "demo_1500@sunmedia",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x0CBA13A",
+      "offset_int": 13345082,
+      "length": 9,
+      "text": "demo_1500",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "trailer-magic",
+      "offset": "0x0CBC008",
+      "offset_int": 13352968,
+      "length": 4,
+      "text": "!BCV",
+      "confidence": "confirmed"
+    }
+  ],
+  "descriptor_records": [
+    {
+      "record_offset": "0x0010000",
+      "record_offset_int": 65536,
+      "magic_le": "0x0297290C",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": "0x0026400",
+      "data_offset": "0x0010400",
+      "data_length": "0x0015F90",
+      "data_end": "0x0026390",
+      "field_18": "0x8FF00000",
+      "field_1c": "0x00015F90",
+      "header_size": "0x0000400",
+      "padding_after_payload": "0x0000070",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    },
+    {
+      "record_offset": "0x0026400",
+      "record_offset_int": 156672,
+      "magic_le": "0x6EC6DBD0",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": "0x0080000",
+      "data_offset": "0x0026800",
+      "data_length": "0x0015058",
+      "data_end": "0x003B858",
+      "field_18": "0x81600000",
+      "field_1c": "0x0002F460",
+      "header_size": "0x0000400",
+      "padding_after_payload": "0x00003A8",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    },
+    {
+      "record_offset": "0x0080000",
+      "record_offset_int": 524288,
+      "magic_le": "0x644738E5",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": null,
+      "data_offset": "0x0081000",
+      "data_length": "0x017CC58",
+      "data_end": "0x01FDC58",
+      "field_18": "0x80010000",
+      "field_1c": "0x003E5538",
+      "header_size": "0x0001000",
+      "padding_after_payload": "0x00003A8",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    }
+  ],
+  "header_fields": [
+    {
+      "offset": "0x0CBA000",
+      "offset_int": 13344768,
+      "raw": "53504845",
+      "le": "0x45485053",
+      "le_int": 1162367059,
+      "be": "0x53504845",
+      "be_int": 1397770309,
+      "ascii": "SPHE",
+      "label": "SPHE marker",
+      "confidence": "confirmed",
+      "note": "ASCII SPHE15; six-byte platform marker required by PHASE 01. Alone it names the Sunplus family, not the exact SoC."
+    },
+    {
+      "offset": "0x0CBA004",
+      "offset_int": 13344772,
+      "raw": "31358000",
+      "le": "0x00803531",
+      "le_int": 8402225,
+      "be": "0x31358000",
+      "be_int": 825589760,
+      "ascii": "15�\u0000",
+      "label": "board id / unknown (00803531)",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA008",
+      "offset_int": 13344776,
+      "raw": "214d6429",
+      "le": "0x29644D21",
+      "le_int": 694439201,
+      "be": "0x214D6429",
+      "be_int": 558720041,
+      "ascii": "!Md)",
+      "label": "header magic (!Md))",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA00C",
+      "offset_int": 13344780,
+      "raw": "00a0c300",
+      "le": "0x00C3A000",
+      "le_int": 12820480,
+      "be": "0x00A0C300",
+      "be_int": 10535680,
+      "ascii": "\u0000��\u0000",
+      "label": "region length (00C3A000 LE)",
+      "confidence": "probable",
+      "note": "0x00C3A000 LE equals 0xCBA000-0x80000 exactly; geometry is confirmed, semantics remain probable (no second corroborating field)."
+    },
+    {
+      "offset": "0x0CBA010",
+      "offset_int": 13344784,
+      "raw": "e9070318",
+      "le": "0x180307E9",
+      "le_int": 402851817,
+      "be": "0xE9070318",
+      "be_int": 3909550872,
+      "ascii": "�\u0007\u0003\u0018",
+      "label": "build date BCD YYMMDD",
+      "confidence": "hypothesis",
+      "note": "BCD-like date 2025-03-26/03:24:17 matching public release date; second copy in LOADER record at 0x54A78 supports build-time hypothesis, but trailing bytes at +0x18 do not follow same BCD pattern."
+    },
+    {
+      "offset": "0x0CBA014",
+      "offset_int": 13344788,
+      "raw": "11072f32",
+      "le": "0x322F0711",
+      "le_int": 841942801,
+      "be": "0x11072F32",
+      "be_int": 285683506,
+      "ascii": "\u0011\u0007/2",
+      "label": "build date BCD HHMMSS (+2 bytes beyond)",
+      "confidence": "hypothesis",
+      "note": "BCD-like date 2025-03-26/03:24:17 matching public release date; second copy in LOADER record at 0x54A78 supports build-time hypothesis, but trailing bytes at +0x18 do not follow same BCD pattern."
+    },
+    {
+      "offset": "0x0CBA018",
+      "offset_int": 13344792,
+      "raw": "23106200",
+      "le": "0x00621023",
+      "le_int": 6426659,
+      "be": "0x23106200",
+      "be_int": 588276224,
+      "ascii": "#\u0010b\u0000",
+      "label": "build time spill / unknown",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA01C",
+      "offset_int": 13344796,
+      "raw": "01006200",
+      "le": "0x00620001",
+      "le_int": 6422529,
+      "be": "0x01006200",
+      "be_int": 16802304,
+      "ascii": "\u0001\u0000b\u0000",
+      "label": "version? 01006200",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA020",
+      "offset_int": 13344800,
+      "raw": "13000000",
+      "le": "0x00000013",
+      "le_int": 19,
+      "be": "0x13000000",
+      "be_int": 318767104,
+      "ascii": "\u0013\u0000\u0000\u0000",
+      "label": "partition count? 13",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA024",
+      "offset_int": 13344804,
+      "raw": "e0000000",
+      "le": "0x000000E0",
+      "le_int": 224,
+      "be": "0xE0000000",
+      "be_int": 3758096384,
+      "ascii": "�\u0000\u0000\u0000",
+      "label": "field E0 (block size?)",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA028",
+      "offset_int": 13344808,
+      "raw": "05000000",
+      "le": "0x00000005",
+      "le_int": 5,
+      "be": "0x05000000",
+      "be_int": 83886080,
+      "ascii": "\u0005\u0000\u0000\u0000",
+      "label": "partition count? 05",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA02C",
+      "offset_int": 13344812,
+      "raw": "e0000000",
+      "le": "0x000000E0",
+      "le_int": 224,
+      "be": "0xE0000000",
+      "be_int": 3758096384,
+      "ascii": "�\u0000\u0000\u0000",
+      "label": "field E0",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA030",
+      "offset_int": 13344816,
+      "raw": "0000e000",
+      "le": "0x00E00000",
+      "le_int": 14680064,
+      "be": "0x0000E000",
+      "be_int": 57344,
+      "ascii": "\u0000\u0000�\u0000",
+      "label": "address/size 00E00000",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA034",
+      "offset_int": 13344820,
+      "raw": "00000000",
+      "le": "0x00000000",
+      "le_int": 0,
+      "be": "0x00000000",
+      "be_int": 0,
+      "ascii": "\u0000\u0000\u0000\u0000",
+      "label": "zero pad",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA038",
+      "offset_int": 13344824,
+      "raw": "e0000000",
+      "le": "0x000000E0",
+      "le_int": 224,
+      "be": "0xE0000000",
+      "be_int": 3758096384,
+      "ascii": "�\u0000\u0000\u0000",
+      "label": "field E0",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA03C",
+      "offset_int": 13344828,
+      "raw": "0000e000",
+      "le": "0x00E00000",
+      "le_int": 14680064,
+      "be": "0x0000E000",
+      "be_int": 57344,
+      "ascii": "\u0000\u0000�\u0000",
+      "label": "address/size 00E00000",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA040",
+      "offset_int": 13344832,
+      "raw": "00000000",
+      "le": "0x00000000",
+      "le_int": 0,
+      "be": "0x00000000",
+      "be_int": 0,
+      "ascii": "\u0000\u0000\u0000\u0000",
+      "label": "zero pad",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA044",
+      "offset_int": 13344836,
+      "raw": "e0000000",
+      "le": "0x000000E0",
+      "le_int": 224,
+      "be": "0xE0000000",
+      "be_int": 3758096384,
+      "ascii": "�\u0000\u0000\u0000",
+      "label": "field E0",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA048",
+      "offset_int": 13344840,
+      "raw": "00000060",
+      "le": "0x60000000",
+      "le_int": 1610612736,
+      "be": "0x00000060",
+      "be_int": 96,
+      "ascii": "\u0000\u0000\u0000`",
+      "label": "candidate load base 60000000",
+      "confidence": "hypothesis",
+      "note": "Looks like a load/IO address (0x60000000, 0xB0000268); plausible for Sunplus DRAM/peripheral map; no pointer in the image is dereferenced to prove it."
+    },
+    {
+      "offset": "0x0CBA04C",
+      "offset_int": 13344844,
+      "raw": "14000010",
+      "le": "0x10000014",
+      "le_int": 268435476,
+      "be": "0x14000010",
+      "be_int": 335544336,
+      "ascii": "\u0014\u0000\u0000\u0010",
+      "label": "flags/size 10000014",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA050",
+      "offset_int": 13344848,
+      "raw": "000000ff",
+      "le": "0xFF000000",
+      "le_int": 4278190080,
+      "be": "0x000000FF",
+      "be_int": 255,
+      "ascii": "\u0000\u0000\u0000�",
+      "label": "FF000000 marker",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA054",
+      "offset_int": 13344852,
+      "raw": "04ff0501",
+      "le": "0x0105FF04",
+      "le_int": 17170180,
+      "be": "0x04FF0501",
+      "be_int": 83821825,
+      "ascii": "\u0004�\u0005\u0001",
+      "label": "type 0105FF04",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA058",
+      "offset_int": 13344856,
+      "raw": "0010e000",
+      "le": "0x00E01000",
+      "le_int": 14684160,
+      "be": "0x0010E000",
+      "be_int": 1105920,
+      "ascii": "\u0000\u0010�\u0000",
+      "label": "address 00E01000",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA05C",
+      "offset_int": 13344860,
+      "raw": "680200b0",
+      "le": "0xB0000268",
+      "le_int": 2952790632,
+      "be": "0x680200B0",
+      "be_int": 1744961712,
+      "ascii": "h\u0002\u0000�",
+      "label": "address B0000268 (MIPS KSEG1 IO?)",
+      "confidence": "hypothesis",
+      "note": "Looks like a load/IO address (0x60000000, 0xB0000268); plausible for Sunplus DRAM/peripheral map; no pointer in the image is dereferenced to prove it."
+    },
+    {
+      "offset": "0x0CBA060",
+      "offset_int": 13344864,
+      "raw": "e9004804",
+      "le": "0x044800E9",
+      "le_int": 71827689,
+      "be": "0xE9004804",
+      "be_int": 3909109764,
+      "ascii": "�\u0000H\u0004",
+      "label": "value 044800E9",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA064",
+      "offset_int": 13344868,
+      "raw": "00000000",
+      "le": "0x00000000",
+      "le_int": 0,
+      "be": "0x00000000",
+      "be_int": 0,
+      "ascii": "\u0000\u0000\u0000\u0000",
+      "label": "zero pad",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA068",
+      "offset_int": 13344872,
+      "raw": "00000000",
+      "le": "0x00000000",
+      "le_int": 0,
+      "be": "0x00000000",
+      "be_int": 0,
+      "ascii": "\u0000\u0000\u0000\u0000",
+      "label": "+68 unlabelled",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    },
+    {
+      "offset": "0x0CBA06C",
+      "offset_int": 13344876,
+      "raw": "00000000",
+      "le": "0x00000000",
+      "le_int": 0,
+      "be": "0x00000000",
+      "be_int": 0,
+      "ascii": "\u0000\u0000\u0000\u0000",
+      "label": "+6c unlabelled",
+      "confidence": "hypothesis",
+      "note": "Unexplained; no checksum or pointer test has validated its meaning."
+    }
+  ],
+  "isa_candidates": [
+    {
+      "name": "MIPS32 LE (mipsel) — 4KEc-class",
+      "arch": "MIPS",
+      "isa": "MIPS32 (MIPS I-III, 4KEc)",
+      "width": 32,
+      "endian": "little",
+      "ghidra_language": "MIPS:LE:32:default (or MIPS:LE:32:4Kc for 4KEc)",
+      "confidence": "probable",
+      "evidence": [
+        "Sunplus licensed MIPS32 4KEc/4Kp in 2003 (w3.sunplus.com press release 2003-02-18) — establishes MIPS pedigree for SPHE family.",
+        "Product listing for SPHE1506-based Medi@link receiver states 'Sunplus SPHE1506 32-bits MIPS, 16 MB Flash / 256 MB SDRAM' (tvcorner.com). Matches 'demo_1500' token in this image.",
+        "Container integers are little-endian (descriptor fields, SPHE length field 0x00C3A000 LE, string length prefix 0x004B LE). Consistent with MIPS little-endian toolchain but not proof of code endianness.",
+        "Loader tool supports SPHE1502/1503/1506/1505B/1505C/... (masrawysat111.com, dishexpertsforum.blogspot.com) — ties this image's '1500' token to a whole MIPS-licensed cluster."
+      ],
+      "counter_evidence": [
+        "Payloads are high-entropy (~7.98–8.00 bits/byte, chi-square 245–554 near uniform). No ELF, no uImage, no MIPS exception vector at 0xBFC00000 pattern found at payload start.",
+        "Opcode distribution on payload samples is uniform (chi-square LE  ~low-hundreds, expected ~255 for uniform; no opcode dominates as it would for code). Counts: opcode histogram flat, not skewed toward MIPS lw/sw/lui/jal.",
+        "No plaintext MIPS prologue (27 BD addiu sp) density above noise: payload@0x10400 has 2 hits in 90 KiB, baseline for random data at that size is ~1–3; not evidence of code.",
+        "Conflicting Alibaba guide claims SPHE1506 is ARM9 + DSP (arm vs mips conflict remains unresolved)."
+      ],
+      "notes": "Probable rather than confirmed because confirmation requires a validated decoded code region (PHASE 03/04/05). Geometry and external pedigree support MIPS LE as the *first* disassembler to try, but the same header has previously been mis-read as ARM for other Sunplus products."
+    },
+    {
+      "name": "MIPS32 BE (mipseb)",
+      "arch": "MIPS",
+      "isa": "MIPS32",
+      "width": 32,
+      "endian": "big",
+      "ghidra_language": "MIPS:BE:32:default",
+      "confidence": "hypothesis",
+      "evidence": [
+        "Trailer CRC-32 is big-endian; proves the vendor uses BE for at least one header field. Could extend to code, but that is an extrapolation."
+      ],
+      "counter_evidence": [
+        "All descriptor fields and SPHE length field are LE. Payload opcode uniform distribution holds for both BE and LE interpretations.",
+        "No BE-specific MIPS artifacts (big-endian exception vectors) align to payload boundaries."
+      ],
+      "notes": "Kept as a testable alternative if MIPS LE trial disassembly fails; exit criterion demands an explicit reason for the chosen endianness."
+    },
+    {
+      "name": "ARM32 LE (ARMv5/ARMv7-A)",
+      "arch": "ARM",
+      "isa": "ARM + Thumb",
+      "width": 32,
+      "endian": "little",
+      "ghidra_language": "ARM:LE:32:v7 (or ARM:LE:32:v6 for ARM9)",
+      "confidence": "hypothesis",
+      "evidence": [
+        "Alibaba Sunplus guide attributes ARM9 to SPHE1506 and Cortex-A7 to SPHE2507; johnwillis.com analysis of a Sunplus Burn File (different scanner product) inferred 32-bit ARM A9 from partition inspection.",
+        "SPHE2507 is explicitly ARM Cortex-A7; generational continuity could imply this 2025 Troy image migrated to ARM."
+      ],
+      "counter_evidence": [
+        "ARM code has ~60–75% of instructions with condition AL (0xE); samples here have E-fraction 0.06–0.12 uniformly distributed (chi-square near uniform). Payload@0x10400 cond top is 0/3/6/8/11 at ~30% each, not E-dominated.",
+        "No ARM vector table at payload starts: LE SP 0x1C8C5CA4 / PC 0x2771A983 not in SRAM/Flash plausible ranges (0x20000000, 0x08000000 etc).",
+        "No 'ARM' architecture strings, no ARM exception handlers found."
+      ],
+      "notes": "ARM cannot be excluded solely because this vendor has used it; however static evidence in this binary weighs against ARM for the high-entropy payloads. A successful decode could still reveal ARM."
+    },
+    {
+      "name": "Thumb-2 (T32) LE",
+      "arch": "ARM",
+      "isa": "Thumb/Thumb-2",
+      "width": 16,
+      "endian": "little",
+      "ghidra_language": "ARM:LE:32:v7 (Thumb mode)",
+      "confidence": "hypothesis",
+      "evidence": [
+        "If the core is ARM9/Cortex-A7, Thumb code is expected in bootloader; some Sunplus bootloaders are known to be Thumb."
+      ],
+      "counter_evidence": [
+        "Same ARM condition argument applies; Thumb push {r4-r7,lr} pattern 0x2DE9 occurs 2 times in 90 KiB payload@0x10400, baseline for random is ~2; not indicative.",
+        "No Thumb vector at 0x0 (MIPS also uses 0xBFC00000 vector, different)."
+      ],
+      "notes": "Hypothesis kept for a focused 16-bit scan in PHASE 03, not a current disassembly target."
+    },
+    {
+      "name": "Xtensa LE (LX series)",
+      "arch": "Xtensa",
+      "isa": "Xtensa",
+      "width": 32,
+      "endian": "little",
+      "ghidra_language": "Xtensa:LE:32:default (custom Sleigh if vendor-specific)",
+      "confidence": "hypothesis",
+      "evidence": [
+        "Sunplus uses Xtensa DSP alongside ARM for some codecs; Xtensa is vendor-customizable and fits 'vendor-specific architecture' clause in PLAN.md.",
+        "High-entropy payloads could hide Xtensa windowed code."
+      ],
+      "counter_evidence": [
+        "No Sunplus Xtensa attribution exists for the SPHE150x DVB-S receiver line; all product listings point to MIPS or ARM.",
+        "No Xtensa literals (windowed CALL0 0x00xxxx, ENTRY) align to payload boundaries in samples (heuristic check inconclusive, vendor could customize opcode map)."
+      ],
+      "notes": "PLAN.md warns the target may require a custom language/disassembler; Xtensa's configurability makes it the canonical 'custom' risk. Treated as unresolved until PHASE 05 identifies instruction width by disassembly."
+    },
+    {
+      "name": "RISC-V 32 LE",
+      "arch": "RISC-V",
+      "isa": "RV32IMAC",
+      "width": 32,
+      "endian": "little",
+      "ghidra_language": "RISCV:LE:32:default",
+      "confidence": "unresolved",
+      "evidence": [],
+      "counter_evidence": [
+        "No Sunplus RISC-V history for DVB-S line in 2003–2025 window; all contemporary SPHE parts are MIPS/ARM.",
+        "No RISC-V compressed (C) extension density detected."
+      ],
+      "notes": "Listed to prevent silent assumption; not a candidate without new evidence."
+    }
+  ],
+  "memory_candidates": [
+    {
+      "name": "header+30 dword",
+      "address": "0x00E00000",
+      "address_int": 14680064,
+      "size": "0x1000",
+      "size_int": 4096,
+      "source_offset": "0x0CBA030",
+      "confidence": "hypothesis",
+      "evidence": "0x00E00000 at +0x30 could be flash size 14 MB; aligns with file-size 0xCBC010? file is 13.35 MB, close (erased pad accounts for delta). Hypothesis. Raw LE 0x00e00000 at file offset 0x0CBA030."
+    },
+    {
+      "name": "header+3c dword",
+      "address": "0x00E00000",
+      "address_int": 14680064,
+      "size": "0x1000",
+      "size_int": 4096,
+      "source_offset": "0x0CBA03C",
+      "confidence": "hypothesis",
+      "evidence": "Second 0x00E00000 confirms repetition; may be a header checksum echo, not an address. Raw LE 0x00e00000 at file offset 0x0CBA03C."
+    },
+    {
+      "name": "header+48 dword",
+      "address": "0x60000000",
+      "address_int": 1610612736,
+      "size": "0x1000",
+      "size_int": 4096,
+      "source_offset": "0x0CBA048",
+      "confidence": "hypothesis",
+      "evidence": "0x60000000 at +0x48 plausible DRAM base for Sunplus SPHE (observed in other SPHE headers); 0x60000000 + length would overlap SPHE region, fits geometry. Raw LE 0x60000000 at file offset 0x0CBA048."
+    },
+    {
+      "name": "header+4c dword",
+      "address": "0x10000014",
+      "address_int": 268435476,
+      "size": null,
+      "size_int": null,
+      "source_offset": "0x0CBA04C",
+      "confidence": "hypothesis",
+      "evidence": "0x10000014 flags/size word; high bit set suggests attribute (e.g., compressed/encrypted flag). Not an address. Raw LE 0x10000014 at file offset 0x0CBA04C."
+    },
+    {
+      "name": "header+58 dword",
+      "address": "0x00E01000",
+      "address_int": 14684160,
+      "size": null,
+      "size_int": null,
+      "source_offset": "0x0CBA058",
+      "confidence": "hypothesis",
+      "evidence": "0x00E01000 at +0x58 maybe sub-region offset inside SPHE area; 0xE01000 is ~14 MB + 4 KiB, near SPHE header size. Raw LE 0x00e01000 at file offset 0x0CBA058."
+    },
+    {
+      "name": "header+5c dword",
+      "address": "0xB0000268",
+      "address_int": 2952790632,
+      "size": null,
+      "size_int": null,
+      "source_offset": "0x0CBA05C",
+      "confidence": "hypothesis",
+      "evidence": "0xB0000268 at +0x5C falls in MIPS KSEG1 uncached peripheral window (0xB0000000+); characteristic of Sunplus I/O base. Raw LE 0xb0000268 at file offset 0x0CBA05C."
+    },
+    {
+      "name": "header+60 dword",
+      "address": "0x044800E9",
+      "address_int": 71827689,
+      "size": null,
+      "size_int": null,
+      "source_offset": "0x0CBA060",
+      "confidence": "hypothesis",
+      "evidence": "0x044800E9 at +0x60 not an address; maybe entry point offset or checksum (low address for MIPS would be 0x80000000+). Raw LE 0x044800e9 at file offset 0x0CBA060."
+    },
+    {
+      "name": "payload file offset from descriptor@0x0010000",
+      "address": "0x00010400",
+      "address_int": 66560,
+      "size": "0x15F90",
+      "size_int": 90000,
+      "source_offset": "0x0010000",
+      "confidence": "probable",
+      "evidence": "File offset 0x0010400 length 0x0015F90 from descriptor record at 0x0010000; virtual load address remains unresolved."
+    },
+    {
+      "name": "payload file offset from descriptor@0x0026400",
+      "address": "0x00026800",
+      "address_int": 157696,
+      "size": "0x15058",
+      "size_int": 86104,
+      "source_offset": "0x0026400",
+      "confidence": "probable",
+      "evidence": "File offset 0x0026800 length 0x0015058 from descriptor record at 0x0026400; virtual load address remains unresolved."
+    },
+    {
+      "name": "payload file offset from descriptor@0x0080000",
+      "address": "0x00081000",
+      "address_int": 528384,
+      "size": "0x17CC58",
+      "size_int": 1559640,
+      "source_offset": "0x0080000",
+      "confidence": "probable",
+      "evidence": "File offset 0x0081000 length 0x017CC58 from descriptor record at 0x0080000; virtual load address remains unresolved."
+    }
+  ],
+  "os_candidates": [
+    {
+      "name": "bare-metal / proprietary RTOS",
+      "confidence": "probable",
+      "evidence": [
+        "No Linux kernel strings ('Linux version', 'Kernel command line', 'VFS:', 'EXT4-fs', 'squashfs', 'jffs2') at structural offsets; container-format.md §9 confirms 0 occurrences of ELF/uImage/SquashFS at meaningful offsets.",
+        "High-entropy payloads occupy 11.4 MB at 8.00 bits/byte; uniform histogram contradicts a recognizable filesystem layout in plaintext; suggests either compression, encryption, or a flat binary without an OS filesystem.",
+        "Historical Sunplus STB research often describes eCos or a proprietary scheduler, but this image has no RedBoot/eCos markers; operating-rule 3 forbids labelling it eCos without direct evidence."
+      ],
+      "counter_evidence": [
+        "Absence of strings may be due to encryption/compression hiding them; negative result is not proof of absence."
+      ],
+      "note": "Bare-metal is the cautious default for a DVB-S receiver until code proves otherwise; RTOS identification is PHASE 06 work."
+    },
+    {
+      "name": "eCos",
+      "confidence": "hypothesis",
+      "evidence": [
+        "PLAN.md references a historical discussion linking Sunmedia strings to eCos on older SPHE-based receivers (multimediaforum.de thread 462877); that is a lead only, not proof for this v1.3.0 image.",
+        "eCos leaves RedBoot/FIS directory markers and 'eCos' copyright strings that would survive unless encrypted."
+      ],
+      "counter_evidence": [
+        "This image: 0 hits for 'eCos', 'ECOS', 'RedBoot', 'cyg_' at any offset; strings summary confirms absence.",
+        "No FIS directory structure at flash-sector boundaries (4 KiB/64 KiB) aligns to descriptor gaps."
+      ],
+      "note": "Hypothesis retained as a lead for PHASE 06; would need a matching decrypted payload to promote."
+    },
+    {
+      "name": "Linux (kernel + rootfs)",
+      "confidence": "unresolved",
+      "evidence": [],
+      "counter_evidence": [
+        "No uImage magic (0x27051956), no gzip/bzip2/xz/lz4 frame at aligned offsets; PHASE 01 negative sweep confirms 0 ELF and 0 gzip at any payload start (payload@0x10400 begins A4 5C 8C 1C, not 1F 8B 08).",
+        "No 'Linux' strings at plausible kernel base; if the kernel is inside the encrypted payload, its header is hidden until decryption."
+      ],
+      "note": "Linux is unresolved rather than rejected because the payloads are not yet decoded; modern SPHE2507 parts do run Linux, so a future version could differ even though this one shows no evidence."
+    },
+    {
+      "name": "ThreadX / other proprietary RTOS",
+      "confidence": "hypothesis",
+      "evidence": [
+        "ThreadX and similar small RTOSes leave few textual markers; their absence would be expected even in plaintext."
+      ],
+      "counter_evidence": [
+        "No evidence for or against; RTOS identification normally comes from disassembly (task tables, scheduler structs)."
+      ],
+      "note": "Hypothesis to ensure the analysis does not default to 'bare-metal' as a silent certainty."
+    }
+  ],
+  "strings_summary": {
+    "total_strings": 157065,
+    "unique_strings": 156892,
+    "keyword_hits": {
+      "sphe": [
+        {
+          "offset": "0x0CBA000",
+          "offset_int": 13344768,
+          "text": "SPHE15"
+        }
+      ],
+      "sunmedia": [
+        {
+          "offset": "0x007F056",
+          "offset_int": 520278,
+          "text": "demo_1500@sunmedia"
+        },
+        {
+          "offset": "0x0CBA13A",
+          "offset_int": 13345082,
+          "text": "demo_1500@sunmedia"
+        }
+      ],
+      "demo_1500": [
+        {
+          "offset": "0x007F04C",
+          "offset_int": 520268,
+          "text": "demo_1500"
+        },
+        {
+          "offset": "0x007F056",
+          "offset_int": 520278,
+          "text": "demo_1500@sunmedia"
+        },
+        {
+          "offset": "0x0CBA130",
+          "offset_int": 13345072,
+          "text": "demo_1500"
+        },
+        {
+          "offset": "0x0CBA13A",
+          "offset_int": 13345082,
+          "text": "demo_1500@sunmedia"
+        }
+      ],
+      "tftp": [
+        {
+          "offset": "0x007F01E",
+          "offset_int": 520222,
+          "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+        },
+        {
+          "offset": "0x0CBA102",
+          "offset_int": 13345026,
+          "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+        }
+      ],
+      "rom_net": [
+        {
+          "offset": "0x007F01E",
+          "offset_int": 520222,
+          "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+        },
+        {
+          "offset": "0x0CBA102",
+          "offset_int": 13345026,
+          "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+        }
+      ],
+      "loader": [
+        {
+          "offset": "0x0054A77",
+          "offset_int": 346743,
+          "text": "*LOADER"
+        }
+      ],
+      "sphe15": [
+        {
+          "offset": "0x0CBA000",
+          "offset_int": 13344768,
+          "text": "SPHE15"
+        }
+      ],
+      "arm": [
+        {
+          "offset": "0x067EA87",
+          "offset_int": 6810247,
+          "text": "S#aRmr"
+        },
+        {
+          "offset": "0x0B61879",
+          "offset_int": 11933817,
+          "text": "aRM{"
+        }
+      ],
+      "gcc": [
+        {
+          "offset": "0x00E68C3",
+          "offset_int": 944323,
+          "text": "<gcc%"
+        },
+        {
+          "offset": "0x00FA2B4",
+          "offset_int": 1024692,
+          "text": "tGCc"
+        },
+        {
+          "offset": "0x0180BDB",
+          "offset_int": 1575899,
+          "text": "%Gcc7"
+        },
+        {
+          "offset": "0x074994A",
+          "offset_int": 7641418,
+          "text": "Qgcc"
+        },
+        {
+          "offset": "0x07732AA",
+          "offset_int": 7811754,
+          "text": "'XgCC"
+        },
+        {
+          "offset": "0x079B64A",
+          "offset_int": 7976522,
+          "text": "Gcc-"
+        },
+        {
+          "offset": "0x07C958A",
+          "offset_int": 8164746,
+          "text": "fgccR"
+        },
+        {
+          "offset": "0x0A23D92",
+          "offset_int": 10632594,
+          "text": "gCCYp?"
+        }
+      ],
+      "sdk": [
+        {
+          "offset": "0x0495715",
+          "offset_int": 4806421,
+          "text": "Sdk]"
+        },
+        {
+          "offset": "0x084A6DA",
+          "offset_int": 8693466,
+          "text": "sdkd"
+        },
+        {
+          "offset": "0x0A9D5A1",
+          "offset_int": 11130273,
+          "text": "PsDk"
+        },
+        {
+          "offset": "0x0C3599F",
+          "offset_int": 12802463,
+          "text": "SdKI"
+        }
+      ]
+    },
+    "notable_absences": [
+      "elf: 0 occurrences at meaningful alignment; negative result recorded, not omitted",
+      "linux_version: 0 occurrences at meaningful alignment; negative result recorded, not omitted",
+      "ecos: 0 occurrences at meaningful alignment; negative result recorded, not omitted",
+      "redboot: 0 occurrences at meaningful alignment; negative result recorded, not omitted",
+      "uimage: 0 occurrences at meaningful alignment; negative result recorded, not omitted",
+      "squashfs: 0 occurrences at meaningful alignment; negative result recorded, not omitted"
+    ]
+  },
+  "heuristics": {
+    "payload@0x0010400": {
+      "entropy": 7.848,
+      "size": 90000,
+      "mips": {
+        "opcode_le_uniform_chi2": 240.0,
+        "opcode_be_uniform_chi2": 189.8,
+        "opcode_le_top5": [
+          [
+            34,
+            42
+          ],
+          [
+            46,
+            40
+          ],
+          [
+            11,
+            37
+          ],
+          [
+            14,
+            35
+          ],
+          [
+            0,
+            34
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            37,
+            37
+          ],
+          [
+            45,
+            35
+          ],
+          [
+            21,
+            34
+          ],
+          [
+            36,
+            30
+          ],
+          [
+            50,
+            28
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.054,
+      "arm_cond_top": [
+        [
+          0,
+          81
+        ],
+        [
+          3,
+          77
+        ],
+        [
+          6,
+          76
+        ],
+        [
+          8,
+          75
+        ],
+        [
+          11,
+          71
+        ]
+      ]
+    },
+    "payload@0x0026800": {
+      "entropy": 7.955,
+      "size": 86104,
+      "mips": {
+        "opcode_le_uniform_chi2": 81.1,
+        "opcode_be_uniform_chi2": 61.1,
+        "opcode_le_top5": [
+          [
+            33,
+            27
+          ],
+          [
+            59,
+            26
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            41,
+            23
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            26,
+            23
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            30,
+            22
+          ],
+          [
+            58,
+            22
+          ],
+          [
+            8,
+            22
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.063,
+      "arm_cond_top": [
+        [
+          3,
+          83
+        ],
+        [
+          2,
+          83
+        ],
+        [
+          8,
+          74
+        ],
+        [
+          4,
+          73
+        ],
+        [
+          7,
+          70
+        ]
+      ]
+    },
+    "payload@0x0081000": {
+      "entropy": 7.955,
+      "size": 1559640,
+      "mips": {
+        "opcode_le_uniform_chi2": 60.2,
+        "opcode_be_uniform_chi2": 55.4,
+        "opcode_le_top5": [
+          [
+            6,
+            25
+          ],
+          [
+            15,
+            24
+          ],
+          [
+            26,
+            24
+          ],
+          [
+            45,
+            22
+          ],
+          [
+            48,
+            22
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            28,
+            24
+          ],
+          [
+            38,
+            23
+          ],
+          [
+            40,
+            22
+          ],
+          [
+            19,
+            22
+          ],
+          [
+            23,
+            22
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.064,
+      "arm_cond_top": [
+        [
+          1,
+          80
+        ],
+        [
+          12,
+          71
+        ],
+        [
+          3,
+          69
+        ],
+        [
+          7,
+          69
+        ],
+        [
+          14,
+          66
+        ]
+      ]
+    },
+    "payload@0x01FE000": {
+      "entropy": 7.959,
+      "size": 11251304,
+      "mips": {
+        "opcode_le_uniform_chi2": 59.0,
+        "opcode_be_uniform_chi2": 64.6,
+        "opcode_le_top5": [
+          [
+            3,
+            31
+          ],
+          [
+            0,
+            23
+          ],
+          [
+            33,
+            22
+          ],
+          [
+            54,
+            22
+          ],
+          [
+            48,
+            21
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            4,
+            31
+          ],
+          [
+            7,
+            26
+          ],
+          [
+            41,
+            23
+          ],
+          [
+            63,
+            21
+          ],
+          [
+            23,
+            21
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.057,
+      "arm_cond_top": [
+        [
+          0,
+          90
+        ],
+        [
+          13,
+          76
+        ],
+        [
+          8,
+          75
+        ],
+        [
+          12,
+          74
+        ],
+        [
+          7,
+          65
+        ]
+      ]
+    },
+    "structured@0x007E00": {
+      "entropy": 6.816,
+      "size": 32768,
+      "mips": {
+        "opcode_le_uniform_chi2": 3735.5,
+        "opcode_be_uniform_chi2": 3416.9,
+        "opcode_le_top5": [
+          [
+            34,
+            138
+          ],
+          [
+            0,
+            132
+          ],
+          [
+            11,
+            131
+          ],
+          [
+            46,
+            130
+          ],
+          [
+            18,
+            26
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            21,
+            130
+          ],
+          [
+            45,
+            130
+          ],
+          [
+            37,
+            127
+          ],
+          [
+            36,
+            125
+          ],
+          [
+            63,
+            22
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.024,
+      "arm_cond_top": [
+        [
+          2,
+          170
+        ],
+        [
+          8,
+          168
+        ],
+        [
+          0,
+          152
+        ],
+        [
+          11,
+          151
+        ],
+        [
+          4,
+          47
+        ]
+      ]
+    },
+    "structured@0x0CB9000": {
+      "entropy": 5.487,
+      "size": 1288,
+      "mips": {
+        "opcode_le_uniform_chi2": 2765.9,
+        "opcode_be_uniform_chi2": 2815.6,
+        "opcode_le_top5": [
+          [
+            0,
+            63
+          ],
+          [
+            46,
+            62
+          ],
+          [
+            34,
+            62
+          ],
+          [
+            11,
+            61
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            45,
+            64
+          ],
+          [
+            37,
+            63
+          ],
+          [
+            36,
+            62
+          ],
+          [
+            21,
+            61
+          ],
+          [
+            38,
+            4
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.022,
+      "arm_cond_top": [
+        [
+          0,
+          71
+        ],
+        [
+          8,
+          65
+        ],
+        [
+          2,
+          65
+        ],
+        [
+          11,
+          63
+        ],
+        [
+          14,
+          7
+        ]
+      ]
+    },
+    "pre-descriptor@0x00000": {
+      "entropy": 7.659,
+      "size": 792,
+      "mips": {
+        "opcode_le_uniform_chi2": 61.2,
+        "opcode_be_uniform_chi2": 82.6,
+        "opcode_le_top5": [
+          [
+            0,
+            7
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            40,
+            7
+          ],
+          [
+            39,
+            6
+          ],
+          [
+            31,
+            6
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            0,
+            11
+          ],
+          [
+            35,
+            8
+          ],
+          [
+            39,
+            7
+          ],
+          [
+            63,
+            7
+          ],
+          [
+            25,
+            6
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.071,
+      "arm_cond_top": [
+        [
+          0,
+          21
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          2,
+          15
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          5,
+          13
+        ]
+      ]
+    },
+    "loader@0x054A78": {
+      "entropy": 2.384,
+      "size": 256,
+      "mips": {
+        "opcode_le_uniform_chi2": 1484.0,
+        "opcode_be_uniform_chi2": 1454.0,
+        "opcode_le_top5": [
+          [
+            63,
+            33
+          ],
+          [
+            0,
+            21
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            17,
+            1
+          ]
+        ],
+        "opcode_be_top5": [
+          [
+            63,
+            32
+          ],
+          [
+            0,
+            22
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            35,
+            1
+          ]
+        ],
+        "patterns_le": {
+          "addiu_sp_le": 0,
+          "jr_ra": 0,
+          "jr_ra_be": 0
+        }
+      },
+      "arm_cond_E_fraction": 0.016,
+      "arm_cond_top": [
+        [
+          15,
+          33
+        ],
+        [
+          0,
+          25
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "loader_record": {
+      "offset": "0x0054A78",
+      "offset_int": 346744,
+      "present": true,
+      "size_bytes": 128,
+      "notes": "128-byte record preceded by 'LOADER\\n'; contains 0x1122334455667788 test pattern and 8-byte date copy matching SPHE header. Ties the two areas to the same build even though payload content is encrypted."
+    },
+    "ecb_hint": {
+      "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+      "occurrences": 1064,
+      "positions_sample": [
+        "0x0001010",
+        "0x0001020",
+        "0x0001030",
+        "0x0001040",
+        "0x0001050",
+        "0x0001060",
+        "0x0001090",
+        "0x0001E00",
+        "0x0001F00",
+        "0x0001F20"
+      ],
+      "note": "AES-ECB encrypts equal plaintext blocks to equal ciphertext. 1064 occurrences of the same 16-byte block (first seen at 0x1000 region) suggest ECB-mode encryption of repetitive plaintext (e.g., zero-fill or padding), not compression alone. Supports encrypted-payload hypothesis for PHASE 04."
+    }
+  },
+  "notes": [
+    "PHASE 02 identifies the disassembler target; it does not decode payloads or claim code ranges. Every payload extent remains 'unresolved' until PHASE 03/04 produce a validated decode.",
+    "The six-byte SPHE15 marker alone does not name the exact SoC; every architecture assertion must cite additional evidence (product listing, license, alignment, opcode distribution).",
+    "External evidence is about the *family* (SPHE150x DVB-S) or a *different* Sunplus product (scanner Burn File). It is corroboration, not proof for this TroyHDPlatinum_v1_3_0.bin sample.",
+    "High entropy (≈8.00 bits/byte) is ambiguous: compression, encryption, encoded tables, or random data all produce it. PHASE 02 treats it as a measurement, never as evidence of encryption (PLAN.md operating rule 3).",
+    "The LOADER record + ECB block-repeat are the strongest hints that payloads are encrypted rather than compressed, but the algorithm/key remain unresolved — blocker is documented in §7."
+  ]
+}

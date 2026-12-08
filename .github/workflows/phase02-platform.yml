@@ -1,0 +1,46 @@
+name: PHASE 02 platform identification
+
+# Enforces PHASE 02 invariants: SPHE15 must not be over-interpreted as an exact
+# SoC, every ISA/load-address decision must carry a confidence rating and cited
+# evidence, and the committed platform report must be reproducible byte-for-byte.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  platform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      - name: Scan container and write region maps
+        run: python3 tools/scan_image scan --no-log
+
+      - name: Identify platform and write ISA candidates
+        run: python3 tools/identify_platform scan --no-log
+
+      - name: Fail if committed PHASE 02 products are stale
+        run: git diff --exit-code -- reports/platform-identification.md reports/platform-evidence.json
+
+      - name: Verify PHASE 01 invariants
+        run: make verify01
+
+      - name: Verify PHASE 02 invariants
+        run: make verify02
+
+      - name: Record analysis toolchain inventory
+        run: make tooling
+
+      - name: Run tests
+        run: make test

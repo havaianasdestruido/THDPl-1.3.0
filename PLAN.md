@@ -1,6 +1,7 @@
 # Troy HD Platinum v1.3.0 — Firmware Reverse-Engineering Plan
 
 **Target:** `TroyHDPlatinum_v1_3_0.bin`  
+**Repository input location:** The firmware image is expected at `bin/TroyHDPlatinum_v1_3_0.bin`, relative to the repository root. All scripts and commands in this plan must resolve the image from that location (or explicitly support a configurable path), must not depend on a machine-specific absolute path, and must treat the input as read-only. If the file is missing, the tooling must stop with a clear error instead of silently using another file.
 **Plan range:** PHASE 00–PHASE 10  
 **End goal:** identify every component in the image, recover/decode every executable region that can be recovered, decompile the machine code to reviewable source-level representations, and reconstruct a functionally equivalent source tree with tests and reproducible tooling.
 

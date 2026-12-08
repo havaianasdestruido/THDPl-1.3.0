@@ -12,7 +12,7 @@
       "size": 13352976,
       "mode": "0444",
       "readonly": true,
-      "created_this_run": false,
+      "created_this_run": true,
       "replaced_this_run": false
     }
   ]

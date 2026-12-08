@@ -1,8 +1,7 @@
-name: PHASE 00 baseline
+name: PHASE 00–01 evidence and container scan
 
-# Enforces the PHASE 00 invariants on every change:
-# the supplied image must still match the committed baseline record, the
-# generated reports must still trace to it, and the test suite must pass.
+# Enforces PHASE 00 artifact identity and regenerates the PHASE 01 map before
+# running the complete test suite on every change.
 
 on:
   push:
@@ -26,6 +25,9 @@ jobs:
 
       - name: Establish evidence copy and reports
         run: make init
+
+      - name: Generate PHASE 01 byte map
+        run: make scan
 
       - name: Verify baseline invariants
         run: make verify

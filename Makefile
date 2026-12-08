@@ -1,18 +1,19 @@
-# PHASE 00 — reproducible commands
+# PHASE 00–01 — reproducible evidence and container-analysis commands
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports.
 
 PYTHON ?= python3
 
-.PHONY: help init tooling verify test all clean-work
+.PHONY: help init tooling verify scan test all clean-work
 
 help:
 	@echo "make init     - create the case tree, evidence copy (0444) and baseline reports"
 	@echo "make tooling  - record analysis-tool versions in reports/tooling.{md,json}"
 	@echo "make verify   - re-check every PHASE 00 invariant (non-zero exit on mismatch)"
-	@echo "make test     - run the PHASE 00 unit and integration tests"
-	@echo "make all      - init + tooling + verify + test"
+	@echo "make scan     - generate PHASE 01 region-map and container-format reports"
+	@echo "make test     - run the PHASE 00–01 unit and integration tests"
+	@echo "make all      - init + tooling + verify + scan + test"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -26,7 +27,10 @@ verify:
 test:
 	$(PYTHON) -m unittest discover -s tests -v
 
-all: init tooling verify test
+scan:
+	$(PYTHON) tools/scan_image.py
+
+all: init tooling verify scan test
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

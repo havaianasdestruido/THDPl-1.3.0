@@ -1,0 +1,52 @@
+start,end_exclusive,length,classification,labels
+0x0,0x318,792,unknown / not classified,
+0x318,0x1000,3304,observed evidence span(s),fill-run:0x00
+0x1000,0x5cd0,19664,unknown / not classified,
+0x5cd0,0x7e00,8496,observed evidence span(s),fill-run:0x00
+0x7e00,0xfe00,32768,unknown / not classified,
+0xfe00,0x10000,512,observed evidence span(s),fill-run:0xff
+0x10000,0x1002c,44,unknown / not classified,
+0x1002c,0x10400,980,observed evidence span(s),fill-run:0xff
+0x10400,0x26390,90000,unknown / not classified,
+0x26390,0x26400,112,observed evidence span(s),fill-run:0xff
+0x26400,0x2649c,156,unknown / not classified,
+0x2649c,0x26800,868,observed evidence span(s),fill-run:0xff
+0x26800,0x3b858,86104,unknown / not classified,
+0x3b858,0x3bc00,936,observed evidence span(s),fill-run:0xff
+0x3bc00,0x54af8,102136,unknown / not classified,
+0x54af8,0x7f01c,173348,observed evidence span(s),fill-run:0xff
+0x7f01c,0x7f01e,2,observed evidence span(s),metadata-record:0
+0x7f01e,0x7f038,26,observed evidence span(s),marker:upgrade_uri;metadata-record:0
+0x7f038,0x7f04b,19,observed evidence span(s),marker:upgrade_filename;marker:upgrade_uri;metadata-record:0
+0x7f04b,0x7f04c,1,observed evidence span(s),metadata-record:0
+0x7f04c,0x7f055,9,observed evidence span(s),marker:demo_token;metadata-record:0
+0x7f055,0x7f056,1,observed evidence span(s),metadata-record:0
+0x7f056,0x7f05f,9,observed evidence span(s),marker:demo_token;marker:sunmedia_identity;metadata-record:0
+0x7f05f,0x7f068,9,observed evidence span(s),marker:sunmedia_identity;metadata-record:0
+0x7f068,0x7f069,1,observed evidence span(s),metadata-record:0
+0x7f069,0x80000,3991,observed evidence span(s),fill-run:0xff
+0x80000,0x80898,2200,unknown / not classified,
+0x80898,0x81000,1896,observed evidence span(s),fill-run:0xff
+0x81000,0x1fdc58,1559640,unknown / not classified,
+0x1fdc58,0x1fe000,936,observed evidence span(s),fill-run:0xff
+0x1fe000,0xcb8e68,11251304,unknown / not classified,
+0xcb8e68,0xcb9000,408,observed evidence span(s),fill-run:0xff
+0xcb9000,0xcb9508,1288,unknown / not classified,
+0xcb9508,0xcba000,2808,observed evidence span(s),fill-run:0xff
+0xcba000,0xcba006,6,observed evidence span(s),candidate-header-window;marker:sphe15
+0xcba006,0xcba064,94,observed evidence span(s),candidate-header-window
+0xcba064,0xcba0fc,152,observed evidence span(s),candidate-header-window;fill-run:0x00
+0xcba0fc,0xcba100,4,observed evidence span(s),candidate-header-window
+0xcba100,0xcba102,2,observed evidence span(s),metadata-record:1
+0xcba102,0xcba11c,26,observed evidence span(s),marker:upgrade_uri;metadata-record:1
+0xcba11c,0xcba12f,19,observed evidence span(s),marker:upgrade_filename;marker:upgrade_uri;metadata-record:1
+0xcba12f,0xcba130,1,observed evidence span(s),metadata-record:1
+0xcba130,0xcba139,9,observed evidence span(s),marker:demo_token;metadata-record:1
+0xcba139,0xcba13a,1,observed evidence span(s),metadata-record:1
+0xcba13a,0xcba143,9,observed evidence span(s),marker:demo_token;marker:sunmedia_identity;metadata-record:1
+0xcba143,0xcba14c,9,observed evidence span(s),marker:sunmedia_identity;metadata-record:1
+0xcba14c,0xcba14d,1,observed evidence span(s),metadata-record:1
+0xcba14d,0xcbc000,7859,observed evidence span(s),fill-run:0xff
+0xcbc000,0xcbc008,8,observed evidence span(s),candidate-trailer-window
+0xcbc008,0xcbc00d,5,observed evidence span(s),candidate-trailer-window;marker:footer_ascii
+0xcbc00d,0xcbc010,3,observed evidence span(s),candidate-trailer-window

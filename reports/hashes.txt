@@ -1,0 +1,27 @@
+# PHASE 00 baseline hashes — Troy HD Platinum v1.3.0 firmware image
+# Regenerate with: tools/setup_evidence.sh
+# Expected values are fixed in PLAN.md ("Current findings from the attached file")
+# and mirrored in tools/setup_evidence.sh.
+# Algorithms: SHA-256 and MD5 via GNU coreutils 9.1 (sha256sum / md5sum).
+
+expected_size=13352976
+expected_sha256=802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258
+expected_md5=7f07fdeb2a83dbd7aeef00f8c96f6b6e
+
+input_path=bin/TroyHDPlatinum_v1_3_0.bin
+input_size=13352976
+input_sha256=802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258
+input_md5=7f07fdeb2a83dbd7aeef00f8c96f6b6e
+
+evidence_path=evidence/TroyHDPlatinum_v1_3_0.bin
+evidence_size=13352976
+evidence_sha256=802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258
+evidence_md5=7f07fdeb2a83dbd7aeef00f8c96f6b6e
+evidence_mode=0444
+
+# The working copy is mutable: later phases transform it. Its hash below is
+# the state at the time this file was generated.
+work_path=work/TroyHDPlatinum_v1_3_0.bin
+work_size=13352976
+work_sha256=802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258
+work_md5=7f07fdeb2a83dbd7aeef00f8c96f6b6e

@@ -1,0 +1,8 @@
+# Working copy of the firmware image (mutable; recreated by tools/setup_evidence.sh).
+# The immutable evidence copy lives in evidence/ and IS tracked.
+work/
+
+# Transient tool output
+__pycache__/
+*.pyc
+.DS_Store

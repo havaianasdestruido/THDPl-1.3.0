@@ -1,0 +1,3 @@
+#!/bin/sh
+# PHASE 01 scanner entry point (see tools/scan_image.py).
+exec python3 "$(dirname "$0")/scan_image.py" "$@"

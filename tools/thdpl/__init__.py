@@ -7,9 +7,11 @@ Every module in here must obey the operating rules of the plan:
 * no tool may silently fall back to a different file,
 * every derived artifact is traceable to an input digest and a documented command.
 
-Phase 00 (``tools/baseline.py``) implements evidence preservation only. Later
-phases add container parsing, carving, decoding and disassembly helpers.
+Phase 00 (``tools/baseline.py``) implements evidence preservation.
+Phase 01 (``tools/scan_image.py``) adds container parsing and the
+byte-accurate region map. Later phases add carving, decoding and
+disassembly helpers.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __all__ = ["__version__"]

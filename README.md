@@ -12,7 +12,7 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | Phase | Subject | Status |
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
-| 01 | Container parse / byte-accurate region map | not started |
+| **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md), [`reports/region-map.csv`](reports/region-map.csv) |
 | 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start
@@ -23,15 +23,17 @@ image at `bin/TroyHDPlatinum_v1_3_0.bin`. No network access is needed.
 ```sh
 make init      # case tree + read-only evidence copy + baseline reports
 make tooling   # record analysis tool versions
-make verify    # re-check every baseline invariant (exit != 0 on drift)
+make scan      # PHASE 01: parse the container, write reports/region-map.{json,csv}
+make verify    # re-check every PHASE 00 + PHASE 01 invariant (exit != 0 on drift)
 make test      # run the test suite
-make all       # init, tooling, verify, test
+make all       # init, tooling, scan, verify, test
 ```
 
 Then:
 
 ```sh
 python3 tools/baseline.py status     # short summary of the case state
+python3 tools/scan_image.py status   # PHASE 01 region-map summary
 python3 tools/baseline.py --help
 ```
 
@@ -40,8 +42,8 @@ python3 tools/baseline.py --help
 ```text
 bin/                  supplied firmware image (immutable evidence, tracked)
 evidence/             expectations record, manifest, read-only image copy (copy is ignored)
-tools/                scanners, parsers, carvers, decoders (start with baseline.py)
-reports/              phase reports, digests, provenance, analysis log
+tools/                scanners, parsers, carvers, decoders (baseline.py, scan_image.py)
+reports/              phase reports, digests, provenance, analysis log, region maps
 segments/raw/         carved bytes before transforms
 decoded/              validated decoded payloads
 analysis/             disassembler project, memory map, xrefs
@@ -63,10 +65,10 @@ work/                 disposable scratch (ignored)
 ## Verification
 
 ```sh
-$ python3 tools/baseline.py verify
-…
-21/21 checks passed
+$ make verify
+… 21/21 PHASE 00 checks passed
+… 15/15 PHASE 01 checks passed
 
 $ python3 -m unittest discover -s tests -v
-Ran 32 tests … OK
+Ran 74 tests … OK
 ```

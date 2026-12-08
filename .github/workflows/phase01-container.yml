@@ -1,0 +1,35 @@
+name: PHASE 01 container map
+
+# Enforces the PHASE 01 invariants on every change:
+# the container scan must re-derive the committed region map from the
+# supplied image, every byte must remain documented, and the PHASE 01
+# tests must pass alongside the PHASE 00 suite.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  container-map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy
+        run: make init
+
+      - name: Scan container and write region maps
+        run: make scan
+
+      - name: Verify region maps against the image
+        run: python3 tools/scan_image.py verify
+
+      - name: Run tests
+        run: make test

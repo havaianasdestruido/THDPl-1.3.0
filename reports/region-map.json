@@ -1,0 +1,3133 @@
+{
+  "schema": "thdpl/region-map/v1",
+  "generated_by": "python3 tools/scan_image.py scan",
+  "tool": {
+    "name": "tools/scan_image.py",
+    "version": "0.2.0"
+  },
+  "phase": "01",
+  "timestamp_utc": "2026-12-08T19:34:11Z",
+  "input": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0xCBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e"
+  },
+  "scan": {
+    "markers": {
+      "SPHE15": {
+        "needle_hex": "535048453135",
+        "count": 1,
+        "occurrences": [
+          {
+            "offset": 13344768,
+            "offset_hex": "0xCBA000",
+            "context_hex": "ffffffffffffffff5350484531358000214d642900a0",
+            "context_ascii": "........SPHE15..!Md).."
+          }
+        ]
+      },
+      "TRAILER_MAGIC_!BCV": {
+        "needle_hex": "21424356",
+        "count": 1,
+        "occurrences": [
+          {
+            "offset": 13352968,
+            "offset_hex": "0xCBC008",
+            "context_hex": "00000000000000002142435653ef35dd",
+            "context_ascii": "........!BCVS.5."
+          }
+        ]
+      },
+      "UPGRADE_STRING_0_tftp://": {
+        "needle_hex": "746674703a2f2f",
+        "count": 2,
+        "occurrences": [
+          {
+            "offset": 520222,
+            "offset_hex": "0x7F01E",
+            "context_hex": "ffffffffffff4b00746674703a2f2f6364746674703031",
+            "context_ascii": "......K.tftp://cdtftp01"
+          },
+          {
+            "offset": 13345026,
+            "offset_hex": "0xCBA102",
+            "context_hex": "00000a7b1edb4b00746674703a2f2f6364746674703031",
+            "context_ascii": "...{..K.tftp://cdtftp01"
+          }
+        ]
+      },
+      "UPGRADE_STRING_1_rom_net_upgrade.bin": {
+        "needle_hex": "726f6d5f6e65745f757067726164652e62696e",
+        "count": 2,
+        "occurrences": [
+          {
+            "offset": 520248,
+            "offset_hex": "0x7F038",
+            "context_hex": "6572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f3135",
+            "context_ascii": "er name/rom_net_upgrade.bin.demo_15"
+          },
+          {
+            "offset": 13345052,
+            "offset_hex": "0xCBA11C",
+            "context_hex": "6572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f3135",
+            "context_ascii": "er name/rom_net_upgrade.bin.demo_15"
+          }
+        ]
+      },
+      "UPGRADE_STRING_2_demo_1500": {
+        "needle_hex": "64656d6f5f31353030",
+        "count": 4,
+        "occurrences": [
+          {
+            "offset": 520268,
+            "offset_hex": "0x7F04C",
+            "context_hex": "6164652e62696e0064656d6f5f313530300064656d6f5f3135",
+            "context_ascii": "ade.bin.demo_1500.demo_15"
+          },
+          {
+            "offset": 520278,
+            "offset_hex": "0x7F056",
+            "context_hex": "6d6f5f313530300064656d6f5f313530304073756e6d656469",
+            "context_ascii": "mo_1500.demo_1500@sunmedi"
+          },
+          {
+            "offset": 13345072,
+            "offset_hex": "0xCBA130",
+            "context_hex": "6164652e62696e0064656d6f5f313530300064656d6f5f3135",
+            "context_ascii": "ade.bin.demo_1500.demo_15"
+          },
+          {
+            "offset": 13345082,
+            "offset_hex": "0xCBA13A",
+            "context_hex": "6d6f5f313530300064656d6f5f313530304073756e6d656469",
+            "context_ascii": "mo_1500.demo_1500@sunmedi"
+          }
+        ]
+      },
+      "UPGRADE_STRING_3_sunmedia": {
+        "needle_hex": "73756e6d65646961",
+        "count": 2,
+        "occurrences": [
+          {
+            "offset": 520288,
+            "offset_hex": "0x7F060",
+            "context_hex": "6d6f5f313530304073756e6d6564696100ffffffffffffff",
+            "context_ascii": "mo_1500@sunmedia........"
+          },
+          {
+            "offset": 13345092,
+            "offset_hex": "0xCBA144",
+            "context_hex": "6d6f5f313530304073756e6d6564696100ffffffffffffff",
+            "context_ascii": "mo_1500@sunmedia........"
+          }
+        ]
+      },
+      "ELF_MAGIC": {
+        "needle_hex": "7f454c46",
+        "count": 0,
+        "occurrences": []
+      },
+      "ELF_SUBSTRING": {
+        "needle_hex": "454c46",
+        "count": 2,
+        "occurrences": [
+          {
+            "offset": 6348588,
+            "offset_hex": "0x60DF2C",
+            "context_hex": "7ac1d8d6b3f315d0454c467d1753d4731ff43a",
+            "context_ascii": "z.......ELF}.S.s..:"
+          },
+          {
+            "offset": 12235255,
+            "offset_hex": "0xBAB1F7",
+            "context_hex": "6c4dfa4a4e87da21454c463d04198119a2c018",
+            "context_ascii": "lM.JN..!ELF=......."
+          }
+        ]
+      }
+    },
+    "sphe_offset": 13344768,
+    "ff_runs": [
+      {
+        "start": 65024,
+        "start_hex": "0xFE00",
+        "end": 65536,
+        "end_hex": "0x10000",
+        "length": 512,
+        "length_hex": "0x200",
+        "value": "0xFF"
+      },
+      {
+        "start": 65580,
+        "start_hex": "0x1002C",
+        "end": 66560,
+        "end_hex": "0x10400",
+        "length": 980,
+        "length_hex": "0x3D4",
+        "value": "0xFF"
+      },
+      {
+        "start": 156828,
+        "start_hex": "0x2649C",
+        "end": 157696,
+        "end_hex": "0x26800",
+        "length": 868,
+        "length_hex": "0x364",
+        "value": "0xFF"
+      },
+      {
+        "start": 243800,
+        "start_hex": "0x3B858",
+        "end": 244736,
+        "end_hex": "0x3BC00",
+        "length": 936,
+        "length_hex": "0x3A8",
+        "value": "0xFF"
+      },
+      {
+        "start": 346872,
+        "start_hex": "0x54AF8",
+        "end": 520220,
+        "end_hex": "0x7F01C",
+        "length": 173348,
+        "length_hex": "0x2A524",
+        "value": "0xFF"
+      },
+      {
+        "start": 520297,
+        "start_hex": "0x7F069",
+        "end": 524288,
+        "end_hex": "0x80000",
+        "length": 3991,
+        "length_hex": "0xF97",
+        "value": "0xFF"
+      },
+      {
+        "start": 526488,
+        "start_hex": "0x80898",
+        "end": 528384,
+        "end_hex": "0x81000",
+        "length": 1896,
+        "length_hex": "0x768",
+        "value": "0xFF"
+      },
+      {
+        "start": 2088024,
+        "start_hex": "0x1FDC58",
+        "end": 2088960,
+        "end_hex": "0x1FE000",
+        "length": 936,
+        "length_hex": "0x3A8",
+        "value": "0xFF"
+      },
+      {
+        "start": 13340264,
+        "start_hex": "0xCB8E68",
+        "end": 13340672,
+        "end_hex": "0xCB9000",
+        "length": 408,
+        "length_hex": "0x198",
+        "value": "0xFF"
+      },
+      {
+        "start": 13341960,
+        "start_hex": "0xCB9508",
+        "end": 13344768,
+        "end_hex": "0xCBA000",
+        "length": 2808,
+        "length_hex": "0xAF8",
+        "value": "0xFF"
+      },
+      {
+        "start": 13345101,
+        "start_hex": "0xCBA14D",
+        "end": 13352960,
+        "end_hex": "0xCBC000",
+        "length": 7859,
+        "length_hex": "0x1EB3",
+        "value": "0xFF"
+      }
+    ],
+    "derived_padding_runs": [
+      {
+        "start": 156560,
+        "start_hex": "0x26390",
+        "end": 156672,
+        "end_hex": "0x26400",
+        "length": 112,
+        "length_hex": "0x70",
+        "value": "0xFF"
+      },
+      {
+        "start": 243800,
+        "start_hex": "0x3B858",
+        "end": 244736,
+        "end_hex": "0x3BC00",
+        "length": 936,
+        "length_hex": "0x3A8",
+        "value": "0xFF"
+      },
+      {
+        "start": 2088024,
+        "start_hex": "0x1FDC58",
+        "end": 2088960,
+        "end_hex": "0x1FE000",
+        "length": 936,
+        "length_hex": "0x3A8",
+        "value": "0xFF"
+      }
+    ],
+    "zero_runs": [
+      {
+        "start": 792,
+        "start_hex": "0x318",
+        "end": 4096,
+        "end_hex": "0x1000",
+        "length": 3304,
+        "length_hex": "0xCE8",
+        "value": "0x00"
+      },
+      {
+        "start": 23760,
+        "start_hex": "0x5CD0",
+        "end": 32256,
+        "end_hex": "0x7E00",
+        "length": 8496,
+        "length_hex": "0x2130",
+        "value": "0x00"
+      }
+    ],
+    "header_offsets": [
+      65536,
+      156672,
+      524288
+    ],
+    "inner_headers": [
+      {
+        "kind": "inner-block-header",
+        "offset": 65536,
+        "offset_hex": "0x10000",
+        "fields": [
+          {
+            "field": "+0x00 u32",
+            "offset_hex": "0x10000",
+            "raw_hex": "0c299702",
+            "le_value": "0x0297290C",
+            "be_value": "0x0C299702",
+            "hypothesis": "checksum of header and/or payload",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "CRC32/CRC32C/Adler-32/byte-sum over the payload [+0x10, next-header-or-file-end), over [header, payload-end) with +0x00 zeroed, and over the header area alone were computed; none equals either endian reading (see checksum_tests). Recorded as an unresolved checksum candidate; a checksum over decompressed data or a proprietary algorithm remains possible (PHASE 04)."
+          },
+          {
+            "field": "+0x04 u32 / +0x08 u32",
+            "offset_hex": "0x10004",
+            "raw_hex": "0100000000000040",
+            "le_value": "+0x04=0x00000001 +0x08=0x40000000",
+            "be_value": "+0x04=0x01000000 +0x08=0x00000040",
+            "hypothesis": "block type / flags (constant across headers)",
+            "result": "constant across all headers (LE)",
+            "confidence": "probable",
+            "evidence": "LE readings are identical at every header (+0x04=1, +0x08=0x40000000) while BE readings (0x01000000, 0x00000040) match no boundary. Constancy supports a type/flags pair; the exact vendor names remain unresolved."
+          },
+          {
+            "field": "+0x0C u32",
+            "offset_hex": "0x1000C",
+            "raw_hex": "00640200",
+            "le_value": "0x00026400 (156672)",
+            "be_value": "0x00640200 (6554112)",
+            "hypothesis": "offset of next inner header (0 = last)",
+            "result": "LE points to a measured header (or 0 terminator); BE does not",
+            "confidence": "probable",
+            "evidence": "LE 0x26400 is a measured header/terminator; BE 0x640200 is not a measured header. Following LE links from the first header visits every header once and ends at 0 (see chain test)."
+          },
+          {
+            "field": "+0x10 u32",
+            "offset_hex": "0x10010",
+            "raw_hex": "00040100",
+            "le_value": "0x00010400 (66560)",
+            "be_value": "0x00040100 (262400)",
+            "hypothesis": "offset of payload start (end of header FF padding)",
+            "result": "LE lands on an FF-run end / payload start; BE does not",
+            "confidence": "probable",
+            "evidence": "LE 0x10400 is the first non-FF byte after this header's FF padding (verified against the FF-run inventory). BE 0x40100 lands inside opaque payload with no run boundary. The LE reading is therefore recorded as the payload start."
+          },
+          {
+            "field": "+0x14 u32",
+            "offset_hex": "0x10014",
+            "raw_hex": "905f0100",
+            "le_value": "0x00015F90 (90000)",
+            "be_value": "0x905F0100 (2422145280)",
+            "hypothesis": "length of the first data section (payload start to erase padding)",
+            "result": "LE length lands exactly on an 0xFF run start at every header",
+            "confidence": "probable",
+            "evidence": "payload_start 0x10400 + LE 0x15F90 = 0x26390, which is the start of an 0xFF run; the same sum with the BE reading gives 0x90600500, which is not an 0xFF run start. The identity holds at all three inner headers, so the LE value is recorded as the first-section length; the vendor's field name remains unknown."
+          },
+          {
+            "field": "+0x18 u32",
+            "offset_hex": "0x10018",
+            "raw_hex": "0000f08f",
+            "le_value": "0x8FF00000",
+            "be_value": "0x0000F08F",
+            "hypothesis": "flags / load-address candidate",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "low u16 is 0x0000 at every header while the high u16 varies (0x8FF0/0x8160/0x8001); no tested reading equals a measured boundary, size or checksum."
+          },
+          {
+            "field": "+0x1C u32",
+            "offset_hex": "0x1001C",
+            "raw_hex": "905f0100",
+            "le_value": "0x00015F90",
+            "be_value": "0x905F0100",
+            "hypothesis": "allocated size / load address candidate",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "equals +0x14 at the first header but differs at the other two; no tested reading equals a measured boundary, size or checksum."
+          }
+        ],
+        "extra": {
+          "next_le": 156672,
+          "next_be": 6554112,
+          "payload_start_le": 66560,
+          "payload_start_be": 262400,
+          "table_marker_offsets_hex": [],
+          "table_strides": [],
+          "table_stride_consistent_0x1C": false
+        }
+      },
+      {
+        "kind": "inner-block-header",
+        "offset": 156672,
+        "offset_hex": "0x26400",
+        "fields": [
+          {
+            "field": "+0x00 u32",
+            "offset_hex": "0x26400",
+            "raw_hex": "d0dbc66e",
+            "le_value": "0x6EC6DBD0",
+            "be_value": "0xD0DBC66E",
+            "hypothesis": "checksum of header and/or payload",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "CRC32/CRC32C/Adler-32/byte-sum over the payload [+0x10, next-header-or-file-end), over [header, payload-end) with +0x00 zeroed, and over the header area alone were computed; none equals either endian reading (see checksum_tests). Recorded as an unresolved checksum candidate; a checksum over decompressed data or a proprietary algorithm remains possible (PHASE 04)."
+          },
+          {
+            "field": "+0x04 u32 / +0x08 u32",
+            "offset_hex": "0x26404",
+            "raw_hex": "0100000000000040",
+            "le_value": "+0x04=0x00000001 +0x08=0x40000000",
+            "be_value": "+0x04=0x01000000 +0x08=0x00000040",
+            "hypothesis": "block type / flags (constant across headers)",
+            "result": "constant across all headers (LE)",
+            "confidence": "probable",
+            "evidence": "LE readings are identical at every header (+0x04=1, +0x08=0x40000000) while BE readings (0x01000000, 0x00000040) match no boundary. Constancy supports a type/flags pair; the exact vendor names remain unresolved."
+          },
+          {
+            "field": "+0x0C u32",
+            "offset_hex": "0x2640C",
+            "raw_hex": "00000800",
+            "le_value": "0x00080000 (524288)",
+            "be_value": "0x00000800 (2048)",
+            "hypothesis": "offset of next inner header (0 = last)",
+            "result": "LE points to a measured header (or 0 terminator); BE does not",
+            "confidence": "probable",
+            "evidence": "LE 0x80000 is a measured header/terminator; BE 0x800 is not a measured header. Following LE links from the first header visits every header once and ends at 0 (see chain test)."
+          },
+          {
+            "field": "+0x10 u32",
+            "offset_hex": "0x26410",
+            "raw_hex": "00680200",
+            "le_value": "0x00026800 (157696)",
+            "be_value": "0x00680200 (6816256)",
+            "hypothesis": "offset of payload start (end of header FF padding)",
+            "result": "LE lands on an FF-run end / payload start; BE does not",
+            "confidence": "probable",
+            "evidence": "LE 0x26800 is the first non-FF byte after this header's FF padding (verified against the FF-run inventory). BE 0x680200 lands inside opaque payload with no run boundary. The LE reading is therefore recorded as the payload start."
+          },
+          {
+            "field": "+0x14 u32",
+            "offset_hex": "0x26414",
+            "raw_hex": "58500100",
+            "le_value": "0x00015058 (86104)",
+            "be_value": "0x58500100 (1481638144)",
+            "hypothesis": "length of the first data section (payload start to erase padding)",
+            "result": "LE length lands exactly on an 0xFF run start at every header",
+            "confidence": "probable",
+            "evidence": "payload_start 0x26800 + LE 0x15058 = 0x3B858, which is the start of an 0xFF run; the same sum with the BE reading gives 0x58526900, which is not an 0xFF run start. The identity holds at all three inner headers, so the LE value is recorded as the first-section length; the vendor's field name remains unknown."
+          },
+          {
+            "field": "+0x18 u32",
+            "offset_hex": "0x26418",
+            "raw_hex": "00006081",
+            "le_value": "0x81600000",
+            "be_value": "0x00006081",
+            "hypothesis": "flags / load-address candidate",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "low u16 is 0x0000 at every header while the high u16 varies (0x8FF0/0x8160/0x8001); no tested reading equals a measured boundary, size or checksum."
+          },
+          {
+            "field": "+0x1C u32",
+            "offset_hex": "0x2641C",
+            "raw_hex": "60f40200",
+            "le_value": "0x0002F460",
+            "be_value": "0x60F40200",
+            "hypothesis": "allocated size / load address candidate",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "equals +0x14 at the first header but differs at the other two; no tested reading equals a measured boundary, size or checksum."
+          }
+        ],
+        "extra": {
+          "next_le": 524288,
+          "next_be": 2048,
+          "payload_start_le": 157696,
+          "payload_start_be": 6816256,
+          "table_marker_offsets_hex": [
+            "0x26420",
+            "0x2643C",
+            "0x26458",
+            "0x26474"
+          ],
+          "table_strides": [
+            28,
+            28,
+            28
+          ],
+          "table_stride_consistent_0x1C": true
+        }
+      },
+      {
+        "kind": "inner-block-header",
+        "offset": 524288,
+        "offset_hex": "0x80000",
+        "fields": [
+          {
+            "field": "+0x00 u32",
+            "offset_hex": "0x80000",
+            "raw_hex": "e5384764",
+            "le_value": "0x644738E5",
+            "be_value": "0xE5384764",
+            "hypothesis": "checksum of header and/or payload",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "CRC32/CRC32C/Adler-32/byte-sum over the payload [+0x10, next-header-or-file-end), over [header, payload-end) with +0x00 zeroed, and over the header area alone were computed; none equals either endian reading (see checksum_tests). Recorded as an unresolved checksum candidate; a checksum over decompressed data or a proprietary algorithm remains possible (PHASE 04)."
+          },
+          {
+            "field": "+0x04 u32 / +0x08 u32",
+            "offset_hex": "0x80004",
+            "raw_hex": "0100000000000040",
+            "le_value": "+0x04=0x00000001 +0x08=0x40000000",
+            "be_value": "+0x04=0x01000000 +0x08=0x00000040",
+            "hypothesis": "block type / flags (constant across headers)",
+            "result": "constant across all headers (LE)",
+            "confidence": "probable",
+            "evidence": "LE readings are identical at every header (+0x04=1, +0x08=0x40000000) while BE readings (0x01000000, 0x00000040) match no boundary. Constancy supports a type/flags pair; the exact vendor names remain unresolved."
+          },
+          {
+            "field": "+0x0C u32",
+            "offset_hex": "0x8000C",
+            "raw_hex": "00000000",
+            "le_value": "0x00000000 (0)",
+            "be_value": "0x00000000 (0)",
+            "hypothesis": "offset of next inner header (0 = last)",
+            "result": "neither reading points to a measured header",
+            "confidence": "unresolved",
+            "evidence": "LE 0x0 is a measured header/terminator; BE 0x0 is a measured header/terminator. Following LE links from the first header visits every header once and ends at 0 (see chain test)."
+          },
+          {
+            "field": "+0x10 u32",
+            "offset_hex": "0x80010",
+            "raw_hex": "00100800",
+            "le_value": "0x00081000 (528384)",
+            "be_value": "0x00100800 (1050624)",
+            "hypothesis": "offset of payload start (end of header FF padding)",
+            "result": "LE lands on an FF-run end / payload start; BE does not",
+            "confidence": "probable",
+            "evidence": "LE 0x81000 is the first non-FF byte after this header's FF padding (verified against the FF-run inventory). BE 0x100800 lands inside opaque payload with no run boundary. The LE reading is therefore recorded as the payload start."
+          },
+          {
+            "field": "+0x14 u32",
+            "offset_hex": "0x80014",
+            "raw_hex": "58cc1700",
+            "le_value": "0x0017CC58 (1559640)",
+            "be_value": "0x58CC1700 (1489770240)",
+            "hypothesis": "length of the first data section (payload start to erase padding)",
+            "result": "LE length lands exactly on an 0xFF run start at every header",
+            "confidence": "probable",
+            "evidence": "payload_start 0x81000 + LE 0x17CC58 = 0x1FDC58, which is the start of an 0xFF run; the same sum with the BE reading gives 0x58D42700, which is not an 0xFF run start. The identity holds at all three inner headers, so the LE value is recorded as the first-section length; the vendor's field name remains unknown."
+          },
+          {
+            "field": "+0x18 u32",
+            "offset_hex": "0x80018",
+            "raw_hex": "00000180",
+            "le_value": "0x80010000",
+            "be_value": "0x00000180",
+            "hypothesis": "flags / load-address candidate",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "low u16 is 0x0000 at every header while the high u16 varies (0x8FF0/0x8160/0x8001); no tested reading equals a measured boundary, size or checksum."
+          },
+          {
+            "field": "+0x1C u32",
+            "offset_hex": "0x8001C",
+            "raw_hex": "38553e00",
+            "le_value": "0x003E5538",
+            "be_value": "0x38553E00",
+            "hypothesis": "allocated size / load address candidate",
+            "result": "unresolved",
+            "confidence": "unresolved",
+            "evidence": "equals +0x14 at the first header but differs at the other two; no tested reading equals a measured boundary, size or checksum."
+          }
+        ],
+        "extra": {
+          "next_le": 0,
+          "next_be": 0,
+          "payload_start_le": 528384,
+          "payload_start_be": 1050624,
+          "table_marker_offsets_hex": [
+            "0x80020",
+            "0x8003C",
+            "0x80058",
+            "0x80074",
+            "0x80090",
+            "0x800AC",
+            "0x800C8",
+            "0x800E4",
+            "0x80100",
+            "0x8011C",
+            "0x80138",
+            "0x80154",
+            "0x80170",
+            "0x8018C",
+            "0x801A8",
+            "0x801C4",
+            "0x801E0",
+            "0x801FC",
+            "0x80218",
+            "0x80234",
+            "0x80250",
+            "0x8026C",
+            "0x80288",
+            "0x802A4",
+            "0x802C0",
+            "0x802DC",
+            "0x802F8",
+            "0x80314",
+            "0x80330",
+            "0x8034C",
+            "0x80368",
+            "0x80384",
+            "0x803A0",
+            "0x803BC",
+            "0x803D8",
+            "0x803F4",
+            "0x80410",
+            "0x8042C",
+            "0x80448",
+            "0x80464",
+            "0x80480",
+            "0x8049C",
+            "0x804B8",
+            "0x804D4",
+            "0x804F0",
+            "0x8050C",
+            "0x80528",
+            "0x80544",
+            "0x80560",
+            "0x8057C",
+            "0x80598",
+            "0x805B4",
+            "0x805D0",
+            "0x805EC",
+            "0x80608",
+            "0x80624",
+            "0x80640",
+            "0x8065C",
+            "0x80678",
+            "0x80694",
+            "0x806B0",
+            "0x806CC",
+            "0x806E8",
+            "0x80704",
+            "0x80720",
+            "0x8073C",
+            "0x80758",
+            "0x80774",
+            "0x80790",
+            "0x807AC",
+            "0x807C8",
+            "0x807E4",
+            "0x80800",
+            "0x8081C",
+            "0x80838",
+            "0x80854"
+          ],
+          "table_strides": [
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28,
+            28
+          ],
+          "table_stride_consistent_0x1C": true
+        }
+      }
+    ],
+    "chain": {
+      "valid": true,
+      "visited_hex": [
+        "0x10000",
+        "0x26400",
+        "0x80000"
+      ],
+      "terminator": 0,
+      "note": "LE next-pointers visit every header once and end at 0"
+    },
+    "sphe_header": {
+      "kind": "sphe-outer-header",
+      "offset": 13344768,
+      "offset_hex": "0xCBA000",
+      "fields": [
+        {
+          "field": "+0x06 u16",
+          "offset_hex": "0xCBA006",
+          "raw_hex": "8000",
+          "le_value": "0x0080 (128)",
+          "be_value": "0x8000 (32768)",
+          "hypothesis": "header size (LE 0x0080 = 128) or version/flags",
+          "result": "unresolved",
+          "confidence": "unresolved",
+          "evidence": "LE 128 would make the header [0xCBA000,0xCBA080); bytes from +0x64 onwards are zero, consistent with a short header, but the u32 at +0xFC (0xDB1E7B0A LE) lies outside 128 bytes and no other field corroborates a 128-byte boundary. BE 32768 matches nothing. Neither reading resembles version 1.3.0 (0x0103/130)."
+        },
+        {
+          "field": "+0x08 u32",
+          "offset_hex": "0xCBA008",
+          "raw_hex": "214d6429",
+          "le_value": "0x29644D21 (694439201)",
+          "be_value": "0x214D6429 (558720041)",
+          "hypothesis": "Unix timestamp or checksum of the preceding block",
+          "result": "timestamp rejected; checksum unresolved",
+          "confidence": "unresolved",
+          "evidence": "As Unix timestamps LE = 1992-01-03 and BE = 1987-09-15, both implausible for a 2025 firmware release, so the timestamp reading is rejected. As a checksum, CRC32/CRC32C/Adler-32/byte-sum over [0,0x80000), [0x80000,0xCBA000), [0,0xCBA000) and [0,0xCBC000) were all computed and none equals either endian reading (see checksum_tests in the region map). Other algorithms or a checksum over decompressed data remain possible and are deferred to PHASE 04."
+        },
+        {
+          "field": "+0x0C u32",
+          "offset_hex": "0xCBA00C",
+          "raw_hex": "00a0c300",
+          "le_value": "0x00C3A000 (12820480)",
+          "be_value": "0x00A0C300 (10535680)",
+          "hypothesis": "length of the region starting at the last inner header (0x80000)",
+          "result": "LE exact: 0x80000 + 0xC3A000 == 0xCBA000 (this header); BE lands at 0xA8C300, inside opaque payload with no boundary",
+          "confidence": "probable",
+          "evidence": "LE: 0x80000 + 0xc3a000 = 0xcba000 (header at 0xcba000: exact). BE: 0x80000 + 0xa0c300 = 0xa8c300 (no boundary there). The LE equality is exact to the byte and the start is an independently derived inner-header offset, so the value is recorded as the length of [0x80000,0xCBA000). The vendor's field name (length vs size vs span) cannot be proven from one image, hence 'probable', not 'confirmed'. The trailer CRC32 covers these bytes, proving the value is as-vendor-produced rather than corruption."
+        },
+        {
+          "field": "+0x10..+0x1F (16 bytes)",
+          "offset_hex": "0xCBA010",
+          "raw_hex": "e907031811072f322310620001006200",
+          "le_value": "u16s: 0x07E9, 0x1803, 0x0711, 0x322F, 0x1023, 0x0062, 0x0001, 0x0062",
+          "be_value": "u16s: 0xE907, 0x0318, 0x1107, 0x2F32, 0x2310, 0x6200, 0x0100, 0x6200",
+          "hypothesis": "build date / version encoding",
+          "result": "unresolved",
+          "confidence": "unresolved",
+          "evidence": "First LE u16 is 0x07E9 = 2025, suggestive of a year, but the following bytes (03 18 11 07 ...) do not decode as a clean YYYY-MM-DD in either endian order (public listing date is 2025-03-26; 0x18 = 24, not 26). Treated as an opaque version/date block until a second firmware version is available for differential comparison (PHASE 09)."
+        },
+        {
+          "field": "+0x20..+0x63 (68 bytes)",
+          "offset_hex": "0xCBA020",
+          "raw_hex": "13000000e000000005000000e00000000000e00000000000e00000000000e00000000000e00000000000006014000010000000ff04ff05010010e000680200b0e9004804",
+          "le_value": "u32s: 0x00000013, 0x000000E0, 0x00000005, 0x000000E0, 0x00E00000, 0x00000000, 0x000000E0, 0x00E00000, 0x00000000, 0x000000E0, 0x60000000, 0x10000014, 0xFF000000, 0x0105FF04, 0x00E01000, 0xB0000268, 0x044800E9",
+          "be_value": "u32s: 0x13000000, 0xE0000000, 0x05000000, 0xE0000000, 0x0000E000, 0x00000000, 0xE0000000, 0x0000E000, 0x00000000, 0xE0000000, 0x00000060, 0x14000010, 0x000000FF, 0x04FF0501, 0x0010E000, 0x680200B0, 0xE9004804",
+          "hypothesis": "section table (offset/size pairs)",
+          "result": "unresolved",
+          "confidence": "unresolved",
+          "evidence": "LE u32s include repeated 0xE0 (224) and 0xE00000, plus 0x60000000/0x10000014/0xFF000000/0x0105FF04 which look like packed flags rather than plain offsets. No value (LE or BE) except the +0x0C length lands exactly on a known boundary, and the stride does not match the inner headers' 0x1C entry size, so this block is recorded as an opaque table-like region. Field semantics are deferred to PHASE 03/04."
+        },
+        {
+          "field": "+0x64..+0xFB (152 bytes)",
+          "offset_hex": "0xCBA064",
+          "raw_hex": "152 bytes, all zero: True",
+          "le_value": "n/a",
+          "be_value": "n/a",
+          "hypothesis": "zero padding to the metadata block",
+          "result": "confirmed zero bytes",
+          "confidence": "confirmed",
+          "evidence": "Every byte in [+0x64,+0xFC) is 0x00 (verified by direct comparison). The span ends exactly where the u32 at +0xFC and the metadata block at +0x100 begin."
+        },
+        {
+          "field": "+0xFC u32",
+          "offset_hex": "0xCBA0FC",
+          "raw_hex": "0a7b1edb",
+          "le_value": "0xDB1E7B0A (3676207882)",
+          "be_value": "0x0A7B1EDB (175840987)",
+          "hypothesis": "checksum of header and/or metadata block",
+          "result": "unresolved",
+          "confidence": "unresolved",
+          "evidence": "CRC32/CRC32C/Adler-32/byte-sum over the header [0xCBA000,0xCBA0FC), the header with the field zeroed, and the 77-byte metadata block were computed; none equals either endian reading (see checksum_tests). The field is unique to the SPHE copy (the 0x7F01C copy is preceded by 0xFF, not by this value), so it is recorded as an unresolved per-copy checksum candidate."
+        }
+      ],
+      "extra": {
+        "magic": "SPHE15",
+        "header_span": [
+          13344768,
+          13345024
+        ],
+        "length_field_le": 12820480,
+        "length_field_be": 10535680,
+        "block3_start_derived": 524288,
+        "le_end_exact": true,
+        "be_end_exact": false,
+        "file_size": 13352976
+      }
+    },
+    "metadata_comparison": {
+      "block_a": {
+        "start": 520220,
+        "start_hex": "0x7F01C",
+        "end": 520297,
+        "end_hex": "0x7F069",
+        "length": 77,
+        "sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+        "fields": [
+          {
+            "index": 0,
+            "text": "K",
+            "length": 1
+          },
+          {
+            "index": 1,
+            "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+            "length": 45
+          },
+          {
+            "index": 2,
+            "text": "demo_1500",
+            "length": 9
+          },
+          {
+            "index": 3,
+            "text": "demo_1500@sunmedia",
+            "length": 18
+          },
+          {
+            "index": 4,
+            "text": "",
+            "length": 0
+          }
+        ]
+      },
+      "block_b": {
+        "start": 13345024,
+        "start_hex": "0xCBA100",
+        "end": 13345101,
+        "end_hex": "0xCBA14D",
+        "length": 77,
+        "sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+        "fields": [
+          {
+            "index": 0,
+            "text": "K",
+            "length": 1
+          },
+          {
+            "index": 1,
+            "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+            "length": 45
+          },
+          {
+            "index": 2,
+            "text": "demo_1500",
+            "length": 9
+          },
+          {
+            "index": 3,
+            "text": "demo_1500@sunmedia",
+            "length": 18
+          },
+          {
+            "index": 4,
+            "text": "",
+            "length": 0
+          }
+        ]
+      },
+      "identical": true,
+      "first_difference_index": null,
+      "context_a_before_hex": "ffffffffffffffff",
+      "context_b_before_hex": "000000000a7b1edb",
+      "context_a_after_hex": "ffffffffffffffff",
+      "context_b_after_hex": "ffffffffffffffff",
+      "context_before_identical": false,
+      "context_after_identical": true,
+      "note": "77-byte blocks are byte-identical; preceding context differs (0xFF padding vs zero padding + u32 0xDB1E7B0A LE), following context is 0xFF in both copies"
+    },
+    "trailer": {
+      "start": 13352960,
+      "start_hex": "0xCBC000",
+      "end": 13352976,
+      "end_hex": "0xCBC010",
+      "raw_hex": "00000000000000002142435653ef35dd",
+      "zero_prefix_hex": "0000000000000000",
+      "zero_prefix_all_zero": true,
+      "magic": "!BCV",
+      "magic_hex": "21424356",
+      "magic_is_bang_BCV": true,
+      "stored_crc_be": "0x53EF35DD",
+      "stored_crc_le": "0xDD35EF53",
+      "computed_checksums": {
+        "crc32": "0x53EF35DD",
+        "crc32c": "0xC2026742",
+        "adler32": "0x62775CA3",
+        "byte_sum": "0x66D355EB"
+      },
+      "crc32_be_match": true,
+      "crc32_le_match": false,
+      "crc32c_be_match": false,
+      "adler_be_match": false,
+      "verified": true,
+      "note": "CRC32 (IEEE) over [0, file_size-16) stored big-endian; LE storage, CRC32C and Adler-32 all fail. The CRC covers the SPHE length field and both metadata copies, proving those bytes are as-vendor-produced."
+    },
+    "checksum_tests": [
+      {
+        "field": "SPHE+0x08@0xcba008",
+        "file_offset_hex": "0xCBA008",
+        "le_value": "0x29644D21",
+        "be_value": "0x214D6429",
+        "matches": [],
+        "verdict": "no match (algorithms/ranges rejected; field unresolved)"
+      },
+      {
+        "field": "SPHE+0xFC@0xcba0fc",
+        "file_offset_hex": "0xCBA0FC",
+        "le_value": "0xDB1E7B0A",
+        "be_value": "0x0A7B1EDB",
+        "matches": [],
+        "verdict": "no match (algorithms/ranges rejected; field unresolved)"
+      },
+      {
+        "field": "inner+0x00@0x10000",
+        "file_offset_hex": "0x10000",
+        "le_value": "0x0297290C",
+        "be_value": "0x0C299702",
+        "matches": [],
+        "verdict": "no match (algorithms/ranges rejected; field unresolved)"
+      },
+      {
+        "field": "inner+0x00@0x26400",
+        "file_offset_hex": "0x26400",
+        "le_value": "0x6EC6DBD0",
+        "be_value": "0xD0DBC66E",
+        "matches": [],
+        "verdict": "no match (algorithms/ranges rejected; field unresolved)"
+      },
+      {
+        "field": "inner+0x00@0x80000",
+        "file_offset_hex": "0x80000",
+        "le_value": "0x644738E5",
+        "be_value": "0xE5384764",
+        "matches": [],
+        "verdict": "no match (algorithms/ranges rejected; field unresolved)"
+      }
+    ],
+    "signatures": [
+      {
+        "name": "ELF",
+        "magic_hex": "7f454c46",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "uImage",
+        "magic_hex": "27051956",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "gzip",
+        "magic_hex": "1f8b",
+        "magic_length": 2,
+        "count": 206,
+        "offsets_hex": [
+          "0x1F2CD",
+          "0x2045F",
+          "0x22AB3",
+          "0x230A6",
+          "0x23136",
+          "0x231C6",
+          "0x23256",
+          "0x2562C",
+          "0x35005",
+          "0x5138A",
+          "0x8486D",
+          "0x9AADE",
+          "0xD31D9",
+          "0xD564D",
+          "0xD9619",
+          "0xE6FB4",
+          "0xFE87A",
+          "0x129336",
+          "0x149D6B",
+          "0x161321"
+        ],
+        "expected_random_hits": 203.75,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "zlib-789c",
+        "magic_hex": "789c",
+        "magic_length": 2,
+        "count": 205,
+        "offsets_hex": [
+          "0x11085",
+          "0x17A76",
+          "0x1C41E",
+          "0x2E0F8",
+          "0x4A902",
+          "0x84C97",
+          "0x96D5C",
+          "0xACDAB",
+          "0xBBCCF",
+          "0xD2CCE",
+          "0xD4A48",
+          "0x10E1B5",
+          "0x1274AA",
+          "0x1485B0",
+          "0x17642B",
+          "0x1916C9",
+          "0x196FC9",
+          "0x19CFA3",
+          "0x19E154",
+          "0x1B54CE"
+        ],
+        "expected_random_hits": 203.75,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "zlib-7801",
+        "magic_hex": "7801",
+        "magic_length": 2,
+        "count": 189,
+        "offsets_hex": [
+          "0x34DF",
+          "0x11B1B",
+          "0x1906B",
+          "0x3B364",
+          "0x8B334",
+          "0x8B692",
+          "0xC42A0",
+          "0xE4319",
+          "0xE4A32",
+          "0x126C9D",
+          "0x136027",
+          "0x13D1F1",
+          "0x142898",
+          "0x149678",
+          "0x152646",
+          "0x1612C9",
+          "0x164F89",
+          "0x1B12AD",
+          "0x1C33A1",
+          "0x1D3361"
+        ],
+        "expected_random_hits": 203.75,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "zlib-78da",
+        "magic_hex": "78da",
+        "magic_length": 2,
+        "count": 202,
+        "offsets_hex": [
+          "0x27713",
+          "0x4E4D6",
+          "0x89708",
+          "0x89E5A",
+          "0x94923",
+          "0x9F6FD",
+          "0xB548F",
+          "0xBAB43",
+          "0xC6392",
+          "0xE382A",
+          "0x11FDD5",
+          "0x127FC0",
+          "0x131EAD",
+          "0x14A872",
+          "0x14CFD1",
+          "0x154CF4",
+          "0x1662E8",
+          "0x1757DD",
+          "0x199B24",
+          "0x1A43AF"
+        ],
+        "expected_random_hits": 203.75,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "ZIP",
+        "magic_hex": "504b0304",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "SquashFS",
+        "magic_hex": "68737173",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "JFFS2",
+        "magic_hex": "8519",
+        "magic_length": 2,
+        "count": 190,
+        "offsets_hex": [
+          "0x18664",
+          "0x1A906",
+          "0x23BEB",
+          "0x248A6",
+          "0x39B96",
+          "0x8CCD4",
+          "0x90452",
+          "0x94D98",
+          "0xB6F96",
+          "0xC1A74",
+          "0xD2F93",
+          "0xE5137",
+          "0xED5E3",
+          "0x10BF98",
+          "0x11C9BD",
+          "0x11DD97",
+          "0x11EE80",
+          "0x123757",
+          "0x1542A0",
+          "0x156F99"
+        ],
+        "expected_random_hits": 203.75,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "UBIFS",
+        "magic_hex": "55424923",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "LZMA-alone",
+        "magic_hex": "5d0000",
+        "magic_length": 3,
+        "count": 1,
+        "offsets_hex": [
+          "0x57F8E4"
+        ],
+        "expected_random_hits": 0.8,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "bzip2",
+        "magic_hex": "425a68",
+        "magic_length": 3,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.8,
+        "verdict": "absent"
+      },
+      {
+        "name": "XZ",
+        "magic_hex": "fd377a585a00",
+        "magic_length": 6,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "LZ4-frame",
+        "magic_hex": "04224d18",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "PNG",
+        "magic_hex": "89504e47",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "JPEG",
+        "magic_hex": "ffd8ff",
+        "magic_length": 3,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.8,
+        "verdict": "absent"
+      },
+      {
+        "name": "GIF",
+        "magic_hex": "47494638",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "PDF",
+        "magic_hex": "25504446",
+        "magic_length": 4,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "tar-ustar",
+        "magic_hex": "7573746172",
+        "magic_length": 5,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "cpio-070701",
+        "magic_hex": "303730373031",
+        "magic_length": 6,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.0,
+        "verdict": "absent"
+      },
+      {
+        "name": "PE-MZ",
+        "magic_hex": "4d5a",
+        "magic_length": 2,
+        "count": 211,
+        "offsets_hex": [
+          "0x4C73",
+          "0xBA9F",
+          "0x1F3AD",
+          "0x20646",
+          "0x29FDC",
+          "0x2C108",
+          "0x32E80",
+          "0xB0643",
+          "0xC19E3",
+          "0xD09B2",
+          "0xD5C56",
+          "0xE34BA",
+          "0xEB15D",
+          "0xF6E16",
+          "0xFC373",
+          "0x113699",
+          "0x12FA91",
+          "0x14E232",
+          "0x14E855",
+          "0x152661"
+        ],
+        "expected_random_hits": 203.75,
+        "verdict": "no evidence (count consistent with chance)"
+      },
+      {
+        "name": "MachO",
+        "magic_hex": "feedfa",
+        "magic_length": 3,
+        "count": 0,
+        "offsets_hex": [],
+        "expected_random_hits": 0.8,
+        "verdict": "absent"
+      }
+    ],
+    "entropy_window_size": 4096,
+    "entropy_window_count": 3261,
+    "entropy_summary": {
+      "min": 0.0,
+      "max": 7.9671,
+      "mean": 7.8275,
+      "notable_threshold": 7.9
+    },
+    "entropy_windows": [
+      {
+        "start": 0,
+        "start_hex": "0x0",
+        "end": 4096,
+        "end_hex": "0x1000",
+        "length": 4096,
+        "entropy": 2.1359,
+        "distinct_bytes": 242,
+        "zero_count": 3330,
+        "ff_count": 3
+      },
+      {
+        "start": 4096,
+        "start_hex": "0x1000",
+        "end": 8192,
+        "end_hex": "0x2000",
+        "length": 4096,
+        "entropy": 7.7616,
+        "distinct_bytes": 256,
+        "zero_count": 12,
+        "ff_count": 15
+      },
+      {
+        "start": 20480,
+        "start_hex": "0x5000",
+        "end": 24576,
+        "end_hex": "0x6000",
+        "length": 4096,
+        "entropy": 7.048,
+        "distinct_bytes": 256,
+        "zero_count": 828,
+        "ff_count": 12
+      },
+      {
+        "start": 24576,
+        "start_hex": "0x6000",
+        "end": 28672,
+        "end_hex": "0x7000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 4096,
+        "ff_count": 0
+      },
+      {
+        "start": 28672,
+        "start_hex": "0x7000",
+        "end": 32768,
+        "end_hex": "0x8000",
+        "length": 4096,
+        "entropy": 1.4927,
+        "distinct_bytes": 232,
+        "zero_count": 3586,
+        "ff_count": 3
+      },
+      {
+        "start": 32768,
+        "start_hex": "0x8000",
+        "end": 36864,
+        "end_hex": "0x9000",
+        "length": 4096,
+        "entropy": 6.8274,
+        "distinct_bytes": 254,
+        "zero_count": 8,
+        "ff_count": 8
+      },
+      {
+        "start": 36864,
+        "start_hex": "0x9000",
+        "end": 40960,
+        "end_hex": "0xA000",
+        "length": 4096,
+        "entropy": 6.1645,
+        "distinct_bytes": 256,
+        "zero_count": 7,
+        "ff_count": 6
+      },
+      {
+        "start": 40960,
+        "start_hex": "0xA000",
+        "end": 45056,
+        "end_hex": "0xB000",
+        "length": 4096,
+        "entropy": 7.2694,
+        "distinct_bytes": 256,
+        "zero_count": 14,
+        "ff_count": 8
+      },
+      {
+        "start": 53248,
+        "start_hex": "0xD000",
+        "end": 57344,
+        "end_hex": "0xE000",
+        "length": 4096,
+        "entropy": 7.2652,
+        "distinct_bytes": 256,
+        "zero_count": 14,
+        "ff_count": 11
+      },
+      {
+        "start": 57344,
+        "start_hex": "0xE000",
+        "end": 61440,
+        "end_hex": "0xF000",
+        "length": 4096,
+        "entropy": 4.0,
+        "distinct_bytes": 16,
+        "zero_count": 0,
+        "ff_count": 0
+      },
+      {
+        "start": 61440,
+        "start_hex": "0xF000",
+        "end": 65536,
+        "end_hex": "0x10000",
+        "length": 4096,
+        "entropy": 4.1103,
+        "distinct_bytes": 45,
+        "zero_count": 0,
+        "ff_count": 512
+      },
+      {
+        "start": 65536,
+        "start_hex": "0x10000",
+        "end": 69632,
+        "end_hex": "0x11000",
+        "length": 4096,
+        "entropy": 6.6705,
+        "distinct_bytes": 256,
+        "zero_count": 32,
+        "ff_count": 994
+      },
+      {
+        "start": 155648,
+        "start_hex": "0x26000",
+        "end": 159744,
+        "end_hex": "0x27000",
+        "length": 4096,
+        "entropy": 6.7171,
+        "distinct_bytes": 256,
+        "zero_count": 117,
+        "ff_count": 991
+      },
+      {
+        "start": 241664,
+        "start_hex": "0x3B000",
+        "end": 245760,
+        "end_hex": "0x3C000",
+        "length": 4096,
+        "entropy": 6.8788,
+        "distinct_bytes": 256,
+        "zero_count": 16,
+        "ff_count": 952
+      },
+      {
+        "start": 344064,
+        "start_hex": "0x54000",
+        "end": 348160,
+        "end_hex": "0x55000",
+        "length": 4096,
+        "entropy": 6.2689,
+        "distinct_bytes": 256,
+        "zero_count": 95,
+        "ff_count": 1302
+      },
+      {
+        "start": 348160,
+        "start_hex": "0x55000",
+        "end": 352256,
+        "end_hex": "0x56000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 352256,
+        "start_hex": "0x56000",
+        "end": 356352,
+        "end_hex": "0x57000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 356352,
+        "start_hex": "0x57000",
+        "end": 360448,
+        "end_hex": "0x58000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 360448,
+        "start_hex": "0x58000",
+        "end": 364544,
+        "end_hex": "0x59000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 364544,
+        "start_hex": "0x59000",
+        "end": 368640,
+        "end_hex": "0x5A000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 368640,
+        "start_hex": "0x5A000",
+        "end": 372736,
+        "end_hex": "0x5B000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 372736,
+        "start_hex": "0x5B000",
+        "end": 376832,
+        "end_hex": "0x5C000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 376832,
+        "start_hex": "0x5C000",
+        "end": 380928,
+        "end_hex": "0x5D000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 380928,
+        "start_hex": "0x5D000",
+        "end": 385024,
+        "end_hex": "0x5E000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 385024,
+        "start_hex": "0x5E000",
+        "end": 389120,
+        "end_hex": "0x5F000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 389120,
+        "start_hex": "0x5F000",
+        "end": 393216,
+        "end_hex": "0x60000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 393216,
+        "start_hex": "0x60000",
+        "end": 397312,
+        "end_hex": "0x61000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 397312,
+        "start_hex": "0x61000",
+        "end": 401408,
+        "end_hex": "0x62000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 401408,
+        "start_hex": "0x62000",
+        "end": 405504,
+        "end_hex": "0x63000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 405504,
+        "start_hex": "0x63000",
+        "end": 409600,
+        "end_hex": "0x64000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 409600,
+        "start_hex": "0x64000",
+        "end": 413696,
+        "end_hex": "0x65000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 413696,
+        "start_hex": "0x65000",
+        "end": 417792,
+        "end_hex": "0x66000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 417792,
+        "start_hex": "0x66000",
+        "end": 421888,
+        "end_hex": "0x67000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 421888,
+        "start_hex": "0x67000",
+        "end": 425984,
+        "end_hex": "0x68000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 425984,
+        "start_hex": "0x68000",
+        "end": 430080,
+        "end_hex": "0x69000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 430080,
+        "start_hex": "0x69000",
+        "end": 434176,
+        "end_hex": "0x6A000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 434176,
+        "start_hex": "0x6A000",
+        "end": 438272,
+        "end_hex": "0x6B000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 438272,
+        "start_hex": "0x6B000",
+        "end": 442368,
+        "end_hex": "0x6C000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 442368,
+        "start_hex": "0x6C000",
+        "end": 446464,
+        "end_hex": "0x6D000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 446464,
+        "start_hex": "0x6D000",
+        "end": 450560,
+        "end_hex": "0x6E000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 450560,
+        "start_hex": "0x6E000",
+        "end": 454656,
+        "end_hex": "0x6F000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 454656,
+        "start_hex": "0x6F000",
+        "end": 458752,
+        "end_hex": "0x70000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 458752,
+        "start_hex": "0x70000",
+        "end": 462848,
+        "end_hex": "0x71000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 462848,
+        "start_hex": "0x71000",
+        "end": 466944,
+        "end_hex": "0x72000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 466944,
+        "start_hex": "0x72000",
+        "end": 471040,
+        "end_hex": "0x73000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 471040,
+        "start_hex": "0x73000",
+        "end": 475136,
+        "end_hex": "0x74000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 475136,
+        "start_hex": "0x74000",
+        "end": 479232,
+        "end_hex": "0x75000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 479232,
+        "start_hex": "0x75000",
+        "end": 483328,
+        "end_hex": "0x76000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 483328,
+        "start_hex": "0x76000",
+        "end": 487424,
+        "end_hex": "0x77000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 487424,
+        "start_hex": "0x77000",
+        "end": 491520,
+        "end_hex": "0x78000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 491520,
+        "start_hex": "0x78000",
+        "end": 495616,
+        "end_hex": "0x79000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 495616,
+        "start_hex": "0x79000",
+        "end": 499712,
+        "end_hex": "0x7A000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 499712,
+        "start_hex": "0x7A000",
+        "end": 503808,
+        "end_hex": "0x7B000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 503808,
+        "start_hex": "0x7B000",
+        "end": 507904,
+        "end_hex": "0x7C000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 507904,
+        "start_hex": "0x7C000",
+        "end": 512000,
+        "end_hex": "0x7D000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 512000,
+        "start_hex": "0x7D000",
+        "end": 516096,
+        "end_hex": "0x7E000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 516096,
+        "start_hex": "0x7E000",
+        "end": 520192,
+        "end_hex": "0x7F000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 520192,
+        "start_hex": "0x7F000",
+        "end": 524288,
+        "end_hex": "0x80000",
+        "length": 4096,
+        "entropy": 0.2196,
+        "distinct_bytes": 28,
+        "zero_count": 4,
+        "ff_count": 4019
+      },
+      {
+        "start": 524288,
+        "start_hex": "0x80000",
+        "end": 528384,
+        "end_hex": "0x81000",
+        "length": 4096,
+        "entropy": 1.3749,
+        "distinct_bytes": 45,
+        "zero_count": 1997,
+        "ff_count": 1896
+      },
+      {
+        "start": 2084864,
+        "start_hex": "0x1FD000",
+        "end": 2088960,
+        "end_hex": "0x1FE000",
+        "length": 4096,
+        "entropy": 6.8844,
+        "distinct_bytes": 256,
+        "zero_count": 19,
+        "ff_count": 944
+      },
+      {
+        "start": 13336576,
+        "start_hex": "0xCB8000",
+        "end": 13340672,
+        "end_hex": "0xCB9000",
+        "length": 4096,
+        "entropy": 7.6031,
+        "distinct_bytes": 256,
+        "zero_count": 18,
+        "ff_count": 423
+      },
+      {
+        "start": 13340672,
+        "start_hex": "0xCB9000",
+        "end": 13344768,
+        "end_hex": "0xCBA000",
+        "length": 4096,
+        "entropy": 2.6237,
+        "distinct_bytes": 182,
+        "zero_count": 10,
+        "ff_count": 2808
+      },
+      {
+        "start": 13344768,
+        "start_hex": "0xCBA000",
+        "end": 13348864,
+        "end_hex": "0xCBB000",
+        "length": 4096,
+        "entropy": 0.6506,
+        "distinct_bytes": 60,
+        "zero_count": 206,
+        "ff_count": 3765
+      },
+      {
+        "start": 13348864,
+        "start_hex": "0xCBB000",
+        "end": 13352960,
+        "end_hex": "0xCBC000",
+        "length": 4096,
+        "entropy": 0.0,
+        "distinct_bytes": 1,
+        "zero_count": 0,
+        "ff_count": 4096
+      },
+      {
+        "start": 13352960,
+        "start_hex": "0xCBC000",
+        "end": 13352976,
+        "end_hex": "0xCBC010",
+        "length": 16,
+        "entropy": 2.5,
+        "distinct_bytes": 9,
+        "zero_count": 8,
+        "ff_count": 0
+      }
+    ],
+    "printable_string_count": 21653,
+    "printable_strings_sample": [
+      {
+        "offset": 30,
+        "offset_hex": "0x1E",
+        "text": "{Nw\\5n",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 248,
+        "offset_hex": "0xF8",
+        "text": "1T[g_k",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 4664,
+        "offset_hex": "0x1238",
+        "text": ",DJ5sw",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 5525,
+        "offset_hex": "0x1595",
+        "text": "JEkzKo",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 6447,
+        "offset_hex": "0x192F",
+        "text": " ==eWw",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 7572,
+        "offset_hex": "0x1D94",
+        "text": "Pirc1C",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 8245,
+        "offset_hex": "0x2035",
+        "text": "F3=^K<EK",
+        "encoding": "ascii",
+        "length": 8
+      },
+      {
+        "offset": 8503,
+        "offset_hex": "0x2137",
+        "text": "38E-T9{",
+        "encoding": "ascii",
+        "length": 7
+      },
+      {
+        "offset": 8547,
+        "offset_hex": "0x2163",
+        "text": "o:Jch!0",
+        "encoding": "ascii",
+        "length": 7
+      },
+      {
+        "offset": 10078,
+        "offset_hex": "0x275E",
+        "text": " c?sFB",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 10857,
+        "offset_hex": "0x2A69",
+        "text": "lup:r{/=X",
+        "encoding": "ascii",
+        "length": 9
+      },
+      {
+        "offset": 10918,
+        "offset_hex": "0x2AA6",
+        "text": "['xvx?",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 12021,
+        "offset_hex": "0x2EF5",
+        "text": "M;@rWV.4",
+        "encoding": "ascii",
+        "length": 8
+      },
+      {
+        "offset": 12507,
+        "offset_hex": "0x30DB",
+        "text": "kQOAU^",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 12664,
+        "offset_hex": "0x3178",
+        "text": ")&.q,N_(",
+        "encoding": "ascii",
+        "length": 8
+      },
+      {
+        "offset": 12764,
+        "offset_hex": "0x31DC",
+        "text": "wyp'f4",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 13124,
+        "offset_hex": "0x3344",
+        "text": "RYp')Y",
+        "encoding": "ascii",
+        "length": 6
+      },
+      {
+        "offset": 13641,
+        "offset_hex": "0x3549",
+        "text": "YymjM,\"",
+        "encoding": "ascii",
+        "length": 7
+      },
+      {
+        "offset": 13993,
+        "offset_hex": "0x36A9",
+        "text": "u=8Sx;9{",
+        "encoding": "ascii",
+        "length": 8
+      },
+      {
+        "offset": 14035,
+        "offset_hex": "0x36D3",
+        "text": "xK\"t0K0",
+        "encoding": "ascii",
+        "length": 7
+      }
+    ],
+    "utf16_string_count": 0,
+    "repeated_runs": [
+      {
+        "start": 4112,
+        "start_hex": "0x1010",
+        "end": 4208,
+        "end_hex": "0x1070",
+        "length": 96,
+        "length_hex": "0x60",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 6
+      },
+      {
+        "start": 34400,
+        "start_hex": "0x8660",
+        "end": 36352,
+        "end_hex": "0x8E00",
+        "length": 1952,
+        "length_hex": "0x7A0",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 122
+      },
+      {
+        "start": 37968,
+        "start_hex": "0x9450",
+        "end": 40448,
+        "end_hex": "0x9E00",
+        "length": 2480,
+        "length_hex": "0x9B0",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 155
+      },
+      {
+        "start": 40784,
+        "start_hex": "0x9F50",
+        "end": 42464,
+        "end_hex": "0xA5E0",
+        "length": 1680,
+        "length_hex": "0x690",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 105
+      },
+      {
+        "start": 55856,
+        "start_hex": "0xDA30",
+        "end": 64992,
+        "end_hex": "0xFDE0",
+        "length": 9136,
+        "length_hex": "0x23B0",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 571
+      },
+      {
+        "start": 66608,
+        "start_hex": "0x10430",
+        "end": 66944,
+        "end_hex": "0x10580",
+        "length": 336,
+        "length_hex": "0x150",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 21
+      },
+      {
+        "start": 67008,
+        "start_hex": "0x105C0",
+        "end": 67248,
+        "end_hex": "0x106B0",
+        "length": 240,
+        "length_hex": "0xF0",
+        "block_hex": "d3cf326fc991d5393a3dc06bfa5942ab",
+        "repeats": 15
+      },
+      {
+        "start": 156224,
+        "start_hex": "0x26240",
+        "end": 156288,
+        "end_hex": "0x26280",
+        "length": 64,
+        "length_hex": "0x40",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 4
+      },
+      {
+        "start": 13340720,
+        "start_hex": "0xCB9030",
+        "end": 13341696,
+        "end_hex": "0xCB9400",
+        "length": 976,
+        "length_hex": "0x3D0",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "repeats": 61
+      }
+    ],
+    "most_common_blocks": [
+      {
+        "block_hex": "ffffffffffffffffffffffffffffffff",
+        "count": 12161
+      },
+      {
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "count": 1064
+      },
+      {
+        "block_hex": "00000000000000000000000000000000",
+        "count": 804
+      },
+      {
+        "block_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+        "count": 37
+      },
+      {
+        "block_hex": "00000000000000000200008000000000",
+        "count": 20
+      },
+      {
+        "block_hex": "00000000020000800000000000000000",
+        "count": 20
+      },
+      {
+        "block_hex": "02000080000000000000000000000000",
+        "count": 18
+      },
+      {
+        "block_hex": "00000000000000000000000002000080",
+        "count": 18
+      },
+      {
+        "block_hex": "e745314ad760123b85263224fd7eb21d",
+        "count": 15
+      },
+      {
+        "block_hex": "d3cf326fc991d5393a3dc06bfa5942ab",
+        "count": 15
+      }
+    ],
+    "alignment": {
+      "size": 13352976,
+      "size_hex": "0xCBC010",
+      "by_alignment": {
+        "16": {
+          "size_remainder": 0,
+          "aligned_offsets_hex": [
+            "0x0",
+            "0x1000",
+            "0x5CD0",
+            "0x7E00",
+            "0xFE00",
+            "0x10000",
+            "0x10400",
+            "0x26390",
+            "0x26400",
+            "0x26800",
+            "0x3BC00",
+            "0x80000",
+            "0x81000",
+            "0x1FE000",
+            "0xCB9000",
+            "0xCBA000",
+            "0xCBA100",
+            "0xCBC000",
+            "0xCBC010"
+          ],
+          "unaligned_offsets_hex": [
+            "0x318",
+            "0x1002C",
+            "0x2649C",
+            "0x3B858",
+            "0x54AF8",
+            "0x7F01C",
+            "0x7F069",
+            "0x80898",
+            "0x1FDC58",
+            "0xCB8E68",
+            "0xCB9508",
+            "0xCBA14D"
+          ]
+        },
+        "512": {
+          "size_remainder": 16,
+          "aligned_offsets_hex": [
+            "0x0",
+            "0x1000",
+            "0x7E00",
+            "0xFE00",
+            "0x10000",
+            "0x10400",
+            "0x26400",
+            "0x26800",
+            "0x3BC00",
+            "0x80000",
+            "0x81000",
+            "0x1FE000",
+            "0xCB9000",
+            "0xCBA000",
+            "0xCBC000"
+          ],
+          "unaligned_offsets_hex": [
+            "0x318",
+            "0x5CD0",
+            "0x1002C",
+            "0x26390",
+            "0x2649C",
+            "0x3B858",
+            "0x54AF8",
+            "0x7F01C",
+            "0x7F069",
+            "0x80898",
+            "0x1FDC58",
+            "0xCB8E68",
+            "0xCB9508",
+            "0xCBA100",
+            "0xCBA14D",
+            "0xCBC010"
+          ]
+        },
+        "4096": {
+          "size_remainder": 16,
+          "aligned_offsets_hex": [
+            "0x0",
+            "0x1000",
+            "0x10000",
+            "0x80000",
+            "0x81000",
+            "0x1FE000",
+            "0xCB9000",
+            "0xCBA000",
+            "0xCBC000"
+          ],
+          "unaligned_offsets_hex": [
+            "0x318",
+            "0x5CD0",
+            "0x7E00",
+            "0xFE00",
+            "0x1002C",
+            "0x10400",
+            "0x26390",
+            "0x26400",
+            "0x2649C",
+            "0x26800",
+            "0x3B858",
+            "0x3BC00",
+            "0x54AF8",
+            "0x7F01C",
+            "0x7F069",
+            "0x80898",
+            "0x1FDC58",
+            "0xCB8E68",
+            "0xCB9508",
+            "0xCBA100",
+            "0xCBA14D",
+            "0xCBC010"
+          ]
+        },
+        "65536": {
+          "size_remainder": 49168,
+          "aligned_offsets_hex": [
+            "0x0",
+            "0x10000",
+            "0x80000"
+          ],
+          "unaligned_offsets_hex": [
+            "0x318",
+            "0x1000",
+            "0x5CD0",
+            "0x7E00",
+            "0xFE00",
+            "0x1002C",
+            "0x10400",
+            "0x26390",
+            "0x26400",
+            "0x2649C",
+            "0x26800",
+            "0x3B858",
+            "0x3BC00",
+            "0x54AF8",
+            "0x7F01C",
+            "0x7F069",
+            "0x80898",
+            "0x81000",
+            "0x1FDC58",
+            "0x1FE000",
+            "0xCB8E68",
+            "0xCB9000",
+            "0xCB9508",
+            "0xCBA000",
+            "0xCBA100",
+            "0xCBA14D",
+            "0xCBC000",
+            "0xCBC010"
+          ]
+        }
+      }
+    },
+    "regions": [
+      {
+        "id": "R00",
+        "start": 0,
+        "start_hex": "0x0",
+        "end": 792,
+        "end_hex": "0x318",
+        "length": 792,
+        "length_hex": "0x318",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45"
+      },
+      {
+        "id": "R01",
+        "start": 792,
+        "start_hex": "0x318",
+        "end": 4096,
+        "end_hex": "0x1000",
+        "length": 3304,
+        "length_hex": "0xCE8",
+        "type": "zero-padding",
+        "confidence": "confirmed",
+        "notes": "maximal 0x00 run; padding interpretation probable (bytes confirmed)",
+        "sha256": "12b8fac4d068d919b4bcbb3130b7f7c9b93dad495bf482507edbae9e5a98e6e8"
+      },
+      {
+        "id": "R02",
+        "start": 4096,
+        "start_hex": "0x1000",
+        "end": 4112,
+        "end_hex": "0x1010",
+        "length": 16,
+        "length_hex": "0x10",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "eff600b809cbbcbf18c0ba93051274a34456c37fdb83ad610e1634a01f4d0d0b"
+      },
+      {
+        "id": "R03",
+        "start": 4112,
+        "start_hex": "0x1010",
+        "end": 4208,
+        "end_hex": "0x1070",
+        "length": 96,
+        "length_hex": "0x60",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 6 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "a219b6a13d84ff3de8b425060ca502a7aec8e85efffbaa033f18d64512d70442"
+      },
+      {
+        "id": "R04",
+        "start": 4208,
+        "start_hex": "0x1070",
+        "end": 23760,
+        "end_hex": "0x5CD0",
+        "length": 19552,
+        "length_hex": "0x4C60",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "3359399877d49c3ef9784242525e9b07cf8d8f81c0cee3015551134456019131"
+      },
+      {
+        "id": "R05",
+        "start": 23760,
+        "start_hex": "0x5CD0",
+        "end": 32256,
+        "end_hex": "0x7E00",
+        "length": 8496,
+        "length_hex": "0x2130",
+        "type": "zero-padding",
+        "confidence": "confirmed",
+        "notes": "maximal 0x00 run; padding interpretation probable (bytes confirmed)",
+        "sha256": "e616feaaa718592e1a1e66e32d80c8e66277d6a8b6488fd853ef7081f7dca8ab"
+      },
+      {
+        "id": "R06",
+        "start": 32256,
+        "start_hex": "0x7E00",
+        "end": 34400,
+        "end_hex": "0x8660",
+        "length": 2144,
+        "length_hex": "0x860",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "c59dc99db4b97229a3ef81b2b53a533f39951882cc6db048b22b830490e5b48d"
+      },
+      {
+        "id": "R07",
+        "start": 34400,
+        "start_hex": "0x8660",
+        "end": 36352,
+        "end_hex": "0x8E00",
+        "length": 1952,
+        "length_hex": "0x7A0",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 122 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "08a3bc2ac1ce7b063ff908c853bf8f994b59740df3183eb84b3840e8b2346f37"
+      },
+      {
+        "id": "R08",
+        "start": 36352,
+        "start_hex": "0x8E00",
+        "end": 37968,
+        "end_hex": "0x9450",
+        "length": 1616,
+        "length_hex": "0x650",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "58e157f64385c89f03d26b79cc666f85b7b6f92929603b6e3387abf5709642d3"
+      },
+      {
+        "id": "R09",
+        "start": 37968,
+        "start_hex": "0x9450",
+        "end": 40448,
+        "end_hex": "0x9E00",
+        "length": 2480,
+        "length_hex": "0x9B0",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 155 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "56d83c3ee373a01e59c4a836ed4b091de2f75fb203c923793655e99da241d798"
+      },
+      {
+        "id": "R10",
+        "start": 40448,
+        "start_hex": "0x9E00",
+        "end": 40784,
+        "end_hex": "0x9F50",
+        "length": 336,
+        "length_hex": "0x150",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "60354776f927f2def135728e491aa0b98957bf45bcaaa6901ab388cd43231fa1"
+      },
+      {
+        "id": "R11",
+        "start": 40784,
+        "start_hex": "0x9F50",
+        "end": 42464,
+        "end_hex": "0xA5E0",
+        "length": 1680,
+        "length_hex": "0x690",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 105 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "be90183666164968678d35b8ea0b8e77e40e7fd60b4e09ad5ba735304370b07a"
+      },
+      {
+        "id": "R12",
+        "start": 42464,
+        "start_hex": "0xA5E0",
+        "end": 55856,
+        "end_hex": "0xDA30",
+        "length": 13392,
+        "length_hex": "0x3450",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "baa1209c6a1041a2e7371bdb515c652b970291e1740d00006f6d75f5b2a190af"
+      },
+      {
+        "id": "R13",
+        "start": 55856,
+        "start_hex": "0xDA30",
+        "end": 64992,
+        "end_hex": "0xFDE0",
+        "length": 9136,
+        "length_hex": "0x23B0",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 571 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "5e5c9bc71335cedd2616b8956b0250bd2dd9a2a32bd25fd4075243e23e7c95e3"
+      },
+      {
+        "id": "R14",
+        "start": 64992,
+        "start_hex": "0xFDE0",
+        "end": 65024,
+        "end_hex": "0xFE00",
+        "length": 32,
+        "length_hex": "0x20",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "b11783cd0837d05e579c43dd72a9f0a96be5b690f391a0efcce76bb66d2e479b"
+      },
+      {
+        "id": "R15",
+        "start": 65024,
+        "start_hex": "0xFE00",
+        "end": 65536,
+        "end_hex": "0x10000",
+        "length": 512,
+        "length_hex": "0x200",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "9f56cda75fefeab90f6fa5d5ddc9601544b121732c5ecccab32e631060453a5d"
+      },
+      {
+        "id": "R16",
+        "start": 65536,
+        "start_hex": "0x10000",
+        "end": 65580,
+        "end_hex": "0x1002C",
+        "length": 44,
+        "length_hex": "0x2C",
+        "type": "block-header",
+        "confidence": "probable",
+        "notes": "inner block header + section table (fixed 0x20 + 0x1C-stride entries); field semantics unresolved, chain/payload-start tested (see container tests)",
+        "sha256": "99bc08d32ef8aa7025925ecce220d7abe727c105f10160fe647e8dbcb8e0d04f"
+      },
+      {
+        "id": "R17",
+        "start": 65580,
+        "start_hex": "0x1002C",
+        "end": 66560,
+        "end_hex": "0x10400",
+        "length": 980,
+        "length_hex": "0x3D4",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "b98356f0d8622a070dd7e4517c2bee5a0d52a2db7a88767db3a5c660f72b7b47"
+      },
+      {
+        "id": "R18",
+        "start": 66560,
+        "start_hex": "0x10400",
+        "end": 66608,
+        "end_hex": "0x10430",
+        "length": 48,
+        "length_hex": "0x30",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "2cc4a051f53d6a92e0d7651abaa563883e594ccf0a49d52faed53d99db25b447"
+      },
+      {
+        "id": "R19",
+        "start": 66608,
+        "start_hex": "0x10430",
+        "end": 66944,
+        "end_hex": "0x10580",
+        "length": 336,
+        "length_hex": "0x150",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 21 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "de9605d9d49e45fea69ceafc27027ef7be4a224424a6e0057665cc39b371ce07"
+      },
+      {
+        "id": "R20",
+        "start": 66944,
+        "start_hex": "0x10580",
+        "end": 67008,
+        "end_hex": "0x105C0",
+        "length": 64,
+        "length_hex": "0x40",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "456085957e92632c78b243142a9a81996acfdc70280dded93214bab1babb6661"
+      },
+      {
+        "id": "R21",
+        "start": 67008,
+        "start_hex": "0x105C0",
+        "end": 67248,
+        "end_hex": "0x106B0",
+        "length": 240,
+        "length_hex": "0xF0",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 15 repeats of 16-byte block d3cf326fc991d5393a3dc06bfa5942ab; role unresolved",
+        "sha256": "65ecffbd299e7d51edeef8118bb229b3ca124b5c49a16cd44ac00a65658735c4"
+      },
+      {
+        "id": "R22",
+        "start": 67248,
+        "start_hex": "0x106B0",
+        "end": 156224,
+        "end_hex": "0x26240",
+        "length": 88976,
+        "length_hex": "0x15B90",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "66897a35cdcacd09c0a1a53143958a3226d801d833b3eea788fe2438434d24ff"
+      },
+      {
+        "id": "R23",
+        "start": 156224,
+        "start_hex": "0x26240",
+        "end": 156288,
+        "end_hex": "0x26280",
+        "length": 64,
+        "length_hex": "0x40",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 4 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "7d916d7a55e73944589bc2de7a7e42e124ca14a38fc89c528c7719f256608b62"
+      },
+      {
+        "id": "R24",
+        "start": 156288,
+        "start_hex": "0x26280",
+        "end": 156560,
+        "end_hex": "0x26390",
+        "length": 272,
+        "length_hex": "0x110",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "8153f7e054d18d2ab62b1550d3447460a496d25934603c0c0618aa93375807c6"
+      },
+      {
+        "id": "R25",
+        "start": 156560,
+        "start_hex": "0x26390",
+        "end": 156672,
+        "end_hex": "0x26400",
+        "length": 112,
+        "length_hex": "0x70",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "d583aef59874543a14822c32be48385b86bd239a918575d36cf695b0eb1e0c1c"
+      },
+      {
+        "id": "R26",
+        "start": 156672,
+        "start_hex": "0x26400",
+        "end": 156828,
+        "end_hex": "0x2649C",
+        "length": 156,
+        "length_hex": "0x9C",
+        "type": "block-header",
+        "confidence": "probable",
+        "notes": "inner block header + section table (fixed 0x20 + 0x1C-stride entries); field semantics unresolved, chain/payload-start tested (see container tests)",
+        "sha256": "a25ade45e6ac41dcae5f7055f1fbb828459918ecb52f131948f91b289379a81a"
+      },
+      {
+        "id": "R27",
+        "start": 156828,
+        "start_hex": "0x2649C",
+        "end": 157696,
+        "end_hex": "0x26800",
+        "length": 868,
+        "length_hex": "0x364",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "5e816d2db16a2c79e0054901ab35e7fd62c9dba3708df48b0fa0488e5db85a86"
+      },
+      {
+        "id": "R28",
+        "start": 157696,
+        "start_hex": "0x26800",
+        "end": 243800,
+        "end_hex": "0x3B858",
+        "length": 86104,
+        "length_hex": "0x15058",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c"
+      },
+      {
+        "id": "R29",
+        "start": 243800,
+        "start_hex": "0x3B858",
+        "end": 244736,
+        "end_hex": "0x3BC00",
+        "length": 936,
+        "length_hex": "0x3A8",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "c5355c26e473001ec0b41f2116cb6b2e9e9050b3e3506935cd7c10231855090f"
+      },
+      {
+        "id": "R30",
+        "start": 244736,
+        "start_hex": "0x3BC00",
+        "end": 346872,
+        "end_hex": "0x54AF8",
+        "length": 102136,
+        "length_hex": "0x18EF8",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "3a0e394b40e8c7f08d6fd26f2c805720d23a5017ac3af902715b565b497937ad"
+      },
+      {
+        "id": "R31",
+        "start": 346872,
+        "start_hex": "0x54AF8",
+        "end": 520220,
+        "end_hex": "0x7F01C",
+        "length": 173348,
+        "length_hex": "0x2A524",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "f805e3897256d5f6adf72e15c05f53674dafce77ad4d93e5c15eb9bf60387d83"
+      },
+      {
+        "id": "R32",
+        "start": 520220,
+        "start_hex": "0x7F01C",
+        "end": 520297,
+        "end_hex": "0x7F069",
+        "length": 77,
+        "length_hex": "0x4D",
+        "type": "metadata-block",
+        "confidence": "confirmed",
+        "notes": "upgrade-metadata block (K + tftp URL + demo_1500 + demo_1500@sunmedia, NUL-terminated); two copies byte-identical, role unresolved",
+        "sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9"
+      },
+      {
+        "id": "R33",
+        "start": 520297,
+        "start_hex": "0x7F069",
+        "end": 524288,
+        "end_hex": "0x80000",
+        "length": 3991,
+        "length_hex": "0xF97",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "afc5de590249da41f89c667d08b91fe2cecea685cbc10f0a4a890c7a7a3651b7"
+      },
+      {
+        "id": "R34",
+        "start": 524288,
+        "start_hex": "0x80000",
+        "end": 526488,
+        "end_hex": "0x80898",
+        "length": 2200,
+        "length_hex": "0x898",
+        "type": "block-header",
+        "confidence": "probable",
+        "notes": "inner block header + section table (fixed 0x20 + 0x1C-stride entries); field semantics unresolved, chain/payload-start tested (see container tests)",
+        "sha256": "2062d22d2824143fdf1c5b078e14bc4d9e82b86c2976040acc360c46b0dc2fb9"
+      },
+      {
+        "id": "R35",
+        "start": 526488,
+        "start_hex": "0x80898",
+        "end": 528384,
+        "end_hex": "0x81000",
+        "length": 1896,
+        "length_hex": "0x768",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "0687e7ba84509b51e3aa9d4a93ca00a4d1b12cde5ecc8bed594a32d517f0e1f9"
+      },
+      {
+        "id": "R36",
+        "start": 528384,
+        "start_hex": "0x81000",
+        "end": 2088024,
+        "end_hex": "0x1FDC58",
+        "length": 1559640,
+        "length_hex": "0x17CC58",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b"
+      },
+      {
+        "id": "R37",
+        "start": 2088024,
+        "start_hex": "0x1FDC58",
+        "end": 2088960,
+        "end_hex": "0x1FE000",
+        "length": 936,
+        "length_hex": "0x3A8",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "c5355c26e473001ec0b41f2116cb6b2e9e9050b3e3506935cd7c10231855090f"
+      },
+      {
+        "id": "R38",
+        "start": 2088960,
+        "start_hex": "0x1FE000",
+        "end": 13340264,
+        "end_hex": "0xCB8E68",
+        "length": 11251304,
+        "length_hex": "0xABAE68",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9"
+      },
+      {
+        "id": "R39",
+        "start": 13340264,
+        "start_hex": "0xCB8E68",
+        "end": 13340672,
+        "end_hex": "0xCB9000",
+        "length": 408,
+        "length_hex": "0x198",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "90355c2d0a613511985dfe3953a0ac8c28aaf6a4de822db3f2aeae839a584bd9"
+      },
+      {
+        "id": "R40",
+        "start": 13340672,
+        "start_hex": "0xCB9000",
+        "end": 13340720,
+        "end_hex": "0xCB9030",
+        "length": 48,
+        "length_hex": "0x30",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "cd3c34b38fa4bbf12e9a93417806e94f165d72c501384e1d3effc93cb6971c82"
+      },
+      {
+        "id": "R41",
+        "start": 13340720,
+        "start_hex": "0xCB9030",
+        "end": 13341696,
+        "end_hex": "0xCB9400",
+        "length": 976,
+        "length_hex": "0x3D0",
+        "type": "repeated-block-run",
+        "confidence": "confirmed",
+        "notes": "contiguous run of 61 repeats of 16-byte block 556db9bb92d37f2d9464a989b6ac7902; role unresolved",
+        "sha256": "02f0e4ab69d45260bbfa0616ff702e35123e15e657a0383d1e290f1b30af0e65"
+      },
+      {
+        "id": "R42",
+        "start": 13341696,
+        "start_hex": "0xCB9400",
+        "end": 13341960,
+        "end_hex": "0xCB9508",
+        "length": 264,
+        "length_hex": "0x108",
+        "type": "opaque-payload",
+        "confidence": "unresolved",
+        "notes": "high-entropy opaque payload; content type unresolved in PHASE 01 (no decoder run)",
+        "sha256": "bf5da40f01356bb4219a21df9d4cd2b30a875cef4935b2767d3e851e9941607a"
+      },
+      {
+        "id": "R43",
+        "start": 13341960,
+        "start_hex": "0xCB9508",
+        "end": 13344768,
+        "end_hex": "0xCBA000",
+        "length": 2808,
+        "length_hex": "0xAF8",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "b0b30ca92e8491207843dc42d59e3a4ca9a433767faa2acb752ca417fa765f76"
+      },
+      {
+        "id": "R44",
+        "start": 13344768,
+        "start_hex": "0xCBA000",
+        "end": 13345024,
+        "end_hex": "0xCBA100",
+        "length": 256,
+        "length_hex": "0x100",
+        "type": "sphe-header",
+        "confidence": "probable",
+        "notes": "SPHE15 outer header (magic + length field + opaque table + zero padding + u32 at +0xFC); length-field LE reading tested exact, other fields unresolved",
+        "sha256": "f49cbc312a360ccf6ee04e43b159d00ca39626f09ae8c1dea0bd1ceaa3786061"
+      },
+      {
+        "id": "R45",
+        "start": 13345024,
+        "start_hex": "0xCBA100",
+        "end": 13345101,
+        "end_hex": "0xCBA14D",
+        "length": 77,
+        "length_hex": "0x4D",
+        "type": "metadata-block",
+        "confidence": "confirmed",
+        "notes": "upgrade-metadata block (K + tftp URL + demo_1500 + demo_1500@sunmedia, NUL-terminated); two copies byte-identical, role unresolved",
+        "sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9"
+      },
+      {
+        "id": "R46",
+        "start": 13345101,
+        "start_hex": "0xCBA14D",
+        "end": 13352960,
+        "end_hex": "0xCBC000",
+        "length": 7859,
+        "length_hex": "0x1EB3",
+        "type": "erased-padding-ff",
+        "confidence": "confirmed",
+        "notes": "maximal 0xFF run; erased/padding interpretation probable (bytes confirmed)",
+        "sha256": "5acdc3a658d8598a0cb8511fdc3e263339e582d318c33f527f2a809ee95c548f"
+      },
+      {
+        "id": "R47",
+        "start": 13352960,
+        "start_hex": "0xCBC000",
+        "end": 13352976,
+        "end_hex": "0xCBC010",
+        "length": 16,
+        "length_hex": "0x10",
+        "type": "trailer",
+        "confidence": "confirmed",
+        "notes": "16-byte trailer: 8 zero bytes + '!BCV' + CRC32-BE over [0, trailer); CRC verified",
+        "sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9"
+      }
+    ],
+    "coverage": {
+      "valid": true,
+      "size": 13352976,
+      "size_hex": "0xCBC010",
+      "region_count": 48,
+      "bytes_covered": 13352976,
+      "gaps": [],
+      "overlaps": []
+    },
+    "visual_map": "visual region map (proportional by bytes, 100 chars, 1 char ~= 133,530 bytes):\n  PPPFPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP\n  H=block-header S=SPHE-header P=opaque-payload F=0xFF-padding Z=zero-padding\n  M=metadata R=repeated-run T=trailer ?=unknown\n  (trailer is 16 bytes and invisible at this scale; see region table)",
+    "markdown_table": "| ID | Start | End | Length | Type | Confidence |\n|---|---|---|---|---|---|\n| R00 | `0x0` | `0x318` | 792 (`0x318`) | `opaque-payload` | unresolved |\n| R01 | `0x318` | `0x1000` | 3,304 (`0xCE8`) | `zero-padding` | confirmed |\n| R02 | `0x1000` | `0x1010` | 16 (`0x10`) | `opaque-payload` | unresolved |\n| R03 | `0x1010` | `0x1070` | 96 (`0x60`) | `repeated-block-run` | confirmed |\n| R04 | `0x1070` | `0x5CD0` | 19,552 (`0x4C60`) | `opaque-payload` | unresolved |\n| R05 | `0x5CD0` | `0x7E00` | 8,496 (`0x2130`) | `zero-padding` | confirmed |\n| R06 | `0x7E00` | `0x8660` | 2,144 (`0x860`) | `opaque-payload` | unresolved |\n| R07 | `0x8660` | `0x8E00` | 1,952 (`0x7A0`) | `repeated-block-run` | confirmed |\n| R08 | `0x8E00` | `0x9450` | 1,616 (`0x650`) | `opaque-payload` | unresolved |\n| R09 | `0x9450` | `0x9E00` | 2,480 (`0x9B0`) | `repeated-block-run` | confirmed |\n| R10 | `0x9E00` | `0x9F50` | 336 (`0x150`) | `opaque-payload` | unresolved |\n| R11 | `0x9F50` | `0xA5E0` | 1,680 (`0x690`) | `repeated-block-run` | confirmed |\n| R12 | `0xA5E0` | `0xDA30` | 13,392 (`0x3450`) | `opaque-payload` | unresolved |\n| R13 | `0xDA30` | `0xFDE0` | 9,136 (`0x23B0`) | `repeated-block-run` | confirmed |\n| R14 | `0xFDE0` | `0xFE00` | 32 (`0x20`) | `opaque-payload` | unresolved |\n| R15 | `0xFE00` | `0x10000` | 512 (`0x200`) | `erased-padding-ff` | confirmed |\n| R16 | `0x10000` | `0x1002C` | 44 (`0x2C`) | `block-header` | probable |\n| R17 | `0x1002C` | `0x10400` | 980 (`0x3D4`) | `erased-padding-ff` | confirmed |\n| R18 | `0x10400` | `0x10430` | 48 (`0x30`) | `opaque-payload` | unresolved |\n| R19 | `0x10430` | `0x10580` | 336 (`0x150`) | `repeated-block-run` | confirmed |\n| R20 | `0x10580` | `0x105C0` | 64 (`0x40`) | `opaque-payload` | unresolved |\n| R21 | `0x105C0` | `0x106B0` | 240 (`0xF0`) | `repeated-block-run` | confirmed |\n| R22 | `0x106B0` | `0x26240` | 88,976 (`0x15B90`) | `opaque-payload` | unresolved |\n| R23 | `0x26240` | `0x26280` | 64 (`0x40`) | `repeated-block-run` | confirmed |\n| R24 | `0x26280` | `0x26390` | 272 (`0x110`) | `opaque-payload` | unresolved |\n| R25 | `0x26390` | `0x26400` | 112 (`0x70`) | `erased-padding-ff` | confirmed |\n| R26 | `0x26400` | `0x2649C` | 156 (`0x9C`) | `block-header` | probable |\n| R27 | `0x2649C` | `0x26800` | 868 (`0x364`) | `erased-padding-ff` | confirmed |\n| R28 | `0x26800` | `0x3B858` | 86,104 (`0x15058`) | `opaque-payload` | unresolved |\n| R29 | `0x3B858` | `0x3BC00` | 936 (`0x3A8`) | `erased-padding-ff` | confirmed |\n| R30 | `0x3BC00` | `0x54AF8` | 102,136 (`0x18EF8`) | `opaque-payload` | unresolved |\n| R31 | `0x54AF8` | `0x7F01C` | 173,348 (`0x2A524`) | `erased-padding-ff` | confirmed |\n| R32 | `0x7F01C` | `0x7F069` | 77 (`0x4D`) | `metadata-block` | confirmed |\n| R33 | `0x7F069` | `0x80000` | 3,991 (`0xF97`) | `erased-padding-ff` | confirmed |\n| R34 | `0x80000` | `0x80898` | 2,200 (`0x898`) | `block-header` | probable |\n| R35 | `0x80898` | `0x81000` | 1,896 (`0x768`) | `erased-padding-ff` | confirmed |\n| R36 | `0x81000` | `0x1FDC58` | 1,559,640 (`0x17CC58`) | `opaque-payload` | unresolved |\n| R37 | `0x1FDC58` | `0x1FE000` | 936 (`0x3A8`) | `erased-padding-ff` | confirmed |\n| R38 | `0x1FE000` | `0xCB8E68` | 11,251,304 (`0xABAE68`) | `opaque-payload` | unresolved |\n| R39 | `0xCB8E68` | `0xCB9000` | 408 (`0x198`) | `erased-padding-ff` | confirmed |\n| R40 | `0xCB9000` | `0xCB9030` | 48 (`0x30`) | `opaque-payload` | unresolved |\n| R41 | `0xCB9030` | `0xCB9400` | 976 (`0x3D0`) | `repeated-block-run` | confirmed |\n| R42 | `0xCB9400` | `0xCB9508` | 264 (`0x108`) | `opaque-payload` | unresolved |\n| R43 | `0xCB9508` | `0xCBA000` | 2,808 (`0xAF8`) | `erased-padding-ff` | confirmed |\n| R44 | `0xCBA000` | `0xCBA100` | 256 (`0x100`) | `sphe-header` | probable |\n| R45 | `0xCBA100` | `0xCBA14D` | 77 (`0x4D`) | `metadata-block` | confirmed |\n| R46 | `0xCBA14D` | `0xCBC000` | 7,859 (`0x1EB3`) | `erased-padding-ff` | confirmed |\n| R47 | `0xCBC000` | `0xCBC010` | 16 (`0x10`) | `trailer` | confirmed |"
+  }
+}

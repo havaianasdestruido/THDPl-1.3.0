@@ -1,0 +1,31 @@
+start,start_hex,end,end_hex,size,size_hex,name,kind,confidence,description,alignment
+0,0x000000,792,0x000318,792,0x318,A0-payload-0,payload,probable,"High-entropy blob (entropy ~7.05, no known magic); probable encrypted/compressed","start 16B-aligned, start 512B-aligned, start 4K-aligned, start 64K-aligned"
+792,0x000318,4096,0x001000,3304,0xce8,A-zero-pad-1,zero-pad,confirmed,00-run 0xCE8 (3304B); explicitly zero-filled,"end 16B-aligned, end 512B-aligned, end 4K-aligned"
+4096,0x001000,65024,0x00fe00,60928,0xee00,A-payload-1,payload,probable,High-entropy; entropy ~7.26-7.99 across 16K windows,"start 16B-aligned, end 16B-aligned, start 512B-aligned, end 512B-aligned, start 4K-aligned"
+65024,0x00fe00,65536,0x010000,512,0x200,A-ff-pad-1,ff-pad,confirmed,FF-run 0x200 (512B); 4K-aligned end at 0x010000,"start 16B-aligned, end 16B-aligned, start 512B-aligned, end 512B-aligned, end 4K-aligned, end 64K-aligned"
+65536,0x010000,65580,0x01002c,44,0x2c,A-header-1,header,probable,Block header magic 0C299702 + 01 00 00 00 00 00 00 40 pattern (probable partition table entry),"start 16B-aligned, start 512B-aligned, start 4K-aligned, start 64K-aligned"
+65580,0x01002c,66560,0x010400,980,0x3d4,A-ff-pad-2,ff-pad,confirmed,FF-run 0x3D4 (980B),"end 16B-aligned, end 512B-aligned"
+66560,0x010400,156560,0x026390,90000,0x15f90,A-payload-2,payload,probable,High-entropy blob,"start 16B-aligned, end 16B-aligned, start 512B-aligned"
+156560,0x026390,156672,0x026400,112,0x70,A-ff-pad-3,ff-pad,confirmed,FF-run 0x70 (112B),"start 16B-aligned, end 16B-aligned, end 512B-aligned"
+156672,0x026400,156828,0x02649c,156,0x9c,A-header-2,header,probable,Block header magic D0DBC66E + same 01 00..40 pattern,"start 16B-aligned, start 512B-aligned"
+156828,0x02649c,157696,0x026800,868,0x364,A-ff-pad-4,ff-pad,confirmed,FF-run 0x364 (868B),"end 16B-aligned, end 512B-aligned"
+157696,0x026800,243800,0x03b858,86104,0x15058,A-payload-3,payload,probable,High-entropy blob,"start 16B-aligned, start 512B-aligned"
+243800,0x03b858,244736,0x03bc00,936,0x3a8,A-ff-pad-5,ff-pad,confirmed,FF-run 0x3A8 (936B),"end 16B-aligned, end 512B-aligned"
+244736,0x03bc00,346872,0x054af8,102136,0x18ef8,A-payload-4,payload,probable,High-entropy blob,"start 16B-aligned, start 512B-aligned"
+346872,0x054af8,520220,0x07f01c,173348,0x2a524,A-ff-pad-6,ff-pad,confirmed,"FF-run 0x2A524 (173348B) — largest padding, erased region",start 0xaf8 within 4K
+520220,0x07f01c,520297,0x07f069,77,0x4d,A-metadata-1,metadata,confirmed,"Upgrade metadata copy #1: K\x00 + tftp://cdtftp01/... + demo_1500 + demo_1500@sunmedia (77B total, 75B strings)",start 0x1c within 4K
+520297,0x07f069,524288,0x080000,3991,0xf97,A-ff-pad-7,ff-pad,confirmed,FF-run 0xF97 (3991B); 64K-aligned end at 0x080000,"end 16B-aligned, end 512B-aligned, end 4K-aligned, end 64K-aligned"
+524288,0x080000,526488,0x080898,2200,0x898,B-header-table,header,probable,Container table/header for partition B: magic E5384764 + 01 00..40 + repeating 02 00 00 80 entries (77 entries x 28B),"start 16B-aligned, start 512B-aligned, start 4K-aligned, start 64K-aligned"
+526488,0x080898,528384,0x081000,1896,0x768,B-ff-pad-1,ff-pad,confirmed,FF-run 0x768 (1896B),"end 16B-aligned, end 512B-aligned, end 4K-aligned"
+528384,0x081000,2088024,0x1fdc58,1559640,0x17cc58,B-payload-1,payload,probable,High-entropy blob; entropy 7.99,"start 16B-aligned, start 512B-aligned, start 4K-aligned"
+2088024,0x1fdc58,2088960,0x1fe000,936,0x3a8,B-ff-pad-2,ff-pad,confirmed,FF-run 0x3A8 (936B),"end 16B-aligned, end 512B-aligned, end 4K-aligned"
+2088960,0x1fe000,13340264,0xcb8e68,11251304,0xabae68,B-payload-2,payload,probable,High-entropy blob — largest payload (~11.35 MiB),"start 16B-aligned, start 512B-aligned, start 4K-aligned"
+13340264,0xcb8e68,13340672,0xcb9000,408,0x198,B-ff-pad-3,ff-pad,confirmed,FF-run 0x198 (408B),"end 16B-aligned, end 512B-aligned, end 4K-aligned"
+13340672,0xcb9000,13341960,0xcb9508,1288,0x508,B-payload-3,payload,probable,High-entropy tail (0x508=1288B),"start 16B-aligned, start 512B-aligned, start 4K-aligned"
+13341960,0xcb9508,13344768,0xcba000,2808,0xaf8,B-ff-pad-4,ff-pad,confirmed,FF-run 0xAF8 (2808B); ends at SPHE15,"end 16B-aligned, end 512B-aligned, end 4K-aligned"
+13344768,0xcba000,13344868,0xcba064,100,0x64,footer-header,header,confirmed,"SPHE15 container footer: magic, payload_len LE 0xC3A000 validated, timestamp probable, flags; 100B","start 16B-aligned, start 512B-aligned, start 4K-aligned"
+13344868,0xcba064,13345020,0xcba0fc,152,0x98,footer-zero-pad,zero-pad,confirmed,00-run 0x98 (152B),start 0x64 within 4K
+13345020,0xcba0fc,13345026,0xcba102,6,0x6,footer-meta-prefix,metadata,probable,6B prefix: 0A 7B 1E DB + 4B 00 (possible checksum/flags + K\x00),start 0xfc within 4K
+13345026,0xcba102,13345101,0xcba14d,75,0x4b,footer-metadata-2,metadata,confirmed,"Upgrade metadata copy #2: same 75B strings as copy #1; field-by-field identical for strings, differs only in prefix",start 0x102 within 4K
+13345101,0xcba14d,13352960,0xcbc000,7859,0x1eb3,footer-ff-pad,ff-pad,confirmed,FF-run 0x1EB3 (7859B),"end 16B-aligned, end 512B-aligned, end 4K-aligned"
+13352960,0xcbc000,13352976,0xcbc010,16,0x10,trailer-crc,trailer,confirmed,16B trailer: 8x00 + '!BCVS' (21 42 43 56) + CRC32 BE 53 EF 35 DD == crc32(0..CBC000),"start 16B-aligned, end 16B-aligned, start 512B-aligned, start 4K-aligned"

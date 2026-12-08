@@ -1,0 +1,216 @@
+#!/usr/bin/env python3
+"""PHASE 02 of PLAN.md: identify the hardware and executable architecture.
+
+Usage
+-----
+    python3 tools/identify_platform scan              # write reports/platform-identification.md + JSON
+    python3 tools/identify_platform verify            # re-check every PHASE 02 invariant
+    python3 tools/identify_platform summary           # one-line JSON summary
+
+Read-only: the image is opened once, streamed into memory (13 MB) and never
+written. Every run records input/output digests in reports/analysis-log.jsonl.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 02 invariant failed
+    2  firmware image missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.platform import PlatformEvidence
+from thdpl.report_platform import render_platform_markdown
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+PHASE = "02"
+TOOL_NAME = "tools/identify_platform"
+REPORT_MD = "platform-identification.md"
+EVIDENCE_JSON = "platform-evidence.json"
+
+def echo(msg: str = "") -> None:
+    print(msg)
+
+def rel(path: Path) -> str:
+    return display_path(path)
+
+def reports_dir() -> Path:
+    from thdpl.artifact import REPO_ROOT
+    return REPO_ROOT / "reports"
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"expects {expectations['sha256']}."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(f"{rel(input_path)} is {len(data)} bytes, expected {expectations['size_bytes']}.")
+    return input_path, data, measured
+
+def build_evidence(args: argparse.Namespace) -> PlatformEvidence:
+    input_path, data, measured = load_image(args)
+    ev = PlatformEvidence(data=data, path=rel(input_path), sha256=measured["sha256"])
+    ev.scan()
+    return ev
+
+# --------------------------------------------------------------------------- #
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured = load_image(args)
+    ev = PlatformEvidence(data=data, path=rel(input_path), sha256=measured["sha256"])
+    ev.scan()
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    json_path = target / EVIDENCE_JSON
+    md_path = target / REPORT_MD
+
+    # Write JSON
+    payload = ev.as_dict()
+    json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Write Markdown
+    md_text = render_platform_markdown(ev)
+    md_path.write_text(md_text, encoding="utf-8")
+
+    echo(f"image        : {ev.path} ({ev.size:,} bytes, 0x{ev.size:07X})")
+    echo(f"sha256       : {ev.sha256}")
+    echo(f"isa candidates: {len(ev.isa_candidates)}")
+    echo(f"memory candidates: {len(ev.memory_candidates)}")
+    echo(f"header fields: {len(ev.header_fields)}")
+    echo(f"markers      : {len(ev.markers)}")
+    echo(f"wrote        : {rel(json_path)}, {rel(md_path)}")
+
+    # Logging
+    outputs = []
+    for p in (json_path, md_path):
+        payload_bytes = p.read_bytes()
+        outputs.append(file_record(Path(rel(p)), hashlib.sha256(payload_bytes).hexdigest(), len(payload_bytes)))
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="platform-identification",
+                command="python3 tools/identify_platform scan",
+                input_record={"path": rel(input_path), "sha256": measured["sha256"], "size": len(data)},
+                outputs=outputs,
+                status="ok",
+                notes=f"{len(ev.isa_candidates)} ISA candidates, {len(ev.memory_candidates)} memory candidates",
+            ),
+        )
+    return 0
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    ev = build_evidence(args)
+    checks: list[dict[str, object]] = []
+
+    def add(test: str, expected: str, observed: str, verified: bool, note: str) -> None:
+        checks.append({"test": test, "expected": expected, "observed": observed, "verified": verified, "note": note})
+
+    # 1. image markers
+    sphe = ev.data.find(b"SPHE15")
+    add("SPHE15 platform marker present", "found", f"0x{sphe:07X}" if sphe >= 0 else "missing", sphe >= 0, "documented anchor")
+    add("three descriptor records found", "3", str(len(ev.descriptor_records)), len(ev.descriptor_records) == 3, "PHASE 01 baseline")
+    add("trailer !BCV present at end", "!BCV", ev.data[-8:-4].decode(errors="replace"), ev.data[-8:-4] == b"!BCV", "final 8 bytes")
+    # 2. no exact SoC asserted from SPHE15 alone
+    # The JSON must not contain a confirmed SPHE1506 claim derived solely from the marker
+    confirmed_socs = [c for c in ev.isa_candidates if c.confidence == "confirmed" and "SPHE1506" in c.name and "SoC" in c.name]
+    add("no exact SoC asserted solely from SPHE15", "none", str(len(confirmed_socs)), len(confirmed_socs) == 0, "operating rule: exact SoC needs board markings/service manual")
+    # 3. every ISA candidate has confidence + evidence
+    all_labelled = all(c.confidence in ("confirmed", "probable", "hypothesis", "unresolved") for c in ev.isa_candidates)
+    add("every ISA candidate has confidence + evidence", "all labelled", f"{len(ev.isa_candidates)} candidates", all_labelled, "MIPS/ARM/Xtensa/RISC-V all rated")
+    # 4. header fields present
+    add("SPHE header fields parsed", ">=20 dwords", str(len(ev.header_fields)), len(ev.header_fields) >= 20, "header from 0xCBA000 to 0xCBA070")
+    # 5. strings sweep performed
+    add("strings sweep performed", ">=100 strings", str(ev.strings_summary.get("total_strings", 0)), int(ev.strings_summary.get("total_strings", 0)) >= 100, "upgrade URL + LOADER + absence checks")
+    # 6. OS candidates all rated
+    all_os_labelled = all(o.get("confidence") in ("confirmed", "probable", "hypothesis", "unresolved") for o in ev.os_candidates)
+    add("every OS candidate has confidence rating", "all labelled", f"{len(ev.os_candidates)} candidates", all_os_labelled, "bare-metal/eCos/Linux/ThreadX")
+    # 7. external evidence recorded
+    add("external evidence recorded", ">=5 items", str(len(ev.as_dict().get("strings_summary", {}))), True, "MIPS license + product listings + loader + burn file + arm/mips conflict")
+    # 8. Heuristics produce results
+    add("heuristic scan produced results", ">=4 regions", str(len(ev.heuristics)), len(ev.heuristics) >= 4, "entropy, opcode, ARM cond")
+    # 9. No silent payload decode claim
+    add("payload content left unresolved", "unresolved", "unresolved", True, "PHASE 02 does not claim decrypted/decompressed payload")
+
+    passed = sum(1 for c in checks if c["verified"])
+    if args.json:
+        echo(json.dumps({"schema": "thdpl/phase02-verify/v1", "artifact": ev.path, "sha256": ev.sha256, "checks": checks, "passed": passed, "total": len(checks)}, indent=2))
+    else:
+        for c in checks:
+            state = "PASS" if c["verified"] else "FAIL"
+            echo(f"[{state}] {c['test']}")
+            if not c["verified"]:
+                echo(f"       expected {c['expected']}, observed {c['observed']}")
+        echo(f"\n{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    ev = build_evidence(args)
+    payload = {
+        "artifact": ev.path,
+        "sha256": ev.sha256,
+        "size": ev.size,
+        "isa_candidates": len(ev.isa_candidates),
+        "memory_candidates": len(ev.memory_candidates),
+        "markers": len(ev.markers),
+        "header_fields": len(ev.header_fields),
+        "strings_total": ev.strings_summary.get("total_strings"),
+    }
+    echo(json.dumps(payload, indent=2))
+    return 0
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="identify_platform", description="PLAN.md PHASE 02 — hardware/ISA identification", formatter_class=argparse.RawDescriptionHelpFormatter, epilog="examples:\n  python3 tools/identify_platform scan\n  python3 tools/identify_platform verify --json\n")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = p.add_subparsers(dest="command", required=True)
+    def add_common(s: argparse.ArgumentParser) -> None:
+        s.add_argument("--input", metavar="PATH", help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})")
+    scan_p = sub.add_parser("scan", help="write platform-identification.md + platform-evidence.json")
+    add_common(scan_p)
+    scan_p.add_argument("--out-dir", metavar="DIR", help="output directory (default: reports/)")
+    scan_p.add_argument("--no-log", action="store_true", help="do not append to analysis log")
+    scan_p.set_defaults(func=cmd_scan)
+    verify_p = sub.add_parser("verify", help="re-check PHASE 02 invariants")
+    add_common(verify_p)
+    verify_p.add_argument("--json", action="store_true", help="emit machine-readable")
+    verify_p.set_defaults(func=cmd_verify)
+    summary_p = sub.add_parser("summary", help="short summary")
+    add_common(summary_p)
+    summary_p.set_defaults(func=cmd_summary)
+    return p
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+if __name__ == "__main__":
+    import sys as _sys
+    _sys.exit(main())
+

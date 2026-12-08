@@ -63,7 +63,28 @@ The `SPHE15` marker plus the repeated Sunmedia-labelled upgrade string make a Su
 
 ## PHASE 01 — Parse the container and produce a byte-accurate region map
 
-**Objective:** determine whether the file is a vendor container, an update package, a partial flash image, or a concatenation of sections.
+**Status: complete.** See [`reports/container-format.md`](reports/container-format.md)
+for the result and the evidence, `reports/region-map.{json,csv}` for the machine-readable
+map, and `tools/scan_image` for the scanner. Reproduce with `make phase01`.
+
+Findings from this phase (all re-derived from the bytes, none assumed):
+
+- the image is a **vendor container**: three flash-sector-aligned descriptor records
+  (`0x10000`, `0x26400`, `0x80000`) each declare the absolute offset and length of a
+  payload, linked by a next-record pointer terminated by `0`;
+- the `SPHE15` header at `0xCBA000` is the platform header; its dword at `+0x0C`
+  (`0x00C3A000`) is exactly the length of `[0x80000, 0xCBA000)`, so the plan's
+  hypothesis holds *geometrically*, but no checksum corroborates the field, so its
+  semantics are recorded as **probable**, not confirmed;
+- the final 16 bytes are `8 × 00` + `!BCV` + a **big-endian CRC-32 that verifies over
+  every preceding byte**; the `S` in the plan's `!BCVS` reading is the first CRC byte
+  `0x53`, not part of the magic;
+- the two metadata string blocks are byte-identical and both carry a `0x004B` length
+  prefix, but the dwords before them differ, so they are not byte-identical records;
+- no standard container signature exists at a meaningful offset, and payload content is
+  deliberately left **unresolved** for PHASE 03/04.
+
+**Objective (as planned):** determine whether the file is a vendor container, an update package, a partial flash image, or a concatenation of sections.
 
 **Tasks**
 

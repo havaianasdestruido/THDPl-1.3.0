@@ -14,5 +14,36 @@
     "family_reference": "https://eletronicabr.com/en/files/file/44838-firmware-duosat-troy-hd-platinum-v119-receiver/ (v1.1.9, same product family)",
     "authenticity": "unverified: no vendor signature/signing chain has been checked yet; do not treat this image as a trusted flashable release (see PHASE 04 and PHASE 09)",
     "notes": "SHA-256, MD5 and size match the values recorded in PLAN.md. mtime/ctime reflect the analysis-host ingest time, not the vendor build date."
+  },
+  "phase_01": {
+    "status": "complete",
+    "report": "reports/container-format.md",
+    "region_map": [
+      "reports/region-map.json",
+      "reports/region-map.csv"
+    ],
+    "scanner": "tools/scan_image",
+    "container": "vendor container: 3 descriptor records + SPHE15 header + CRC-32 trailer",
+    "trailer": "8 x 00 + '!BCV' + big-endian CRC-32 over [0x0, size-16)",
+    "descriptor_records": [
+      "0x0010000",
+      "0x0026400",
+      "0x0080000"
+    ],
+    "payload_extents": [
+      {
+        "offset": "0x0010400",
+        "length": "0x0015F90"
+      },
+      {
+        "offset": "0x0026800",
+        "length": "0x0015058"
+      },
+      {
+        "offset": "0x0081000",
+        "length": "0x0017CC58"
+      }
+    ],
+    "note": "PHASE 01 maps structure only; payload content is unresolved until PHASE 03/04."
   }
 }

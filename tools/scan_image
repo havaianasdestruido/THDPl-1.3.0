@@ -1,0 +1,348 @@
+#!/usr/bin/env python3
+"""PHASE 01 of PLAN.md: parse the container and build a byte-accurate region map.
+
+Usage
+-----
+    python3 tools/scan_image scan              # write reports/region-map.{json,csv}
+                                               # and reports/container-format.md
+    python3 tools/scan_image verify            # re-check every PHASE 01 invariant
+    python3 tools/scan_image markers           # print the documented anchors
+    python3 tools/scan_image summary           # short machine/human summary
+    python3 tools/scan_image regions --kind payload
+
+The scanner is read-only: the image is opened once, streamed into memory (13 MB)
+and never written. Every run records input/output digests in
+``reports/analysis-log.jsonl``.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 01 invariant failed
+    2  the firmware image is missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.container import ImageMap, hexs, region_csv_rows, render_markdown, write_json
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+PHASE = "01"
+TOOL_NAME = "tools/scan_image"
+REGION_MAP_JSON = "region-map.json"
+REGION_MAP_CSV = "region-map.csv"
+REPORT_MD = "container-format.md"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def rel(path: Path) -> str:
+    return display_path(path)
+
+
+def reports_dir() -> Path:
+    from thdpl.artifact import REPO_ROOT
+
+    return REPO_ROOT / "reports"
+
+
+# --------------------------------------------------------------------------- #
+# Loading
+# --------------------------------------------------------------------------- #
+
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    """Resolve, verify against the baseline, and read the image (read-only)."""
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"record expects {expectations['sha256']}. PHASE 01 maps the baselined artifact "
+            "only; re-baseline deliberately before mapping a different sample."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(
+            f"{rel(input_path)} is {len(data)} bytes, expected {expectations['size_bytes']}."
+        )
+    return input_path, data, measured
+
+
+def build_map(args: argparse.Namespace) -> ImageMap:
+    input_path, data, measured = load_image(args)
+    return ImageMap(data=data, path=rel(input_path), sha256=measured["sha256"]).scan()
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured = load_image(args)
+    image_map = ImageMap(data=data, path=rel(input_path), sha256=measured["sha256"]).scan()
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+
+    json_path = target / REGION_MAP_JSON
+    write_json(json_path, image_map.as_dict())
+
+    csv_path = target / REGION_MAP_CSV
+    rows = list(region_csv_rows(image_map))
+    fieldnames = [
+        "offset", "offset_dec", "length", "length_dec", "end",
+        "kind", "region_type", "confidence", "label", "evidence",
+    ]
+    with open(csv_path, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    md_path = target / REPORT_MD
+    md_path.write_text(render_markdown(image_map), encoding="utf-8")
+
+    summary = image_map.summary()
+    echo(f"image        : {image_map.path} ({image_map.size:,} bytes, {hexs(image_map.size)})")
+    echo(f"sha256       : {image_map.sha256}")
+    echo(f"regions      : {summary['regions']}")
+    echo(f"descriptors  : {summary['descriptor_records']}")
+    echo(f"markers      : {summary['markers']}")
+    echo(f"constant runs: {summary['constant_runs']}")
+    for level in ("confirmed", "probable", "hypothesis", "unresolved"):
+        count = summary["bytes_by_confidence"].get(level, 0)
+        echo(f"  {level:<10}: {count:>10,} bytes ({100.0 * count / image_map.size:5.2f}%)")
+    checks = image_map.coverage_checks()
+    failed = [check for check in checks if not check["verified"]]
+    echo(f"checks       : {len(checks) - len(failed)}/{len(checks)} passed")
+    for check in failed:
+        echo(f"  FAIL {check['test']}: {check['note']}")
+
+    outputs = []
+    for path in (json_path, csv_path, md_path):
+        payload = path.read_bytes()
+        outputs.append(
+            file_record(
+                Path(rel(path)),
+                hashlib.sha256(payload).hexdigest(),
+                len(payload),
+            )
+        )
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="container-region-map",
+                command="python3 tools/scan_image scan",
+                input_record={
+                    "path": rel(input_path),
+                    "sha256": measured["sha256"],
+                    "size": len(data),
+                },
+                outputs=outputs,
+                status="ok" if not failed else "failed",
+                notes=(
+                    f"{len(image_map.regions)} regions, {len(image_map.descriptors)} descriptor "
+                    f"records, {len(failed)} failed checks"
+                ),
+            ),
+        )
+    echo(f"wrote        : {rel(json_path)}, {rel(csv_path)}, {rel(md_path)}")
+    return 0 if not failed else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    image_map = build_map(args)
+    checks = image_map.coverage_checks()
+
+    # Additional invariant: the expected anchors must still be present. This is a
+    # regression guard so a re-baselined image cannot silently change the map.
+    header = image_map.data.find(b"SPHE15")
+    trailer = image_map.checksums[0] if image_map.checksums else None
+    checks.append(
+        {
+            "test": "SPHE15 platform marker present",
+            "expected": "found",
+            "observed": hexs(header) if header >= 0 else "missing",
+            "verified": header >= 0,
+            "note": "documented anchor for the header area",
+        }
+    )
+    checks.append(
+        {
+            "test": "three descriptor records found",
+            "expected": "3",
+            "observed": str(len(image_map.descriptors)),
+            "verified": len(image_map.descriptors) == 3,
+            "note": "PHASE 01 baseline of this artifact",
+        }
+    )
+    checks.append(
+        {
+            "test": "trailer present at end of image",
+            "expected": "!BCV immediately before the trailing CRC-32",
+            "observed": image_map.data[-8:-4].decode("ascii", "replace"),
+            "verified": image_map.data[-8:-4] == b"!BCV",
+            "note": "final 8 bytes of the image",
+        }
+    )
+    del trailer
+
+    passed = sum(1 for check in checks if check["verified"])
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase01-verify/v1",
+                "artifact": image_map.path,
+                "sha256": image_map.sha256,
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+        ))
+    else:
+        for check in checks:
+            state = "PASS" if check["verified"] else "FAIL"
+            echo(f"[{state}] {check['test']}")
+            if not check["verified"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_markers(args: argparse.Namespace) -> int:
+    image_map = build_map(args)
+    if args.json:
+        echo(json.dumps({"markers": image_map.markers}, indent=2))
+        return 0
+    echo(f"{'offset':<11}{'name':<20}{'text'}")
+    for marker in image_map.markers:
+        echo(f"{marker['offset']:<11}{marker['name']:<20}{marker['text']}")
+    return 0
+
+
+def cmd_regions(args: argparse.Namespace) -> int:
+    image_map = build_map(args)
+    if args.json:
+        rows = [
+            region.as_dict()
+            for region in image_map.regions
+            if not args.kind or region.kind == args.kind
+        ]
+        echo(json.dumps({"regions": rows}, indent=2))
+        return 0
+    echo(f"{'offset':<11}{'end':<11}{'length':>12}  {'kind':<10}{'confidence':<11}label")
+    for region in image_map.regions:
+        if args.kind and region.kind != args.kind:
+            continue
+        echo(
+            f"{hexs(region.offset):<11}{hexs(region.end):<11}{region.length:>12,}  "
+            f"{region.kind:<10}{region.confidence:<11}{region.label}"
+        )
+    return 0
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    image_map = build_map(args)
+    payload = {
+        "artifact": image_map.path,
+        "sha256": image_map.sha256,
+        **image_map.summary(),
+        "checks_passed": sum(1 for check in image_map.coverage_checks() if check["verified"]),
+        "checks_total": len(image_map.coverage_checks()),
+    }
+    echo(json.dumps(payload, indent=2))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Entry point
+# --------------------------------------------------------------------------- #
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="scan_image",
+        description="PLAN.md PHASE 01 -- container parse and byte-accurate region map.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/scan_image scan\n"
+            "  python3 tools/scan_image verify --json\n"
+            "  python3 tools/scan_image regions --kind payload\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan_parser = subparsers.add_parser("scan", help="write the region map and the report")
+    add_common(scan_parser)
+    scan_parser.add_argument("--out-dir", metavar="DIR", help="output directory (default: reports/)")
+    scan_parser.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    scan_parser.set_defaults(func=cmd_scan)
+
+    verify_parser = subparsers.add_parser("verify", help="re-check every PHASE 01 invariant")
+    add_common(verify_parser)
+    verify_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify_parser.set_defaults(func=cmd_verify)
+
+    markers_parser = subparsers.add_parser("markers", help="print documented anchors")
+    add_common(markers_parser)
+    markers_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    markers_parser.set_defaults(func=cmd_markers)
+
+    regions_parser = subparsers.add_parser("regions", help="print the region map")
+    add_common(regions_parser)
+    regions_parser.add_argument("--kind", help="only regions of this kind (payload, padding, ...)")
+    regions_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    regions_parser.set_defaults(func=cmd_regions)
+
+    summary_parser = subparsers.add_parser("summary", help="print a short summary")
+    add_common(summary_parser)
+    summary_parser.set_defaults(func=cmd_summary)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

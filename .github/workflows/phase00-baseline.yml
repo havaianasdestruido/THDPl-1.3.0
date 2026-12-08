@@ -1,8 +1,9 @@
-name: PHASE 00 baseline
+name: PHASE 00 baseline + PHASE 01 region map
 
-# Enforces the PHASE 00 invariants on every change:
+# Enforces the PHASE 00 and PHASE 01 invariants on every change:
 # the supplied image must still match the committed baseline record, the
-# generated reports must still trace to it, and the test suite must pass.
+# generated reports must still trace to it, the container region map must still
+# cover every byte, and the test suite must pass.
 
 on:
   push:
@@ -29,6 +30,15 @@ jobs:
 
       - name: Verify baseline invariants
         run: make verify
+
+      - name: Regenerate the PHASE 01 region map
+        run: make scan
+
+      - name: Verify PHASE 01 invariants
+        run: make verify01
+
+      - name: Fail if the committed region map is stale
+        run: git diff --exit-code -- reports/region-map.json reports/region-map.csv reports/container-format.md
 
       - name: Run tests
         run: make test

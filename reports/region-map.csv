@@ -1,0 +1,31 @@
+offset,offset_dec,length,length_dec,end,kind,region_type,confidence,label,evidence
+0x0000000,0,0x0000318,792,0x0000318,payload,high-entropy,unresolved,unidentified high-entropy payload,entropy 7.659 bits/byte over 0x0000318 bytes | byte-histogram chi-square 450.5 (uniform expectation ~255)
+0x0000318,792,0x0000CE8,3304,0x0001000,zero-fill,zero-fill,confirmed,zero run,constant 0x00 run of 0x0000CE8 bytes
+0x0001000,4096,0x0004CD0,19664,0x0005CD0,payload,high-entropy,unresolved,unidentified high-entropy payload,entropy 7.981 bits/byte over 0x0004CD0 bytes | byte-histogram chi-square 554.0 (uniform expectation ~255)
+0x0005CD0,23760,0x0002130,8496,0x0007E00,zero-fill,zero-fill,confirmed,zero run,constant 0x00 run of 0x0002130 bytes
+0x0007E00,32256,0x0008000,32768,0x000FE00,data,structured,unresolved,unidentified structured data,entropy 6.952 bits/byte over 0x0008000 bytes | byte-histogram chi-square 106475.6 (uniform expectation ~255)
+0x000FE00,65024,0x0000200,512,0x0010000,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x0000200 bytes
+0x0010000,65536,0x0000400,1024,0x0010400,structure,descriptor-header,probable,descriptor record header for payload at 0x0010400,"flags=0x00000001, sentinel=0x40000000, next-record pointer and payload offset/length are mutually consistent | record header 0x0000400 (payload starts 0x0000400 after the record)"
+0x0010400,66560,0x0015F90,90000,0x0026390,payload,descriptor-payload,probable,payload 0x0010400 described by record 0x0010000,declared in the record as data_offset=0x0010400 data_length=0x0015F90 | entropy 7.997 bits/byte | content/format not identified in PHASE 01 (decoding is PHASE 03/04)
+0x0026390,156560,0x0000070,112,0x0026400,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x0000070 bytes
+0x0026400,156672,0x0000400,1024,0x0026800,structure,descriptor-header,probable,descriptor record header for payload at 0x0026800,"flags=0x00000001, sentinel=0x40000000, next-record pointer and payload offset/length are mutually consistent | record header 0x0000400 (payload starts 0x0000400 after the record)"
+0x0026800,157696,0x0015058,86104,0x003B858,payload,descriptor-payload,probable,payload 0x0026800 described by record 0x0026400,declared in the record as data_offset=0x0026800 data_length=0x0015058 | entropy 7.998 bits/byte | content/format not identified in PHASE 01 (decoding is PHASE 03/04)
+0x003B858,243800,0x00003A8,936,0x003BC00,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x00003A8 bytes
+0x003BC00,244736,0x0018EC7,102087,0x0054AC7,payload,high-entropy,unresolved,unidentified high-entropy payload,entropy 7.998 bits/byte over 0x0018EC7 bytes | byte-histogram chi-square 245.1 (uniform expectation ~255)
+0x0054AC7,346823,0x0000031,49,0x0054AF8,zero-fill,zero-fill,confirmed,zero run,constant 0x00 run of 0x0000031 bytes
+0x0054AF8,346872,0x002A524,173348,0x007F01C,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x002A524 bytes
+0x007F01C,520220,0x000004D,77,0x007F069,data,structured,unresolved,unidentified structured data,entropy 4.518 bits/byte over 0x000004D bytes | byte-histogram chi-square 890.5 (uniform expectation ~255)
+0x007F069,520297,0x0000F97,3991,0x0080000,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x0000F97 bytes
+0x0080000,524288,0x0001000,4096,0x0081000,structure,descriptor-header,probable,descriptor record header for payload at 0x0081000,"flags=0x00000001, sentinel=0x40000000, next-record pointer and payload offset/length are mutually consistent | record header 0x0001000 (payload starts 0x0001000 after the record)"
+0x0081000,528384,0x017CC58,1559640,0x01FDC58,payload,descriptor-payload,probable,payload 0x0081000 described by record 0x0080000,declared in the record as data_offset=0x0081000 data_length=0x017CC58 | entropy 8.000 bits/byte | content/format not identified in PHASE 01 (decoding is PHASE 03/04)
+0x01FDC58,2088024,0x00003A8,936,0x01FE000,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x00003A8 bytes
+0x01FE000,2088960,0x0ABAE68,11251304,0x0CB8E68,payload,high-entropy,unresolved,unidentified high-entropy payload,entropy 8.000 bits/byte over 0x0ABAE68 bytes | byte-histogram chi-square 295.4 (uniform expectation ~255)
+0x0CB8E68,13340264,0x0000198,408,0x0CB9000,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x0000198 bytes
+0x0CB9000,13340672,0x0000508,1288,0x0CB9508,data,structured,unresolved,unidentified structured data,entropy 5.487 bits/byte over 0x0000508 bytes | byte-histogram chi-square 11160.2 (uniform expectation ~255)
+0x0CB9508,13341960,0x0000AF8,2808,0x0CBA000,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x0000AF8 bytes
+0x0CBA000,13344768,0x0000053,83,0x0CBA053,structure,sphe-header,probable,SPHE15 platform header and upgrade metadata,starts with the ASCII marker SPHE15 | contains the tftp upgrade URL and demo_1500@sunmedia identity tokens | followed by a long erased 0xFF run up to the end of the image
+0x0CBA053,13344851,0x0000011,17,0x0CBA064,structure,small-structure,unresolved,short non-constant field,entropy 3.382 bits/byte over 0x0000011 bytes | byte-histogram chi-square 479.9 (uniform expectation ~255)
+0x0CBA064,13344868,0x0000098,152,0x0CBA0FC,zero-fill,zero-fill,confirmed,zero run,constant 0x00 run of 0x0000098 bytes
+0x0CBA0FC,13345020,0x0000051,81,0x0CBA14D,data,structured,unresolved,unidentified structured data,entropy 4.678 bits/byte over 0x0000051 bytes | byte-histogram chi-square 851.3 (uniform expectation ~255)
+0x0CBA14D,13345101,0x0001EB3,7859,0x0CBC000,padding,erased-flash,confirmed,erased 0xFF run,constant 0xFF run of 0x0001EB3 bytes
+0x0CBC000,13352960,0x0000010,16,0x0CBC010,structure,trailer,confirmed,container trailer: zero pad + '!BCV' + CRC-32,final 16 bytes; CRC-32 of every preceding byte is stored big-endian

@@ -12,7 +12,7 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | Phase | Subject | Status |
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
-| 01 | Container parse / byte-accurate region map | not started |
+| **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start
@@ -24,15 +24,20 @@ image at `bin/TroyHDPlatinum_v1_3_0.bin`. No network access is needed.
 make init      # case tree + read-only evidence copy + baseline reports
 make tooling   # record analysis tool versions
 make verify    # re-check every baseline invariant (exit != 0 on drift)
+make scan      # PHASE 01: region map (reports/region-map.{json,csv})
+make verify01  # PHASE 01: re-check the region map invariants
 make test      # run the test suite
 make all       # init, tooling, verify, test
+make phase01   # scan, verify01, test
 ```
 
 Then:
 
 ```sh
 python3 tools/baseline.py status     # short summary of the case state
-python3 tools/baseline.py --help
+python3 tools/scan_image summary     # container summary (regions, descriptors, checks)
+python3 tools/scan_image markers     # documented anchor offsets
+python3 tools/scan_image regions     # byte-accurate region map
 ```
 
 ## Layout
@@ -60,6 +65,26 @@ work/                 disposable scratch (ignored)
 - Static results are labelled *confirmed*, *probable* or *unresolved*; a decoded
   byte stream is not accepted as "code" without a structural or checksum check.
 
+## What PHASE 01 established
+
+The image is a **vendor container**, not a raw flash dump:
+
+- **descriptor chain** — three 1 KiB-aligned records at `0x10000`, `0x26400` and
+  `0x80000`, each declaring the absolute offset and length of a payload
+  (`0x10400`, `0x26800`, `0x81000`), linked by a next-record pointer terminated
+  by `0`);
+- **platform header** at `0xCBA000` starting with `SPHE15`, carrying a region-size
+  field (the plan's `0x00C3A000`, which lands exactly on the header) and the
+  upgrade metadata strings (`tftp://cdtftp01/user name/rom_net_upgrade.bin`,
+  `demo_1500`, `demo_1500@sunmedia`) — present twice, byte-identical;
+- **CRC-32 trailer** — the final 16 bytes are `8 × 00` + `!BCV` + a big-endian
+  CRC-32 that verifies over *every preceding byte* of the file (the plan's
+  `!BCVS` reading absorbs the first CRC byte `0x53` into the magic).
+
+Every byte of the 13.35 MB image is assigned to exactly one documented range.
+Payload *content* is deliberately left `unresolved`: identifying it is PHASE
+03/04 work, and high entropy alone is not evidence of compression or encryption.
+
 ## Verification
 
 ```sh
@@ -67,6 +92,10 @@ $ python3 tools/baseline.py verify
 …
 21/21 checks passed
 
+$ python3 tools/scan_image verify
+…
+8/8 checks passed
+
 $ python3 -m unittest discover -s tests -v
-Ran 32 tests … OK
+Ran 80 tests … OK
 ```

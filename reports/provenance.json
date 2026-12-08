@@ -1,0 +1,98 @@
+{
+  "schema": "thdpl/provenance/v1",
+  "generated_by": "tools/baseline.py (PHASE 00)",
+  "tool": {
+    "name": "tools/baseline.py",
+    "version": "0.1.0"
+  },
+  "command": "python3 tools/baseline.py init",
+  "timestamp_utc": "2026-12-08T18:55:28Z",
+  "artifact": {
+    "name": "TroyHDPlatinum_v1_3_0.bin",
+    "source_path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "stat": {
+      "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "size": 13352976,
+      "size_hex": "0xCBC010",
+      "mode": "0644",
+      "readonly": false,
+      "mtime_utc": "2026-12-08T18:51:35Z",
+      "ctime_utc": "2026-12-08T18:51:35Z"
+    },
+    "digests": {
+      "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+      "sha1": "cbdcbf29b1221bd27a47e0941ee339d2aacd7895"
+    },
+    "expectations_match": true,
+    "boundary_samples": {
+      "first": {
+        "offset": 0,
+        "length": 64,
+        "hex": "0000000000000000cdd50be73e39a52adb4c66db29ce8a300e65a62b65997b4e775c356e9ce705589aa5d89e95fc3d0353d1d35dbcd8b86a8f60d91a04417887",
+        "sha256": "14adbd77b535bb0bece2683b5edd6c7210fa0e97c6114c975e5311a35e076026",
+        "rendered": "00000000 00 00 00 00 00 00 00 00 cd d5 0b e7 3e 39 a5 2a  >............>9.*<\n00000010 db 4c 66 db 29 ce 8a 30 0e 65 a6 2b 65 99 7b 4e  >.Lf.)..0.e.+e.{N<\n00000020 77 5c 35 6e 9c e7 05 58 9a a5 d8 9e 95 fc 3d 03  >w\\5n...X......=.<\n00000030 53 d1 d3 5d bc d8 b8 6a 8f 60 d9 1a 04 41 78 87  >S..]...j.`...Ax.<"
+      },
+      "last": {
+        "offset": 13352912,
+        "length": 64,
+        "hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000002142435653ef35dd",
+        "sha256": "3bd0dc53e00cc3ceb85e368da523dee4e35ae452c5664cbe7eaf490ff71fc7e9",
+        "rendered": "00cbbfd0 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff  >................<\n00cbbfe0 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff  >................<\n00cbbff0 ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff ff  >................<\n00cbc000 00 00 00 00 00 00 00 00 21 42 43 56 53 ef 35 dd  >........!BCVS.5.<"
+      }
+    }
+  },
+  "expected": {
+    "size_bytes": 13352976,
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "sha1": "cbdcbf29b1221bd27a47e0941ee339d2aacd7895",
+    "recorded_by": "tools/baseline.py (PLAN.md PHASE 00)"
+  },
+  "evidence_copy": {
+    "path": "evidence/TroyHDPlatinum_v1_3_0.bin",
+    "stat": {
+      "path": "evidence/TroyHDPlatinum_v1_3_0.bin",
+      "size": 13352976,
+      "size_hex": "0xCBC010",
+      "mode": "0444",
+      "readonly": true,
+      "mtime_utc": "2026-12-08T18:53:56Z",
+      "ctime_utc": "2026-12-08T18:55:28Z"
+    },
+    "digests": {
+      "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+      "sha1": "cbdcbf29b1221bd27a47e0941ee339d2aacd7895"
+    }
+  },
+  "provenance_notes": {
+    "supplied_as": "bin/TroyHDPlatinum_v1_3_0.bin in the repository (uploaded 2025 revision of Troy HD Platinum v1.3.0, 'Add files via upload')",
+    "public_listing": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum (v1.3.0, ~12.73 MB, dated 2025-03-26)",
+    "family_reference": "https://eletronicabr.com/en/files/file/44838-firmware-duosat-troy-hd-platinum-v119-receiver/ (v1.1.9, same product family)",
+    "authenticity": "unverified: no vendor signature/signing chain has been checked yet; do not treat this image as a trusted flashable release (see PHASE 04 and PHASE 09)",
+    "notes": "SHA-256, MD5 and size match the values recorded in PLAN.md. mtime/ctime reflect the analysis-host ingest time, not the vendor build date."
+  },
+  "environment": {
+    "python_version": "3.11.2",
+    "python_implementation": "CPython",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "system": "Linux",
+    "machine": "x86_64",
+    "processor": "unknown",
+    "cpu_count": 2,
+    "hostname": "e2b.local",
+    "mem_total": "4034452 kB"
+  },
+  "repository": {
+    "commit": "605e024e3f38e0995cdcfea2c5c993c88420f141",
+    "branch": "arena/9d71b176-thdpl-1-3-0",
+    "dirty": true,
+    "dirty_entries": 15
+  },
+  "storage_policy": {
+    "canonical_artifact": "bin/TroyHDPlatinum_v1_3_0.bin (tracked, never modified)",
+    "evidence_copy": "evidence/TroyHDPlatinum_v1_3_0.bin (mode 0444, regenerated from the canonical artifact, git-ignored to avoid a duplicate 13 MB blob)",
+    "working_copies": "work/ (git-ignored, disposable)"
+  }
+}

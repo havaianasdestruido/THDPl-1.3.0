@@ -1,0 +1,19 @@
+{
+  "schema": "thdpl/evidence-manifest/v1",
+  "generated_by": "python3 tools/baseline.py init",
+  "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+  "input_size": 13352976,
+  "policy": "evidence copies are read-only (0444) and are never modified in place",
+  "copies": [
+    {
+      "path": "evidence/TroyHDPlatinum_v1_3_0.bin",
+      "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+      "size": 13352976,
+      "mode": "0444",
+      "readonly": true,
+      "created_this_run": false,
+      "replaced_this_run": false
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "schema": "thdpl/tooling/v1",
+  "input": "bin/TroyHDPlatinum_v1_3_0.bin sha256=802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+  "external_tools": [
+    {
+      "name": "python3",
+      "path": "/usr/bin/python3",
+      "available": true,
+      "version": "Python 3.11.2",
+      "exit_status": 0
+    },
+    {
+      "name": "pip",
+      "path": "/usr/bin/pip",
+      "available": true,
+      "version": "pip 23.0.1 from /usr/lib/python3/dist-packages/pip (python 3.11)",
+      "exit_status": 0
+    },
+    {
+      "name": "git",
+      "path": "/usr/bin/git",
+      "available": true,
+      "version": "git version 2.39.5",
+      "exit_status": 0
+    },
+    {
+      "name": "strings",
+      "path": "/usr/bin/strings",
+      "available": true,
+      "version": "GNU strings (GNU Binutils for Debian) 2.40",
+      "exit_status": 0
+    },
+    {
+      "name": "od",
+      "path": "/usr/bin/od",
+      "available": true,
+      "version": "od (GNU coreutils) 9.1",
+      "exit_status": 0
+    },
+    {
+      "name": "sha256sum",
+      "path": "/usr/bin/sha256sum",
+      "available": true,
+      "version": "sha256sum (GNU coreutils) 9.1",
+      "exit_status": 0
+    },
+    {
+      "name": "md5sum",
+      "path": "/usr/bin/md5sum",
+      "available": true,
+      "version": "md5sum (GNU coreutils) 9.1",
+      "exit_status": 0
+    },
+    {
+      "name": "file",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "binwalk",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "rizin",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "radare2",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "ghidra",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "objdump",
+      "path": "/usr/bin/objdump",
+      "available": true,
+      "version": "GNU objdump (GNU Binutils for Debian) 2.40",
+      "exit_status": 0
+    },
+    {
+      "name": "readelf",
+      "path": "/usr/bin/readelf",
+      "available": true,
+      "version": "GNU readelf (GNU Binutils for Debian) 2.40",
+      "exit_status": 0
+    },
+    {
+      "name": "7z",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "unzip",
+      "path": "/usr/bin/unzip",
+      "available": true,
+      "version": "UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.",
+      "exit_status": 0
+    },
+    {
+      "name": "gzip",
+      "path": "/usr/bin/gzip",
+      "available": true,
+      "version": "gzip 1.12",
+      "exit_status": 0
+    },
+    {
+      "name": "bzip2",
+      "path": "/usr/bin/bzip2",
+      "available": true,
+      "version": "bzip2, a block-sorting file compressor.  Version 1.0.8, 13-Jul-2019.",
+      "exit_status": 0
+    },
+    {
+      "name": "xz",
+      "path": "/usr/bin/xz",
+      "available": true,
+      "version": "xz (XZ Utils) 5.4.1",
+      "exit_status": 0
+    },
+    {
+      "name": "zstd",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "lz4",
+      "path": null,
+      "available": false,
+      "version": null,
+      "exit_status": null
+    },
+    {
+      "name": "openssl",
+      "path": "/usr/bin/openssl",
+      "available": true,
+      "version": "OpenSSL 3.0.20 7 Apr 2026 (Library: OpenSSL 3.0.20 7 Apr 2026)",
+      "exit_status": 0
+    },
+    {
+      "name": "gcc",
+      "path": "/usr/bin/gcc",
+      "available": true,
+      "version": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "exit_status": 0
+    },
+    {
+      "name": "make",
+      "path": "/usr/bin/make",
+      "available": true,
+      "version": "GNU Make 4.3",
+      "exit_status": 0
+    },
+    {
+      "name": "jq",
+      "path": "/usr/bin/jq",
+      "available": true,
+      "version": "jq-1.6",
+      "exit_status": 0
+    },
+    {
+      "name": "curl",
+      "path": "/usr/bin/curl",
+      "available": true,
+      "version": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.20 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 ",
+      "exit_status": 0
+    },
+    {
+      "name": "wget",
+      "path": "/usr/bin/wget",
+      "available": true,
+      "version": "GNU Wget 1.21.3 built on linux-gnu.",
+      "exit_status": 0
+    }
+  ],
+  "stdlib_modules": [
+    {
+      "name": "hashlib",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/hashlib.py"
+    },
+    {
+      "name": "zlib",
+      "available": true,
+      "version": "1.0",
+      "origin": null
+    },
+    {
+      "name": "gzip",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/gzip.py"
+    },
+    {
+      "name": "bz2",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/bz2.py"
+    },
+    {
+      "name": "lzma",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/lzma.py"
+    },
+    {
+      "name": "struct",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/struct.py"
+    },
+    {
+      "name": "binascii",
+      "available": true,
+      "version": "stdlib",
+      "origin": null
+    },
+    {
+      "name": "json",
+      "available": true,
+      "version": "2.0.9",
+      "origin": "/usr/lib/python3.11/json/__init__.py"
+    },
+    {
+      "name": "csv",
+      "available": true,
+      "version": "1.0",
+      "origin": "/usr/lib/python3.11/csv.py"
+    },
+    {
+      "name": "unittest",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/unittest/__init__.py"
+    },
+    {
+      "name": "argparse",
+      "available": true,
+      "version": "1.1",
+      "origin": "/usr/lib/python3.11/argparse.py"
+    },
+    {
+      "name": "dataclasses",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/dataclasses.py"
+    },
+    {
+      "name": "subprocess",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/subprocess.py"
+    },
+    {
+      "name": "pathlib",
+      "available": true,
+      "version": "stdlib",
+      "origin": "/usr/lib/python3.11/pathlib.py"
+    }
+  ],
+  "optional_packages": [
+    {
+      "name": "pytest",
+      "available": false,
+      "version": null,
+      "error": "No module named 'pytest'"
+    },
+    {
+      "name": "capstone",
+      "available": false,
+      "version": null,
+      "error": "No module named 'capstone'"
+    },
+    {
+      "name": "lief",
+      "available": false,
+      "version": null,
+      "error": "No module named 'lief'"
+    },
+    {
+      "name": "yara",
+      "available": false,
+      "version": null,
+      "error": "No module named 'yara'"
+    },
+    {
+      "name": "pillow",
+      "available": false,
+      "version": null,
+      "error": "No module named 'pillow'"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "thdpl/artifact-expectations/v1",
+  "artifact": "TroyHDPlatinum_v1_3_0.bin",
+  "canonical_path": "bin/TroyHDPlatinum_v1_3_0.bin",
+  "size_bytes": 13352976,
+  "size_hex": "0xCBC010",
+  "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+  "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+  "sha1": "cbdcbf29b1221bd27a47e0941ee339d2aacd7895",
+  "recorded_by": "tools/baseline.py (PLAN.md PHASE 00)",
+  "provenance": {
+    "supplied_as": "bin/TroyHDPlatinum_v1_3_0.bin in the repository (uploaded 2025 revision of Troy HD Platinum v1.3.0, 'Add files via upload')",
+    "public_listing": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum (v1.3.0, ~12.73 MB, dated 2025-03-26)",
+    "family_reference": "https://eletronicabr.com/en/files/file/44838-firmware-duosat-troy-hd-platinum-v119-receiver/ (v1.1.9, same product family)",
+    "authenticity": "unverified: no vendor signature/signing chain has been checked yet; do not treat this image as a trusted flashable release (see PHASE 04 and PHASE 09)",
+    "notes": "SHA-256, MD5 and size match the values recorded in PLAN.md. mtime/ctime reflect the analysis-host ingest time, not the vendor build date."
+  }
+}

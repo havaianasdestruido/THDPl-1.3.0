@@ -110,6 +110,8 @@ Findings from this phase (all re-derived from the bytes, none assumed):
 
 ## PHASE 02 — Identify the exact hardware and executable architecture
 
+**Status: complete.** See [`reports/platform-identification.md`](reports/platform-identification.md)
+
 **Objective:** determine which disassembler and runtime model are valid for this firmware.
 
 **Tasks**

@@ -13,7 +13,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
-| 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **02** | Platform ID / executable architecture | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
+| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start
 
@@ -26,18 +27,23 @@ make tooling   # record analysis tool versions
 make verify    # re-check every baseline invariant (exit != 0 on drift)
 make scan      # PHASE 01: region map (reports/region-map.{json,csv})
 make verify01  # PHASE 01: re-check the region map invariants
+make probe     # PHASE 02: platform candidates (reports/platform-candidates.json + report)
+make verify02  # PHASE 02: re-check the platform invariants
 make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
+make phase02   # probe, verify02, test
 ```
 
 Then:
 
 ```sh
-python3 tools/baseline.py status     # short summary of the case state
-python3 tools/scan_image summary     # container summary (regions, descriptors, checks)
-python3 tools/scan_image markers     # documented anchor offsets
-python3 tools/scan_image regions     # byte-accurate region map
+python3 tools/baseline.py status      # short summary of the case state
+python3 tools/scan_image summary      # container summary (regions, descriptors, checks)
+python3 tools/scan_image markers      # documented anchor offsets
+python3 tools/scan_image regions      # byte-accurate region map
+python3 tools/platform_probe summary  # platform probe summary (header, addresses, checks)
+python3 tools/platform_probe candidates  # ISA/endian/load-address/entry-point tables
 ```
 
 ## Layout
@@ -85,6 +91,31 @@ Every byte of the 13.35 MB image is assigned to exactly one documented range.
 Payload *content* is deliberately left `unresolved`: identifying it is PHASE
 03/04 work, and high entropy alone is not evidence of compression or encryption.
 
+## What PHASE 02 established
+
+The platform is identified from structure, with every decision rated:
+
+- **hardware family** — Sunplus **SPHE15** family (probable); the exact
+  SPHE15xx part number is not recorded in the image, and no candidate rests on
+  the six-byte marker alone;
+- **CPU ISA** — **MIPS32** (probable): Sunplus's MIPS32 licence and the SPHE15
+  datasheet listing externally, plus every address slot in the descriptor
+  tables falling inside the MIPS kseg0 window `0x80000000–0x9FFFFFFF`
+  internally; ARM stays as a low-trust hypothesis;
+- **endianness** — **little-endian** (probable): all structured fields decode
+  coherently LE and the device consumes them natively;
+- **load addresses** — the primary segments (`0x80010000`, `0x81600000`,
+  `0x8FF00000`) plus segment destinations (`0x816B8B40`, `0x81EBC170`,
+  `0x85D67400`, `0x9E000000`) are carried as rated candidates, not facts;
+- **entry point** — *unresolved*: every payload segment is statistically
+  uniform with instruction-prologue counts at chance level, so there is no
+  plaintext code to locate an entry in until PHASE 04 decodes a segment;
+- **OS** — **eCos** is an external lead only (hypothesis); zero OS strings
+  exist in the image.
+
+A 79-byte `LOADER` structure at `0x54A78` and the segment-table ends are exact
+cross-anchors between PHASE 01's regions and the descriptor length fields.
+
 ## Verification
 
 ```sh
@@ -96,6 +127,10 @@ $ python3 tools/scan_image verify
 …
 8/8 checks passed
 
+$ python3 tools/platform_probe verify
+…
+31/31 checks passed
+
 $ python3 -m unittest discover -s tests -v
-Ran 80 tests … OK
+Ran 123 tests … OK
 ```

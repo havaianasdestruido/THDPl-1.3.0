@@ -13,7 +13,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
-| 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
+| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start
 
@@ -26,18 +27,23 @@ make tooling   # record analysis tool versions
 make verify    # re-check every baseline invariant (exit != 0 on drift)
 make scan      # PHASE 01: region map (reports/region-map.{json,csv})
 make verify01  # PHASE 01: re-check the region map invariants
+make identify  # PHASE 02: platform analysis (reports/platform-evidence.json, platform-identification.md)
+make verify02  # PHASE 02: re-check the platform invariants
 make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
+make phase02   # identify, verify02, test
 ```
 
 Then:
 
 ```sh
-python3 tools/baseline.py status     # short summary of the case state
-python3 tools/scan_image summary     # container summary (regions, descriptors, checks)
-python3 tools/scan_image markers     # documented anchor offsets
-python3 tools/scan_image regions     # byte-accurate region map
+python3 tools/baseline.py status         # short summary of the case state
+python3 tools/scan_image summary         # container summary (regions, descriptors, checks)
+python3 tools/scan_image markers         # documented anchor offsets
+python3 tools/scan_image regions         # byte-accurate region map
+python3 tools/identify_platform candidates  # ISA/endian/load-address/entry-point table
+python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
 ```
 
 ## Layout
@@ -85,6 +91,29 @@ Every byte of the 13.35 MB image is assigned to exactly one documented range.
 Payload *content* is deliberately left `unresolved`: identifying it is PHASE
 03/04 work, and high entropy alone is not evidence of compression or encryption.
 
+## What PHASE 02 established
+
+The platform is the **Sunplus SPHE15xx family** of DVB set-top-box SoCs
+(probable; the six-byte `SPHE15` marker is family-scoped, so no exact chip is
+asserted from it). The upgrade metadata (`demo_1500@sunmedia`,
+`rom_net_upgrade.bin`) is the Sunplus/Sunmedia reference network-upgrade
+template, also found in documented SPHE1502/SPHE1512 receivers whose manuals
+name a **667 MHz MIPS 24KEc** core — making **MIPS32, little-endian** the
+probable ISA, pending a decoded instruction stream.
+
+The descriptor records' formerly unexplained fields read as **load address /
+unpacked size** pairs: payloads load at `0x80010000`, `0x81600000` and
+`0x8FF00000` — three non-overlapping windows that fit a 256 MiB KSEG0-style
+DRAM map and match the documented 256 MB configuration.
+
+The phase's pivotal result is negative and confirmed: the stored payloads are
+**not raw ARM32 or MIPS32 code** in either endianness, and not framed by any
+standard compressor (LZMA/xz/zlib/gzip/deflate/bzip2 all probed). A 16-byte
+block structure (1,064 aligned repeats of one block, plus a 48-byte-stride
+record table) covers the metadata regions and payload-1 — consistent with an
+ECB-mode block cipher over structured plaintext. Decoding is PHASE 03; Ghidra
+covers every ISA candidate (`MIPS:LE:32` primary) once code bytes exist.
+
 ## Verification
 
 ```sh
@@ -96,6 +125,10 @@ $ python3 tools/scan_image verify
 …
 8/8 checks passed
 
+$ python3 tools/identify_platform verify
+…
+19/19 checks passed
+
 $ python3 -m unittest discover -s tests -v
-Ran 80 tests … OK
+Ran 134 tests … OK
 ```

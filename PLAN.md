@@ -110,6 +110,31 @@ Findings from this phase (all re-derived from the bytes, none assumed):
 
 ## PHASE 02 — Identify the exact hardware and executable architecture
 
+**Status: complete.** See [`reports/platform-identification.md`](reports/platform-identification.md)
+for the result and the evidence, `reports/platform-evidence.json` for the machine-readable
+candidate table and evidence ledger, and `tools/identify_platform` for the scanner.
+Reproduce with `make phase02`.
+
+Findings from this phase (each with cited evidence and a confidence rating):
+
+- the platform is the **Sunplus SPHE15xx family** (probable): the `demo_1500@sunmedia`
+  / `rom_net_upgrade.bin` upgrade metadata is the Sunplus/Sunmedia reference
+  network-upgrade template, also found in documented SPHE1502/SPHE1512 receivers;
+- the CPU is **MIPS32 24KE-class, little-endian** (probable from family documentation —
+  SPHE1512 is documented as a 667 MHz MIPS 24KEc; the payloads themselves are encoded,
+  so no instruction-level confirmation exists yet);
+- the descriptor `field_18`/`field_1c` pair reads as **load address / unpacked size**
+  (probable): three non-overlapping windows at `0x80010000`, `0x81600000` and
+  `0x8FF00000`, consistent with a 256 MiB KSEG0-style DRAM map and the Sunplus
+  LMA/LMA_SIZE tooling convention;
+- the stored payloads are **not raw ARM32 or MIPS32 code** in either endianness or
+  byte-swap (confirmed negative), and they are not framed by any standard compressor
+  (confirmed negative); a 16-byte block structure (1,064 aligned repeats of one block)
+  covers the metadata regions and payload-1 — consistent with an ECB-mode block
+  cipher over structured plaintext (hypothesis);
+- exact SoC, entry point and OS/RTOS stay **unresolved** by evidence discipline;
+  Ghidra covers every candidate (MIPS:LE:32 primary) once PHASE 03 decodes a payload.
+
 **Objective:** determine which disassembler and runtime model are valid for this firmware.
 
 **Tasks**

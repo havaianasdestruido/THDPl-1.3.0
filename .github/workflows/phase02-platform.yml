@@ -1,0 +1,37 @@
+name: PHASE 02 platform identification
+
+# Enforces PHASE 02 report reproducibility and the evidence guardrails. The
+# report is generated locally from the pinned artifact and pinned public-source
+# references; CI does not need network access beyond checkout/setup.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  platform-identification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      - name: Generate PHASE 02 platform report
+        run: python3 tools/identify_platform scan --no-log
+
+      - name: Fail if committed PHASE 02 products are stale
+        run: git diff --exit-code -- reports/platform-identification.json reports/platform-identification.md
+
+      - name: Verify PHASE 02 evidence invariants
+        run: make verify02
+
+      - name: Run all tests
+        run: make test

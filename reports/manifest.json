@@ -1,0 +1,152 @@
+{
+  "artifact": {
+    "analysed_path": "evidence/TroyHDPlatinum_v1_3_0.bin",
+    "baseline_match": {
+      "md5": true,
+      "sha256": true,
+      "size": true
+    },
+    "integrity_ok": true,
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "name": "TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976,
+    "size_hex": "0xCBC010"
+  },
+  "file_count": 19,
+  "files": [
+    {
+      "md5": "87e4d3ee635202515a4a265551be7677",
+      "path": "reports/analysis-log.jsonl",
+      "sha256": "0caac147d22e5ec22d8d3408d01e5e538d4f80686e6c14a1eb56c9035582da5b",
+      "size": 2217
+    },
+    {
+      "md5": "ca346fd36588283e1c09a3e4da8a23ee",
+      "path": "reports/baseline.json",
+      "sha256": "48a36b698c978005d900ba684622f4d1c4c33349944a0d7e6d74768706e9f9d1",
+      "size": 1105
+    },
+    {
+      "md5": "0ecd6cc3cdd1d2c4276fa29752dfa9d2",
+      "path": "reports/baseline.md",
+      "sha256": "22232e7848ba0b38af6d77264fe2935c277219fb21e5c791cc46571ad0871cdb",
+      "size": 4219
+    },
+    {
+      "md5": "83b3bc154cff45eb96e6a9a4a42b6007",
+      "path": "reports/hashes.txt",
+      "sha256": "0191dc4cdee5f0e902d4b32fb72536690549a0d03458c348eed3e939af04335a",
+      "size": 333
+    },
+    {
+      "md5": "29c8ce2161790a86c70ffa6793bc57c4",
+      "path": "reports/phase00-checklist.md",
+      "sha256": "0f03949c424cbe40b2f2c4110fe72b4307a37558a7b702eff291e34fb36c5c05",
+      "size": 3716
+    },
+    {
+      "md5": "838f5ea88c0ac2ef180d4f7bb5332c00",
+      "path": "tools/init_case.py",
+      "sha256": "912f2321775c6f33874a05e97e4db0493fb23dcff572a081f43ea7b0f86adfac",
+      "size": 3125
+    },
+    {
+      "md5": "5b964c48ffa6700f865d9e70989946b8",
+      "path": "tools/make_manifest.py",
+      "sha256": "f9a041282cfe7b5d232c446122c5f155f94f27cde748dc27c8af816c3863475a",
+      "size": 11521
+    },
+    {
+      "md5": "ccb6bc4e1e482a70666f1049049eb6e2",
+      "path": "tools/seal_evidence.py",
+      "sha256": "48bd56dab1b0b36761763690ebb8fd6b0d09886aff5974b93e200bc07dde25c7",
+      "size": 9967
+    },
+    {
+      "md5": "aa96c64eec6c038802d2d735850dd24f",
+      "path": "tools/thdpl/__init__.py",
+      "sha256": "ce931fc3e33cfe320ca6dbf0147660848598bf32fd84bf91f30266f823c03533",
+      "size": 847
+    },
+    {
+      "md5": "0f878183e7f17372af7892695d7b0a2b",
+      "path": "tools/thdpl/clock.py",
+      "sha256": "40e8e56bab6e955f70208252948635f2c208b976cf4a4abf10b728ffdaadbbf8",
+      "size": 1028
+    },
+    {
+      "md5": "393949eeb131a0d54dfe865c9f00bca0",
+      "path": "tools/thdpl/evidence.py",
+      "sha256": "cd1671c65492b55f4bb69fb6a2281c4479872b8566b5721210c86ed37093e51f",
+      "size": 6181
+    },
+    {
+      "md5": "30672bdc3b8909b9d335e74ced0a3b2c",
+      "path": "tools/thdpl/ledger.py",
+      "sha256": "7d431184aa9f3145ac136a63da4684e87071437502eb0243ffe588e4f07f6400",
+      "size": 7095
+    },
+    {
+      "md5": "b4116bd6b2ec4cca0571e7a136d163f2",
+      "path": "tools/verify_evidence.py",
+      "sha256": "8a00e45fffac903ba262f03923cfec5c45fe829c2379c9fa5783dc43f03e7ecd",
+      "size": 4905
+    },
+    {
+      "md5": "4be3604f20a8ab60d130ea82a0e0b2fa",
+      "path": "tools/verify_image.py",
+      "sha256": "1db8f4c2311f36ad3eaf09a8f732d00bbefd5085d0c1508c2f5e5ed308613103",
+      "size": 11308
+    },
+    {
+      "md5": "7ecd5cf5296ee590804e82c2891379bc",
+      "path": "tests/__init__.py",
+      "sha256": "23c913fdea15d82de6456034cb59271c40368ef91b48d05abae0cc0188083769",
+      "size": 60
+    },
+    {
+      "md5": "937a2c7d0a1e14f820e30671832d35dd",
+      "path": "tests/helpers.py",
+      "sha256": "feca5c1be302443996b034c369bdc4eba1a9d20e11657a8c136a0bcdd375726d",
+      "size": 1310
+    },
+    {
+      "md5": "6a34ba1acdfde9d8b93ba8588d4f3126",
+      "path": "tests/test_phase00.py",
+      "sha256": "3e1b63fa1fcac08639f89628e21f5e9b07b373cf444ac6d90b530cb325bdca2e",
+      "size": 16960
+    },
+    {
+      "md5": "ee9c03220d7f2e8af03cb34ca9b67eb5",
+      "path": "evidence/PROVENANCE.md",
+      "sha256": "1b82acd84b8d1f9b584afbf7f84705abb4956b46c4c718ac5a8e73e08e4c2db6",
+      "size": 1223
+    },
+    {
+      "md5": "a09772da34741b37516dac4e54ebc39a",
+      "path": "evidence/SHA256SUMS",
+      "sha256": "6c20ce22cc1473faa436f58d3a092edb12789bf70c7773693a4a9a750b482133",
+      "size": 152
+    }
+  ],
+  "generated_utc": "2026-12-08T18:53:54+00:00",
+  "ledger": {
+    "checked_inputs": 2,
+    "entries": 2,
+    "ok": true,
+    "path": "reports/analysis-log.jsonl"
+  },
+  "phase": "00",
+  "tools": {
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "git": "git version 2.39.5",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "md5sum": "md5sum (GNU coreutils) 9.1",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "sha256sum": "sha256sum (GNU coreutils) 9.1",
+    "strings": "GNU strings (GNU Binutils for Debian) 2.40"
+  }
+}

@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Immutable evidence: the 12.7 MiB vendor artifact is re-created from bin/ by
+# `python3 tools/seal_evidence.py`; only its hashes and provenance are tracked.
+evidence/*.bin
+evidence/*.bin.partial
+
+# Scratch space for analysis runs (never the tracked reports)
+scratch/
+*.tmp
+*.partial

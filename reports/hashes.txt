@@ -1,0 +1,8 @@
+# PHASE 00 integrity anchors — Troy HD Platinum v1.3.0
+# artifact: TroyHDPlatinum_v1_3_0.bin
+# analysed: evidence/TroyHDPlatinum_v1_3_0.bin
+# generated: 2026-12-08T18:52:48+00:00
+# size_bytes_hex: 0x00CBC010
+size 13352976
+sha256 802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258
+md5 7f07fdeb2a83dbd7aeef00f8c96f6b6e

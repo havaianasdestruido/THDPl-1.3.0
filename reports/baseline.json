@@ -1,0 +1,34 @@
+{
+  "analysed_path": "evidence/TroyHDPlatinum_v1_3_0.bin",
+  "artifact": "TroyHDPlatinum_v1_3_0.bin",
+  "baseline": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "baseline_match": {
+    "md5": true,
+    "sha256": true,
+    "size": true
+  },
+  "generated_utc": "2026-12-08T18:52:48+00:00",
+  "integrity_ok": true,
+  "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+  "mtime_ns": 1796755951304230608,
+  "mtime_utc": "2026-12-08T18:52:31.304230+00:00",
+  "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+  "size": 13352976,
+  "size_hex": "0x00CBC010",
+  "size_mib": 12.73439,
+  "tools": {
+    "gcc": "gcc (Debian 12.2.0-14+deb12u1) 12.2.0",
+    "git": "git version 2.39.5",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "md5sum": "md5sum (GNU coreutils) 9.1",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2",
+    "sha256sum": "sha256sum (GNU coreutils) 9.1",
+    "strings": "GNU strings (GNU Binutils for Debian) 2.40"
+  }
+}

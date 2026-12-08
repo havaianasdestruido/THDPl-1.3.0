@@ -1,0 +1,25 @@
+# --- generated data that is reproducible from the tracked artifact ----------
+# The canonical firmware image stays tracked at bin/TroyHDPlatinum_v1_3_0.bin.
+# Its read-only evidence copy is materialised by `make init` and verified against
+# the digest in evidence/artifact-expectations.json, so it is not committed
+# (a second 13 MB blob in Git history buys nothing the hash check does not give).
+evidence/*.bin
+work/
+
+# --- python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# --- analysis tooling scratch (PHASE 05+) -----------------------------------
+*.gpr
+*.rep
+*.lock
+
+# --- OS noise ---------------------------------------------------------------
+.DS_Store
+Thumbs.db

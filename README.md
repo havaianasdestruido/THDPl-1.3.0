@@ -13,7 +13,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
-| 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **02** | Hardware, ISA and runtime identification | **provisional / in progress** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
+| 03–10 | Carving, decoding, disassembly, decompilation and reconstruction | not started |
 
 ## Quick start
 
@@ -29,6 +30,9 @@ make verify01  # PHASE 01: re-check the region map invariants
 make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
+make platform  # PHASE 02: provisional hardware / ISA report and candidate table
+make verify02  # re-check the PHASE 02 evidence invariants
+make phase02   # platform, verify02, and tests
 ```
 
 Then:
@@ -84,6 +88,20 @@ The image is a **vendor container**, not a raw flash dump:
 Every byte of the 13.35 MB image is assigned to exactly one documented range.
 Payload *content* is deliberately left `unresolved`: identifying it is PHASE
 03/04 work, and high entropy alone is not evidence of compression or encryption.
+
+## PHASE 02 status
+
+The current leading architecture candidate is **MIPS32 little-endian**, supported by
+three little-endian descriptor fields that fall in the MIPS KSEG0 range and by a
+public SPHE15xx Linux BSP. This is not yet a validated disassembly target: the
+field semantics, exact SoC/board revision, executable payloads, OS, ABI, load map
+and entry point remain unresolved. No disassembler configuration is selected.
+
+Reproduce the evidence-bounded result with `make phase02`. The report,
+machine-readable findings and candidate table are
+[`reports/platform-identification.md`](reports/platform-identification.md),
+[`reports/platform-identification.json`](reports/platform-identification.json)
+and [`reports/platform-candidates.csv`](reports/platform-candidates.csv).
 
 ## Verification
 

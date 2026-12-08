@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–01 work.
+# Reproducible commands for the PHASE 00–02 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -8,7 +8,7 @@ PYTHON ?= python3
 
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
-        clean-work clean-reports
+        phase02 platform verify02 clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -27,6 +27,11 @@ help:
 	@echo "  make summary   - one-screen summary of the container"
 	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
+	@echo ""
+	@echo "PHASE 02"
+	@echo "  make platform   - write the provisional hardware / ISA report and candidate table"
+	@echo "  make verify02   - re-check PHASE 02 evidence invariants"
+	@echo "  make phase02    - platform + verify02 + tests"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -63,10 +68,21 @@ summary:
 
 phase01-all: verify scan verify01 test
 
+# --- PHASE 02 ---------------------------------------------------------------
+
+platform:
+	$(PYTHON) tools/platform_id scan
+
+verify02:
+	$(PYTHON) tools/platform_id verify
+
+phase02: platform verify02 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01 products (they are reproducible from the image).
+# Remove the *generated* PHASE 01/02 products (reproducible from the image).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md
+	rm -f reports/platform-identification.md reports/platform-identification.json reports/platform-candidates.csv

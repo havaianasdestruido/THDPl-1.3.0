@@ -1,0 +1,569 @@
+{
+  "schema": "thdpl/phase02-platform-identification/v1",
+  "phase": "02",
+  "status": "provisional",
+  "tool": {
+    "name": "tools/platform_id",
+    "version": "0.1.0"
+  },
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size_bytes": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "markers": [
+    {
+      "name": "platform_marker",
+      "text": "SPHE15",
+      "length": 6,
+      "occurrences": 1,
+      "offsets": [
+        "0x0CBA000"
+      ]
+    },
+    {
+      "name": "upgrade_filename",
+      "text": "rom_net_upgrade.bin",
+      "length": 19,
+      "occurrences": 2,
+      "offsets": [
+        "0x007F038",
+        "0x0CBA11C"
+      ]
+    },
+    {
+      "name": "package_identity",
+      "text": "demo_1500@sunmedia",
+      "length": 18,
+      "occurrences": 2,
+      "offsets": [
+        "0x007F056",
+        "0x0CBA13A"
+      ]
+    }
+  ],
+  "descriptor_address_candidates": [
+    {
+      "record_offset": "0x0010000",
+      "payload_offset": "0x0010400",
+      "payload_length": "0x0015F90",
+      "field_offset": "+0x18",
+      "raw_hex": "0000f08f",
+      "little_endian": "0x8FF00000",
+      "big_endian": "0x0000F08F",
+      "little_endian_segment_if_mips32": "KSEG0",
+      "physical_alias_if_mips32": "0x0FF00000",
+      "interpretation": "possible load/destination address only; descriptor field meaning is unverified",
+      "confidence": "hypothesis"
+    },
+    {
+      "record_offset": "0x0026400",
+      "payload_offset": "0x0026800",
+      "payload_length": "0x0015058",
+      "field_offset": "+0x18",
+      "raw_hex": "00006081",
+      "little_endian": "0x81600000",
+      "big_endian": "0x00006081",
+      "little_endian_segment_if_mips32": "KSEG0",
+      "physical_alias_if_mips32": "0x01600000",
+      "interpretation": "possible load/destination address only; descriptor field meaning is unverified",
+      "confidence": "hypothesis"
+    },
+    {
+      "record_offset": "0x0080000",
+      "payload_offset": "0x0081000",
+      "payload_length": "0x017CC58",
+      "field_offset": "+0x18",
+      "raw_hex": "00000180",
+      "little_endian": "0x80010000",
+      "big_endian": "0x00000180",
+      "little_endian_segment_if_mips32": "KSEG0",
+      "physical_alias_if_mips32": "0x00010000",
+      "interpretation": "possible load/destination address only; descriptor field meaning is unverified",
+      "confidence": "hypothesis"
+    }
+  ],
+  "payload_entropy": [
+    {
+      "record_offset": "0x0010000",
+      "payload_offset": "0x0010400",
+      "length": 90000,
+      "length_hex": "0x0015F90",
+      "entropy_bits_per_byte": 7.996909,
+      "classification": "unresolved; entropy is not a decoder or ISA test"
+    },
+    {
+      "record_offset": "0x0026400",
+      "payload_offset": "0x0026800",
+      "length": 86104,
+      "length_hex": "0x0015058",
+      "entropy_bits_per_byte": 7.997833,
+      "classification": "unresolved; entropy is not a decoder or ISA test"
+    },
+    {
+      "record_offset": "0x0080000",
+      "payload_offset": "0x0081000",
+      "length": 1559640,
+      "length_hex": "0x017CC58",
+      "entropy_bits_per_byte": 7.999882,
+      "classification": "unresolved; entropy is not a decoder or ISA test"
+    }
+  ],
+  "text_anchor_scan": [
+    {
+      "term": "SPHE1506",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "SPHE1512",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "MIPS32",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "MIPS",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "Linux version",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "Linux",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "eCos",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "CYGPKG",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "uClibc",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "musl",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "BusyBox",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "GCC version",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "GNU C compiler",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    },
+    {
+      "term": "Buildroot",
+      "ascii_occurrences": 0,
+      "ascii_offsets": [],
+      "utf16le_occurrences": 0,
+      "utf16le_offsets": [],
+      "offsets_truncated": false
+    }
+  ],
+  "signature_scan": [
+    {
+      "signature": "ELF",
+      "magic": "7f454c46",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "uImage",
+      "magic": "27051956",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "gzip",
+      "magic": "1f8b08",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "bzip2",
+      "magic": "425a68",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "xz",
+      "magic": "fd377a585a00",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "lz4-frame",
+      "magic": "04224d18",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "squashfs",
+      "magic": "68737173",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "jffs2",
+      "magic": "1985",
+      "occurrences": 209,
+      "offsets": [
+        "0x000BFDA",
+        "0x0021A00",
+        "0x0032A54",
+        "0x0085B1D",
+        "0x00926DE",
+        "0x009284E",
+        "0x00A1F6A",
+        "0x00ADAA1",
+        "0x00B472B",
+        "0x00CC511",
+        "0x00D1535",
+        "0x00DD4BD",
+        "0x00E8EA1",
+        "0x0101DD5",
+        "0x010242A",
+        "0x010AB0F"
+      ],
+      "truncated": true
+    },
+    {
+      "signature": "ubifs",
+      "magic": "31181006",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "zip-local",
+      "magic": "504b0304",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "rar",
+      "magic": "526172211a07",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "7z",
+      "magic": "377abcaf271c",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "cramfs",
+      "magic": "453dcd28",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    },
+    {
+      "signature": "romfs",
+      "magic": "2d726f6d3166732d",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false
+    }
+  ],
+  "candidates": [
+    {
+      "subject": "platform family",
+      "candidate": "Sunplus SPHE15xx family (exact chip not identified)",
+      "confidence": "probable",
+      "evidence": "The image has one SPHE15 marker at 0xCBA000 and repeats the Sunmedia package identity; a public SPHE15xx BSP exists.",
+      "limitations": "SPHE15 is a family/platform marker, not an exact part number; the package strings also occur in a different receiver family [R4].",
+      "source_refs": "R1; R2; R4"
+    },
+    {
+      "subject": "exact SoC / board revision",
+      "candidate": "Unresolved",
+      "confidence": "unresolved",
+      "evidence": "The supplied image contains only the broad SPHE15 marker; no exact-board identifier was found in the scanned strings, and no matching Troy board manual or trusted loader has been established.",
+      "limitations": "The public SPHE15xx BSP selects SPHE1512 and explicitly excludes SPHE1506; it cannot identify this Troy board [R1; R2].",
+      "source_refs": "R1; R2"
+    },
+    {
+      "subject": "CPU ISA and endian",
+      "candidate": "MIPS32 little-endian (leading candidate; not yet selected for disassembly)",
+      "confidence": "probable",
+      "evidence": "All 3/3 descriptor +0x18 values are KSEG0-shaped as little-endian words (0x8FF00000, 0x81600000, 0x80010000); the public SPHE15xx Linux config is MIPS32R2 little-endian [R1; R7].",
+      "limitations": "The +0x18 field's meaning is still a hypothesis, and no executable instruction has been decoded from this image.",
+      "source_refs": "R1; R7"
+    },
+    {
+      "subject": "CPU endianness",
+      "candidate": "Little-endian (leading candidate; not validated from executable instructions)",
+      "confidence": "probable",
+      "evidence": "The three descriptor +0x18 words are coherent as little-endian KSEG0-shaped values (0x8FF00000, 0x81600000, 0x80010000); the related SPHE15xx BSP selects little-endian [R1; R7].",
+      "limitations": "The +0x18 field's meaning is unverified, and container-field byte order does not prove executable byte order.",
+      "source_refs": "R1; R7"
+    },
+    {
+      "subject": "ISA revision / instruction mode",
+      "candidate": "MIPS32 Release 2 is a family-level candidate; MIPS16e or vendor extensions are not ruled out",
+      "confidence": "hypothesis",
+      "evidence": "The public SPHE15xx Linux config selects MIPS32R2 and has MIPS support [R1; R2].",
+      "limitations": "That config targets SPHE1512, not a proven match for this firmware; no code bytes are known to be executable.",
+      "source_refs": "R1; R2"
+    },
+    {
+      "subject": "instruction width",
+      "candidate": "32-bit MIPS base instructions (candidate); mixed 16/32-bit mode unresolved",
+      "confidence": "hypothesis",
+      "evidence": "A public SPHE15xx config is MIPS32R2 [R1; R2].",
+      "limitations": "The image has no decoded instruction stream; MIPS16e or other mode switches must be checked after decoding.",
+      "source_refs": "R1; R2"
+    },
+    {
+      "subject": "OS / runtime",
+      "candidate": "Linux is plausible for a related SPHE15xx target; eCos is an unverified community lead; target OS unresolved",
+      "confidence": "unresolved",
+      "evidence": "The family BSP contains Linux 4.4.7 configuration [R1]; a forum post reports eCos on similar-labelled devices [R5].",
+      "limitations": "Neither OS is named in the supplied image, and the BSP/forum reports are not matched to this Troy v1.3.0 artifact.",
+      "source_refs": "R1; R5"
+    },
+    {
+      "subject": "ABI",
+      "candidate": "Unresolved (do not assume MIPS O32 or a vendor-specific ABI)",
+      "confidence": "unresolved",
+      "evidence": "No ELF header, recognizable compiler/build marker, symbol table, or decoded calling convention was identified.",
+      "limitations": "ABI inference is deferred until a validated executable is available.",
+      "source_refs": ""
+    },
+    {
+      "subject": "memory map / ROM-RAM layout",
+      "candidate": "Conditional MIPS KSEG0-shaped address candidates only; physical RAM/ROM map unresolved",
+      "confidence": "hypothesis",
+      "evidence": "The three descriptor +0x18 words fall in KSEG0; the Linux MIPS header defines the segment and alias mask [R7]. Values: 0x8FF00000, 0x81600000, 0x80010000.",
+      "limitations": "No physical memory size, peripheral map, flash-to-CPU mapping, or memory initialization sequence has been validated.",
+      "source_refs": "R7"
+    },
+    {
+      "subject": "load-address candidate (0x0010000)",
+      "candidate": "0x8FF00000 (conditional MIPS KSEG0 virtual address)",
+      "confidence": "hypothesis",
+      "evidence": "Descriptor 0x0010000 +0x18 stores 0000f08f (LE 0x8FF00000, BE 0x0000F08F); under a MIPS32 interpretation the conditional alias is 0x0FF00000.",
+      "limitations": "Descriptor field semantics are unverified; this is not an approved load address.",
+      "source_refs": "R7"
+    },
+    {
+      "subject": "load-address candidate (0x0026400)",
+      "candidate": "0x81600000 (conditional MIPS KSEG0 virtual address)",
+      "confidence": "hypothesis",
+      "evidence": "Descriptor 0x0026400 +0x18 stores 00006081 (LE 0x81600000, BE 0x00006081); under a MIPS32 interpretation the conditional alias is 0x01600000.",
+      "limitations": "Descriptor field semantics are unverified; this is not an approved load address.",
+      "source_refs": "R7"
+    },
+    {
+      "subject": "load-address candidate (0x0080000)",
+      "candidate": "0x80010000 (conditional MIPS KSEG0 virtual address)",
+      "confidence": "hypothesis",
+      "evidence": "Descriptor 0x0080000 +0x18 stores 00000180 (LE 0x80010000, BE 0x00000180); under a MIPS32 interpretation the conditional alias is 0x00010000.",
+      "limitations": "Descriptor field semantics are unverified; this is not an approved load address.",
+      "source_refs": "R7"
+    },
+    {
+      "subject": "entry point",
+      "candidate": "Unresolved",
+      "confidence": "unresolved",
+      "evidence": "No validated vector table, boot log, executable header, or control-flow target was found.",
+      "limitations": "Do not use the start of a high-entropy region as an entry point.",
+      "source_refs": ""
+    },
+    {
+      "subject": "disassembler",
+      "candidate": "Ghidra's stock MIPS module is the preferred candidate if MIPS32 LE is validated",
+      "confidence": "hypothesis",
+      "evidence": "The upstream Ghidra repository contains a MIPS processor module [R6].",
+      "limitations": "Ghidra is not installed on this analysis host; no language variant, base address, or entry point is committed.",
+      "source_refs": "R6"
+    }
+  ],
+  "checks": [
+    {
+      "test": "SPHE15 marker located once at the known header offset",
+      "expected": "one occurrence at 0xCBA000",
+      "observed": "0x0CBA000",
+      "verified": true,
+      "note": "the marker identifies a family clue, not an exact SoC"
+    },
+    {
+      "test": "PHASE 01 descriptor chain re-parses consistently",
+      "expected": "3 records and all chain checks pass",
+      "observed": "3 records; 6/6 checks",
+      "verified": true,
+      "note": "descriptor structure is reused; payload content remains unresolved"
+    },
+    {
+      "test": "descriptor +0x18 values fit 32-bit MIPS KSEG0 in little-endian",
+      "expected": "3/3 values in 0x80000000..0x9FFFFFFF",
+      "observed": "3/3 values",
+      "verified": true,
+      "note": "this is conditional on +0x18 being an address; not an ISA proof"
+    },
+    {
+      "test": "descriptor +0x18 big-endian interpretations do not fit KSEG0",
+      "expected": "0/3 values in 0x80000000..0x9FFFFFFF",
+      "observed": "0/3 values",
+      "verified": true,
+      "note": "a byte-order discriminator for this field only, not a global endian proof"
+    },
+    {
+      "test": "container coverage and trailer checks pass",
+      "expected": "all PHASE 01 coverage checks pass",
+      "observed": "5/5 checks",
+      "verified": true,
+      "note": "ensures PHASE 02 analysis stays anchored to the established map"
+    }
+  ],
+  "decision": {
+    "leading_isa_candidate": "MIPS32 little-endian",
+    "selected_for_disassembly": false,
+    "exact_soc": null,
+    "os": null,
+    "abi": null,
+    "load_address": null,
+    "entry_point": null,
+    "reason": "Candidate evidence is useful for planning, but payloads have not passed decode/structural validation and the exact receiver board is unknown."
+  },
+  "references": [
+    {
+      "id": "R1",
+      "title": "Team-Proton public Linux 4.4.7 SPHE15xx BSP configuration",
+      "url": "https://github.com/Team-Proton/linux-sunplus-15xx/blob/5d783f95fb7c7f1b84fd2e3c62e61e82ff8e53ad/linux-4.4.7/.config",
+      "scope": "family-level reference only",
+      "relevance": "The config selects CONFIG_SPHE1512, CONFIG_CPU_MIPS32_R2 and CONFIG_CPU_LITTLE_ENDIAN; it explicitly does not select SPHE1506. It proves a public SPHE15xx Linux/MIPS32R2/LE port exists, not that this Troy image uses that exact chip or OS."
+    },
+    {
+      "id": "R2",
+      "title": "Team-Proton SPHE15xx MIPS kernel defconfig",
+      "url": "https://github.com/Team-Proton/linux-sunplus-15xx/blob/5d783f95fb7c7f1b84fd2e3c62e61e82ff8e53ad/linux-4.4.7/arch/mips/configs/sphe15xx_defconfig",
+      "scope": "family-level reference only",
+      "relevance": "The filename is under arch/mips and its config selects SPHE1512 and MIPS32 Release 2, while leaving SPHE1506 unset.  This is a concrete counterexample to treating the broad SPHE15 label as a unique part number."
+    },
+    {
+      "id": "R3",
+      "title": "Sunplus press release: MIPS 32-bit core license (2003-02-18)",
+      "url": "https://www.sunplus.com/press/press.asp?id=3383C2A4A3B2D",
+      "scope": "vendor-wide context, not SPHE15-specific",
+      "relevance": "Sunplus announced licenses for MIPS32 4KEc and 4Kp cores for consumer products.  It supports MIPS as a plausible Sunplus-family lead, but does not identify the CPU in this firmware."
+    },
+    {
+      "id": "R4",
+      "title": "Digital Eliteboard discussion: Edision Apache IP (2013)",
+      "url": "https://www.digital-eliteboard.com/threads/neuer-receiver-von-edsion-apache-ip.293347/",
+      "scope": "historical community observation; different receiver",
+      "relevance": "A post reports the same rom_net_upgrade.bin / demo_1500 / demo_1500@sunmedia strings in an Edision Apache IP firmware.  The strings therefore identify a wider software/package lineage, not a unique Troy board or SoC."
+    },
+    {
+      "id": "R5",
+      "title": "Tunisia-Sat discussion: SPHE15 Sunplus",
+      "url": "https://www.tunisia-sat.com/forums/threads/4518298/",
+      "scope": "unverified community lead",
+      "relevance": "Posts associate SPHE15 receivers with MIPS32 and eCos, but do not supply a verifiable mapping to this Troy image.  The OS claim is retained only as a lead and is not adopted as a finding."
+    },
+    {
+      "id": "R6",
+      "title": "Ghidra upstream MIPS processor module",
+      "url": "https://github.com/NationalSecurityAgency/ghidra/tree/master/Ghidra/Processors/MIPS",
+      "scope": "tool capability reference",
+      "relevance": "Upstream Ghidra contains a MIPS processor module.  This makes a stock MIPS language a viable candidate if MIPS is validated; it does not validate this image or select an endian/ISA variant."
+    },
+    {
+      "id": "R7",
+      "title": "Linux MIPS address-space definitions in the SPHE15xx BSP",
+      "url": "https://github.com/Team-Proton/linux-sunplus-15xx/blob/5d783f95fb7c7f1b84fd2e3c62e61e82ff8e53ad/linux-4.4.7/arch/mips/include/asm/addrspace.h",
+      "scope": "MIPS address interpretation only",
+      "relevance": "Defines the 32-bit KSEG0 base as 0x80000000, KSEG1 as 0xA0000000, and CPHYSADDR as a 0x1fffffff mask.  The firmware descriptor values are only KSEG0-shaped if their +0x18 fields are addresses."
+    }
+  ],
+  "exit_criteria": {
+    "candidate_table_with_evidence": "met",
+    "exact_soc_identified": "not met",
+    "validated_isa_endian_for_disassembly": "not met",
+    "load_address_and_entry_point": "not met",
+    "os_or_runtime_identified": "not met",
+    "phase_status": "provisional; continue after PHASE 03/04 or matching hardware evidence"
+  },
+  "notes": [
+    "The six-byte SPHE15 marker is not treated as an exact chip identifier.",
+    "High entropy is reported only as a measurement; it is not called encryption or compression.",
+    "No payload is labelled executable and no disassembler base address is selected."
+  ]
+}

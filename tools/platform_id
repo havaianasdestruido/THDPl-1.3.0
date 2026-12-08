@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""PHASE 02 of PLAN.md: identify hardware / ISA candidates without overclaiming.
+
+Usage::
+
+    python3 tools/platform_id scan       # report + machine-readable candidates
+    python3 tools/platform_id verify     # re-check the evidence invariants
+    python3 tools/platform_id summary    # concise JSON summary
+
+All commands read the supplied artifact at ``bin/TroyHDPlatinum_v1_3_0.bin`` by
+ default (or ``--input`` / ``$THDPL_INPUT``), check its committed SHA-256, and
+never write to the firmware image.  The scan report is intentionally provisional:
+no architecture is selected for disassembly until code bytes are validated.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    REPO_ROOT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.platform import (
+    PHASE,
+    VERIFY_SCHEMA,
+    artifact_label,
+    build_platform_analysis,
+    file_output_records,
+    render_candidates_csv,
+)
+from thdpl.provenance import LOG_FILENAME, append_log, log_entry, write_json
+
+TOOL_NAME = "tools/platform_id"
+REPORT_MD = "platform-identification.md"
+REPORT_JSON = "platform-identification.json"
+CANDIDATES_CSV = "platform-candidates.csv"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def reports_dir() -> Path:
+    return REPO_ROOT / "reports"
+
+
+def load_analysis(args: argparse.Namespace):
+    """Read the exact baselined image and build its PHASE 02 evidence model."""
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    expected_sha = str(expectations["sha256"]).lower()
+    if measured["sha256"].lower() != expected_sha:
+        raise ArtifactError(
+            f"{display_path(input_path)} has sha256 {measured['sha256']}, but the "
+            f"committed baseline expects {expected_sha}. Refusing to identify a "
+            "different image as this PHASE 02 target."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    expected_size = int(expectations["size_bytes"])
+    if len(data) != expected_size:
+        raise ArtifactError(
+            f"{display_path(input_path)} is {len(data)} bytes, expected {expected_size}."
+        )
+    analysis = build_platform_analysis(
+        data=data,
+        path=artifact_label(input_path),
+        sha256=measured["sha256"],
+    )
+    return input_path, data, measured, analysis
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured, analysis = load_analysis(args)
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+
+    json_path = target / REPORT_JSON
+    write_json(json_path, analysis.as_dict())
+
+    md_path = target / REPORT_MD
+    md_path.write_text(analysis.render_markdown(), encoding="utf-8")
+
+    csv_path = target / CANDIDATES_CSV
+    csv_path.write_text(render_candidates_csv(analysis), encoding="utf-8", newline="")
+
+    checks = analysis.architecture_checks()
+    passed = sum(bool(check["verified"]) for check in checks)
+    failed = len(checks) - passed
+    echo(f"image          : {analysis.artifact_path} ({analysis.size:,} bytes)")
+    echo(f"sha256         : {analysis.sha256}")
+    echo("leading ISA    : MIPS32 little-endian (provisional; not selected)")
+    echo(f"address clues  : {len(analysis.address_candidates())} descriptor field(s)")
+    echo(f"checks         : {passed}/{len(checks)} evidence-consistency checks passed")
+    echo("phase status   : provisional — exact SoC / OS / ABI / entry point unresolved")
+    echo(
+        "wrote          : "
+        + ", ".join(display_path(path) for path in (md_path, json_path, csv_path))
+    )
+
+    if not args.no_log:
+        outputs = file_output_records([md_path, json_path, csv_path], REPO_ROOT)
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="platform-hardware-isa-identification",
+                command="python3 tools/platform_id scan",
+                input_record={
+                    "path": analysis.artifact_path,
+                    "sha256": measured["sha256"],
+                    "size": len(data),
+                },
+                outputs=outputs,
+                status="ok" if failed == 0 else "failed",
+                notes=(
+                    "report generated; MIPS32 little-endian remains provisional and no "
+                    "disassembler configuration was selected"
+                ),
+                tool_name=TOOL_NAME,
+            ),
+        )
+    return 0 if failed == 0 else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    _, _, _, analysis = load_analysis(args)
+    checks = analysis.architecture_checks()
+    passed = sum(bool(check["verified"]) for check in checks)
+    payload = {
+        "schema": VERIFY_SCHEMA,
+        "phase": PHASE,
+        "artifact": analysis.artifact_path,
+        "sha256": analysis.sha256,
+        "analysis_status": "provisional",
+        "checks": checks,
+        "passed": passed,
+        "total": len(checks),
+    }
+    if args.json:
+        echo(json.dumps(payload, indent=2))
+    else:
+        for check in checks:
+            state = "PASS" if check["verified"] else "FAIL"
+            echo(f"[{state}] {check['test']}")
+            if not check["verified"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+            else:
+                echo(f"       {check['note']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+        echo("analysis result: provisional; ISA / SoC / OS not locked")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    _, _, _, analysis = load_analysis(args)
+    payload = analysis.as_dict()
+    checks = analysis.architecture_checks()
+    echo(
+        json.dumps(
+            {
+                "schema": payload["schema"],
+                "phase": PHASE,
+                "status": payload["status"],
+                "artifact": payload["artifact"],
+                "leading_isa_candidate": payload["decision"]["leading_isa_candidate"],
+                "selected_for_disassembly": payload["decision"]["selected_for_disassembly"],
+                "descriptor_address_candidates": len(payload["descriptor_address_candidates"]),
+                "checks_passed": sum(bool(check["verified"]) for check in checks),
+                "checks_total": len(checks),
+                "exact_soc": payload["decision"]["exact_soc"],
+                "os": payload["decision"]["os"],
+                "abi": payload["decision"]["abi"],
+                "entry_point": payload["decision"]["entry_point"],
+            },
+            indent=2,
+        )
+    )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="platform_id",
+        description=(
+            "PLAN.md PHASE 02 -- produce evidence-backed hardware and ISA candidates "
+            "without committing to an unvalidated disassembler model."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/platform_id scan\n"
+            "  python3 tools/platform_id verify --json\n"
+            "  python3 tools/platform_id summary"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(subparser: argparse.ArgumentParser) -> None:
+        subparser.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan = subparsers.add_parser("scan", help="write the PHASE 02 report and candidate tables")
+    add_common(scan)
+    scan.add_argument("--out-dir", metavar="DIR", help="output directory (default: reports/)")
+    scan.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    scan.set_defaults(func=cmd_scan)
+
+    verify = subparsers.add_parser("verify", help="re-check PHASE 02 evidence invariants")
+    add_common(verify)
+    verify.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify.set_defaults(func=cmd_verify)
+
+    summary = subparsers.add_parser("summary", help="print a concise JSON summary")
+    add_common(summary)
+    summary.set_defaults(func=cmd_summary)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+    except OSError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

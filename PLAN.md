@@ -112,6 +112,8 @@ Findings from this phase (all re-derived from the bytes, none assumed):
 
 **Objective:** determine which disassembler and runtime model are valid for this firmware.
 
+**Status: provisional / in progress.** The current leading family-level candidate is MIPS32 little-endian, but executable instructions have not been validated. The exact SoC/board revision, OS, ABI, load map and entry point remain unresolved; do not configure a disassembler from the current evidence alone. See [`reports/platform-identification.md`](reports/platform-identification.md) and reproduce with `make phase02`.
+
 **Tasks**
 
 - Treat `SPHE15` as a Sunplus-family clue, not a complete chip identifier. Search for board IDs, revision strings, known-good dumps, service manuals, tool output, or hardware markings that identify the specific receiver board and SoC.
@@ -123,7 +125,9 @@ Findings from this phase (all re-derived from the bytes, none assumed):
 
 **Deliverables**
 
-- `reports/platform-identification.md`
+- `tools/platform_id` and `tools/thdpl/platform.py` — read-only, reproducible evidence scan and verification
+- `reports/platform-identification.md` — findings, confidence boundaries and external references
+- `reports/platform-identification.json` and `reports/platform-candidates.csv` — machine-readable evidence and candidate table
 - A table of ISA/endian/load-address/entry-point candidates with supporting evidence
 
 **Exit criteria**

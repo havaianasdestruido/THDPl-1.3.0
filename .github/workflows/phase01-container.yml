@@ -1,0 +1,46 @@
+name: PHASE 01 container map
+
+# Enforces the PHASE 01 invariants on every change: the container scan must
+# re-derive the committed region map from the supplied image, every byte must
+# remain documented, candidate fields must keep their explicit tests, and the
+# committed reports must be reproducible byte for byte (a stale report fails CI).
+#
+# `make tooling` runs *after* the staleness check on purpose: its inventory
+# depends on which analysis tools the runner happens to have installed, so it is
+# an environment record, never a committed, reproducible product.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  container-map:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # Region maps and the narrative report are pure functions of the image.
+      - name: Scan container and write region maps
+        run: make scan
+
+      - name: Fail if the committed PHASE 01 products are stale
+        run: git diff --exit-code -- reports/region-map.json reports/region-map.csv reports/container-format.md
+
+      - name: Verify PHASE 01 invariants
+        run: make verify01
+
+      - name: Record the analysis toolchain inventory
+        run: make tooling
+
+      - name: Run tests
+        run: make test

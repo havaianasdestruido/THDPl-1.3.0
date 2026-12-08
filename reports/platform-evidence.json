@@ -1,0 +1,2382 @@
+{
+  "schema": "thdpl/platform-evidence/v1",
+  "phase": "02",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "summary": {
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "regions": 10,
+    "isa_profiles": 21,
+    "decoder_probes": 6,
+    "candidates": 13,
+    "evidence_entries": 24,
+    "checks_passed": 16,
+    "checks_total": 16
+  },
+  "regions": [
+    {
+      "name": "head-block-1",
+      "offset": "0x0000000",
+      "offset_int": 0,
+      "length": "0x0000318",
+      "length_int": 792,
+      "entropy": 7.6593,
+      "chi2": 450.5,
+      "zero_fraction": 0.0328,
+      "ff_fraction": 0.0038,
+      "note": "first data after 8 leading zero bytes; bounded by the zero run 0x318-0x1000"
+    },
+    {
+      "name": "head-block-2",
+      "offset": "0x0001000",
+      "offset_int": 4096,
+      "length": "0x0004CD0",
+      "length_int": 19664,
+      "entropy": 7.9806,
+      "chi2": 554.0,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0041,
+      "note": "bounded by zero runs 0x318-0x1000 and 0x5CD0-0x7E00; carries the 0x30-stride table"
+    },
+    {
+      "name": "config-area",
+      "offset": "0x0007E00",
+      "offset_int": 32256,
+      "length": "0x0008000",
+      "length_int": 32768,
+      "entropy": 6.9523,
+      "chi2": 106475.6,
+      "zero_fraction": 0.0023,
+      "ff_fraction": 0.0021,
+      "note": "32 KiB between the second zero run and descriptor record 1; 953 PATTERN_A blocks"
+    },
+    {
+      "name": "payload-1",
+      "offset": "0x0010400",
+      "offset_int": 66560,
+      "length": "0x0015F90",
+      "length_int": 90000,
+      "entropy": 7.9969,
+      "chi2": 390.5,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0039,
+      "note": "descriptor record 0x0010000"
+    },
+    {
+      "name": "payload-2",
+      "offset": "0x0026800",
+      "offset_int": 157696,
+      "length": "0x0015058",
+      "length_int": 86104,
+      "entropy": 7.9978,
+      "chi2": 258.1,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0039,
+      "note": "descriptor record 0x0026400"
+    },
+    {
+      "name": "mid-payload",
+      "offset": "0x003BC00",
+      "offset_int": 244736,
+      "length": "0x0018E78",
+      "length_int": 102008,
+      "entropy": 7.9983,
+      "chi2": 242.3,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004,
+      "note": "high-entropy area between payload 2 and the LOADER record"
+    },
+    {
+      "name": "loader-record",
+      "offset": "0x0054A78",
+      "offset_int": 346744,
+      "length": "0x0000088",
+      "length_int": 136,
+      "entropy": 2.9847,
+      "chi2": 11948.7,
+      "zero_fraction": 0.5809,
+      "ff_fraction": 0.0735,
+      "note": "plaintext 128-byte record after the LOADER\\n tag"
+    },
+    {
+      "name": "payload-3",
+      "offset": "0x0081000",
+      "offset_int": 528384,
+      "length": "0x017CC58",
+      "length_int": 1559640,
+      "entropy": 7.9999,
+      "chi2": 255.0,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004,
+      "note": "descriptor record 0x0080000"
+    },
+    {
+      "name": "bulk-tail",
+      "offset": "0x01FE000",
+      "offset_int": 2088960,
+      "length": "0x0ABB000",
+      "length_int": 11251712,
+      "entropy": 8.0,
+      "chi2": 294.1,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0039,
+      "note": "main high-entropy body after payload 3 up to the pre-header page"
+    },
+    {
+      "name": "pre-header",
+      "offset": "0x0CB9000",
+      "offset_int": 13340672,
+      "length": "0x0001000",
+      "length_int": 4096,
+      "entropy": 2.6237,
+      "chi2": 492622.4,
+      "zero_fraction": 0.0024,
+      "ff_fraction": 0.6855,
+      "note": "structured 4 KiB page before the SPHE15 header; 61-block PATTERN_A run"
+    }
+  ],
+  "block_patterns": [
+    {
+      "name": "PATTERN_A",
+      "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+      "occurrences": 1064,
+      "all_16_aligned": true,
+      "first_offset": "0x0001010",
+      "last_offset": "0x0CB93F0",
+      "runs": [
+        {
+          "offset": "0x0001010",
+          "blocks": 6,
+          "bytes": 96
+        },
+        {
+          "offset": "0x0001090",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001E00",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001F00",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001F20",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001FB0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0008660",
+          "blocks": 122,
+          "bytes": 1952
+        },
+        {
+          "offset": "0x0009450",
+          "blocks": 155,
+          "bytes": 2480
+        },
+        {
+          "offset": "0x0009F50",
+          "blocks": 105,
+          "bytes": 1680
+        },
+        {
+          "offset": "0x000DA30",
+          "blocks": 571,
+          "bytes": 9136
+        },
+        {
+          "offset": "0x0010430",
+          "blocks": 21,
+          "bytes": 336
+        },
+        {
+          "offset": "0x00106C0",
+          "blocks": 2,
+          "bytes": 32
+        },
+        {
+          "offset": "0x001EE50",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00261C0",
+          "blocks": 2,
+          "bytes": 32
+        },
+        {
+          "offset": "0x0026200",
+          "blocks": 3,
+          "bytes": 48
+        },
+        {
+          "offset": "0x0026240",
+          "blocks": 4,
+          "bytes": 64
+        },
+        {
+          "offset": "0x0026290",
+          "blocks": 3,
+          "bytes": 48
+        },
+        {
+          "offset": "0x00262D0",
+          "blocks": 3,
+          "bytes": 48
+        },
+        {
+          "offset": "0x0CB9030",
+          "blocks": 61,
+          "bytes": 976
+        }
+      ],
+      "gap_histogram": {
+        "0x0000010": 1045,
+        "0x0000020": 4,
+        "0x0000030": 2,
+        "0x0000090": 1,
+        "0x0000100": 1,
+        "0x0000150": 1,
+        "0x0000160": 1,
+        "0x0000660": 2,
+        "0x0000D70": 1,
+        "0x0003460": 1,
+        "0x00066B0": 1,
+        "0x0007370": 1,
+        "0x000E780": 1,
+        "0x0C92D40": 1
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "name": "PATTERN_B",
+      "block_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+      "occurrences": 37,
+      "all_16_aligned": true,
+      "first_offset": "0x0001340",
+      "last_offset": "0x0001BD0",
+      "runs": [
+        {
+          "offset": "0x0001340",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001370",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00013A0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00013D0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001400",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001430",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001470",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00014A0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00014D0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001500",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001530",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00015A0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00015D0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001600",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001630",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00016D0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001700",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001730",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001760",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001790",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00017C0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00017F0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001820",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001850",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001880",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00019C0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x00019F0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001A20",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001A50",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001A80",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001AB0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001AE0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001B10",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001B40",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001B70",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001BA0",
+          "blocks": 1,
+          "bytes": 16
+        },
+        {
+          "offset": "0x0001BD0",
+          "blocks": 1,
+          "bytes": 16
+        }
+      ],
+      "gap_histogram": {
+        "0x0000030": 32,
+        "0x0000040": 1,
+        "0x0000070": 1,
+        "0x00000A0": 1,
+        "0x0000140": 1
+      },
+      "confidence": "confirmed"
+    }
+  ],
+  "region_block_stats": [
+    {
+      "region": "head-block-1",
+      "repeated_blocks": []
+    },
+    {
+      "region": "head-block-2",
+      "repeated_blocks": [
+        {
+          "block_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+          "count": 37,
+          "all_16_aligned": true,
+          "first_offset": "0x0001340"
+        },
+        {
+          "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+          "count": 11,
+          "all_16_aligned": true,
+          "first_offset": "0x0001010"
+        },
+        {
+          "block_hex": "52f4b2c626cf40c8f442a1d974b9d2fa",
+          "count": 7,
+          "all_16_aligned": true,
+          "first_offset": "0x0001C20"
+        }
+      ]
+    },
+    {
+      "region": "config-area",
+      "repeated_blocks": [
+        {
+          "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+          "count": 953,
+          "all_16_aligned": true,
+          "first_offset": "0x0008660"
+        },
+        {
+          "block_hex": "e745314ad760123b85263224fd7eb21d",
+          "count": 15,
+          "all_16_aligned": true,
+          "first_offset": "0x0008120"
+        },
+        {
+          "block_hex": "1c07daa8796e728f6a74c3f9c92bd18b",
+          "count": 8,
+          "all_16_aligned": true,
+          "first_offset": "0x0008450"
+        }
+      ]
+    },
+    {
+      "region": "payload-1",
+      "repeated_blocks": [
+        {
+          "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+          "count": 39,
+          "all_16_aligned": true,
+          "first_offset": "0x0010430"
+        },
+        {
+          "block_hex": "d3cf326fc991d5393a3dc06bfa5942ab",
+          "count": 15,
+          "all_16_aligned": true,
+          "first_offset": "0x00105C0"
+        },
+        {
+          "block_hex": "f64630e2f2b46ea3d16819f4084602ec",
+          "count": 12,
+          "all_16_aligned": true,
+          "first_offset": "0x00139B0"
+        }
+      ]
+    },
+    {
+      "region": "payload-2",
+      "repeated_blocks": []
+    },
+    {
+      "region": "mid-payload",
+      "repeated_blocks": []
+    },
+    {
+      "region": "loader-record",
+      "repeated_blocks": []
+    },
+    {
+      "region": "payload-3",
+      "repeated_blocks": []
+    },
+    {
+      "region": "bulk-tail",
+      "repeated_blocks": [
+        {
+          "block_hex": "9c5e685ff83531833273f54f1a712b8b",
+          "count": 2,
+          "all_16_aligned": true,
+          "first_offset": "0x07B6B10"
+        }
+      ]
+    },
+    {
+      "region": "pre-header",
+      "repeated_blocks": [
+        {
+          "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+          "count": 61,
+          "all_16_aligned": true,
+          "first_offset": "0x0CB9030"
+        }
+      ]
+    }
+  ],
+  "isa_profiles": [
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 22500,
+        "e_fraction": 0.0619,
+        "chi2_15dof": 23.4,
+        "top_condition_fields": [
+          "0xA x1472",
+          "0x2 x1470",
+          "0x9 x1450"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 22500,
+        "special_fraction": 0.0176,
+        "chi2_63dof": 109.2,
+        "top_opcodes": [
+          "0x0B x404",
+          "0x22 x404",
+          "0x10 x401"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 22500,
+        "e_fraction": 0.059,
+        "chi2_15dof": 21.2,
+        "top_condition_fields": [
+          "0x5 x1481",
+          "0x0 x1476",
+          "0x4 x1443"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 22500,
+        "special_fraction": 0.0178,
+        "chi2_63dof": 104.5,
+        "top_opcodes": [
+          "0x25 x412",
+          "0x2D x408",
+          "0x15 x406"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 22500,
+        "e_fraction": 0.062,
+        "chi2_15dof": 12.0,
+        "top_condition_fields": [
+          "0x3 x1458",
+          "0xF x1446",
+          "0x2 x1436"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 22500,
+        "special_fraction": 0.016,
+        "chi2_63dof": 77.2,
+        "top_opcodes": [
+          "0x0C x394",
+          "0x2E x387",
+          "0x37 x384"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 21526,
+        "e_fraction": 0.0615,
+        "chi2_15dof": 15.0,
+        "top_condition_fields": [
+          "0x0 x1410",
+          "0x5 x1404",
+          "0xA x1375"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 21526,
+        "special_fraction": 0.0173,
+        "chi2_63dof": 81.7,
+        "top_opcodes": [
+          "0x1F x386",
+          "0x08 x377",
+          "0x19 x374"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 21526,
+        "e_fraction": 0.0596,
+        "chi2_15dof": 14.3,
+        "top_condition_fields": [
+          "0x1 x1424",
+          "0x5 x1370",
+          "0xB x1366"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 21526,
+        "special_fraction": 0.0159,
+        "chi2_63dof": 70.3,
+        "top_opcodes": [
+          "0x04 x388",
+          "0x2A x377",
+          "0x2F x369"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 21526,
+        "e_fraction": 0.061,
+        "chi2_15dof": 16.9,
+        "top_condition_fields": [
+          "0x7 x1434",
+          "0x6 x1379",
+          "0x0 x1378"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 21526,
+        "special_fraction": 0.0163,
+        "chi2_63dof": 64.6,
+        "top_opcodes": [
+          "0x1E x384",
+          "0x1A x375",
+          "0x0B x371"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 389910,
+        "e_fraction": 0.0623,
+        "chi2_15dof": 22.4,
+        "top_condition_fields": [
+          "0xC x24714",
+          "0x1 x24660",
+          "0x2 x24578"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 389910,
+        "special_fraction": 0.0154,
+        "chi2_63dof": 68.7,
+        "top_opcodes": [
+          "0x05 x6320",
+          "0x31 x6282",
+          "0x20 x6277"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 389910,
+        "e_fraction": 0.0622,
+        "chi2_15dof": 7.9,
+        "top_condition_fields": [
+          "0x0 x24574",
+          "0x9 x24542",
+          "0x8 x24501"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 389910,
+        "special_fraction": 0.0158,
+        "chi2_63dof": 55.3,
+        "top_opcodes": [
+          "0x03 x6241",
+          "0x14 x6233",
+          "0x33 x6228"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 389910,
+        "e_fraction": 0.0623,
+        "chi2_15dof": 8.9,
+        "top_condition_fields": [
+          "0x0 x24568",
+          "0x8 x24530",
+          "0x7 x24473"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 389910,
+        "special_fraction": 0.016,
+        "chi2_63dof": 55.9,
+        "top_opcodes": [
+          "0x34 x6243",
+          "0x2F x6239",
+          "0x00 x6234"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABB000",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 2812928,
+        "e_fraction": 0.0625,
+        "chi2_15dof": 12.5,
+        "top_condition_fields": [
+          "0x1 x176636",
+          "0x7 x176363",
+          "0x6 x176124"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 2812928,
+        "special_fraction": 0.0155,
+        "chi2_63dof": 53.6,
+        "top_opcodes": [
+          "0x05 x44374",
+          "0x06 x44322",
+          "0x18 x44316"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABB000",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 2812928,
+        "e_fraction": 0.0625,
+        "chi2_15dof": 9.5,
+        "top_condition_fields": [
+          "0x4 x176583",
+          "0x9 x176515",
+          "0xF x175989"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 2812928,
+        "special_fraction": 0.0156,
+        "chi2_63dof": 57.8,
+        "top_opcodes": [
+          "0x04 x44456",
+          "0x11 x44310",
+          "0x30 x44288"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABB000",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 2812928,
+        "e_fraction": 0.0623,
+        "chi2_15dof": 20.6,
+        "top_condition_fields": [
+          "0x7 x176969",
+          "0xF x176446",
+          "0x6 x176387"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 2812928,
+        "special_fraction": 0.0157,
+        "chi2_63dof": 73.7,
+        "top_opcodes": [
+          "0x1F x44476",
+          "0x3D x44337",
+          "0x3E x44280"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 4916,
+        "e_fraction": 0.0618,
+        "chi2_15dof": 38.7,
+        "top_condition_fields": [
+          "0xD x358",
+          "0x9 x351",
+          "0x3 x349"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 4916,
+        "special_fraction": 0.0163,
+        "chi2_63dof": 150.7,
+        "top_opcodes": [
+          "0x0B x127",
+          "0x37 x118",
+          "0x0F x116"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 4916,
+        "e_fraction": 0.0566,
+        "chi2_15dof": 52.5,
+        "top_condition_fields": [
+          "0xF x387",
+          "0xC x358",
+          "0x1 x357"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 4916,
+        "special_fraction": 0.0177,
+        "chi2_63dof": 143.8,
+        "top_opcodes": [
+          "0x05 x121",
+          "0x30 x117",
+          "0x3F x109"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 4916,
+        "e_fraction": 0.0578,
+        "chi2_15dof": 20.9,
+        "top_condition_fields": [
+          "0x6 x348",
+          "0x9 x347",
+          "0xB x337"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 4916,
+        "special_fraction": 0.0126,
+        "chi2_63dof": 148.0,
+        "top_opcodes": [
+          "0x1B x124",
+          "0x23 x122",
+          "0x26 x119"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 8192,
+        "e_fraction": 0.0316,
+        "chi2_15dof": 5630.8,
+        "top_condition_fields": [
+          "0x2 x1271",
+          "0x8 x1247",
+          "0xB x1246"
+        ],
+        "uniform_consistent": false
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 8192,
+        "special_fraction": 0.1246,
+        "chi2_63dof": 27113.4,
+        "top_opcodes": [
+          "0x22 x1042",
+          "0x0B x1027",
+          "0x2E x1026"
+        ],
+        "uniform_consistent": false
+      },
+      "raw_code_consistent": true
+    },
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 8192,
+        "e_fraction": 0.0342,
+        "chi2_15dof": 8762.2,
+        "top_condition_fields": [
+          "0x9 x2174",
+          "0xB x1219",
+          "0x5 x1216"
+        ],
+        "uniform_consistent": false
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 8192,
+        "special_fraction": 0.0094,
+        "chi2_63dof": 26650.4,
+        "top_opcodes": [
+          "0x15 x1033",
+          "0x2D x1022",
+          "0x25 x1020"
+        ],
+        "uniform_consistent": false
+      },
+      "raw_code_consistent": true
+    },
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 8192,
+        "e_fraction": 0.0332,
+        "chi2_15dof": 8650.0,
+        "top_condition_fields": [
+          "0x7 x2162",
+          "0xA x1216",
+          "0xB x1211"
+        ],
+        "uniform_consistent": false
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 8192,
+        "special_fraction": 0.0084,
+        "chi2_63dof": 25977.2,
+        "top_opcodes": [
+          "0x2A x1014",
+          "0x2E x1012",
+          "0x1F x1010"
+        ],
+        "uniform_consistent": false
+      },
+      "raw_code_consistent": true
+    },
+    {
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "variant": "le",
+      "arm32": {
+        "variant": "le",
+        "words": 25502,
+        "e_fraction": 0.0622,
+        "chi2_15dof": 8.9,
+        "top_condition_fields": [
+          "0xA x1655",
+          "0xF x1637",
+          "0x1 x1637"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "le",
+        "words": 25502,
+        "special_fraction": 0.0163,
+        "chi2_63dof": 60.3,
+        "top_opcodes": [
+          "0x10 x438",
+          "0x19 x435",
+          "0x36 x435"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "variant": "be",
+      "arm32": {
+        "variant": "be",
+        "words": 25502,
+        "e_fraction": 0.0632,
+        "chi2_15dof": 10.8,
+        "top_condition_fields": [
+          "0x9 x1654",
+          "0xD x1641",
+          "0x5 x1625"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "be",
+        "words": 25502,
+        "special_fraction": 0.0166,
+        "chi2_63dof": 59.8,
+        "top_opcodes": [
+          "0x14 x450",
+          "0x3B x444",
+          "0x34 x432"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    },
+    {
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "variant": "sw16",
+      "arm32": {
+        "variant": "sw16",
+        "words": 25502,
+        "e_fraction": 0.0613,
+        "chi2_15dof": 9.4,
+        "top_condition_fields": [
+          "0xC x1656",
+          "0xF x1640",
+          "0x8 x1622"
+        ],
+        "uniform_consistent": true
+      },
+      "mips32": {
+        "variant": "sw16",
+        "words": 25502,
+        "special_fraction": 0.0158,
+        "chi2_63dof": 44.1,
+        "top_opcodes": [
+          "0x29 x438",
+          "0x04 x436",
+          "0x33 x433"
+        ],
+        "uniform_consistent": true
+      },
+      "raw_code_consistent": false
+    }
+  ],
+  "xor_probes": [
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "key": "PATTERN_A repeated, phased by absolute offset",
+      "entropy_before": 6.9523,
+      "entropy_after": 5.2495,
+      "non_run_entropy_before": 7.9853,
+      "non_run_entropy_after": 7.9858,
+      "pattern_blocks_zeroed": 953,
+      "strings_len6_before": 27,
+      "strings_len6_after": 36,
+      "decoded_anything": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "key": "PATTERN_A repeated, phased by absolute offset",
+      "entropy_before": 7.9969,
+      "entropy_after": 7.991,
+      "non_run_entropy_before": 7.9975,
+      "non_run_entropy_after": 7.9971,
+      "pattern_blocks_zeroed": 39,
+      "strings_len6_before": 168,
+      "strings_len6_after": 147,
+      "decoded_anything": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "key": "PATTERN_A repeated, phased by absolute offset",
+      "entropy_before": 7.9806,
+      "entropy_after": 7.9708,
+      "non_run_entropy_before": 7.9815,
+      "non_run_entropy_after": 7.9807,
+      "pattern_blocks_zeroed": 11,
+      "strings_len6_before": 36,
+      "strings_len6_after": 31,
+      "decoded_anything": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "key": "PATTERN_A repeated, phased by absolute offset",
+      "entropy_before": 5.4873,
+      "entropy_after": 2.5586,
+      "non_run_entropy_before": 7.2411,
+      "non_run_entropy_after": 7.3226,
+      "pattern_blocks_zeroed": 61,
+      "strings_len6_before": 0,
+      "strings_len6_after": 0,
+      "decoded_anything": false,
+      "confidence": "confirmed"
+    }
+  ],
+  "decoder_probes": [
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "head_hex": "a45c8c1c83a971276134564f977f2d37",
+      "magics": {
+        "lzma-alone": false,
+        "gzip": false,
+        "bzip2": false,
+        "xz": false,
+        "lz4-frame": false,
+        "zstd": false,
+        "zlib-78xx": false,
+        "dtb-be": false,
+        "dtb-le": false
+      },
+      "probes": {
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)",
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)"
+      },
+      "any_success": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "head_hex": "294dcd3a001e5b9b563704f329c261c9",
+      "magics": {
+        "lzma-alone": false,
+        "gzip": false,
+        "bzip2": false,
+        "xz": false,
+        "lz4-frame": false,
+        "zstd": false,
+        "zlib-78xx": false,
+        "dtb-be": false,
+        "dtb-le": false
+      },
+      "probes": {
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)",
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)"
+      },
+      "any_success": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "head_hex": "7c15a50b0e3a9625abc63e5a47d53e40",
+      "magics": {
+        "lzma-alone": false,
+        "gzip": false,
+        "bzip2": false,
+        "xz": false,
+        "lz4-frame": false,
+        "zstd": false,
+        "zlib-78xx": false,
+        "dtb-be": false,
+        "dtb-le": false
+      },
+      "probes": {
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)",
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)"
+      },
+      "any_success": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "head-block-1",
+      "offset": "0x0000000",
+      "head_hex": "0000000000000000cdd50be73e39a52a",
+      "magics": {
+        "lzma-alone": false,
+        "gzip": false,
+        "bzip2": false,
+        "xz": false,
+        "lz4-frame": false,
+        "zstd": false,
+        "zlib-78xx": false,
+        "dtb-be": false,
+        "dtb-le": false
+      },
+      "probes": {
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)",
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)"
+      },
+      "any_success": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "head_hex": "3964a7f9d412e636e823c7e518974d71",
+      "magics": {
+        "lzma-alone": false,
+        "gzip": false,
+        "bzip2": false,
+        "xz": false,
+        "lz4-frame": false,
+        "zstd": false,
+        "zlib-78xx": false,
+        "dtb-be": false,
+        "dtb-le": false
+      },
+      "probes": {
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)",
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)"
+      },
+      "any_success": false,
+      "confidence": "confirmed"
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "head_hex": "0b3e5326d143741bfe5de2573c8d73c1",
+      "magics": {
+        "lzma-alone": false,
+        "gzip": false,
+        "bzip2": false,
+        "xz": false,
+        "lz4-frame": false,
+        "zstd": false,
+        "zlib-78xx": false,
+        "dtb-be": false,
+        "dtb-le": false
+      },
+      "probes": {
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)",
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)"
+      },
+      "any_success": false,
+      "confidence": "confirmed"
+    }
+  ],
+  "load_model": [
+    {
+      "payload": "payload-1",
+      "record": "0x0010000",
+      "stored_offset": "0x0010400",
+      "stored_length": "0x0015F90",
+      "load_address": "0x8FF00000",
+      "unpacked_size": "0x15F90",
+      "window": "[0x8FF00000, 0x8FF15F90)",
+      "physical_if_kseg0": "0x0FF00000",
+      "physical_end_if_kseg0": "0x0FF15F90",
+      "ratio_unpacked_over_stored": 1.0,
+      "stored_equals_unpacked": true
+    },
+    {
+      "payload": "payload-2",
+      "record": "0x0026400",
+      "stored_offset": "0x0026800",
+      "stored_length": "0x0015058",
+      "load_address": "0x81600000",
+      "unpacked_size": "0x2F460",
+      "window": "[0x81600000, 0x8162F460)",
+      "physical_if_kseg0": "0x01600000",
+      "physical_end_if_kseg0": "0x0162F460",
+      "ratio_unpacked_over_stored": 2.249,
+      "stored_equals_unpacked": false
+    },
+    {
+      "payload": "payload-3",
+      "record": "0x0080000",
+      "stored_offset": "0x0081000",
+      "stored_length": "0x017CC58",
+      "load_address": "0x80010000",
+      "unpacked_size": "0x3E5538",
+      "window": "[0x80010000, 0x803F5538)",
+      "physical_if_kseg0": "0x00010000",
+      "physical_end_if_kseg0": "0x003F5538",
+      "ratio_unpacked_over_stored": 2.619,
+      "stored_equals_unpacked": false
+    }
+  ],
+  "load_model_summary": {
+    "windows_non_overlapping": true,
+    "all_in_kseg0_range": true,
+    "all_windows_fit_256mb_dram": true,
+    "overlaps": []
+  },
+  "cross_references": [
+    {
+      "window": "sphe15-header",
+      "window_offset": "0x0CBA000",
+      "field_offset": "0x0CBA00C",
+      "relative": "+0x0C",
+      "value_le": "0x00C3A000",
+      "references": "region-length-field",
+      "dword_aligned": true,
+      "confidence": "probable"
+    },
+    {
+      "window": "loader-record",
+      "window_offset": "0x0054A78",
+      "field_offset": "0x0054A80",
+      "relative": "+0x08",
+      "value_le": "0x00010000",
+      "references": "descriptor-record-1",
+      "dword_aligned": true,
+      "confidence": "probable"
+    },
+    {
+      "window": "loader-record",
+      "window_offset": "0x0054A78",
+      "field_offset": "0x0054AB0",
+      "relative": "+0x38",
+      "value_le": "0x00080000",
+      "references": "descriptor-record-3",
+      "dword_aligned": true,
+      "confidence": "probable"
+    },
+    {
+      "window": "loader-record",
+      "window_offset": "0x0054A78",
+      "field_offset": "0x0054AC4",
+      "relative": "+0x4C",
+      "value_le": "0x00080000",
+      "references": "descriptor-record-3",
+      "dword_aligned": true,
+      "confidence": "probable"
+    }
+  ],
+  "build_stamp": {
+    "raw_hex": "e907031811072f3223106200",
+    "year_le_u16": 2025,
+    "month": 3,
+    "day": 24,
+    "hour": 17,
+    "minute": 7,
+    "second": 47,
+    "iso_reading": "2025-03-24 17:07:47",
+    "tail_dword_le": "0x00621023",
+    "offset_header": "0x0CBA010",
+    "offset_loader": "0x0054A8E",
+    "copies_identical": true
+  },
+  "shared_fragments": [
+    {
+      "fragment_hex": "ff04ff05",
+      "occurrences": [
+        "0x0054A9F",
+        "0x0CBA053"
+      ],
+      "expected_offsets": [
+        "0x0CBA053",
+        "0x0054A9F"
+      ],
+      "exactly_the_two_structures": true,
+      "confidence": "confirmed"
+    }
+  ],
+  "string_sweep": {
+    "total_runs_ge5": 58213,
+    "census": {
+      "5": {
+        "observed": 58213,
+        "expected_random": 59099.3
+      },
+      "8": {
+        "observed": 3062,
+        "expected_random": 3020.2
+      },
+      "10": {
+        "observed": 406,
+        "expected_random": 415.9
+      },
+      "12": {
+        "observed": 62,
+        "expected_random": 57.3
+      },
+      "15": {
+        "observed": 7,
+        "expected_random": 2.9
+      },
+      "17": {
+        "observed": 4,
+        "expected_random": 0.4
+      },
+      "18": {
+        "observed": 4,
+        "expected_random": 0.1
+      },
+      "20": {
+        "observed": 2,
+        "expected_random": 0.0
+      }
+    },
+    "long_strings_ge12": [
+      {
+        "offset": "0x004E7C3",
+        "length": 12,
+        "text": "L$<7Lp &wT[0"
+      },
+      {
+        "offset": "0x007F01E",
+        "length": 45,
+        "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+      },
+      {
+        "offset": "0x007F056",
+        "length": 18,
+        "text": "demo_1500@sunmedia"
+      },
+      {
+        "offset": "0x008A4B0",
+        "length": 16,
+        "text": "jGDAOtW5JLB,6'5("
+      },
+      {
+        "offset": "0x00C025D",
+        "length": 12,
+        "text": "`?Caez'x=Vik"
+      },
+      {
+        "offset": "0x00D3146",
+        "length": 12,
+        "text": "APAOOv'ikm*F"
+      },
+      {
+        "offset": "0x00F54E7",
+        "length": 12,
+        "text": "CP1J$EDnx#+L"
+      },
+      {
+        "offset": "0x00FC60A",
+        "length": 12,
+        "text": "43#(v\\L05FlF"
+      },
+      {
+        "offset": "0x0136FA4",
+        "length": 13,
+        "text": "T,>Im=^6l}A_2"
+      },
+      {
+        "offset": "0x01D969F",
+        "length": 13,
+        "text": "OJ ?34l#W0&9P"
+      },
+      {
+        "offset": "0x02AB8D1",
+        "length": 12,
+        "text": "5Vu(:sC/&y5D"
+      },
+      {
+        "offset": "0x02BF540",
+        "length": 12,
+        "text": "$=\"&Z6\\5}3 G"
+      },
+      {
+        "offset": "0x02D2FFC",
+        "length": 12,
+        "text": "*ny1[15^}<Bm"
+      },
+      {
+        "offset": "0x02E6471",
+        "length": 12,
+        "text": "nm8)_BW6iNym"
+      },
+      {
+        "offset": "0x02FA1AC",
+        "length": 12,
+        "text": "*4+yl4nzft0`"
+      },
+      {
+        "offset": "0x03419B9",
+        "length": 12,
+        "text": "p7x]wK@iCwo+"
+      },
+      {
+        "offset": "0x03A9469",
+        "length": 13,
+        "text": "+j}!q'L0;X`-/"
+      },
+      {
+        "offset": "0x03C58A8",
+        "length": 12,
+        "text": ",<pKHih_%:nB"
+      },
+      {
+        "offset": "0x03CDB04",
+        "length": 12,
+        "text": "p4X~JasH9GM7"
+      },
+      {
+        "offset": "0x03E07CD",
+        "length": 12,
+        "text": "NeAz}!5WP102"
+      },
+      {
+        "offset": "0x03F3EF6",
+        "length": 12,
+        "text": "1e[Fx eS&8DU"
+      },
+      {
+        "offset": "0x04B5AE2",
+        "length": 12,
+        "text": "8&$dfKqWUxzz"
+      },
+      {
+        "offset": "0x04CC400",
+        "length": 12,
+        "text": "bS8+A[X40r`q"
+      },
+      {
+        "offset": "0x04D1EEC",
+        "length": 13,
+        "text": "D4L4qRzTZj,^."
+      },
+      {
+        "offset": "0x0500FD2",
+        "length": 12,
+        "text": "AmyxE(=oLF1_"
+      },
+      {
+        "offset": "0x0503BF0",
+        "length": 12,
+        "text": "!daL'9qEK=G'"
+      },
+      {
+        "offset": "0x0513AA1",
+        "length": 13,
+        "text": " fq!_&{Uv0j@V"
+      },
+      {
+        "offset": "0x05AD1CD",
+        "length": 12,
+        "text": "f?@ByL{p7VH="
+      },
+      {
+        "offset": "0x05F52A3",
+        "length": 12,
+        "text": "A**%1za,P$^N"
+      },
+      {
+        "offset": "0x05FDB45",
+        "length": 14,
+        "text": "z ~/42N||H=y&b"
+      },
+      {
+        "offset": "0x07633A6",
+        "length": 12,
+        "text": "D#t5Sp*uk7U{"
+      },
+      {
+        "offset": "0x079B395",
+        "length": 13,
+        "text": "FLN}Dd$g+yA\\W"
+      },
+      {
+        "offset": "0x07B32CE",
+        "length": 14,
+        "text": "yZj[uY}b%zb.V9"
+      },
+      {
+        "offset": "0x07C12EC",
+        "length": 16,
+        "text": "toXgr-]]\"7rjQ|l'"
+      },
+      {
+        "offset": "0x07C5B2A",
+        "length": 14,
+        "text": ".oW2|us5m68zu'"
+      },
+      {
+        "offset": "0x0806C53",
+        "length": 12,
+        "text": "e2I<h&f8)&(x"
+      },
+      {
+        "offset": "0x0825FDB",
+        "length": 12,
+        "text": "GVnPb#-S Nk~"
+      },
+      {
+        "offset": "0x08586B9",
+        "length": 12,
+        "text": "AgkefM)c40Kr"
+      },
+      {
+        "offset": "0x08A3207",
+        "length": 12,
+        "text": "M\\.~ L[,bok0"
+      },
+      {
+        "offset": "0x0952C89",
+        "length": 13,
+        "text": "b.}<%;?XQzrp\""
+      },
+      {
+        "offset": "0x097B807",
+        "length": 13,
+        "text": "HrmE}mJbp9;1a"
+      },
+      {
+        "offset": "0x0987552",
+        "length": 12,
+        "text": "Wd.3~>#!ic]o"
+      },
+      {
+        "offset": "0x09ACD3E",
+        "length": 13,
+        "text": "A6Gfk\\(f<\\XKg"
+      },
+      {
+        "offset": "0x09ECA70",
+        "length": 12,
+        "text": "PNq\\}Rp_Ryr0"
+      },
+      {
+        "offset": "0x0A41562",
+        "length": 16,
+        "text": "Ecu07p^ZK\"|!aM}r"
+      },
+      {
+        "offset": "0x0A57C0E",
+        "length": 12,
+        "text": "rT(GP2m,lvi["
+      },
+      {
+        "offset": "0x0A741F1",
+        "length": 12,
+        "text": "H_VCYA5ne]YZ"
+      },
+      {
+        "offset": "0x0AAA236",
+        "length": 13,
+        "text": "dXFT75,YG(K9`"
+      },
+      {
+        "offset": "0x0AAF842",
+        "length": 12,
+        "text": ",w0(:K[]@qsB"
+      },
+      {
+        "offset": "0x0AC43E7",
+        "length": 12,
+        "text": "5m-C<=%+nx>N"
+      },
+      {
+        "offset": "0x0ADF6C1",
+        "length": 12,
+        "text": "ih$(3o:NNm[y"
+      },
+      {
+        "offset": "0x0B18944",
+        "length": 14,
+        "text": "&Yr\"7-:F#PX1l#"
+      },
+      {
+        "offset": "0x0B25A1F",
+        "length": 12,
+        "text": "Ffc[FuIYD<II"
+      },
+      {
+        "offset": "0x0B302D1",
+        "length": 12,
+        "text": "&A.k3XrD^Z)N"
+      },
+      {
+        "offset": "0x0C02DFF",
+        "length": 12,
+        "text": "lKG%t}e gTQ\""
+      },
+      {
+        "offset": "0x0C328A2",
+        "length": 12,
+        "text": "jPx^8FzgaSG8"
+      },
+      {
+        "offset": "0x0C49BD5",
+        "length": 12,
+        "text": ";FQs[tzC*<@z"
+      },
+      {
+        "offset": "0x0C67714",
+        "length": 14,
+        "text": "SeZ{H2a}e2044k"
+      },
+      {
+        "offset": "0x0C759CE",
+        "length": 12,
+        "text": "bS8~GC.l=4fq"
+      },
+      {
+        "offset": "0x0C97F3B",
+        "length": 12,
+        "text": ")|ky_4%eVl1\\"
+      },
+      {
+        "offset": "0x0CBA102",
+        "length": 45,
+        "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+      },
+      {
+        "offset": "0x0CBA13A",
+        "length": 18,
+        "text": "demo_1500@sunmedia"
+      }
+    ],
+    "meaningful_strings": {
+      "tftp://cdtftp01/user name/rom_net_upgrade.bin": 2,
+      "demo_1500@sunmedia": 2
+    }
+  },
+  "ghidra_modules": [
+    {
+      "isa": "MIPS32 (incl. 24KE-class)",
+      "endianness": "little",
+      "ghidra": "MIPS:LE:32:default (processor module mips32)",
+      "support": "full (disassembler, decompiler, PIC/absolute raw loading)",
+      "note": "MIPS 24KEc adds the DSP ASE; the base module disassembles the mainstream ISA and may render DSP-ASE instructions as unknown words -- acceptable for initial mapping. Load as raw binary at the descriptor load address."
+    },
+    {
+      "isa": "MIPS32",
+      "endianness": "big",
+      "ghidra": "MIPS:BE:32:default",
+      "support": "full",
+      "note": "kept for completeness; all container integers in this image are little-endian"
+    },
+    {
+      "isa": "ARMv5TEJ (ARM926EJ-S class)",
+      "endianness": "little",
+      "ghidra": "ARM:LE:32:v5t",
+      "support": "full",
+      "note": "fallback for the ARM hypothesis (one low-authority source lists SPHE1506 as ARM9-class)"
+    },
+    {
+      "isa": "ARMv7-A (Cortex-A7 class)",
+      "endianness": "little",
+      "ghidra": "ARM:LE:32:v7",
+      "support": "full",
+      "note": "fallback for the H.265-era SPHE2507-class alternative implied by retail claims"
+    },
+    {
+      "isa": "MIPS16e / microMIPS",
+      "endianness": "little",
+      "ghidra": "MIPS:LE:32:micro / mips16 variants",
+      "support": "partial",
+      "note": "no evidence for a compressed MIPS ISA in this image"
+    }
+  ],
+  "candidates": [
+    {
+      "dimension": "vendor / platform family",
+      "candidate": "Sunplus SPHE15xx (Sunplus Technology / Sunmedia STB platform)",
+      "confidence": "probable",
+      "evidence": "SPHE15 header marker (E01); upgrade metadata strings identical to documented SPHE1502/SPHE1512 products (E03, E04)",
+      "verdict": "family identification only; the marker's six bytes cannot select a member"
+    },
+    {
+      "dimension": "exact SoC",
+      "candidate": "unresolved -- SPHE1512-class (documented MIPS 24KEc) vs newer H.265-capable member (retail H.265 claim)",
+      "confidence": "unresolved",
+      "evidence": "marker is family-scoped (rule); retail H.265 claim conflicts with documented H.264-only SPHE1512 (E05)",
+      "verdict": "must not be asserted from SPHE15 alone; payload decode or PCB photo required"
+    },
+    {
+      "dimension": "CPU ISA",
+      "candidate": "MIPS32, 24KE-class (MIPS32r2 + DSP ASE)",
+      "confidence": "probable",
+      "evidence": "two independent product pages document SPHE1512 as 667 MHz MIPS 24KEc and SPHE1506 as 32-bit MIPS (E04, E06); Sunplus holds a MIPS 24KE license since 2006 (E06); identical-metadata SPHE1502 unit discussed as eCos/MIPS-class (E03)",
+      "verdict": "external documentation, not payload bytes: payloads are encoded, so no instruction-level confirmation exists yet (E10)"
+    },
+    {
+      "dimension": "CPU ISA (alternative, demoted)",
+      "candidate": "ARM9-class ARMv5TEJ / Cortex-A7 ARMv7-A",
+      "confidence": "hypothesis",
+      "evidence": "one low-authority buyer's guide lists SPHE1506 as 'ARM9 + DSP'; the H.265 retail claim would fit an SPHE2507-class Cortex-A7 (E05, E07)",
+      "verdict": "contradicted by two independent MIPS sources; kept as fallback only"
+    },
+    {
+      "dimension": "endianness",
+      "candidate": "little-endian",
+      "confidence": "probable",
+      "evidence": "every structural integer in the container is little-endian (descriptor fields, length prefix, LOADER dwords -- PHASE 01 confirmed); MIPS STB SoCs of this family ship little-endian systems",
+      "verdict": "container metadata confirmed LE (confirmed); payload ISA endianness inferred LE (probable) pending a decoded instruction stream"
+    },
+    {
+      "dimension": "instruction width",
+      "candidate": "4 bytes, fixed (MIPS32)",
+      "confidence": "probable",
+      "evidence": "follows the ISA hypothesis; no MIPS16e/microMIPS or Thumb indicator exists in the image (E13)",
+      "verdict": "inherited confidence from the ISA hypothesis; unverified on bytes"
+    },
+    {
+      "dimension": "load address (payload-1)",
+      "candidate": "0x8FF00000, unpacked size 0x15F90",
+      "confidence": "probable",
+      "evidence": "descriptor field 0x18/0x1C read as LMA/unpacked-size (E15); ratio exactly 1.000; window fits the top of a 256 MiB DRAM map (E16)",
+      "verdict": "stored size equals unpacked size: payload-1 is not size-altering on load (still encoded at rest)"
+    },
+    {
+      "dimension": "load address (payload-2)",
+      "candidate": "0x81600000, unpacked size 0x2F460",
+      "confidence": "probable",
+      "evidence": "same field interpretation; unpacked/stored ratio 2.249 implies a packed-at-rest payload (E15)",
+      "verdict": "physical 0x01600000 in a KSEG0-style map"
+    },
+    {
+      "dimension": "load address (payload-3)",
+      "candidate": "0x80010000, unpacked size 0x3E5538",
+      "confidence": "probable",
+      "evidence": "same field interpretation; ratio 2.619; +0x10000 base leaves the first 64 KiB for boot/vectors as is conventional (E15)",
+      "verdict": "physical 0x00010000; the main firmware body candidate"
+    },
+    {
+      "dimension": "entry point",
+      "candidate": "unresolved",
+      "confidence": "unresolved",
+      "evidence": "no decoded instruction stream; no vector table identifiable; SoC boot ROM behaviour undocumented in available sources",
+      "verdict": "candidates ranked: ROM->SPI boot of a first-stage loader, then payload-1 (identity-ratio, top-of-DRAM window)"
+    },
+    {
+      "dimension": "OS / RTOS",
+      "candidate": "unresolved (eCos named in one 2012 forum guess for a sibling product; nothing in the image)",
+      "confidence": "unresolved",
+      "evidence": "the string census matches a uniform random stream; nothing past the chance ceiling except the known metadata strings -- no Linux/eCos/ThreadX/u-boot identifier, banner or path (E13)",
+      "verdict": "PLAN.md rule applied: OS indicators require direct evidence; none exists"
+    },
+    {
+      "dimension": "payload encoding",
+      "candidate": "16-byte block structure consistent with a block cipher in ECB mode over structured plaintext (payload-1 + metadata regions); payload-2/3/bulk encoded differently (no repeated blocks)",
+      "confidence": "hypothesis",
+      "evidence": "PATTERN_A 1064x 16-aligned incl. 953-block runs (E08); PATTERN_B 48-byte-stride table (E09); payload-1 carries 39 in-payload blocks while payload-2/3 have none (E11); repeating-XOR reading rejected by the triviality control (E12)",
+      "verdict": "encoding type unresolved; key/algorithm unknown; PHASE 03 owns the decode"
+    },
+    {
+      "dimension": "disassembler target (Ghidra)",
+      "candidate": "MIPS:LE:32:default raw-binary load at 0x80010000 / 0x81600000 / 0x8FF00000 once a payload is decoded",
+      "confidence": "probable",
+      "evidence": "Ghidra ships full MIPS32 LE/BE and ARM v5t/v7 support (toolchain knowledge, not artifact evidence)",
+      "verdict": "no processor module can be exercised until PHASE 03 yields code bytes"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "offsets": "0xCBA000",
+      "observation": "ASCII marker `SPHE15` begins the 0x160-byte platform header",
+      "hypothesis": "Sunplus SPHE15xx platform family signature",
+      "confidence": "confirmed",
+      "method": "tools/identify_platform scan; `SPHE15` occurs exactly once"
+    },
+    {
+      "id": "E02",
+      "offsets": "0xCBA010 / 0x54A8E",
+      "observation": "identical 12-byte build stamp `e907031811072f3223106200` in the SPHE15 header and the LOADER record",
+      "hypothesis": "u16-LE year + u8 fields read as 2025-03-24 17:07:47, two days before the public v1.3.0 release (2025-03-26) -- build timestamp",
+      "confidence": "hypothesis",
+      "method": "identify_platform verify check `build-stamp-copies-identical`"
+    },
+    {
+      "id": "E03",
+      "offsets": "0x7F01E / 0xCBA102",
+      "observation": "upgrade strings `tftp://cdtftp01/user name/rom_net_upgrade.bin`, `demo_1500`, `demo_1500@sunmedia` (two identical copies, 75 B each)",
+      "hypothesis": "Sunplus/Sunmedia network-upgrade template; identical strings documented in a 2012 SPHE1502-receiver forum thread",
+      "confidence": "confirmed (presence) / probable (template meaning)",
+      "method": "PHASE 01 marker scan; external corroboration cited in the report"
+    },
+    {
+      "id": "E04",
+      "offsets": "(external)",
+      "observation": "Medi@link Black Panther 1 Card Premium user manual: main chipset Sunplus SPHE1512, 667 MHz 32-bit MIPS 24KEc, 16 MB flash, 256 MB DDR3 -- a receiver line whose firmware carries the same upgrade metadata family",
+      "hypothesis": "SPHE15xx family members of this generation are MIPS 24KE-class with exactly the memory configuration our image implies",
+      "confidence": "probable",
+      "method": "cited in report section 3; not artifact evidence"
+    },
+    {
+      "id": "E05",
+      "offsets": "(external)",
+      "observation": "Duosat Troy HD Platinum retail listings claim H.265 support, 600 MHz-class CPU, 256 MB DDR3, 16 MB flash; the v1.3.0 image is 12.73 MB, matching this artifact byte count",
+      "hypothesis": "retail H.265 claim conflicts with the documented H.264-only SPHE1512 and keeps a newer-family (SPHE2507-class) alternative open",
+      "confidence": "hypothesis",
+      "method": "cited in report section 3; retail specs are low-authority"
+    },
+    {
+      "id": "E06",
+      "offsets": "(external)",
+      "observation": "Sunplus licensed MIPS32 4K (2003) and MIPS32 24KE (2006); independent hardware-hacking notes describe SPHE1506 as MIPS 24K; an SPHE1512 distributor page gives the full block diagram as MIPS 24KEc + DDR3 controller + AES crypto engine",
+      "hypothesis": "family ISA is MIPS; the documented AES engine makes the observed 16-byte block structure physically plausible",
+      "confidence": "probable",
+      "method": "cited in report section 3"
+    },
+    {
+      "id": "E07",
+      "offsets": "(external)",
+      "observation": "one low-authority buyer's guide describes SPHE1506 as 'ARM9 + DSP'",
+      "hypothesis": "ARM fallback hypothesis; contradicted by E04/E06 and demoted",
+      "confidence": "hypothesis",
+      "method": "cited in report section 3"
+    },
+    {
+      "id": "E08",
+      "offsets": "0x1010-0xCB93F0",
+      "observation": "PATTERN_A (`55 6d b9 bb ...`) occurs 1064 times, every occurrence 16-aligned, in 19 runs (longest: 571 blocks / 9136 B at 0xDA30)",
+      "hypothesis": "E(0^16) under a 16-byte block cipher in ECB mode, or a stored 16-byte template record; both readings imply 16-byte structure",
+      "confidence": "confirmed (occurrence pattern) / hypothesis (cipher reading)",
+      "method": "identify_platform verify checks `pattern-a-*`"
+    },
+    {
+      "id": "E09",
+      "offsets": "0x1340-0x1BD0",
+      "observation": "PATTERN_B (`15 cd 6f de ...`) occurs 37 times inside head-block-2, 32 of 36 consecutive gaps exactly 0x30",
+      "hypothesis": "a 48-byte record table with a constant 16-byte field -- structured configuration data, not random noise",
+      "confidence": "confirmed",
+      "method": "identify_platform verify check `pattern-b-record-stride`"
+    },
+    {
+      "id": "E10",
+      "offsets": "payloads 0x10400/0x26800/0x81000 + bulk 0x1FE000",
+      "observation": "ARM32 condition-field and MIPS32 opcode histograms are uniform (E-fraction ~1/16, chi-square within uniform bands) for the raw bytes and both byte-swap variants, in every payload region",
+      "hypothesis": "the stored payloads are not a raw ARM32 or MIPS32 instruction stream in either endianness -- an encoding layer sits between the file and any CPU",
+      "confidence": "confirmed (negative)",
+      "method": "identify_platform verify check `payloads-not-raw-arm32-or-mips32`"
+    },
+    {
+      "id": "E11",
+      "offsets": "payload-1 vs payload-2/3",
+      "observation": "payload-1 contains 39 PATTERN_A blocks (21-block run at +0x30); payload-2, payload-3 and the bulk tail contain no repeated 16-byte block at all",
+      "hypothesis": "payload-1 shares the metadata regions' 16-byte block structure (ECB-over-structured-plaintext candidate); payload-2/3 use a non-ECB encoding or are compressed",
+      "confidence": "confirmed (block census) / hypothesis (mode attribution)",
+      "method": "identify_platform verify check `payload-1-has-block-structure`"
+    },
+    {
+      "id": "E12",
+      "offsets": "0x7E00-0xFE00",
+      "observation": "XOR with repeated PATTERN_A zeroes the runs *by construction* but the remaining bytes stay uniform (non-run entropy 7.98 -> 7.97) and reveal no strings",
+      "hypothesis": "the 'repeating-XOR key' reading is rejected: the entropy drop is fully explained by the zeroed runs, so PATTERN_A is not a usable decryption key for the surrounding data",
+      "confidence": "confirmed (negative)",
+      "method": "identify_platform verify check `xor-reading-is-trivial`"
+    },
+    {
+      "id": "E13",
+      "offsets": "whole image",
+      "observation": "string census matches a uniform random stream at every length (58,213 runs >= 5 chars vs 59,099 expected); past the chance ceiling the only runs are the two TFTP-URL copies (45 chars) and the two `demo_1500@sunmedia` copies (18 chars) -- no OS identifier, toolchain banner, filesystem path or shell string",
+      "hypothesis": "no OS/RTOS identification is possible from the bytes; eCos/Linux/ThreadX all remain unevidenced",
+      "confidence": "confirmed (negative)",
+      "method": "identify_platform verify check `string-sweep-matches-random-model`"
+    },
+    {
+      "id": "E14",
+      "offsets": "payload starts",
+      "observation": "LZMA-Alone, xz, zlib, gzip, raw deflate and bzip2 probes all fail; no compression magic (5d0000/1f8b/BZh/78xx/fd377a/04224d18/28b52ffd) and no device-tree magic at any probe point",
+      "hypothesis": "payloads are not framed with a standard compressor; the LMA/unpacked-size ratios therefore point at a vendor packing or encryption-expansion step",
+      "confidence": "confirmed (negative)",
+      "method": "identify_platform verify check `no-standard-decoder-applies`"
+    },
+    {
+      "id": "E15",
+      "offsets": "descriptor records 0x10000/0x26400/0x80000",
+      "observation": "field 0x18 values 0x8FF00000/0x81600000/0x80010000 with field 0x1C as 1.000x/2.249x/2.619x of the stored payload length",
+      "hypothesis": "load-address / unpacked-size pairs (the LMA/LMA_SIZE convention documented for Sunplus firmware tools); windows are non-overlapping and all fit a 256 MiB map",
+      "confidence": "probable",
+      "method": "identify_platform verify check `load-windows-consistent`"
+    },
+    {
+      "id": "E16",
+      "offsets": "load windows",
+      "observation": "[0x80010000,0x803F5538), [0x81600000,0x8162F460), [0x8FF00000,0x8FF15F90): sorted, non-overlapping, all inside 0x80000000-0x90000000 (KSEG0-style cached DRAM view, physical 0x00010000/0x01600000/0x0FF00000)",
+      "hypothesis": "a coherent memory map: payload-3 at the conventional DRAM +64 KiB kernel offset, payload-2 mid-memory, payload-1 in the top 1 MiB of a 256 MiB DRAM -- matching the 256 MB retail spec",
+      "confidence": "probable",
+      "method": "identify_platform verify check `load-windows-consistent`"
+    },
+    {
+      "id": "E17",
+      "offsets": "LOADER record 0x54A78",
+      "observation": "dword +0x08 = 0x00010000 (descriptor record 1), dwords +0x38 and +0x4C = 0x00080000 (descriptor record 3 / main region base), in a plaintext record that also carries the build stamp",
+      "hypothesis": "the LOADER record references the descriptor table by file offset -- it is part of the boot/update machinery",
+      "confidence": "probable",
+      "method": "identify_platform verify check `loader-record-cross-references`"
+    },
+    {
+      "id": "E18",
+      "offsets": "0xCBA053 / 0x54A9F",
+      "observation": "4-byte parameter fragment `ff 04 ff 05` occurs exactly twice: once in the SPHE15 header, once in the LOADER record",
+      "hypothesis": "the two plaintext structures share a configuration schema",
+      "confidence": "confirmed",
+      "method": "identify_platform verify check `shared-parameter-fragment`"
+    },
+    {
+      "id": "E19",
+      "offsets": "0xCB9000-0xCB9400",
+      "observation": "61-block PATTERN_A run inside the 4 KiB structured page before the SPHE15 header",
+      "hypothesis": "the pre-header page shares the metadata regions' block structure (zeroed/plaintext area under the same scheme)",
+      "confidence": "confirmed (pattern) / hypothesis (scheme)",
+      "method": "identify_platform verify check `pattern-a-*`"
+    },
+    {
+      "id": "E20",
+      "offsets": "0x0000-0x0008",
+      "observation": "the image opens with 8 zero bytes before the first high-entropy data",
+      "hypothesis": "reserved vector/signature area at the file origin; no boot magic",
+      "confidence": "confirmed",
+      "method": "identify_platform scan"
+    },
+    {
+      "id": "E21",
+      "offsets": "(external)",
+      "observation": "Sunplus firmware tooling documentation (Sunplus Info Tool writeups) describes exactly this frame style -- SPHE marker, per-block LMA/LMA_SIZE table, packed blocks starting at 0x81000 (our payload-3 starts precisely at 0x81000) -- and an end-to-end CRC, which PHASE 01 verified arithmetically",
+      "hypothesis": "the container is the standard Sunplus upgrade frame for this family; the descriptor fields match the documented LMA/LMA_SIZE convention",
+      "confidence": "probable",
+      "method": "cited in report section 3 and 7"
+    },
+    {
+      "id": "E22",
+      "offsets": "(external)",
+      "observation": "the previous firmware revision v1.2.9 (2025-03-10) is publicly downloadable from the vendor's update site",
+      "hypothesis": "differential analysis against v1.2.9 is the cheapest route to a known-plaintext or unencrypted-payload oracle for PHASE 03",
+      "confidence": "hypothesis",
+      "method": "lead recorded for PHASE 03; not downloaded in this phase"
+    },
+    {
+      "id": "E23",
+      "offsets": "payload-1 0x10400",
+      "observation": "payload-1 stored length equals its unpacked size (ratio exactly 1.000) yet its entropy is 7.997 bits/byte",
+      "hypothesis": "payload-1 is not compressed (no size change on load) but is still encoded at rest; candidate: block-cipher payload executed after in-place decoding",
+      "confidence": "confirmed (ratio) / hypothesis (encoding)",
+      "method": "identify_platform verify check `load-windows-consistent`"
+    },
+    {
+      "id": "E24",
+      "offsets": "trailer 0xCBC000",
+      "observation": "CRC-32 over the whole leading image verified in PHASE 01",
+      "hypothesis": "the image is intact and unmodified, so every measurement above describes the shipped artifact",
+      "confidence": "confirmed",
+      "method": "tools/scan_image verify (PHASE 01)"
+    }
+  ],
+  "checks": [
+    {
+      "test": "descriptor-chain-intact",
+      "expected": "3 records at 0x10000/0x26400/0x80000",
+      "observed": [
+        "0x0010000",
+        "0x0026400",
+        "0x0080000"
+      ],
+      "verified": true,
+      "note": "PHASE 01 baseline still holds (the phase-02 model depends on it)"
+    },
+    {
+      "test": "pattern-a-census",
+      "expected": ">= 1000 occurrences, all 16-aligned",
+      "observed": "1064 occurrences, aligned=True",
+      "verified": true,
+      "note": "dominant repeated 16-byte block"
+    },
+    {
+      "test": "pattern-a-long-runs",
+      "expected": "4 long runs (105/122/155/571 blocks)",
+      "observed": [
+        105,
+        122,
+        155,
+        571
+      ],
+      "verified": true,
+      "note": "long runs sit in the config area"
+    },
+    {
+      "test": "pattern-b-record-stride",
+      "expected": "37 occurrences, stride 0x30 dominant",
+      "observed": "37 occurrences, 0x30-gap x32",
+      "verified": true,
+      "note": "48-byte record table inside head-block-2"
+    },
+    {
+      "test": "payload-1-has-block-structure",
+      "expected": ">= 20 in-payload PATTERN_A blocks",
+      "observed": "39",
+      "verified": true,
+      "note": "the 16-byte block structure extends into payload-1"
+    },
+    {
+      "test": "payload-2-3-bulk-have-no-block-structure",
+      "expected": "no repeated 16-byte block with count > 2",
+      "observed": true,
+      "verified": true,
+      "note": "a different encoding regime than payload-1/metadata"
+    },
+    {
+      "test": "payloads-not-raw-arm32-or-mips32",
+      "expected": "uniform instruction-field histograms in all variants",
+      "observed": "12 profiles uniform=True",
+      "verified": true,
+      "note": "negative evidence: stored payloads are not raw code (E10)"
+    },
+    {
+      "test": "config-area-is-not-uniform",
+      "expected": "structured histogram (chi2 >> uniform band)",
+      "observed": "arm chi2=5630.8",
+      "verified": true,
+      "note": "the metadata region carries structure (unlike the payloads)"
+    },
+    {
+      "test": "xor-reading-is-trivial",
+      "expected": "no decoding gain outside the runs (entropy delta < 0.05, no new strings)",
+      "observed": "delta=0.0004, strings 168 -> 147",
+      "verified": true,
+      "note": "the repeating-XOR reading of PATTERN_A is rejected (E12)"
+    },
+    {
+      "test": "no-standard-decoder-applies",
+      "expected": "all lzma/xz/zlib/gzip/deflate/bz2 probes fail, no magic at probe points",
+      "observed": "probes=6, magics_ok=True",
+      "verified": true,
+      "note": "negative evidence for standard compression framing (E14)"
+    },
+    {
+      "test": "load-windows-consistent",
+      "expected": "non-overlapping, in 0x80000000-0x8FFFFFFF, payload-1 ratio == 1.0",
+      "observed": "windows=True, kseg0=True, fits256=True",
+      "verified": true,
+      "note": "field18/field1c read as LMA/unpacked-size passes every consistency test"
+    },
+    {
+      "test": "build-stamp-copies-identical",
+      "expected": "12-byte stamp equal in SPHE15 header and LOADER record",
+      "observed": true,
+      "verified": true,
+      "note": "reads 2025-03-24 17:07:47 under the u16-year hypothesis"
+    },
+    {
+      "test": "shared-parameter-fragment",
+      "expected": "ff04ff05 exactly twice (header + LOADER)",
+      "observed": [
+        "0x0054A9F",
+        "0x0CBA053"
+      ],
+      "verified": true,
+      "note": "shared configuration schema between the two plaintext structures"
+    },
+    {
+      "test": "loader-record-cross-references",
+      "expected": "dword 0x00010000 at +0x08 and 0x00080000 at >= 2 slots",
+      "observed": "10000@True, 80000 x2",
+      "verified": true,
+      "note": "plaintext pointers into the descriptor table (E17)"
+    },
+    {
+      "test": "string-sweep-matches-random-model",
+      "expected": "only the two known metadata strings past the chance ceiling; >=5-run census within 0.5x-1.5x of the random expectation",
+      "observed": "over-ceiling=none, meaningful={'tftp://cdtftp01/user name/rom_net_upgrade.bin': 2, 'demo_1500@sunmedia': 2}, ge5=58213 vs random 59099.3",
+      "verified": true,
+      "note": "no OS/toolchain/identifier strings anywhere (E13)"
+    },
+    {
+      "test": "every-candidate-has-evidence-and-confidence",
+      "expected": "13 rows, all with evidence + documented confidence",
+      "observed": true,
+      "verified": true,
+      "note": "PLAN.md exit-criterion guard"
+    }
+  ],
+  "notes": [
+    "PHASE 02 identifies the platform and the *validity conditions* of a disassembler/runtime model. It does not disassemble: no decoded instruction stream exists yet (PHASE 03 owns the payload decode).",
+    "The SPHE15 marker is treated as a family clue only, per PLAN.md; the exact-SoC row of the candidate table stays unresolved on purpose.",
+    "Negative results (no raw ARM32/MIPS32, no standard decompressor, no OS strings) are recorded with the same weight as positive ones."
+  ]
+}

@@ -30,8 +30,9 @@ jobs:
         run: make init
 
       # Region maps and the narrative report are pure functions of the image.
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
       - name: Scan container and write region maps
-        run: make scan
+        run: python3 tools/scan_image scan --no-log
 
       - name: Fail if the committed PHASE 01 products are stale
         run: git diff --exit-code -- reports/region-map.json reports/region-map.csv reports/container-format.md

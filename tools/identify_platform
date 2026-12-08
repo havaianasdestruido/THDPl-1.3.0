@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""PHASE 02 of PLAN.md: identify the hardware and executable architecture.
+
+Usage
+-----
+    python3 tools/identify_platform report    # write reports/platform-identification.md
+    python3 tools/identify_platform verify     # re-check every PHASE 02 invariant
+    python3 tools/identify_platform summary    # short machine/human summary
+    python3 tools/identify_platform evidence   # print the in-image anchors
+
+The tool is read-only: the image is resolved, checked against the baseline, and
+streamed into memory. Every run records input/output digests in
+``reports/analysis-log.jsonl``. The ISA/OS are reported as *candidates* with
+confidence levels, because the payloads are encrypted/compressed and cannot be
+disassembled yet (see PLAN.md PHASE 02 exit criteria).
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 02 invariant failed
+    2  the firmware image is missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import DEFAULT_INPUT, ArtifactError, display_path, resolve_input
+from thdpl.platform import (
+    CONFIDENCE_LEVELS,
+    identify_from_input,
+    invariant_checks,
+    render_markdown,
+)
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+PHASE = "02"
+TOOL_NAME = "tools/identify_platform"
+REPORT_MD = "platform-identification.md"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def reports_dir() -> Path:
+    from thdpl.artifact import REPO_ROOT
+
+    return REPO_ROOT / "reports"
+
+
+def _run(args: argparse.Namespace):
+    artifact, data, ident = identify_from_input(getattr(args, "input", None))
+    return artifact, data, ident
+
+
+def cmd_report(args: argparse.Namespace) -> int:
+    artifact, data, ident = _run(args)
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    md_path = target / REPORT_MD
+    md_path.write_text(render_markdown(ident), encoding="utf-8")
+
+    payload = md_path.read_bytes()
+    outputs = [file_record(Path(display_path(md_path)), hashlib.sha256(payload).hexdigest(), len(payload))]
+
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="platform-identification",
+                command="python3 tools/identify_platform report",
+                input_record={"path": artifact, "sha256": ident.sha256, "size": ident.size},
+                outputs=outputs,
+                status="ok",
+                notes=(
+                    f"{len(ident.candidates)} candidates, code_visible={ident.code_visible}, "
+                    f"{sum(1 for c in ident.candidates if c.confidence=='confirmed')} confirmed-level rows"
+                ),
+            ),
+        )
+    echo(f"wrote        : {display_path(md_path)}")
+    echo(f"artifact     : {ident.artifact} ({ident.size:,} bytes)")
+    echo(f"code visible : {ident.code_visible} (False => ISA is a candidate, not confirmed)")
+    echo(f"candidates   : {len(ident.candidates)}")
+    for c in ident.candidates:
+        echo(f"  - {c.attribute}: {c.value} [{c.confidence}]")
+    return 0
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    _, _, ident = _run(args)
+    checks = invariant_checks(ident)
+    passed = sum(1 for c in checks if c["verified"])
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase02-verify/v1",
+                "artifact": ident.artifact,
+                "sha256": ident.sha256,
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+        ))
+    else:
+        for c in checks:
+            state = "PASS" if c["verified"] else "FAIL"
+            echo(f"[{state}] {c['test']}")
+            if not c["verified"]:
+                echo(f"       expected {c['expected']}, observed {c['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    _, _, ident = _run(args)
+    summary = {
+        "schema": "thdpl/phase02-summary/v1",
+        "artifact": ident.artifact,
+        "sha256": ident.sha256,
+        "size": ident.size,
+        "code_visible": ident.code_visible,
+        "candidates": [c.as_dict() for c in ident.candidates],
+    }
+    echo(json.dumps(summary, indent=2))
+    return 0
+
+
+def cmd_evidence(args: argparse.Namespace) -> int:
+    _, _, ident = _run(args)
+    ev = ident.evidence
+    if args.json:
+        echo(json.dumps({
+            "marker_offset": ev.marker_offset,
+            "account_token_offsets": ev.account_token_offsets,
+            "account_identity_offsets": ev.account_identity_offsets,
+            "upgrade_url_offsets": ev.upgrade_url_offsets,
+            "loader_tag_offset": ev.loader_tag_offset,
+            "descriptors": [vars(d) for d in ev.descriptors],
+            "lowest_entropy_window": {
+                "offset": ev.max_plaintext_window[0],
+                "entropy": ev.max_plaintext_window[1],
+            },
+        }, indent=2))
+        return 0
+    echo(f"{'anchor':<22}{'offset'}")
+    echo(f"{'SPHE15 marker':<22}{hex(ev.marker_offset)}")
+    echo(f"{'demo_1500':<22}{', '.join(hex(o) for o in ev.account_token_offsets)}")
+    echo(f"{'demo_1500@sunmedia':<22}{', '.join(hex(o) for o in ev.account_identity_offsets)}")
+    echo(f"{'upgrade URL':<22}{', '.join(hex(o) for o in ev.upgrade_url_offsets)}")
+    echo(f"{'LOADER tag':<22}{hex(ev.loader_tag_offset)}")
+    echo()
+    echo("descriptor records (field18 = candidate load address):")
+    for d in ev.descriptors:
+        echo(f"  record@0x{d.base:05X} payload@0x{d.payload_offset:05X} "
+             f"field18=0x{d.field18:08X} field1C=0x{d.field1c:08X}")
+    echo()
+    o, e = ev.max_plaintext_window
+    echo(f"lowest-entropy 64KiB window: 0x{o:07X} (entropy {e:.3f} b/byte)")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="identify_platform",
+        description="PLAN.md PHASE 02 -- hardware and executable-architecture identification.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/identify_platform report\n"
+            "  python3 tools/identify_platform verify --json\n"
+            "  python3 tools/identify_platform evidence\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(p: argparse.ArgumentParser) -> None:
+        p.add_argument("--input", metavar="PATH",
+                       help=f"firmware image (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})")
+
+    rep = sub.add_parser("report", help="write reports/platform-identification.md")
+    add_common(rep)
+    rep.add_argument("--out-dir", metavar="DIR", help="output directory (default: reports/)")
+    rep.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    rep.set_defaults(func=cmd_report)
+
+    ver = sub.add_parser("verify", help="re-check every PHASE 02 invariant")
+    add_common(ver)
+    ver.add_argument("--json", action="store_true", help="emit machine-readable results")
+    ver.set_defaults(func=cmd_verify)
+
+    sump = sub.add_parser("summary", help="print a short summary")
+    add_common(sump)
+    sump.set_defaults(func=cmd_summary)
+
+    evp = sub.add_parser("evidence", help="print the in-image anchors")
+    add_common(evp)
+    evp.add_argument("--json", action="store_true", help="emit machine-readable results")
+    evp.set_defaults(func=cmd_evidence)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -8,6 +8,7 @@ PYTHON ?= python3
 
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
+        phase02 identify report02 verify02 evidence02 phase02-all \
         clean-work clean-reports
 
 help:
@@ -26,7 +27,15 @@ help:
 	@echo "  make regions   - print the byte-accurate region map"
 	@echo "  make summary   - one-screen summary of the container"
 	@echo ""
+	@echo "PHASE 02"
+	@echo "  make identify   - write reports/platform-identification.md"
+	@echo "  make report02   - alias of 'identify'"
+	@echo "  make verify02   - re-check every PHASE 02 invariant (non-zero exit on mismatch)"
+	@echo "  make evidence02 - print the in-image SoC/architecture anchors"
+	@echo "  make phase02    - identify + verify02 + tests"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
+	@echo "  make phase02-all - phase02 together with the PHASE 00 baseline checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -52,6 +61,21 @@ verify01:
 
 phase01: scan verify01 test
 
+# --- PHASE 02 ---------------------------------------------------------------
+
+identify:
+	$(PYTHON) tools/identify_platform report
+
+report02: identify
+
+verify02:
+	$(PYTHON) tools/identify_platform verify
+
+evidence02:
+	$(PYTHON) tools/identify_platform evidence
+
+phase02: identify verify02 test
+
 markers:
 	$(PYTHON) tools/scan_image markers
 
@@ -62,6 +86,8 @@ summary:
 	$(PYTHON) tools/scan_image summary
 
 phase01-all: verify scan verify01 test
+
+phase02-all: verify identify verify02 test
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

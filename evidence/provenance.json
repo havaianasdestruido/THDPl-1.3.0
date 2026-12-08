@@ -1,0 +1,82 @@
+{
+  "expected_values": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size_bytes": 13352976
+  },
+  "generated_at_utc": "2026-12-08T18:53:38Z",
+  "generator": {
+    "command": "python3 tools/phase00_baseline.py --make-working-copy",
+    "script": "tools/phase00_baseline.py",
+    "version": "1.0.0"
+  },
+  "input": {
+    "md5": "7f07fdeb2a83dbd7aeef00f8c96f6b6e",
+    "mode_octal": "0o444",
+    "mtime_epoch": 1796755883.3743525,
+    "mtime_utc_environment_supplied": "2026-12-08T18:51:23.374352Z",
+    "path_relative": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size_bytes": 13352976,
+    "size_mib": 12.73439
+  },
+  "phase": "PHASE 00",
+  "provenance": {
+    "bin_readme_txt": ".bin file",
+    "direct_download_url": null,
+    "direct_download_url_note": "Unknown. PLAN.md public listings are leads only, not proof that the attached bytes are the public release.",
+    "git": {
+      "available": true,
+      "file_tracked": true,
+      "head_author": "PatoFlamejanteTV",
+      "head_commit": "605e024e3f38e0995cdcfea2c5c993c88420f141",
+      "head_date": "2026-12-08T15:39:03-03:00",
+      "head_message": "Add files via upload"
+    },
+    "plan_references": [
+      {
+        "label": "Duosat Troy HD Platinum update listing",
+        "note": "Lists v1.3.0, ~12.73 MB, dated 2025-03-26. Lead only.",
+        "url": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum"
+      },
+      {
+        "label": "Earlier Troy HD Platinum v1.1.9 firmware listing",
+        "note": "Different release (v1.1.9). Product-family context only.",
+        "url": "https://eletronicabr.com/en/files/file/44838-firmware-duosat-troy-hd-platinum-v119-receiver/"
+      },
+      {
+        "label": "Historical discussion with same TFTP/Sunmedia marker",
+        "note": "Older Sunplus/SPHE-based receivers. Lead only.",
+        "url": "https://www.multimediaforum.de/threads/462877-betriebssystem-fuer-den-ml-bp-fta-und-weitere-erkenntnisse"
+      },
+      {
+        "label": "Sunplus file-format reverse-engineering notes",
+        "note": "Another product family. Background only.",
+        "url": "https://www.johnwillis.com/2017/03/czur-sunplus-file-format.html"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "tool_versions": {
+    "binwalk": "binwalk: not found in PATH",
+    "file": "file: not found in PATH",
+    "git": "git version 2.39.5",
+    "md5sum": "md5sum (GNU coreutils) 9.1",
+    "platform": "Linux-6.1.158+-x86_64-with-glibc2.36",
+    "python": "3.11.2 (main, Apr  8 2026, 01:58:00) [GCC 12.2.0] (/usr/bin/python3)",
+    "sha256sum": "sha256sum (GNU coreutils) 9.1",
+    "strings": "GNU strings (GNU Binutils for Debian) 2.40"
+  },
+  "verification": {
+    "md5_match": true,
+    "overall": true,
+    "sha256_match": true,
+    "size_match": true
+  },
+  "working_copy": {
+    "path": "working/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "sha256_match": true,
+    "size_bytes": 13352976
+  }
+}

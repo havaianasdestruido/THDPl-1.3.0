@@ -1,0 +1,11 @@
+# THDPl-1.3.0 -- PHASE 00 hashes
+# Generated (UTC): 2026-12-08T18:53:38Z
+# Input: bin/TroyHDPlatinum_v1_3_0.bin
+# Input SHA-256: 802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258
+# Status: VERIFIED against configured expected values
+#
+# SHA-256 and MD5, respectively (two spaces separate hash and path):
+802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258  bin/TroyHDPlatinum_v1_3_0.bin
+7f07fdeb2a83dbd7aeef00f8c96f6b6e  bin/TroyHDPlatinum_v1_3_0.bin
+#
+# size_bytes: 13352976

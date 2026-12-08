@@ -1,0 +1,10 @@
+# PHASE 00 — generated working artifacts (never commit)
+# Evidence original (bin/) and reports/evidence manifests ARE tracked.
+working/
+segments/raw/*
+!segments/raw/.gitkeep
+decoded/*
+!decoded/.gitkeep
+__pycache__/
+*.pyc
+.pytest_cache/

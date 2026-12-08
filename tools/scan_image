@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Read-only PHASE 01 firmware survey and byte-accurate region mapper."""
+from __future__ import annotations
+import argparse, csv, hashlib, json, struct, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT = ROOT / "bin/TroyHDPlatinum_v1_3_0.bin"
+EXPECTATIONS = ROOT / "evidence/artifact-expectations.json"
+
+
+def runs(data: bytes, minimum: int = 16):
+    """Yield maximal constant 00/FF spans, with half-open [start,end) offsets."""
+    i, n = 0, len(data)
+    while i < n:
+        value = data[i]
+        if value not in (0, 255):
+            i += 1; continue
+        j = i + 1
+        while j < n and data[j] == value:
+            j += 1
+        if j - i >= minimum:
+            yield {"start": i, "end": j, "length": j-i, "value": value}
+        i = j
+
+
+def find_all(data: bytes, needle: bytes):
+    positions, start = [], 0
+    while True:
+        at = data.find(needle, start)
+        if at < 0: return positions
+        positions.append(at); start = at + 1
+
+
+def survey(path: Path, minimum_run: int = 16):
+    data = path.read_bytes()
+    digest = hashlib.sha256(data).hexdigest()
+    metadata = []
+    for needle in (b"SPHE15", b"tftp://cdtftp01/user name/rom_net_upgrade.bin", b"demo_1500", b"demo_1500@sunmedia", b"!BCVS"):
+        for offset in find_all(data, needle):
+            metadata.append({"offset": offset, "offset_hex": f"0x{offset:X}", "marker": needle.decode("ascii")})
+    zero_ff = list(runs(data, minimum_run))
+    # Partition the complete file: explicitly report homogeneous fill, and label
+    # every intervening byte as opaque/unknown rather than inferring its purpose.
+    regions, cursor = [], 0
+    for run in zero_ff:
+        if cursor < run["start"]:
+            regions.append({"start":cursor,"end":run["start"],"length":run["start"]-cursor,"kind":"unknown"})
+        regions.append({"start":run["start"],"end":run["end"],"length":run["length"],"kind":"fill_00" if run["value"]==0 else "fill_FF"})
+        cursor = run["end"]
+    if cursor < len(data): regions.append({"start":cursor,"end":len(data),"length":len(data)-cursor,"kind":"unknown"})
+    # Candidate is explicitly a hypothesis test: arithmetic/bounds are checked,
+    # semantics are not promoted absent independent format evidence.
+    field_offset = 0xCBA00C
+    le = struct.unpack_from("<I", data, field_offset)[0] if len(data) >= field_offset+4 else None
+    be = struct.unpack_from(">I", data, field_offset)[0] if le is not None else None
+    candidate_start = 0x80000
+    candidate_end = candidate_start + le if le is not None else None
+    candidate = {"field_offset":field_offset,"raw_hex":data[field_offset:field_offset+4].hex() if le is not None else None,
+        "little_endian":le,"big_endian":be,"candidate_start":candidate_start,
+        "little_endian_candidate_end":candidate_end,"file_size":len(data),
+        "little_endian_candidate_within_file":bool(candidate_end is not None and candidate_end <= len(data)),
+        "equals_marker_offset":candidate_end == 0xCBA000,
+        "assessment":"arithmetic match only; field meaning remains unconfirmed"}
+    return {"schema":"thdpl/region-map/v1","input":str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path),
+        "size_bytes":len(data),"size_hex":f"0x{len(data):X}","sha256":digest,
+        "landmarks":metadata,"candidate_length_test":candidate,"fill_runs_minimum":minimum_run,
+        "fill_runs":zero_ff,"regions":regions}
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("input", nargs="?", type=Path, default=DEFAULT)
+    ap.add_argument("--output-dir", type=Path, default=ROOT/"reports")
+    ap.add_argument("--minimum-run", type=int, default=16)
+    ap.add_argument("--skip-baseline-check", action="store_true", help="allow a non-canonical input without matching committed hash")
+    args=ap.parse_args()
+    if args.minimum_run < 1: ap.error("--minimum-run must be positive")
+    path=args.input.resolve()
+    if not path.is_file(): ap.error(f"input not found: {path}")
+    result=survey(path,args.minimum_run)
+    if not args.skip_baseline_check and path == DEFAULT.resolve():
+        expected=json.loads(EXPECTATIONS.read_text())
+        if result["size_bytes"] != expected["size_bytes"] or result["sha256"] != expected["sha256"]:
+            print("error: canonical input does not match evidence/artifact-expectations.json",file=sys.stderr); return 2
+    out=args.output_dir.resolve(); out.mkdir(parents=True,exist_ok=True)
+    (out/"region-map.json").write_text(json.dumps(result,indent=2)+"\n")
+    with (out/"region-map.csv").open("w",newline="") as f:
+        writer=csv.DictWriter(f,fieldnames=("start","end","length","start_hex","end_hex","kind")); writer.writeheader()
+        for region in result["regions"]:
+            writer.writerow({**region,"start_hex":f"0x{region['start']:X}","end_hex":f"0x{region['end']:X}"})
+    print(f"Scanned {result['size_bytes']} bytes sha256={result['sha256']}")
+    print(f"Mapped {len(result['regions'])} exhaustive half-open regions; {len(result['fill_runs'])} fill runs; {len(result['landmarks'])} landmarks")
+    print(f"0xCBA00C LE=0x{result['candidate_length_test']['little_endian']:08X}, BE=0x{result['candidate_length_test']['big_endian']:08X}; candidate [0x80000, 0x{result['candidate_length_test']['little_endian_candidate_end']:X}) ends at SPHE15={result['candidate_length_test']['equals_marker_offset']} (arithmetic only)")
+    print(f"Wrote {out/'region-map.json'} and {out/'region-map.csv'}")
+    return 0
+if __name__ == "__main__": raise SystemExit(main())

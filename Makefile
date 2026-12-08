@@ -5,12 +5,13 @@
 
 PYTHON ?= python3
 
-.PHONY: help init tooling verify test all clean-work
+.PHONY: help init tooling verify scan test all clean-work
 
 help:
 	@echo "make init     - create the case tree, evidence copy (0444) and baseline reports"
 	@echo "make tooling  - record analysis-tool versions in reports/tooling.{md,json}"
 	@echo "make verify   - re-check every PHASE 00 invariant (non-zero exit on mismatch)"
+	@echo "make scan     - generate the PHASE 01 byte-accurate region map"
 	@echo "make test     - run the PHASE 00 unit and integration tests"
 	@echo "make all      - init + tooling + verify + test"
 
@@ -22,6 +23,9 @@ tooling:
 
 verify:
 	$(PYTHON) tools/baseline.py verify
+
+scan:
+	$(PYTHON) tools/scan_image
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v

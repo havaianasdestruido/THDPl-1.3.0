@@ -12,7 +12,7 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | Phase | Subject | Status |
 |---|---|---|
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
-| 01 | Container parse / byte-accurate region map | not started |
+| **01** | Container parse / byte-accurate region map | **complete** — `make scan`; see [`reports/container-format.md`](reports/container-format.md) and `reports/region-map.{csv,json}` |
 | 02–10 | Platform ID, carving, decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start

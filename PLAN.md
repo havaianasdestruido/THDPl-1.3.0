@@ -7,6 +7,8 @@
 
 > **Important distinction:** a binary can usually be decompiled into C-like pseudocode, but a stripped firmware image does not contain enough information to recreate the exact original source text, comments, variable names, file layout, or build system. Exact original-source recovery is only claimable if the source, debug/symbol data, or a matching source/build artifact is found. This plan therefore aims for complete *source-level reconstruction* and records any differences between reconstructed and original source as an explicit limitation—not as a silently satisfied requirement.
 
+> **Important note:** Use multiple git commits on your PRs so its easier to distinguish changes/patches. 
+
 ## Current findings from the attached file
 
 These findings are observations from the supplied bytes. Interpretations marked **hypothesis** must be validated during the phases below.

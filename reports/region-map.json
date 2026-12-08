@@ -1,0 +1,3569 @@
+{
+  "schema": "thdpl/region-map/v1",
+  "phase": "01",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "summary": {
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "regions": 30,
+    "bytes_by_kind": {
+      "payload": 13109591,
+      "zero-fill": 12001,
+      "data": 34214,
+      "padding": 190910,
+      "structure": 6260
+    },
+    "bytes_by_confidence": {
+      "unresolved": 11408078,
+      "confirmed": 202927,
+      "probable": 1741971
+    },
+    "descriptor_records": 3,
+    "markers": 13,
+    "constant_runs": 93,
+    "field_tests": 3,
+    "checksums": 4
+  },
+  "regions": [
+    {
+      "offset": "0x0000000",
+      "offset_int": 0,
+      "length": "0x0000318",
+      "length_int": 792,
+      "end": "0x0000318",
+      "end_int": 792,
+      "kind": "payload",
+      "region_type": "high-entropy",
+      "label": "unidentified high-entropy payload",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 7.659 bits/byte over 0x0000318 bytes",
+        "byte-histogram chi-square 450.5 (uniform expectation ~255)"
+      ],
+      "parent": "pre-descriptor-area"
+    },
+    {
+      "offset": "0x0000318",
+      "offset_int": 792,
+      "length": "0x0000CE8",
+      "length_int": 3304,
+      "end": "0x0001000",
+      "end_int": 4096,
+      "kind": "zero-fill",
+      "region_type": "zero-fill",
+      "label": "zero run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0x00 run of 0x0000CE8 bytes"
+      ],
+      "parent": "pre-descriptor-area"
+    },
+    {
+      "offset": "0x0001000",
+      "offset_int": 4096,
+      "length": "0x0004CD0",
+      "length_int": 19664,
+      "end": "0x0005CD0",
+      "end_int": 23760,
+      "kind": "payload",
+      "region_type": "high-entropy",
+      "label": "unidentified high-entropy payload",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 7.981 bits/byte over 0x0004CD0 bytes",
+        "byte-histogram chi-square 554.0 (uniform expectation ~255)"
+      ],
+      "parent": "pre-descriptor-area"
+    },
+    {
+      "offset": "0x0005CD0",
+      "offset_int": 23760,
+      "length": "0x0002130",
+      "length_int": 8496,
+      "end": "0x0007E00",
+      "end_int": 32256,
+      "kind": "zero-fill",
+      "region_type": "zero-fill",
+      "label": "zero run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0x00 run of 0x0002130 bytes"
+      ],
+      "parent": "pre-descriptor-area"
+    },
+    {
+      "offset": "0x0007E00",
+      "offset_int": 32256,
+      "length": "0x0008000",
+      "length_int": 32768,
+      "end": "0x000FE00",
+      "end_int": 65024,
+      "kind": "data",
+      "region_type": "structured",
+      "label": "unidentified structured data",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 6.952 bits/byte over 0x0008000 bytes",
+        "byte-histogram chi-square 106475.6 (uniform expectation ~255)"
+      ],
+      "parent": "pre-descriptor-area"
+    },
+    {
+      "offset": "0x000FE00",
+      "offset_int": 65024,
+      "length": "0x0000200",
+      "length_int": 512,
+      "end": "0x0010000",
+      "end_int": 65536,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x0000200 bytes"
+      ],
+      "parent": "pre-descriptor-area"
+    },
+    {
+      "offset": "0x0010000",
+      "offset_int": 65536,
+      "length": "0x0000400",
+      "length_int": 1024,
+      "end": "0x0010400",
+      "end_int": 66560,
+      "kind": "structure",
+      "region_type": "descriptor-header",
+      "label": "descriptor record header for payload at 0x0010400",
+      "confidence": "probable",
+      "evidence": [
+        "flags=0x00000001, sentinel=0x40000000, next-record pointer and payload offset/length are mutually consistent",
+        "record header 0x0000400 (payload starts 0x0000400 after the record)"
+      ],
+      "parent": "descriptor-record@0x0010000"
+    },
+    {
+      "offset": "0x0010400",
+      "offset_int": 66560,
+      "length": "0x0015F90",
+      "length_int": 90000,
+      "end": "0x0026390",
+      "end_int": 156560,
+      "kind": "payload",
+      "region_type": "descriptor-payload",
+      "label": "payload 0x0010400 described by record 0x0010000",
+      "confidence": "probable",
+      "evidence": [
+        "declared in the record as data_offset=0x0010400 data_length=0x0015F90",
+        "entropy 7.997 bits/byte",
+        "content/format not identified in PHASE 01 (decoding is PHASE 03/04)"
+      ],
+      "parent": "descriptor-record@0x0010000"
+    },
+    {
+      "offset": "0x0026390",
+      "offset_int": 156560,
+      "length": "0x0000070",
+      "length_int": 112,
+      "end": "0x0026400",
+      "end_int": 156672,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x0000070 bytes"
+      ],
+      "parent": "descriptor-record@0x0010000"
+    },
+    {
+      "offset": "0x0026400",
+      "offset_int": 156672,
+      "length": "0x0000400",
+      "length_int": 1024,
+      "end": "0x0026800",
+      "end_int": 157696,
+      "kind": "structure",
+      "region_type": "descriptor-header",
+      "label": "descriptor record header for payload at 0x0026800",
+      "confidence": "probable",
+      "evidence": [
+        "flags=0x00000001, sentinel=0x40000000, next-record pointer and payload offset/length are mutually consistent",
+        "record header 0x0000400 (payload starts 0x0000400 after the record)"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x0026800",
+      "offset_int": 157696,
+      "length": "0x0015058",
+      "length_int": 86104,
+      "end": "0x003B858",
+      "end_int": 243800,
+      "kind": "payload",
+      "region_type": "descriptor-payload",
+      "label": "payload 0x0026800 described by record 0x0026400",
+      "confidence": "probable",
+      "evidence": [
+        "declared in the record as data_offset=0x0026800 data_length=0x0015058",
+        "entropy 7.998 bits/byte",
+        "content/format not identified in PHASE 01 (decoding is PHASE 03/04)"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x003B858",
+      "offset_int": 243800,
+      "length": "0x00003A8",
+      "length_int": 936,
+      "end": "0x003BC00",
+      "end_int": 244736,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x00003A8 bytes"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x003BC00",
+      "offset_int": 244736,
+      "length": "0x0018EC7",
+      "length_int": 102087,
+      "end": "0x0054AC7",
+      "end_int": 346823,
+      "kind": "payload",
+      "region_type": "high-entropy",
+      "label": "unidentified high-entropy payload",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 7.998 bits/byte over 0x0018EC7 bytes",
+        "byte-histogram chi-square 245.1 (uniform expectation ~255)"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x0054AC7",
+      "offset_int": 346823,
+      "length": "0x0000031",
+      "length_int": 49,
+      "end": "0x0054AF8",
+      "end_int": 346872,
+      "kind": "zero-fill",
+      "region_type": "zero-fill",
+      "label": "zero run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0x00 run of 0x0000031 bytes"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x0054AF8",
+      "offset_int": 346872,
+      "length": "0x002A524",
+      "length_int": 173348,
+      "end": "0x007F01C",
+      "end_int": 520220,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x002A524 bytes"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x007F01C",
+      "offset_int": 520220,
+      "length": "0x000004D",
+      "length_int": 77,
+      "end": "0x007F069",
+      "end_int": 520297,
+      "kind": "data",
+      "region_type": "structured",
+      "label": "unidentified structured data",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 4.518 bits/byte over 0x000004D bytes",
+        "byte-histogram chi-square 890.5 (uniform expectation ~255)"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x007F069",
+      "offset_int": 520297,
+      "length": "0x0000F97",
+      "length_int": 3991,
+      "end": "0x0080000",
+      "end_int": 524288,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x0000F97 bytes"
+      ],
+      "parent": "descriptor-record@0x0026400"
+    },
+    {
+      "offset": "0x0080000",
+      "offset_int": 524288,
+      "length": "0x0001000",
+      "length_int": 4096,
+      "end": "0x0081000",
+      "end_int": 528384,
+      "kind": "structure",
+      "region_type": "descriptor-header",
+      "label": "descriptor record header for payload at 0x0081000",
+      "confidence": "probable",
+      "evidence": [
+        "flags=0x00000001, sentinel=0x40000000, next-record pointer and payload offset/length are mutually consistent",
+        "record header 0x0001000 (payload starts 0x0001000 after the record)"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x0081000",
+      "offset_int": 528384,
+      "length": "0x017CC58",
+      "length_int": 1559640,
+      "end": "0x01FDC58",
+      "end_int": 2088024,
+      "kind": "payload",
+      "region_type": "descriptor-payload",
+      "label": "payload 0x0081000 described by record 0x0080000",
+      "confidence": "probable",
+      "evidence": [
+        "declared in the record as data_offset=0x0081000 data_length=0x017CC58",
+        "entropy 8.000 bits/byte",
+        "content/format not identified in PHASE 01 (decoding is PHASE 03/04)"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x01FDC58",
+      "offset_int": 2088024,
+      "length": "0x00003A8",
+      "length_int": 936,
+      "end": "0x01FE000",
+      "end_int": 2088960,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x00003A8 bytes"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x01FE000",
+      "offset_int": 2088960,
+      "length": "0x0ABAE68",
+      "length_int": 11251304,
+      "end": "0x0CB8E68",
+      "end_int": 13340264,
+      "kind": "payload",
+      "region_type": "high-entropy",
+      "label": "unidentified high-entropy payload",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 8.000 bits/byte over 0x0ABAE68 bytes",
+        "byte-histogram chi-square 295.4 (uniform expectation ~255)"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x0CB8E68",
+      "offset_int": 13340264,
+      "length": "0x0000198",
+      "length_int": 408,
+      "end": "0x0CB9000",
+      "end_int": 13340672,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x0000198 bytes"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x0CB9000",
+      "offset_int": 13340672,
+      "length": "0x0000508",
+      "length_int": 1288,
+      "end": "0x0CB9508",
+      "end_int": 13341960,
+      "kind": "data",
+      "region_type": "structured",
+      "label": "unidentified structured data",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 5.487 bits/byte over 0x0000508 bytes",
+        "byte-histogram chi-square 11160.2 (uniform expectation ~255)"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x0CB9508",
+      "offset_int": 13341960,
+      "length": "0x0000AF8",
+      "length_int": 2808,
+      "end": "0x0CBA000",
+      "end_int": 13344768,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x0000AF8 bytes"
+      ],
+      "parent": "descriptor-record@0x0080000"
+    },
+    {
+      "offset": "0x0CBA000",
+      "offset_int": 13344768,
+      "length": "0x0000053",
+      "length_int": 83,
+      "end": "0x0CBA053",
+      "end_int": 13344851,
+      "kind": "structure",
+      "region_type": "sphe-header",
+      "label": "SPHE15 platform header and upgrade metadata",
+      "confidence": "probable",
+      "evidence": [
+        "starts with the ASCII marker SPHE15",
+        "contains the tftp upgrade URL and demo_1500@sunmedia identity tokens",
+        "followed by a long erased 0xFF run up to the end of the image"
+      ],
+      "parent": "sphe-header-area"
+    },
+    {
+      "offset": "0x0CBA053",
+      "offset_int": 13344851,
+      "length": "0x0000011",
+      "length_int": 17,
+      "end": "0x0CBA064",
+      "end_int": 13344868,
+      "kind": "structure",
+      "region_type": "small-structure",
+      "label": "short non-constant field",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 3.382 bits/byte over 0x0000011 bytes",
+        "byte-histogram chi-square 479.9 (uniform expectation ~255)"
+      ],
+      "parent": "sphe-header-area"
+    },
+    {
+      "offset": "0x0CBA064",
+      "offset_int": 13344868,
+      "length": "0x0000098",
+      "length_int": 152,
+      "end": "0x0CBA0FC",
+      "end_int": 13345020,
+      "kind": "zero-fill",
+      "region_type": "zero-fill",
+      "label": "zero run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0x00 run of 0x0000098 bytes"
+      ],
+      "parent": "sphe-header-area"
+    },
+    {
+      "offset": "0x0CBA0FC",
+      "offset_int": 13345020,
+      "length": "0x0000051",
+      "length_int": 81,
+      "end": "0x0CBA14D",
+      "end_int": 13345101,
+      "kind": "data",
+      "region_type": "structured",
+      "label": "unidentified structured data",
+      "confidence": "unresolved",
+      "evidence": [
+        "entropy 4.678 bits/byte over 0x0000051 bytes",
+        "byte-histogram chi-square 851.3 (uniform expectation ~255)"
+      ],
+      "parent": "sphe-header-area"
+    },
+    {
+      "offset": "0x0CBA14D",
+      "offset_int": 13345101,
+      "length": "0x0001EB3",
+      "length_int": 7859,
+      "end": "0x0CBC000",
+      "end_int": 13352960,
+      "kind": "padding",
+      "region_type": "erased-flash",
+      "label": "erased 0xFF run",
+      "confidence": "confirmed",
+      "evidence": [
+        "constant 0xFF run of 0x0001EB3 bytes"
+      ],
+      "parent": "sphe-header-area"
+    },
+    {
+      "offset": "0x0CBC000",
+      "offset_int": 13352960,
+      "length": "0x0000010",
+      "length_int": 16,
+      "end": "0x0CBC010",
+      "end_int": 13352976,
+      "kind": "structure",
+      "region_type": "trailer",
+      "label": "container trailer: zero pad + '!BCV' + CRC-32",
+      "confidence": "confirmed",
+      "evidence": [
+        "final 16 bytes; CRC-32 of every preceding byte is stored big-endian"
+      ],
+      "parent": "container-trailer"
+    }
+  ],
+  "markers": [
+    {
+      "name": "record-tag",
+      "offset": "0x0054A78",
+      "offset_int": 346744,
+      "length": 7,
+      "text": "LOADER\n",
+      "context_hex": "d9cf684f7f40132a4c4f414445520a01000001000200df",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-url",
+      "offset": "0x007F01E",
+      "offset_int": 520222,
+      "length": 45,
+      "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "context_hex": "ffffffffffff4b00746674703a2f2f63647466747030312f75736572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f3135",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-filename",
+      "offset": "0x007F038",
+      "offset_int": 520248,
+      "length": 19,
+      "text": "rom_net_upgrade.bin",
+      "context_hex": "6572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f3135",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x007F04C",
+      "offset_int": 520268,
+      "length": 9,
+      "text": "demo_1500",
+      "context_hex": "6164652e62696e0064656d6f5f313530300064656d6f5f3135",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-identity",
+      "offset": "0x007F056",
+      "offset_int": 520278,
+      "length": 18,
+      "text": "demo_1500@sunmedia",
+      "context_hex": "6d6f5f313530300064656d6f5f313530304073756e6d6564696100ffffffffffffff",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x007F056",
+      "offset_int": 520278,
+      "length": 9,
+      "text": "demo_1500",
+      "context_hex": "6d6f5f313530300064656d6f5f313530304073756e6d656469",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "platform-marker",
+      "offset": "0x0CBA000",
+      "offset_int": 13344768,
+      "length": 6,
+      "text": "SPHE15",
+      "context_hex": "ffffffffffffffff5350484531358000214d642900a0",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-url",
+      "offset": "0x0CBA102",
+      "offset_int": 13345026,
+      "length": 45,
+      "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "context_hex": "00000a7b1edb4b00746674703a2f2f63647466747030312f75736572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f3135",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-filename",
+      "offset": "0x0CBA11C",
+      "offset_int": 13345052,
+      "length": 19,
+      "text": "rom_net_upgrade.bin",
+      "context_hex": "6572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f3135",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x0CBA130",
+      "offset_int": 13345072,
+      "length": 9,
+      "text": "demo_1500",
+      "context_hex": "6164652e62696e0064656d6f5f313530300064656d6f5f3135",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-identity",
+      "offset": "0x0CBA13A",
+      "offset_int": 13345082,
+      "length": 18,
+      "text": "demo_1500@sunmedia",
+      "context_hex": "6d6f5f313530300064656d6f5f313530304073756e6d6564696100ffffffffffffff",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "account-token",
+      "offset": "0x0CBA13A",
+      "offset_int": 13345082,
+      "length": 9,
+      "text": "demo_1500",
+      "context_hex": "6d6f5f313530300064656d6f5f313530304073756e6d656469",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "trailer-magic",
+      "offset": "0x0CBC008",
+      "offset_int": 13352968,
+      "length": 4,
+      "text": "!BCV",
+      "context_hex": "00000000000000002142435653ef35dd",
+      "confidence": "confirmed"
+    }
+  ],
+  "descriptor_records": [
+    {
+      "record_offset": "0x0010000",
+      "record_offset_int": 65536,
+      "magic_le": "0x0297290C",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": "0x0026400",
+      "data_offset": "0x0010400",
+      "data_length": "0x0015F90",
+      "data_end": "0x0026390",
+      "field_18": "0x8FF00000",
+      "field_1c": "0x00015F90",
+      "header_size": "0x0000400",
+      "padding_after_payload": "0x0000070",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    },
+    {
+      "record_offset": "0x0026400",
+      "record_offset_int": 156672,
+      "magic_le": "0x6EC6DBD0",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": "0x0080000",
+      "data_offset": "0x0026800",
+      "data_length": "0x0015058",
+      "data_end": "0x003B858",
+      "field_18": "0x81600000",
+      "field_1c": "0x0002F460",
+      "header_size": "0x0000400",
+      "padding_after_payload": "0x00003A8",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    },
+    {
+      "record_offset": "0x0080000",
+      "record_offset_int": 524288,
+      "magic_le": "0x644738E5",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": null,
+      "data_offset": "0x0081000",
+      "data_length": "0x017CC58",
+      "data_end": "0x01FDC58",
+      "field_18": "0x80010000",
+      "field_1c": "0x003E5538",
+      "header_size": "0x0001000",
+      "padding_after_payload": "0x00003A8",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    }
+  ],
+  "descriptor_structure_checks": [
+    {
+      "test": "record 0x0010000 -> next",
+      "expected": "0x0026400",
+      "observed": "0x0026400",
+      "verified": true,
+      "note": "next-record pointer terminates the chain"
+    },
+    {
+      "test": "record 0x0010000 -> payload inside image",
+      "expected": "<= image size",
+      "observed": "0x0026390",
+      "verified": true,
+      "note": "payload extent is within the image"
+    },
+    {
+      "test": "record 0x0026400 -> next",
+      "expected": "0x0080000",
+      "observed": "0x0080000",
+      "verified": true,
+      "note": "next-record pointer terminates the chain"
+    },
+    {
+      "test": "record 0x0026400 -> payload inside image",
+      "expected": "<= image size",
+      "observed": "0x003B858",
+      "verified": true,
+      "note": "payload extent is within the image"
+    },
+    {
+      "test": "record 0x0080000 -> terminator",
+      "expected": "0x0000000",
+      "observed": "0",
+      "verified": true,
+      "note": "final record must not point anywhere"
+    },
+    {
+      "test": "record 0x0080000 -> payload inside image",
+      "expected": "<= image size",
+      "observed": "0x01FDC58",
+      "verified": true,
+      "note": "payload extent is within the image"
+    }
+  ],
+  "constant_runs": [
+    {
+      "offset": "0x0000318",
+      "offset_int": 792,
+      "length": "0x0000CE8",
+      "length_int": 3304,
+      "byte": "0x00",
+      "end": "0x0001000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0005CD0",
+      "offset_int": 23760,
+      "length": "0x0002130",
+      "length_int": 8496,
+      "byte": "0x00",
+      "end": "0x0007E00",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x000FE00",
+      "offset_int": 65024,
+      "length": "0x0000200",
+      "length_int": 512,
+      "byte": "0xFF",
+      "end": "0x0010000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x001002C",
+      "offset_int": 65580,
+      "length": "0x00003D4",
+      "length_int": 980,
+      "byte": "0xFF",
+      "end": "0x0010400",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0026390",
+      "offset_int": 156560,
+      "length": "0x0000070",
+      "length_int": 112,
+      "byte": "0xFF",
+      "end": "0x0026400",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0026448",
+      "offset_int": 156744,
+      "length": "0x0000010",
+      "length_int": 16,
+      "byte": "0x00",
+      "end": "0x0026458",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x002645C",
+      "offset_int": 156764,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0026474",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0026478",
+      "offset_int": 156792,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0026490",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x002649C",
+      "offset_int": 156828,
+      "length": "0x0000364",
+      "length_int": 868,
+      "byte": "0xFF",
+      "end": "0x0026800",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x003B858",
+      "offset_int": 243800,
+      "length": "0x00003A8",
+      "length_int": 936,
+      "byte": "0xFF",
+      "end": "0x003BC00",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0054AC7",
+      "offset_int": 346823,
+      "length": "0x0000031",
+      "length_int": 49,
+      "byte": "0x00",
+      "end": "0x0054AF8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0054AF8",
+      "offset_int": 346872,
+      "length": "0x002A524",
+      "length_int": 173348,
+      "byte": "0xFF",
+      "end": "0x007F01C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x007F069",
+      "offset_int": 520297,
+      "length": "0x0000F97",
+      "length_int": 3991,
+      "byte": "0xFF",
+      "end": "0x0080000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080048",
+      "offset_int": 524360,
+      "length": "0x0000010",
+      "length_int": 16,
+      "byte": "0x00",
+      "end": "0x0080058",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008005C",
+      "offset_int": 524380,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080074",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080078",
+      "offset_int": 524408,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080090",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080094",
+      "offset_int": 524436,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00800AC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00800B0",
+      "offset_int": 524464,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00800C8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00800CC",
+      "offset_int": 524492,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00800E4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00800E8",
+      "offset_int": 524520,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080100",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080104",
+      "offset_int": 524548,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008011C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080120",
+      "offset_int": 524576,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080138",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008013C",
+      "offset_int": 524604,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080154",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080158",
+      "offset_int": 524632,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080170",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080174",
+      "offset_int": 524660,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008018C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080190",
+      "offset_int": 524688,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00801A8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00801AC",
+      "offset_int": 524716,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00801C4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00801C8",
+      "offset_int": 524744,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00801E0",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00801E4",
+      "offset_int": 524772,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00801FC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080200",
+      "offset_int": 524800,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080218",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008021C",
+      "offset_int": 524828,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080234",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080238",
+      "offset_int": 524856,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080250",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080254",
+      "offset_int": 524884,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008026C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080270",
+      "offset_int": 524912,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080288",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008028C",
+      "offset_int": 524940,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00802A4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00802A8",
+      "offset_int": 524968,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00802C0",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00802C4",
+      "offset_int": 524996,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00802DC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00802E0",
+      "offset_int": 525024,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00802F8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00802FC",
+      "offset_int": 525052,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080314",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080318",
+      "offset_int": 525080,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080330",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080334",
+      "offset_int": 525108,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008034C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080350",
+      "offset_int": 525136,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080368",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008036C",
+      "offset_int": 525164,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080384",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080388",
+      "offset_int": 525192,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00803A0",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00803A4",
+      "offset_int": 525220,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00803BC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00803C0",
+      "offset_int": 525248,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00803D8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00803DC",
+      "offset_int": 525276,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00803F4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00803F8",
+      "offset_int": 525304,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080410",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080414",
+      "offset_int": 525332,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008042C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080430",
+      "offset_int": 525360,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080448",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008044C",
+      "offset_int": 525388,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080464",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080468",
+      "offset_int": 525416,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080480",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080484",
+      "offset_int": 525444,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008049C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00804A0",
+      "offset_int": 525472,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00804B8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00804BC",
+      "offset_int": 525500,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00804D4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00804D8",
+      "offset_int": 525528,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00804F0",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00804F4",
+      "offset_int": 525556,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008050C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080510",
+      "offset_int": 525584,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080528",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008052C",
+      "offset_int": 525612,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080544",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080548",
+      "offset_int": 525640,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080560",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080564",
+      "offset_int": 525668,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008057C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080580",
+      "offset_int": 525696,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080598",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008059C",
+      "offset_int": 525724,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00805B4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00805B8",
+      "offset_int": 525752,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00805D0",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00805D4",
+      "offset_int": 525780,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00805EC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00805F0",
+      "offset_int": 525808,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080608",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008060C",
+      "offset_int": 525836,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080624",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080628",
+      "offset_int": 525864,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080640",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080644",
+      "offset_int": 525892,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008065C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080660",
+      "offset_int": 525920,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080678",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008067C",
+      "offset_int": 525948,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080694",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080698",
+      "offset_int": 525976,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00806B0",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00806B4",
+      "offset_int": 526004,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00806CC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00806D0",
+      "offset_int": 526032,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00806E8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00806EC",
+      "offset_int": 526060,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080704",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080708",
+      "offset_int": 526088,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080720",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080724",
+      "offset_int": 526116,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008073C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080740",
+      "offset_int": 526144,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080758",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008075C",
+      "offset_int": 526172,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080774",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080778",
+      "offset_int": 526200,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080790",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080794",
+      "offset_int": 526228,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00807AC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00807B0",
+      "offset_int": 526256,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00807C8",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00807CC",
+      "offset_int": 526284,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x00807E4",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x00807E8",
+      "offset_int": 526312,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080800",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080804",
+      "offset_int": 526340,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x008081C",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080820",
+      "offset_int": 526368,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080838",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x008083C",
+      "offset_int": 526396,
+      "length": "0x0000018",
+      "length_int": 24,
+      "byte": "0x00",
+      "end": "0x0080854",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0080898",
+      "offset_int": 526488,
+      "length": "0x0000768",
+      "length_int": 1896,
+      "byte": "0xFF",
+      "end": "0x0081000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x01FDC58",
+      "offset_int": 2088024,
+      "length": "0x00003A8",
+      "length_int": 936,
+      "byte": "0xFF",
+      "end": "0x01FE000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0CB8E68",
+      "offset_int": 13340264,
+      "length": "0x0000198",
+      "length_int": 408,
+      "byte": "0xFF",
+      "end": "0x0CB9000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0CB9508",
+      "offset_int": 13341960,
+      "length": "0x0000AF8",
+      "length_int": 2808,
+      "byte": "0xFF",
+      "end": "0x0CBA000",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0CBA064",
+      "offset_int": 13344868,
+      "length": "0x0000098",
+      "length_int": 152,
+      "byte": "0x00",
+      "end": "0x0CBA0FC",
+      "confidence": "confirmed"
+    },
+    {
+      "offset": "0x0CBA14D",
+      "offset_int": 13345101,
+      "length": "0x0001EB3",
+      "length_int": 7859,
+      "byte": "0xFF",
+      "end": "0x0CBC000",
+      "confidence": "confirmed"
+    }
+  ],
+  "field_tests": [
+    {
+      "name": "region-length-before-header",
+      "offset": "0x0CBA00C",
+      "width": 4,
+      "raw": "00a0c300",
+      "readings": {
+        "u32_little": "0x00C3A000",
+        "u32_big": "0x00A0C300",
+        "le_as_decimal": 12820480,
+        "be_as_decimal": 10535680,
+        "hypothesis_region_start": "0x0080000",
+        "le_implied_end": "0x0CBA000",
+        "be_implied_end": "0x0A8C300",
+        "header_offset": "0x0CBA000",
+        "identical_dwords_elsewhere": []
+      },
+      "verdict": "the little-endian value is consistent with a region length: 0x80000 + 0xC3A000 = the SPHE15 header at 0x0CBA000",
+      "confidence": "probable",
+      "note": "the field matches the *distance* to the header exactly, but no checksum or pointer elsewhere in the image corroborates it, so the length semantics stay probable rather than confirmed; the same range is also derivable from the descriptor table, which is why the region end is treated as confirmed"
+    },
+    {
+      "name": "header-magic",
+      "offset": "0x0CBA008",
+      "width": 4,
+      "raw": "214d6429",
+      "readings": {
+        "bytes": "214d6429",
+        "u32_little": "0x29644D21",
+        "u32_big": "0x214D6429",
+        "ascii": "!Md)"
+      },
+      "verdict": "the four bytes decode as ASCII '!Md)' and as a unique dword; treated as a header magic/identifier rather than a numeric field",
+      "confidence": "hypothesis",
+      "note": "unique in the image; no length or checksum semantics fit it"
+    },
+    {
+      "name": "build-date-candidate",
+      "offset": "0x0CBA010",
+      "width": 12,
+      "raw": "e907031811072f3223106200",
+      "readings": {
+        "bytes": "e907031811072f3223106200",
+        "bcd_be": "e907031811072f3223106200 -> 20E9-07-03 18:11:07 (hypothesis)",
+        "bcd_le_digits": "00621023322F0711180307E9",
+        "same_sequence_at": [
+          "0x0054A8E"
+        ]
+      },
+      "verdict": "the twelve bytes read as a BCD-like timestamp 2025-03-26 03:24:17 when the first six bytes are interpreted as YY MM DD HH MM SS in hexadecimal, which matches the public 2025-03-26 release date of v1.3.0; the remaining bytes do not follow the same field pattern",
+      "confidence": "hypothesis",
+      "note": "a second copy of the first eight bytes sits in the LOADER record"
+    }
+  ],
+  "checksums": [
+    {
+      "name": "container-trailer",
+      "range": {
+        "offset": "0x0000000",
+        "length": "0x0CBC000",
+        "end": "0x0CBC000"
+      },
+      "algorithm": "crc32_zlib",
+      "computed": "0x53EF35DD",
+      "stored": "0x53EF35DD",
+      "stored_offset": "0x0CBC00C",
+      "verified": true,
+      "note": "CRC-32 (zlib/ISO-HDLC) of [0x0, file_size-16) equals the four bytes at 0x0CBC00C read big-endian; the trailer is therefore a zero pad + '!BCV' + big-endian CRC-32 over the whole preceding image",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "header-magic-is-not-a-checksum",
+      "range": {
+        "offset": "0x0CBA000",
+        "length": "0x0000004",
+        "end": "0x0CBA004"
+      },
+      "algorithm": "crc32/adler32/sum/xor over candidate ranges",
+      "computed": "0x00000000",
+      "stored": "0x00803531",
+      "stored_offset": "0x0CBA004",
+      "verified": false,
+      "note": "the dword at SPHE15+0x04 (0x00803531 read big-endian) was tested against CRC-32, Adler-32, 8/16/32-bit sums and XOR-8 of every structurally meaningful range; no match, so it stays unexplained",
+      "confidence": "hypothesis"
+    },
+    {
+      "name": "metadata-string-block",
+      "range": {
+        "offset": "0x007F01E",
+        "length": "0x000004B",
+        "end": "0x007F069"
+      },
+      "algorithm": "crc32_zlib",
+      "computed": "0x7F6FCEDD",
+      "stored": "0x6674004B",
+      "stored_offset": "0x007F01C",
+      "verified": false,
+      "note": "string block is preceded by a 2-byte length prefix 0x7074 (28788 bytes) that matches the block length exactly (75 bytes), preceded by a dword 0x6674004B; the length prefix is confirmed, the dword is not a CRC-32 of the block (tested) and stays unexplained",
+      "confidence": "hypothesis"
+    },
+    {
+      "name": "metadata-string-block",
+      "range": {
+        "offset": "0x0CBA102",
+        "length": "0x000004B",
+        "end": "0x0CBA14D"
+      },
+      "algorithm": "crc32_zlib",
+      "computed": "0x7F6FCEDD",
+      "stored": "0x6674004B",
+      "stored_offset": "0x0CBA100",
+      "verified": false,
+      "note": "string block is preceded by a 2-byte length prefix 0x7074 (28788 bytes) that matches the block length exactly (75 bytes), preceded by a dword 0x6674004B; the length prefix is confirmed, the dword is not a CRC-32 of the block (tested) and stays unexplained",
+      "confidence": "hypothesis"
+    }
+  ],
+  "metadata_regions": [
+    {
+      "name": "upgrade-metadata-copy-1",
+      "start": "0x007F01E",
+      "end": "0x007F069",
+      "length": "0x000004B",
+      "prefix_hex": "ffffffff4b00",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "upgrade-metadata-copy-2",
+      "start": "0x0CBA102",
+      "end": "0x0CBA14D",
+      "length": "0x000004B",
+      "prefix_hex": "0a7b1edb4b00",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "comparison",
+      "string_block_identical": true,
+      "prefixed_block_identical": false,
+      "common_prefix_bytes_with_prefix": 0,
+      "length_prefix_1": 75,
+      "length_prefix_2": 75,
+      "difference": "the two NUL-terminated string blocks are byte-identical and both are preceded by the same 2-byte little-endian length (0x004B = 75); the dword before each length prefix differs (0xFFFFFFFF vs 0xDB1E7B0A), and so does the dword before that, so the copies come from different contexts even though the strings are the same",
+      "confidence": "confirmed"
+    }
+  ],
+  "signature_scan": [
+    {
+      "signature": "ELF",
+      "magic": "7f454c46",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "uImage",
+      "magic": "27051956",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "gzip",
+      "magic": "1f8b08",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "bzip2",
+      "magic": "425a68",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "xz",
+      "magic": "fd377a585a00",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "lz4-frame",
+      "magic": "04224d18",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "squashfs",
+      "magic": "68737173",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "jffs2",
+      "magic": "1985",
+      "occurrences": 209,
+      "offsets": [
+        "0x000BFDA",
+        "0x0021A00",
+        "0x0032A54",
+        "0x0085B1D",
+        "0x00926DE",
+        "0x009284E",
+        "0x00A1F6A",
+        "0x00ADAA1",
+        "0x00B472B",
+        "0x00CC511",
+        "0x00D1535",
+        "0x00DD4BD",
+        "0x00E8EA1",
+        "0x0101DD5",
+        "0x010242A",
+        "0x010AB0F"
+      ],
+      "truncated": true,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "ubifs",
+      "magic": "31181006",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "zip-local",
+      "magic": "504b0304",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "rar",
+      "magic": "526172211a07",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "7z",
+      "magic": "377abcaf271c",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "cramfs",
+      "magic": "453dcd28",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    },
+    {
+      "signature": "romfs",
+      "magic": "2d726f6d3166732d",
+      "occurrences": 0,
+      "offsets": [],
+      "truncated": false,
+      "confidence": "confirmed"
+    }
+  ],
+  "entropy_profile": [
+    {
+      "offset": "0x0000000",
+      "length": 65536,
+      "entropy": 6.8183,
+      "zero_fraction": 0.1827,
+      "ff_fraction": 0.0101
+    },
+    {
+      "offset": "0x0010000",
+      "length": 65536,
+      "entropy": 7.9754,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0186
+    },
+    {
+      "offset": "0x0020000",
+      "length": 65536,
+      "entropy": 7.9742,
+      "zero_fraction": 0.0059,
+      "ff_fraction": 0.0191
+    },
+    {
+      "offset": "0x0030000",
+      "length": 65536,
+      "entropy": 7.9768,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0183
+    },
+    {
+      "offset": "0x0040000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0050000",
+      "length": 65536,
+      "entropy": 3.1997,
+      "zero_fraction": 0.0023,
+      "ff_fraction": 0.7083
+    },
+    {
+      "offset": "0x0060000",
+      "length": 65536,
+      "entropy": -0.0,
+      "zero_fraction": 0.0,
+      "ff_fraction": 1.0
+    },
+    {
+      "offset": "0x0070000",
+      "length": 65536,
+      "entropy": 0.0184,
+      "zero_fraction": 0.0001,
+      "ff_fraction": 0.9988
+    },
+    {
+      "offset": "0x0080000",
+      "length": 65536,
+      "entropy": 7.8724,
+      "zero_fraction": 0.0341,
+      "ff_fraction": 0.0326
+    },
+    {
+      "offset": "0x0090000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x00A0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0035,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x00B0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0045
+    },
+    {
+      "offset": "0x00C0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0033,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x00D0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x00E0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x00F0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0100000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0045,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0110000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0120000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0130000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0140000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0150000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0160000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0170000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0180000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0190000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x01A0000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x01B0000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x01C0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x01D0000",
+      "length": 65536,
+      "entropy": 7.9968,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x01E0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x01F0000",
+      "length": 65536,
+      "entropy": 7.9769,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0184
+    },
+    {
+      "offset": "0x0200000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0210000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0220000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0230000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0240000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0250000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0034,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0260000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0270000",
+      "length": 65536,
+      "entropy": 7.9966,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0280000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0034
+    },
+    {
+      "offset": "0x0290000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x02A0000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x02B0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0033
+    },
+    {
+      "offset": "0x02C0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x02D0000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x02E0000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0044
+    },
+    {
+      "offset": "0x02F0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0300000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0310000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0320000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0330000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0340000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0350000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0360000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0370000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0035,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0380000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0390000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x03A0000",
+      "length": 65536,
+      "entropy": 7.9977,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x03B0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x03C0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x03D0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x03E0000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x03F0000",
+      "length": 65536,
+      "entropy": 7.9966,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0400000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0410000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0420000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0430000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0440000",
+      "length": 65536,
+      "entropy": 7.9966,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0450000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0460000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0470000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0480000",
+      "length": 65536,
+      "entropy": 7.9968,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0490000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0044,
+      "ff_fraction": 0.0044
+    },
+    {
+      "offset": "0x04A0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x04B0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0044,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x04C0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x04D0000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x04E0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x04F0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0500000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0510000",
+      "length": 65536,
+      "entropy": 7.9968,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0520000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0530000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0540000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0033,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0550000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0045,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0560000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0570000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0580000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0590000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x05A0000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x05B0000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x05C0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x05D0000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x05E0000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x05F0000",
+      "length": 65536,
+      "entropy": 7.9977,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0600000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0610000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0035,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0620000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0630000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0640000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0650000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0660000",
+      "length": 65536,
+      "entropy": 7.9966,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0670000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0680000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0690000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x06A0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x06B0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x06C0000",
+      "length": 65536,
+      "entropy": 7.9968,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x06D0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x06E0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x06F0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0700000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0710000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0720000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0730000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0740000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0750000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0760000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0770000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0780000",
+      "length": 65536,
+      "entropy": 7.9966,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0790000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x07A0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x07B0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0033,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x07C0000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x07D0000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0045,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x07E0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x07F0000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0800000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0810000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0820000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0830000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0840000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0850000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0860000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0870000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0880000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0890000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x08A0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x08B0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x08C0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x08D0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x08E0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0034,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x08F0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0031,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0900000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0910000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0920000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0930000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0940000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0033,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0950000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0035,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0960000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0970000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0045,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0980000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0990000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x09A0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x09B0000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x09C0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x09D0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x09E0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x09F0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0A00000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0A10000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0A20000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0A30000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0A40000",
+      "length": 65536,
+      "entropy": 7.9966,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0A50000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0035
+    },
+    {
+      "offset": "0x0A60000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0A70000",
+      "length": 65536,
+      "entropy": 7.9968,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0A80000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0A90000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0AA0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0AB0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0AC0000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0AD0000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0AE0000",
+      "length": 65536,
+      "entropy": 7.9969,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0036
+    },
+    {
+      "offset": "0x0AF0000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0B00000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0B10000",
+      "length": 65536,
+      "entropy": 7.9978,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0B20000",
+      "length": 65536,
+      "entropy": 7.9973,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0B30000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0B40000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0B50000",
+      "length": 65536,
+      "entropy": 7.997,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0B60000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0B70000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0B80000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0B90000",
+      "length": 65536,
+      "entropy": 7.9967,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0045
+    },
+    {
+      "offset": "0x0BA0000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0BB0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0035,
+      "ff_fraction": 0.0038
+    },
+    {
+      "offset": "0x0BC0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0BD0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0BE0000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0043,
+      "ff_fraction": 0.0042
+    },
+    {
+      "offset": "0x0BF0000",
+      "length": 65536,
+      "entropy": 7.9971,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0C00000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0036,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0C10000",
+      "length": 65536,
+      "entropy": 7.9968,
+      "zero_fraction": 0.0044,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0C20000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0C30000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0044,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0C40000",
+      "length": 65536,
+      "entropy": 7.9975,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0043
+    },
+    {
+      "offset": "0x0C50000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0C60000",
+      "length": 65536,
+      "entropy": 7.9972,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0041
+    },
+    {
+      "offset": "0x0C70000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0C80000",
+      "length": 65536,
+      "entropy": 7.9976,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004
+    },
+    {
+      "offset": "0x0C90000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0041,
+      "ff_fraction": 0.0037
+    },
+    {
+      "offset": "0x0CA0000",
+      "length": 65536,
+      "entropy": 7.9974,
+      "zero_fraction": 0.0038,
+      "ff_fraction": 0.0039
+    },
+    {
+      "offset": "0x0CB0000",
+      "length": 49168,
+      "entropy": 6.9359,
+      "zero_fraction": 0.0075,
+      "ff_fraction": 0.2277
+    }
+  ],
+  "alignment": {
+    "descriptor_records": {
+      "16": {
+        "aligned": 3,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0010000",
+          "0x0026400",
+          "0x0080000"
+        ]
+      },
+      "512": {
+        "aligned": 3,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0010000",
+          "0x0026400",
+          "0x0080000"
+        ]
+      },
+      "4096": {
+        "aligned": 2,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0010000",
+          "0x0080000"
+        ]
+      },
+      "65536": {
+        "aligned": 2,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0010000",
+          "0x0080000"
+        ]
+      }
+    },
+    "payload_starts": {
+      "16": {
+        "aligned": 3,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0010400",
+          "0x0026800",
+          "0x0081000"
+        ]
+      },
+      "512": {
+        "aligned": 3,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0010400",
+          "0x0026800",
+          "0x0081000"
+        ]
+      },
+      "4096": {
+        "aligned": 1,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0081000"
+        ]
+      },
+      "65536": {
+        "aligned": 0,
+        "total": 3,
+        "aligned_offsets": []
+      }
+    },
+    "payload_ends": {
+      "16": {
+        "aligned": 1,
+        "total": 3,
+        "aligned_offsets": [
+          "0x0026390"
+        ]
+      },
+      "512": {
+        "aligned": 0,
+        "total": 3,
+        "aligned_offsets": []
+      },
+      "4096": {
+        "aligned": 0,
+        "total": 3,
+        "aligned_offsets": []
+      },
+      "65536": {
+        "aligned": 0,
+        "total": 3,
+        "aligned_offsets": []
+      }
+    },
+    "constant_run_starts": {
+      "16": {
+        "aligned": 21,
+        "total": 93,
+        "aligned_offsets": [
+          "0x0005CD0",
+          "0x000FE00",
+          "0x0026390",
+          "0x00800B0",
+          "0x0080120",
+          "0x0080190",
+          "0x0080200",
+          "0x0080270",
+          "0x00802E0",
+          "0x0080350",
+          "0x00803C0",
+          "0x0080430",
+          "0x00804A0",
+          "0x0080510",
+          "0x0080580",
+          "0x00805F0",
+          "0x0080660",
+          "0x00806D0",
+          "0x0080740",
+          "0x00807B0",
+          "0x0080820"
+        ]
+      },
+      "512": {
+        "aligned": 2,
+        "total": 93,
+        "aligned_offsets": [
+          "0x000FE00",
+          "0x0080200"
+        ]
+      },
+      "4096": {
+        "aligned": 0,
+        "total": 93,
+        "aligned_offsets": []
+      },
+      "65536": {
+        "aligned": 0,
+        "total": 93,
+        "aligned_offsets": []
+      }
+    },
+    "constant_run_ends": {
+      "16": {
+        "aligned": 32,
+        "total": 93,
+        "aligned_offsets": [
+          "0x0001000",
+          "0x0007E00",
+          "0x0010000",
+          "0x0010400",
+          "0x0026400",
+          "0x0026490",
+          "0x0026800",
+          "0x003BC00",
+          "0x0080000",
+          "0x0080090",
+          "0x0080100",
+          "0x0080170",
+          "0x00801E0",
+          "0x0080250",
+          "0x00802C0",
+          "0x0080330",
+          "0x00803A0",
+          "0x0080410",
+          "0x0080480",
+          "0x00804F0",
+          "0x0080560",
+          "0x00805D0",
+          "0x0080640",
+          "0x00806B0",
+          "0x0080720",
+          "0x0080790",
+          "0x0080800",
+          "0x0081000",
+          "0x01FE000",
+          "0x0CB9000",
+          "0x0CBA000",
+          "0x0CBC000"
+        ]
+      },
+      "512": {
+        "aligned": 14,
+        "total": 93,
+        "aligned_offsets": [
+          "0x0001000",
+          "0x0007E00",
+          "0x0010000",
+          "0x0010400",
+          "0x0026400",
+          "0x0026800",
+          "0x003BC00",
+          "0x0080000",
+          "0x0080800",
+          "0x0081000",
+          "0x01FE000",
+          "0x0CB9000",
+          "0x0CBA000",
+          "0x0CBC000"
+        ]
+      },
+      "4096": {
+        "aligned": 8,
+        "total": 93,
+        "aligned_offsets": [
+          "0x0001000",
+          "0x0010000",
+          "0x0080000",
+          "0x0081000",
+          "0x01FE000",
+          "0x0CB9000",
+          "0x0CBA000",
+          "0x0CBC000"
+        ]
+      },
+      "65536": {
+        "aligned": 2,
+        "total": 93,
+        "aligned_offsets": [
+          "0x0010000",
+          "0x0080000"
+        ]
+      }
+    },
+    "note": "payload offsets and payload ends are 1 KiB rounded up; constant runs inside the descriptor area end on 1 KiB boundaries, which is what a block-programmed flash image looks like"
+  },
+  "coverage_checks": [
+    {
+      "test": "every offset belongs to exactly one region",
+      "expected": "0x0CBC010",
+      "observed": "0x0CBC010",
+      "verified": true,
+      "note": "no holes and no overlaps"
+    },
+    {
+      "test": "region lengths sum to the image size",
+      "expected": 13352976,
+      "observed": 13352976,
+      "verified": true,
+      "note": "30 regions"
+    },
+    {
+      "test": "every region uses a documented confidence level",
+      "expected": [
+        "confirmed",
+        "probable",
+        "hypothesis",
+        "unresolved"
+      ],
+      "observed": [
+        "confirmed",
+        "probable",
+        "unresolved"
+      ],
+      "verified": true,
+      "note": "ok"
+    },
+    {
+      "test": "descriptor chain is internally consistent",
+      "expected": "next pointers and payload extents all valid",
+      "observed": "3 records",
+      "verified": true,
+      "note": "ok"
+    },
+    {
+      "test": "trailer CRC-32 verifies over the whole leading image",
+      "expected": "verified",
+      "observed": "verified",
+      "verified": true,
+      "note": "CRC-32 (zlib/ISO-HDLC) of [0x0, file_size-16) equals the four bytes at 0x0CBC00C read big-endian; the trailer is therefore a zero pad + '!BCV' + big-endian CRC-32 over the whole preceding image"
+    }
+  ],
+  "notes": [
+    "PHASE 01 maps structure, it does not identify payload content. Every payload range is labelled 'unresolved' on purpose until PHASE 03/04 tests a decoder.",
+    "The CRC-32 trailer is arithmetically verified and therefore confirmed; the descriptor records have no checksum this phase could verify and stay probable.",
+    "High entropy alone is not evidence of compression or encryption (PLAN.md PHASE 03); it is recorded as a measurement only."
+  ]
+}

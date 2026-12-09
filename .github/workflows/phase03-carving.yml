@@ -1,0 +1,29 @@
+name: PHASE 03 payload fingerprinting
+
+# Rebuild the deterministic PHASE 03 scan/carves from the tracked firmware and
+# reviewed PHASE 01 map. Stale or manually edited products fail CI.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  phase03-carving:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Recreate PHASE 03 report, manifest, and identity carves
+        run: make carve
+
+      - name: Fail if committed PHASE 03 products are stale
+        run: git diff --exit-code -- reports/signature-scan.json reports/signature-scan.md segments/manifest.csv segments/raw
+
+      - name: Run regression tests
+        run: make test

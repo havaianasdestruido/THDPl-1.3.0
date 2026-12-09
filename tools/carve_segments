@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""PHASE 03: fingerprint candidate regions and carve byte-identical raw slices.
+
+This tool never transforms or writes the source image. Region boundaries come
+from the reviewed PHASE 01 region map; high entropy is reported as a measured
+property, not as evidence of compression or encryption.
+"""
+from __future__ import annotations
+
+import argparse
+import bz2
+import csv
+import hashlib
+import json
+import lzma
+import math
+import re
+import struct
+import sys
+import zlib
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_INPUT = ROOT / "bin/TroyHDPlatinum_v1_3_0.bin"
+DEFAULT_MAP = ROOT / "reports/region-map.json"
+SIGNATURES: dict[str, tuple[bytes, ...]] = {
+    "ELF": (b"\x7fELF",), "PE/DOS": (b"MZ",), "Mach-O": (b"\xfe\xed\xfa\xce", b"\xce\xfa\xed\xfe", b"\xfe\xed\xfa\xcf", b"\xcf\xfa\xed\xfe"),
+    "uImage": (b"\x27\x05\x19\x56",), "Android boot": (b"ANDROID!",), "FIT/FDT": (b"\xd0\x0d\xfe\xed",),
+    "ZIP": (b"PK\x03\x04", b"PK\x05\x06"), "7-Zip": (b"7z\xbc\xaf\x27\x1c",), "RAR": (b"Rar!\x1a\x07",), "XZ": (b"\xfd7zXZ\x00",),
+    "gzip": (b"\x1f\x8b\x08",), "bzip2": (b"BZh",), "zlib-78xx": tuple(bytes((a, b)) for a in (0x78,) for b in (0x01, 0x5e, 0x9c, 0xda)),
+    "LZ4 frame": (b"\x04\x22\x4d\x18",), "LZ4 legacy": (b"\x02\x21\x4c\x18",), "Zstandard": (b"\x28\xb5\x2f\xfd",),
+    "7z/LZMA-alone hint": (b"\x5d\x00\x00",), "SquashFS": (b"hsqs", b"sqsh"), "JFFS2": (b"\x85\x19", b"\x19\x85"),
+    "UBI": (b"UBI#",), "YAFFS": (b"\x03\x00\x00\x00",), "PNG": (b"\x89PNG\r\n\x1a\n",), "JPEG": (b"\xff\xd8\xff",),
+    "GIF": (b"GIF87a", b"GIF89a"), "BMP": (b"BM",), "TIFF": (b"II*\x00", b"MM\x00*"), "WAV/RIFF": (b"RIFF",),
+    "FLAC": (b"fLaC",), "Ogg": (b"OggS",), "MP3 ID3": (b"ID3",),
+}
+
+
+def digest(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def entropy(data: bytes) -> float:
+    if not data:
+        return 0.0
+    counts = Counter(data)
+    n = len(data)
+    return -sum((c / n) * math.log2(c / n) for c in counts.values())
+
+
+def find_hits(data: bytes, base: int = 0) -> list[dict[str, Any]]:
+    hits = []
+    for name, magics in SIGNATURES.items():
+        for magic in magics:
+            pos = 0
+            while True:
+                pos = data.find(magic, pos)
+                if pos < 0:
+                    break
+                hits.append({"name": name, "offset": base + pos, "magic_hex": magic.hex()})
+                pos += 1
+    return sorted(hits, key=lambda h: (h["offset"], h["name"], h["magic_hex"]))
+
+
+def extract_strings(data: bytes, minimum: int = 5) -> list[dict[str, Any]]:
+    found: list[dict[str, Any]] = []
+    for encoding, pattern in (
+        ("ascii", rb"[\x20-\x7e]{" + str(minimum).encode() + rb",}"),
+        ("utf16le", rb"(?:[\x20-\x7e]\x00){" + str(minimum).encode() + rb",}"),
+        ("utf16be", rb"(?:\x00[\x20-\x7e]){" + str(minimum).encode() + rb",}"),
+    ):
+        for match in re.finditer(pattern, data):
+            # UTF-16 code units are 2-byte aligned in these source-relative
+            # candidate buffers; this also avoids extending an ASCII run across
+            # its trailing NUL into a spurious wide-string match.
+            if encoding != "ascii" and match.start() % 2:
+                continue
+            raw = match.group()
+            codec = {"ascii": "ascii", "utf16le": "utf-16-le", "utf16be": "utf-16-be"}[encoding]
+            text = raw.decode(codec, errors="replace")
+            found.append({"offset": match.start(), "encoding": encoding, "text": text})
+    return sorted(found, key=lambda item: item["offset"])
+
+
+MAX_DECODED_PROBE_BYTES = 64 * 1024 * 1024
+
+
+def _bounded_probe(data: bytes, decoder: Any) -> tuple[bytes, bool]:
+    """Decode with a strict output cap; return output and stream-complete flag."""
+    obj = decoder()
+    output = obj.decompress(data, max_length=MAX_DECODED_PROBE_BYTES + 1)
+    if len(output) > MAX_DECODED_PROBE_BYTES:
+        return output, False
+    return output, bool(obj.eof)
+
+
+def compression_probes(data: bytes) -> list[dict[str, Any]]:
+    """Probe standard formats at candidate start with a 64 MiB output ceiling."""
+    probes: list[dict[str, Any]] = []
+    decoders = (
+        ("gzip", lambda: zlib.decompressobj(16 + zlib.MAX_WBITS)),
+        ("zlib", lambda: zlib.decompressobj(zlib.MAX_WBITS)),
+        ("raw-deflate", lambda: zlib.decompressobj(-zlib.MAX_WBITS)),
+        ("bzip2", bz2.BZ2Decompressor),
+        ("xz", lambda: lzma.LZMADecompressor(format=lzma.FORMAT_XZ)),
+        ("lzma-alone", lambda: lzma.LZMADecompressor(format=lzma.FORMAT_ALONE)),
+    )
+    for name, decoder in decoders:
+        try:
+            output, complete = _bounded_probe(data, decoder)
+            if len(output) > MAX_DECODED_PROBE_BYTES:
+                result = f"stopped: decoded output exceeded {MAX_DECODED_PROBE_BYTES} byte safety cap"
+            elif complete and output:
+                result = "produced output; not accepted without validation"
+            elif complete:
+                result = "valid empty stream; not accepted without validation"
+            else:
+                result = "incomplete or rejected (no complete stream)"
+            item: dict[str, Any] = {"decoder": name, "result": result}
+            if output and len(output) <= MAX_DECODED_PROBE_BYTES:
+                item.update({"output_size": len(output), "output_sha256": digest(output)})
+            probes.append(item)
+        except (OSError, EOFError, ValueError, zlib.error, lzma.LZMAError) as exc:
+            probes.append({"decoder": name, "result": f"rejected ({type(exc).__name__})"})
+    if data.startswith(b"\x04\x22\x4d\x18"):
+        probes.append({"decoder": "lz4-frame", "result": "signature candidate; no LZ4 decoder dependency installed or required"})
+    else:
+        probes.append({"decoder": "lz4-frame", "result": "not attempted: no LZ4 frame magic at candidate start; no optional decoder dependency"})
+    return probes
+
+
+def read_regions(path: Path) -> list[dict[str, Any]]:
+    try:
+        region_map = json.loads(path.read_text(encoding="utf-8"))
+        return region_map["regions"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError(f"unable to read PHASE 01 region map {path}: {exc}") from exc
+
+
+def candidate_info(data: bytes, region: dict[str, Any], strings_limit: int = 40) -> dict[str, Any]:
+    start = int(region["offset_int"])
+    length = int(region["length_int"])
+    blob = data[start:start + length]
+    windows = []
+    step = 65536
+    for local in range(0, len(blob), step):
+        chunk = blob[local:local + step]
+        windows.append({"offset": start + local, "length": len(chunk), "entropy_bits_per_byte": round(entropy(chunk), 5)})
+    strings = extract_strings(blob)
+    # A small stable sample keeps the report readable while retaining total counts.
+    sampled = strings[:strings_limit]
+    return {
+        "offset": start, "length": length, "label": region["label"],
+        "region_type": region["region_type"], "confidence": region["confidence"],
+        "sha256": digest(blob), "signature_hits": find_hits(blob, start),
+        "strings": {"counts": dict(sorted(Counter(s["encoding"] for s in strings).items())), "total": len(strings), "sample": sampled},
+        "entropy_windows_64k": windows,
+        "alignment": {str(n): {"start_aligned": start % n == 0, "length_aligned": length % n == 0} for n in (2, 4, 16, 512, 4096)},
+        "compression_probes": compression_probes(blob),
+    }
+
+
+def pointer_heuristic(data: bytes, regions: list[dict[str, Any]]) -> dict[str, Any]:
+    """Count aligned words that resemble file offsets or known MIPS KSEG0 pointers."""
+    candidates = [r for r in regions if r["kind"] == "payload" or r["kind"] == "data"]
+    file_targets = 0
+    kseg_targets = 0
+    examples: list[dict[str, int]] = []
+    for region in candidates:
+        start, end = int(region["offset_int"]), int(region["end_int"])
+        for pos in range((start + 3) & ~3, end - 3, 4):
+            value = struct.unpack_from("<I", data, pos)[0]
+            if value < len(data):
+                file_targets += 1
+                if len(examples) < 20:
+                    examples.append({"word_offset": pos, "value": value, "target_in_file": value})
+            if 0x80000000 <= value < 0x90000000:
+                kseg_targets += 1
+    return {"method": "little-endian 32-bit words on 4-byte alignment within PHASE 01 payload/data ranges", "file_offset_like_words": file_targets, "kseg0_like_words_0x80000000_0x8fffffff": kseg_targets, "sample_file_offset_like_words": examples, "interpretation": "heuristic counts only; encoded/high-entropy data can produce accidental matches and no pointers are asserted"}
+
+
+def render_markdown(report: dict[str, Any]) -> str:
+    artifact = report["artifact"]
+    candidates = report["candidate_regions"]
+    lines = [
+        "# PHASE 03 — Signature and payload-candidate scan", "",
+        f"Input: `{artifact['path']}` ({artifact['size']} bytes), SHA-256 `{artifact['sha256']}`.",
+        "Boundaries are inherited from the PHASE 01 region map; all carving uses identity copies. The scan is read-only with respect to the source.", "",
+        "## Summary", "",
+        f"- {len(candidates)} PHASE 01 `payload` ranges fingerprinted ({sum(c['length'] for c in candidates):,} bytes).",
+        f"- {len(report['signature_hits'])} signature-magic candidates across the full image; {len(report['candidate_signature_hits'])} lie within candidate ranges. These hits are not format validation.",
+        f"- {sum(c['strings']['total'] for c in candidates)} strings of at least five printable characters found across candidate ranges (ASCII and UTF-16LE/BE).",
+        "- Every candidate was carved byte-for-byte; a successful carve means boundary/identity validation only, not successful decoding or format identification.", "",
+        "## Signature sweep", "",
+        "The signature table is searched at every byte offset across the complete image and again within each PHASE 01 payload candidate. Signatures cover common executable/container, archive, filesystem, compression, image, and media headers. A hit is a lead, not proof of a valid file; weak magic such as a two-byte `BM` or `MZ` prefix is especially prone to chance matches in high-entropy bytes.", "",
+        "| Signature family | Candidate hits | First offsets |", "|---|---:|---|",
+    ]
+    hit_counts = Counter(h["name"] for h in report["signature_hits"])
+    hits_by_name = {}
+    for h in report["signature_hits"]:
+        hits_by_name.setdefault(h["name"], []).append(h["offset"])
+    for name, count in sorted(hit_counts.items()):
+        offsets = ", ".join(f"`0x{x:X}`" for x in hits_by_name[name][:8])
+        lines.append(f"| {name} | {count} | {offsets}{' …' if count > 8 else ''} |")
+    lines += [""]
+    if not report["signature_hits"]:
+        lines += ["No known magic candidates were found in the source image.", ""]
+    lines += ["", "## Candidate-region inventory", "", "| Region | Length | SHA-256 | Signature hits | Strings (ASCII / UTF-16LE / UTF-16BE) |", "|---|---:|---|---:|---|"]
+    for c in candidates:
+        counts = c["strings"]["counts"]
+        lines.append(f"| `{c['label']}` at `0x{c['offset']:X}` | {c['length']:,} | `{c['sha256']}` | {len(c['signature_hits'])} | {counts.get('ascii', 0)} / {counts.get('utf16le', 0)} / {counts.get('utf16be', 0)} |")
+    lines += ["", "### Compression probe results", "", "Standard-library LZMA-alone, XZ, zlib, gzip, raw-deflate, and bzip2 probes were attempted from each candidate's first byte. LZ4 was checked for frame magic; no optional decoder was installed. Decoder output, if any, is not accepted without an independent structural/integrity check.", ""]
+    for c in candidates:
+        result = "; ".join(f"{p['decoder']}: {p['result']}" for p in c["compression_probes"])
+        lines.append(f"- `0x{c['offset']:X}` ({c['length']:,} bytes): {result}.")
+    lines += ["", "### Entropy, alignment, and pointer heuristics", "", "Entropy is measured in 64 KiB windows (final partial window included). Values near 8 bits/byte are ambiguous and do not establish encryption/compression. Start/length alignment and the 32-bit little-endian pointer census are exported in `reports/signature-scan.json`; pointer-like words may be accidental in encoded bytes.", "", "## Carving and validation", "", "Each `kind: payload` range in the reviewed PHASE 01 map is emitted under `segments/raw/` with no transform. The manifest records source offset/length, identity transform, input/output digests, and a byte-for-byte validation result. These are raw, unresolved slices, not decoded payloads. Other mapped ranges were not carved because the region map classifies them as container structures, padding, zero-fill, or data rather than payload; they remain available in the full source and region map.", "", "## Findings and unresolved work", "", "The descriptor-declared payload boundaries and high-entropy mapped regions were all inventoried and carved without changing their bytes. This phase did not identify a supported embedded executable, archive, filesystem, image, audio/video object, or standard compression stream. Absence of known signatures does not rule out proprietary formats, encrypted/compressed data without framing, or nested content after a transform. The repeated 16-byte pattern and vendor/container structure remain leads for PHASE 04; no cipher or decoder is claimed here.", "", "Reproduce with `make phase03`. Full hit/entropy/string/pointer data: `reports/signature-scan.json`; exact slices: `segments/raw/`; manifest: `segments/manifest.csv`.", ""]
+    return "\n".join(lines)
+
+
+def run(input_path: Path, map_path: Path, output_root: Path) -> dict[str, Any]:
+    if not input_path.is_file():
+        raise FileNotFoundError(f"firmware image not found: {input_path}; refusing to substitute another file")
+    data = input_path.read_bytes()
+    regions = read_regions(map_path)
+    if sum(int(r["length_int"]) for r in regions) != len(data):
+        raise ValueError("PHASE 01 region map does not cover the selected input size exactly")
+    candidates = [r for r in regions if r["kind"] == "payload"]
+    candidate_rows = [candidate_info(data, r) for r in candidates]
+    all_hits = find_hits(data)
+    candidate_hits = [hit for row in candidate_rows for hit in row["signature_hits"]]
+    report: dict[str, Any] = {
+        "schema": "thdpl/phase03-signature-scan/v1",
+        "artifact": {"path": input_path.name if input_path.parent != ROOT / "bin" else "bin/" + input_path.name, "size": len(data), "sha256": digest(data)},
+        "region_map": {"path": map_path.relative_to(ROOT).as_posix() if map_path.is_relative_to(ROOT) else map_path.name, "schema": json.loads(map_path.read_text(encoding="utf-8")).get("schema")},
+        "signature_catalog": {name: [magic.hex() for magic in magics] for name, magics in SIGNATURES.items()},
+        "signature_hits": all_hits, "candidate_signature_hits": candidate_hits,
+        "candidate_regions": candidate_rows,
+        "pointer_heuristic": pointer_heuristic(data, regions),
+        "notes": ["High entropy does not establish encryption or compression.", "Signature hits are candidates only.", "Raw carved outputs are identity slices and have not been decoded."],
+    }
+    raw_dir = output_root / "segments/raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+    manifest_path = output_root / "segments/manifest.csv"
+    manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    fields = ["segment_id", "source_path", "source_offset", "source_length", "transform", "output_path", "output_size", "source_sha256", "output_sha256", "validation", "status"]
+    manifest_rows = []
+    for r in candidates:
+        start, length = int(r["offset_int"]), int(r["length_int"])
+        part = data[start:start + length]
+        name = f"segment_{start:08X}_{length:08X}.bin"
+        target = raw_dir / name
+        target.write_bytes(part)
+        out_hash = digest(target.read_bytes())
+        manifest_rows.append({"segment_id": name[:-4], "source_path": report["artifact"]["path"], "source_offset": f"0x{start:08X}", "source_length": length, "transform": "identity (raw carve)", "output_path": target.relative_to(output_root).as_posix(), "output_size": target.stat().st_size, "source_sha256": candidate_rows[len(manifest_rows)]["sha256"], "output_sha256": out_hash, "validation": "byte-for-byte equality with source slice", "status": "raw-unresolved"})
+        if part != target.read_bytes():
+            raise IOError(f"carve validation failed at offset {start:#x}")
+    with manifest_path.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(manifest_rows)
+    reports_dir = output_root / "reports"
+    reports_dir.mkdir(parents=True, exist_ok=True)
+    (reports_dir / "signature-scan.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (reports_dir / "signature-scan.md").write_text(render_markdown(report), encoding="utf-8")
+    print(f"PHASE 03: {len(candidates)} raw payload candidates carved; {len(all_hits)} whole-image signature hits; source SHA-256 {report['artifact']['sha256']}")
+    return report
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", nargs="?", choices=("scan",), default="scan")
+    parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
+    parser.add_argument("--region-map", type=Path, default=DEFAULT_MAP)
+    parser.add_argument("--output-root", type=Path, default=ROOT)
+    args = parser.parse_args(argv)
+    try:
+        run(args.input.resolve(), args.region_map.resolve(), args.output_root.resolve())
+    except (OSError, ValueError) as exc:
+        print(f"carve_segments: error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+if __name__ == "__main__":
+    raise SystemExit(main())

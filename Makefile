@@ -9,7 +9,7 @@ PYTHON ?= python3
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 carve phase03-all clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -37,6 +37,11 @@ help:
 	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
+	@echo ""
+	@echo "PHASE 03"
+	@echo "  make carve     - scan payload candidates and carve raw identity slices"
+	@echo "  make phase03   - carve + tests"
+	@echo "  make phase03-all - phase03 together with PHASE 00/01/02 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -94,11 +99,22 @@ psummary:
 
 phase02-all: verify scan verify01 identify verify02 test
 
+# --- PHASE 03 ---------------------------------------------------------------
+
+carve:
+	$(PYTHON) tools/carve_segments scan
+
+phase03: carve test
+
+phase03-all: verify scan verify01 identify verify02 carve test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01/02 products (they are reproducible from the image).
+# Remove generated PHASE 01/02/03 products (all are reproducible from the image).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
-	      reports/platform-evidence.json reports/platform-identification.md
+	      reports/platform-evidence.json reports/platform-identification.md \
+	      reports/signature-scan.json reports/signature-scan.md \
+	      segments/manifest.csv segments/raw/*.bin

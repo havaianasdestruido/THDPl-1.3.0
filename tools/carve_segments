@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""PHASE 03 signature survey and raw segment carver. See PLAN.md."""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from thdpl.artifact import ArtifactError, DEFAULT_INPUT, REPO_ROOT, digests, resolve_input
+from thdpl.phase03 import run_analysis
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="PHASE 03 signature scan, fingerprint and evidence-led raw carving")
+    sub = parser.add_subparsers(dest="command", required=True)
+    for command in ("scan", "carve"):
+        p = sub.add_parser(command, help="scan the image and carve descriptor-declared raw payloads")
+        p.add_argument("--input", help=f"image path (default: {DEFAULT_INPUT})")
+        p.add_argument("--out-dir", help="report directory (default: reports/)")
+    verify = sub.add_parser("verify", help="validate reports, raw slices and PHASE 03 invariants")
+    verify.add_argument("--input", help=f"image path (default: {DEFAULT_INPUT})")
+    verify.add_argument("--json", action="store_true", help="print machine-readable check results")
+    summary = sub.add_parser("summary", help="show concise candidate and signature findings")
+    summary.add_argument("--input", help=f"image path (default: {DEFAULT_INPUT})")
+    args = parser.parse_args(argv)
+    try:
+        if args.command in ("scan", "carve"):
+            result = run_analysis(Path(args.input) if args.input else None,
+                                  Path(args.out_dir) if args.out_dir else None)
+            total_hits = sum(s["count"] for s in result["signature_sweep"]["signatures"])
+            print(f"PHASE 03 scan: {result['artifact']['size']:,} bytes, {len(result['signature_sweep']['signatures'])} signatures, {total_hits} candidate hit(s)")
+            print(f"candidate ranges: {len(result['candidate_ranges'])}; raw descriptor carves: {len(result['carves'])}")
+            print("reports: reports/signature-scan.{json,md}; segments/manifest.csv")
+            return 0 if all(c["verified"] for c in result["checks"]) else 1
+        path = resolve_input(args.input)
+        report = REPO_ROOT / "reports" / "signature-scan.json"
+        if args.command == "summary":
+            if not report.is_file():
+                print("PHASE 03 has not been run; use: python3 tools/carve_segments scan", file=sys.stderr)
+                return 2
+            result = json.loads(report.read_text(encoding="utf-8"))
+            hits = [s for s in result["signature_sweep"]["signatures"] if s["count"]]
+            print(f"artifact: {result['artifact']['size']:,} bytes sha256={result['artifact']['sha256']}")
+            print(f"candidate ranges: {len(result['candidate_ranges'])}; raw carves: {len(result.get('carves', []))}")
+            print("signature hits: " + (", ".join(f"{s['name']}={s['count']}" for s in hits) if hits else "none"))
+            print(f"entropy windows: 64 KiB; mean={result['entropy_profile']['mean']:.6f} bits/byte")
+            return 0
+        data = path.read_bytes()
+        report = REPO_ROOT / "reports" / "signature-scan.json"
+        manifest = REPO_ROOT / "segments" / "manifest.csv"
+        checks = []
+        if not report.is_file() or not manifest.is_file():
+            checks.append({"test": "phase03 outputs exist", "verified": False, "observed": "missing report or manifest"})
+        else:
+            report_data = json.loads(report.read_text(encoding="utf-8"))
+            checks.extend(report_data.get("checks", []))
+            checks.append({"test": "report artifact digest matches supplied input", "verified": report_data["artifact"]["sha256"] == digests(path)["sha256"], "observed": report_data["artifact"]["sha256"]})
+            with manifest.open(newline="", encoding="utf-8") as stream:
+                rows = list(csv.DictReader(stream))
+            for row in rows:
+                start, length = int(row["source_offset"], 16), int(row["source_length"])
+                target = REPO_ROOT / "segments" / "raw" / row["segment"]
+                expected = data[start:start + length]
+                valid = (len(expected) == length and target.is_file() and target.read_bytes() == expected
+                         and hashlib.sha256(expected).hexdigest() == row["output_sha256"])
+                checks.append({"test": f"raw carve {row['segment']} is exact source slice", "verified": valid,
+                               "observed": f"offset={row['source_offset']} length={length}"})
+        failed = [check for check in checks if not check["verified"]]
+        if getattr(args, "json", False):
+            print(json.dumps({"phase": "03", "checks": checks, "passed": len(checks)-len(failed), "failed": len(failed)}, indent=2))
+        else:
+            print(f"PHASE 03 verification: {len(checks)-len(failed)}/{len(checks)} checks passed")
+            for check in failed:
+                print(f"FAIL {check['test']}: {check['observed']}")
+        return 0 if not failed else 1
+    except (ArtifactError, ValueError, OSError, KeyError, json.JSONDecodeError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

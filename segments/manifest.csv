@@ -1,0 +1,4 @@
+segment,source_path,source_offset,source_length,transform,output_size,output_sha256,validation
+payload-1.bin,bin/TroyHDPlatinum_v1_3_0.bin,0x0010400,90000,none (byte-for-byte raw slice),90000,fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2,exact slice equals source range; format remains unresolved
+payload-2.bin,bin/TroyHDPlatinum_v1_3_0.bin,0x0026800,86104,none (byte-for-byte raw slice),86104,ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c,exact slice equals source range; format remains unresolved
+payload-3.bin,bin/TroyHDPlatinum_v1_3_0.bin,0x0081000,1559640,none (byte-for-byte raw slice),1559640,ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b,exact slice equals source range; format remains unresolved

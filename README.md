@@ -16,6 +16,14 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
 | 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
 
+## Why?
+
+My main reason to make this is because i suspect that this firmware contain some kind of malicious payload inside it, specifically inside the "over-the-air update downloading" logic, which may inject backdoors into the device.
+
+I also want to study how the hardware (such as the cable, ethernet, lcd buint-in display, etc.) talks with the software.
+
+_Also, i plan on some day make a fork of OpenWrt for it..._
+
 ## Quick start
 
 Requirements: Python 3.11+ (standard library only), GNU `make`, and the firmware

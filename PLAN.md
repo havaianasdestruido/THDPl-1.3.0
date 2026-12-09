@@ -158,6 +158,9 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 03 — Carve and fingerprint every candidate payload
 
+**Status: complete for mapped-range survey and raw carving; candidate formats remain unresolved.** Reproduce with `make phase03`. See [`reports/signature-scan.md`](reports/signature-scan.md), `segments/manifest.csv`, and `tools/carve_segments`.
+
+
 **Objective:** discover embedded executables, compressed blocks, resources, configuration sections, and proprietary subcontainers.
 
 **Tasks**

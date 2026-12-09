@@ -9,7 +9,7 @@ PYTHON ?= python3
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 carve verify03 signature-scan clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -37,6 +37,11 @@ help:
 	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
+	@echo ""
+	@echo "PHASE 03"
+	@echo "  make signature-scan - signature sweep and payload fingerprint"
+	@echo "  make carve    - carve mapped payloads + manifest"
+	@echo "  make phase03  - carve + verification + tests"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -102,3 +107,15 @@ clean-work:
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
 	      reports/platform-evidence.json reports/platform-identification.md
+
+# --- PHASE 03 ---------------------------------------------------------------
+signature-scan:
+	$(PYTHON) tools/carve_segments scan
+
+carve:
+	$(PYTHON) tools/carve_segments carve
+
+verify03: carve
+	$(PYTHON) -m unittest discover -s tests -p 'test_phase03.py' -v
+
+phase03: verify03 test

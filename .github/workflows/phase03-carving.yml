@@ -1,0 +1,22 @@
+name: PHASE 03 payload survey
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  carving:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Establish baseline evidence copy
+        run: make init
+      - name: Regenerate raw segments, manifest, and survey
+        run: make carve
+      - name: Ensure committed products are reproducible
+        run: git diff --exit-code -- reports/signature-scan.md segments/manifest.csv
+      - name: Validate PHASE 03 slices
+        run: python3 -m unittest discover -s tests -p 'test_phase03.py' -v

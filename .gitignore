@@ -23,3 +23,6 @@ venv/
 # --- OS noise ---------------------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# PHASE 03 reproducible carved payload binaries (manifest is tracked)
+segments/raw/*.bin

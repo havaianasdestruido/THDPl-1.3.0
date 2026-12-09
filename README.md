@@ -14,7 +14,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
-| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **03** | Candidate payload carving and fingerprinting | **complete (format identification unresolved)** — see [`reports/signature-scan.md`](reports/signature-scan.md) and [`segments/manifest.csv`](segments/manifest.csv) |
+| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 

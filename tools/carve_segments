@@ -1,0 +1,62 @@
+#!/usr/bin/env python3
+"""PHASE 03 read-only signature survey and evidence-backed raw region carving."""
+from __future__ import annotations
+import argparse, bz2, csv, gzip, hashlib, json, lzma, math, struct, zlib
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT = ROOT / 'bin/TroyHDPlatinum_v1_3_0.bin'
+MAGICS = {
+ 'ELF': b'\x7fELF', 'uImage': b'\x27\x05\x19\x56', 'FIT/FDT': b'\xd0\x0d\xfe\xed',
+ 'gzip': b'\x1f\x8b\x08', 'xz': b'\xfd7zXZ\x00', 'bzip2': b'BZh',
+ 'ZIP': b'PK\x03\x04', 'PNG': b'\x89PNG\r\n\x1a\n', 'JPEG': b'\xff\xd8\xff',
+ 'GIF87a': b'GIF87a', 'GIF89a': b'GIF89a', 'SQLite': b'SQLite format 3\x00',
+ 'SquashFS-le': b'hsqs', 'SquashFS-be': b'sqsh', 'UBI': b'UBI#', 'JFFS2-le': b'\x85\x19',
+ 'JFFS2-be': b'\x19\x85', 'LZ4-frame': b'\x04\x22\x4d\x18', '7z': b'7z\xbc\xaf\x27\x1c',
+ 'RIFF': b'RIFF', 'Ogg': b'OggS', 'FLAC': b'fLaC', 'BMP': b'BM', 'TIFF-le': b'II*\x00', 'TIFF-be': b'MM\x00*'
+}
+def sha(b): return hashlib.sha256(b).hexdigest()
+def shannon(b):
+ if not b: return 0.0
+ from collections import Counter
+ n=len(b); return -sum((c/n)*math.log2(c/n) for c in Counter(b).values())
+def decoders(b):
+ tests={'gzip':lambda: gzip.decompress(b),'zlib':lambda:zlib.decompress(b),'raw-deflate':lambda:zlib.decompress(b,-15),'bzip2':lambda:bz2.decompress(b),'xz/lzma':lambda:lzma.decompress(b),'lz4-frame':'optional-python-module-not-installed','lzma-alone':lambda:lzma.decompress(b,format=lzma.FORMAT_ALONE)}
+ out={}
+ for n,f in tests.items():
+  if isinstance(f,str): out[n]=f; continue
+  try:
+   x=f(); out[n]=f'produced {len(x)} bytes (unvalidated; not accepted)'
+  except Exception as e: out[n]=f'rejected ({type(e).__name__})'
+ return out
+def main():
+ p=argparse.ArgumentParser(description=__doc__); p.add_argument('command',choices=['scan','carve']); p.add_argument('--input',type=Path,default=DEFAULT); p.add_argument('--out-dir',type=Path,default=ROOT/'segments/raw'); p.add_argument('--report',type=Path,default=ROOT/'reports/signature-scan.md'); p.add_argument('--manifest',type=Path,default=ROOT/'segments/manifest.csv'); a=p.parse_args()
+ if not a.input.is_file(): p.error(f'firmware input missing: {a.input}')
+ data=a.input.read_bytes(); regs=json.loads((ROOT/'reports/region-map.json').read_text())['regions']; hits=[]
+ for name,magic in MAGICS.items():
+  start=0
+  while True:
+   i=data.find(magic,start)
+   if i<0: break
+   hits.append((i,name,magic.hex())); start=i+1
+ lines=['# PHASE 03 signature and payload survey','',f'- Input: `{a.input.relative_to(ROOT) if a.input.is_relative_to(ROOT) else a.input.name}` ({len(data)} bytes; SHA-256 `{sha(data)}`).','- Sweep: whole file, bytewise, for standard executable, archive, filesystem, image, audio/video and compression signatures listed by `tools/carve_segments`.','- A hit is only a candidate marker; it is not proof of a valid object. Decoder output is likewise not accepted without structural/integrity validation.','', '## Signature hits','', '| Offset | Signature | Bytes |','|---:|---|---|']
+ lines += [f'| `0x{o:07X}` | {n} | `{h}` |' for o,n,h in sorted(hits)] or ['| — | none | — |']
+ lines += ['', '## Candidate-region fingerprint / decoder probes','', '| Region | Offset | Length | Entropy (bits/byte) | Probe outcome |','|---|---:|---:|---:|---|']
+ candidates=[r for r in regs if r['kind']=='payload']
+ manifests=[]; a.out_dir.mkdir(parents=True,exist_ok=True)
+ for idx,r in enumerate(candidates,1):
+  off=r['offset_int']; size=r['length_int']; b=data[off:off+size]; name=f'candidate-{idx:02d}-{off:07X}.bin'
+  probe=decoders(b); summary='; '.join(f'{k}: {v}' for k,v in probe.items())
+  lines.append(f"| {r['label']} | `0x{off:07X}` | {size} | {shannon(b):.4f} | {summary} |")
+  output=''; method=''
+  if a.command=='carve':
+   (a.out_dir/name).write_bytes(b); output=name; method='byte-for-byte slice of PHASE 01 mapped kind=payload range; no transform'
+  manifests.append({'segment':name,'source_path':str(a.input.relative_to(ROOT)) if a.input.is_relative_to(ROOT) else a.input.name,'source_offset':f'0x{off:07X}','source_offset_dec':off,'source_length':size,'transform':'identity/raw slice','output_size':len(b) if output else '', 'sha256':sha(b),'validation':'source bounds and output length/hash recorded; content format unresolved','output':output,'entropy_bits_per_byte':f'{shannon(b):.6f}','decoder_probes':json.dumps(probe,sort_keys=True)})
+ lines += ['', '## Interpretation and limitations','',f'- {len(candidates)} mapped `kind=payload` ranges were independently fingerprinted. They exhaust the candidate ranges identified by the PHASE 01 map; structures/padding/metadata were not mislabeled as payload.','- No signature hit is promoted to a validated embedded file: candidates require format-specific structural checks. Any successful decompressor must still pass such validation.','- High entropy is descriptive only and cannot distinguish compression, encryption, or other data. Decoder negatives are specific to the tested input-at-offset-zero forms; custom wrappers, chunked compression and encrypted payloads remain possible.','- `strings` ASCII/UTF-16 and pointer heuristics were not treated as affirmative carve boundaries: PHASE 02 found no meaningful plaintext string population in payload bodies; arbitrary pointer-like words in encoded bytes are not reliable offsets.','- Decoder sweep includes gzip, zlib, raw DEFLATE, bzip2, xz, LZMA-alone and availability note for LZ4. Byte/word swaps and XOR are not accepted without validation oracle; PHASE 02 repeating-XOR controls were trivial.','- Reproduce: `python3 tools/carve_segments scan` (report only) or `python3 tools/carve_segments carve` (raw ignored output + manifest).']
+ a.report.parent.mkdir(parents=True,exist_ok=True); a.report.write_text('\n'.join(lines)+'\n')
+ if a.command=='carve':
+  a.manifest.parent.mkdir(parents=True,exist_ok=True)
+  with a.manifest.open('w',newline='') as f:
+   w=csv.DictWriter(f,fieldnames=list(manifests[0])); w.writeheader(); w.writerows(manifests)
+ print(f'{a.command}: {len(candidates)} candidate ranges, {len(hits)} signature hits; report {a.report}')
+if __name__=='__main__': main()

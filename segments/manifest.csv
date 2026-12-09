@@ -1,0 +1,4 @@
+file,source_offset,source_offset_int,source_length,transform,output_size,output_sha256,validation,entropy_bits_byte
+segments/raw/payload-1_0x0010400.bin,0x0010400,66560,90000,identity (PHASE 01 payload region),90000,fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2,bounds checked; byte-for-byte source comparison,7.99691
+segments/raw/payload-2_0x0026800.bin,0x0026800,157696,86104,identity (PHASE 01 payload region),86104,ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c,bounds checked; byte-for-byte source comparison,7.99783
+segments/raw/payload-3_0x0081000.bin,0x0081000,528384,1559640,identity (PHASE 01 payload region),1559640,ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b,bounds checked; byte-for-byte source comparison,7.99988

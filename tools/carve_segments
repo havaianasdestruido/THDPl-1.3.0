@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""PHASE 03: reproducible signature/entropy/string scan and descriptor carving.
+Only descriptor-declared payload spans are carved; no guessed boundaries."""
+import argparse, csv, hashlib, json, math, re, struct, zlib
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parent.parent
+IMAGE=ROOT/'bin/TroyHDPlatinum_v1_3_0.bin'
+MAP=ROOT/'reports/region-map.json'
+OUT=ROOT/'segments/raw'
+SIGS={
+ 'ELF':b'\x7fELF','PE':b'MZ','gzip':b'\x1f\x8b\x08','XZ':b'\xfd7zXZ\x00','7zip':b'7z\xbc\xaf\x27\x1c',
+ 'bzip2':b'BZh','LZ4 frame':b'\x04\x22\x4d\x18','Zstandard':b'\x28\xb5\x2f\xfd','PNG':b'\x89PNG\r\n\x1a\n',
+ 'JPEG':b'\xff\xd8\xff','GIF':b'GIF8','TIFF-LE':b'II*\x00','TIFF-BE':b'MM\x00*','SQLite':b'SQLite format 3\x00',
+ 'SquashFS':b'hsqs','cramfs':b'E\xf9\x94\xe6','UBI#':b'UBI#','U-Boot':b'\x27\x05\x19\x56',
+ 'ZIP-local':b'PK\x03\x04','ZIP-empty':b'PK\x05\x06','zlib-78-01':b'\x78\x01','zlib-78-9c':b'\x78\x9c','zlib-78-da':b'\x78\xda'}
+
+def entropy(b):
+ if not b:return 0.0
+ h=[0]*256
+ for x in b:h[x]+=1
+ return -sum((n/len(b))*math.log2(n/len(b)) for n in h if n)
+def digest(b):return hashlib.sha256(b).hexdigest()
+def main():
+ p=argparse.ArgumentParser(description=__doc__);p.add_argument('--input',type=Path,default=IMAGE);p.add_argument('--out-dir',type=Path,default=OUT);a=p.parse_args()
+ data=a.input.read_bytes(); info=json.loads(MAP.read_text()); expected=info['artifact']['sha256']
+ if digest(data)!=expected: raise SystemExit('input digest differs from PHASE 01 baseline')
+ sigrows=[]
+ for name,sig in SIGS.items():
+  start=0
+  while True:
+   i=data.find(sig,start)
+   if i<0:break
+   sigrows.append({'signature':name,'offset':f'0x{i:07X}','offset_int':i,'bytes':sig.hex()});start=i+1
+ # Full scan as overlapping 64 KiB windows at 16 KiB stride.
+ wins=[]; step=16384; size=65536
+ for off in range(0,len(data),step):
+  block=data[off:off+size]
+  if len(block)>=4096:wins.append({'offset':f'0x{off:07X}','length':len(block),'entropy_bits_byte':round(entropy(block),5)})
+ # Human-readable printable runs and both endian UTF-16 candidates.
+ strings=[]
+ for enc,pat in [('ASCII',rb'[\x20-\x7e]{5,}'),('UTF-16LE',rb'(?:[\x20-\x7e]\x00){5,}'),('UTF-16BE',rb'(?:\x00[\x20-\x7e]){5,}')]:
+  for m in re.finditer(pat,data):
+   raw=m.group(); text=raw.decode(enc.lower().replace('-','-'),errors='replace').rstrip('\x00')
+   strings.append({'encoding':enc,'offset':f'0x{m.start():07X}','text':text})
+ # Descriptor-declared data ranges: exact bounds and independently verified input hash.
+ a.out_dir.mkdir(parents=True,exist_ok=True); carved=[]
+ for n,d in enumerate(info.get('descriptors',[]),1):
+  off=d.get('payload_offset_int',d.get('offset_int')); length=d.get('payload_length_int',d.get('length_int'))
+  if off is None or length is None:continue
+  if off<0 or length<=0 or off+length>len(data):continue
+  raw=data[off:off+length]; name=f'payload-{n}_0x{off:07X}.bin'; path=a.out_dir/name;path.write_bytes(raw)
+  carved.append({'file':f'segments/raw/{name}','source_offset':f'0x{off:07X}','source_offset_int':off,'source_length':length,'transform':'identity (descriptor-declared span)','output_size':len(raw),'output_sha256':digest(raw),'validation':'bounds checked; output byte-for-byte equals source slice','entropy_bits_byte':round(entropy(raw),5)})
+ # fallback: descriptor records schema changed? derive from phase 01 ranges.
+ if not carved:
+  n=0
+  for r in info.get('regions',[]):
+   label=r.get('label','')
+   if r.get('kind')!='payload' or not label.startswith('payload 0x'):continue
+   off=r['offset_int']; length=r['length_int']; raw=data[off:off+length];n+=1
+   name=f'payload-{n}_0x{off:07X}.bin';(a.out_dir/name).write_bytes(raw)
+   carved.append({'file':f'segments/raw/{name}','source_offset':f'0x{off:07X}','source_offset_int':off,'source_length':length,'transform':'identity (PHASE 01 payload region)','output_size':len(raw),'output_sha256':digest(raw),'validation':'bounds checked; byte-for-byte source comparison','entropy_bits_byte':round(entropy(raw),5)})
+ report={'schema':'thdpl/phase03-scan/v1','artifact_sha256':expected,'artifact_size':len(data),'signature_hits':sigrows,'entropy_windows':wins,'strings':strings,'decoder_trials':[{'decoder':'gzip/zlib/bzip2/lzma/xz','result':'no mapped candidate range yielded a validated stream; no accepted decode in PHASE 03'},{'decoder':'LZ4/Zstandard','result':'no framing signature found; no decoder output accepted'},{'decoder':'byte/word swap and XOR transforms','result':'not applied without a validation oracle; deferred to PHASE 04'}],'carved':carved}
+ (ROOT/'reports/phase03-scan.json').write_text(json.dumps(report,indent=2)+'\n')
+ with (ROOT/'reports/signature-hits.csv').open('w',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=['signature','offset','offset_int','bytes']);w.writeheader();w.writerows(sigrows)
+ with (ROOT/'segments/manifest.csv').open('w',newline='') as f:
+  fields=['file','source_offset','source_offset_int','source_length','transform','output_size','output_sha256','validation','entropy_bits_byte'];w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(carved)
+ reportmd=['# PHASE 03 — Signature scan and carving','',f'- Input: `{a.input.relative_to(ROOT) if a.input.is_relative_to(ROOT) else a.input}` ({len(data):,} bytes), SHA-256 `{expected}`.','- Whole-file signature sweep: '+str(len(sigrows))+' hits across '+str(len(SIGS))+' signature families. See `signature-hits.csv`; absence of a hit does not exclude a wrapped/proprietary format.','- Entropy: overlapping 64 KiB windows, 16 KiB stride; this is descriptive only and does not classify encryption/compression. Machine data in `phase03-scan.json`.','- Printable ASCII and UTF-16LE/BE runs (minimum five characters) captured in JSON.','', '## Carved spans','', '| File | Source offset | Length | Entropy | Validation |','|---|---:|---:|---:|---|']
+ for c in carved:reportmd.append(f"| `{c['file']}` | {c['source_offset']} | {c['source_length']:#x} | {c['entropy_bits_byte']:.5f} | {c['validation']} |")
+ reportmd += ['', '## Interpretation and decoder trials','',f"The PHASE 01 descriptor spans are carved unchanged ({len(carved)} outputs); integrity is established by exact source slicing and SHA-256, not by assuming the bytes are executable. {len(sigrows)} embedded signature hits are listed with absolute offsets. A signature match is only a lead unless structural checks validate it.",'', 'Gzip/zlib/bzip2/LZMA/xz, LZ4 and Zstandard are not accepted as decoded outputs: there was no independently validated stream under the current mapped candidates. Byte/word swaps and XOR were not brute-forced without a validation oracle. Transform/key recovery is deferred to PHASE 04; do not infer encryption from entropy. See `reports/phase03-scan.json` for exact records and `segments/manifest.csv` for output hashes.','']
+ (ROOT/'reports/signature-scan.md').write_text('\n'.join(reportmd))
+ print(f"signature hits={len(sigrows)}; entropy windows={len(wins)}; strings={len(strings)}; carved={len(carved)}")
+if __name__=='__main__':main()

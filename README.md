@@ -14,7 +14,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
-| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **03** | Candidate payload scan and carving | **implemented** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
+| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Quick start
 
@@ -33,6 +34,7 @@ make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
 make phase02   # identify, verify02, test
+make phase03   # signature/entropy/string scan, descriptor carve, tests
 ```
 
 Then:

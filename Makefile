@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–02 work.
+# Reproducible commands for the PHASE 00–03 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -9,7 +9,7 @@ PYTHON ?= python3
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 carve verify03 clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -93,6 +93,15 @@ psummary:
 	$(PYTHON) tools/identify_platform summary
 
 phase02-all: verify scan verify01 identify verify02 test
+
+# --- PHASE 03 ---------------------------------------------------------------
+
+carve:
+	$(PYTHON) tools/carve_segments
+
+verify03: carve test
+
+phase03: verify03
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

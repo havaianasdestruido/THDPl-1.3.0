@@ -1,15 +1,15 @@
-# Reproducible commands for the PHASE 00–02 work.
+# Reproducible commands for the PHASE 00–03 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
-# `scan`/`identify` only read the image to regenerate the maps and reports.
+# scan/identify/carve only read the image and write derived artifacts.
 
 PYTHON ?= python3
 
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 signature-scan carve verify03 phase03-all clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -34,6 +34,13 @@ help:
 	@echo "  make candidates- print the ISA/endian/load-address/entry-point candidate table"
 	@echo "  make evidence02- print the PHASE 02 evidence ledger"
 	@echo "  make psummary  - one-screen summary of the platform analysis"
+	@echo ""
+	@echo "PHASE 03"
+	@echo "  make signature-scan - whole-file signatures, entropy, strings, transforms, and fingerprints"
+	@echo "  make carve         - carve mapped candidates byte-for-byte into segments/raw/"
+	@echo "  make verify03      - validate manifest and every carved extent against the source"
+	@echo "  make phase03       - scan + carve + verify03 + tests"
+	@echo "  make phase03-all   - PHASE 00–03 checks and tests"
 	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
@@ -93,6 +100,21 @@ psummary:
 	$(PYTHON) tools/identify_platform summary
 
 phase02-all: verify scan verify01 identify verify02 test
+
+# --- PHASE 03 ---------------------------------------------------------------
+
+signature-scan:
+	$(PYTHON) tools/carve_segments scan
+
+carve:
+	$(PYTHON) tools/carve_segments carve
+
+verify03:
+	$(PYTHON) tools/carve_segments verify
+
+phase03: signature-scan carve verify03 test
+
+phase03-all: verify scan verify01 identify verify02 signature-scan carve verify03 test
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

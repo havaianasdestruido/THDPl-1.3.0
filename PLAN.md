@@ -158,6 +158,10 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 03 — Carve and fingerprint every candidate payload
 
+**Status: complete for the supplied v1.3.0 artifact.** See [`reports/signature-scan.md`](reports/signature-scan.md), machine-readable [`reports/signature-scan.json`](reports/signature-scan.json), [`tools/carve_segments`](tools/carve_segments), and [`segments/manifest.csv`](segments/manifest.csv). Reproduce with `make phase03`.
+
+The scan found the known SPHE15 header and `!BCV` trailer markers, but no validated standard executable, archive, filesystem, image, audio/video or database signature. All mapped non-padding/non-zero extents are byte-for-byte carved with source/output hashes. Standard compression probes and finite byte/word-swap/XOR signature tests are logged; no output is accepted without independent validation. The substantial payload regions remain unresolved, and high entropy is not treated as proof of encryption or compression. LZ4 and an undocumented vendor wrapper remain unresolved experiments.
+
 **Objective:** discover embedded executables, compressed blocks, resources, configuration sections, and proprietary subcontainers.
 
 **Tasks**

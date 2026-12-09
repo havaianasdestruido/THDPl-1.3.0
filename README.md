@@ -14,7 +14,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
-| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **03** | Candidate payload fingerprinting and carving | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) and [`segments/manifest.csv`](segments/manifest.csv) |
+| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 
@@ -41,6 +42,7 @@ make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
 make phase02   # identify, verify02, test
+make phase03   # signature/entropy/string survey, carve mapped candidates, verify hashes, test
 ```
 
 Then:
@@ -52,6 +54,8 @@ python3 tools/scan_image markers         # documented anchor offsets
 python3 tools/scan_image regions         # byte-accurate region map
 python3 tools/identify_platform candidates  # ISA/endian/load-address/entry-point table
 python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
+python3 tools/carve_segments scan            # PHASE 03 signature/entropy/string/transform fingerprint
+python3 tools/carve_segments verify          # verify segments/raw/ against segments/manifest.csv
 ```
 
 ## Layout
@@ -121,6 +125,12 @@ block structure (1,064 aligned repeats of one block, plus a 48-byte-stride
 record table) covers the metadata regions and payload-1 — consistent with an
 ECB-mode block cipher over structured plaintext. Decoding is PHASE 03; Ghidra
 covers every ISA candidate (`MIPS:LE:32` primary) once code bytes exist.
+
+## What PHASE 03 established
+
+The full-image and mapped-range signature sweep found the `SPHE15` platform marker and `!BCV` trailer marker, but no validated standalone executable, archive, filesystem, image, audio/video, or database. The high-entropy areas remain ambiguous: entropy is not treated as evidence of encryption or compression. ASCII and UTF-16LE/BE strings, 4 KiB entropy windows, alignment, structured-range pointer heuristics, repeated 16-byte blocks, and finite byte/word-swap and XOR signature probes are recorded in [`reports/signature-scan.json`](reports/signature-scan.json).
+
+Every non-padding/non-zero extent from the PHASE 01 map is copied unchanged into `segments/raw/`. [`segments/manifest.csv`](segments/manifest.csv) records source offset/length, transform, output size and SHA-256, and the validation method. The carves are raw slices, not decoded or format-identified files. Standard decompressor probes produced no independently validated payload; unsupported LZ4 and proprietary wrappers remain explicit gaps. See [`reports/signature-scan.md`](reports/signature-scan.md) and reproduce with `make phase03`.
 
 ## Verification
 

@@ -9,7 +9,7 @@ PYTHON ?= python3
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 carve verify03 csummary phase03-all clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -36,7 +36,15 @@ help:
 	@echo "  make psummary  - one-screen summary of the platform analysis"
 	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
+	@echo ""
+	@echo "PHASE 03"
+	@echo "  make carve     - full signature/fingerprint survey + raw descriptor-payload carves"
+	@echo "  make verify03  - verify report provenance and every raw slice against the image"
+	@echo "  make phase03   - carve + verify03 + tests"
+	@echo "  make csummary  - one-screen summary of the PHASE 03 survey"
+	@echo ""
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
+	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -94,6 +102,21 @@ psummary:
 
 phase02-all: verify scan verify01 identify verify02 test
 
+# --- PHASE 03 ---------------------------------------------------------------
+
+carve:
+	$(PYTHON) tools/carve_segments scan
+
+verify03:
+	$(PYTHON) tools/carve_segments verify
+
+phase03: carve verify03 test
+
+csummary:
+	$(PYTHON) tools/carve_segments summary
+
+phase03-all: verify scan verify01 identify verify02 carve verify03 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -101,4 +124,5 @@ clean-work:
 # Remove the *generated* PHASE 01/02 products (they are reproducible from the image).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
-	      reports/platform-evidence.json reports/platform-identification.md
+	      reports/platform-evidence.json reports/platform-identification.md \
+	      reports/signature-scan.json reports/signature-scan.md

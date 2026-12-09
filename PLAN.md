@@ -158,6 +158,17 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 03 — Carve and fingerprint every candidate payload
 
+**Status: complete.** Reproduce with `make phase03`; see [`reports/signature-scan.md`](reports/signature-scan.md), [`reports/signature-scan.json`](reports/signature-scan.json), [`segments/manifest.csv`](segments/manifest.csv), and `tools/carve_segments`.
+
+Findings and scope:
+
+- A 47-signature sweep covers executable, firmware, archive, filesystem, compression, image, document, database and audio/video families across the complete artifact. The only hits are 1–2-byte markers (plus a weak MPEG-TS cadence); their counts are consistent with chance in high-entropy data. No 3+-byte format signature was found, so no embedded format is claimed from these hits.
+- The seven payload-type ranges in the PHASE 01 map were fingerprinted. The three descriptor-declared extents are carved as exact, untransformed slices into `segments/raw/payload-{1,2,3}.bin`; each is tied to its source offset/length and SHA-256 in the CSV manifest. The other four mapped high-entropy ranges have no independent boundary oracle beyond PHASE 01's map and remain unresolved rather than being promoted to confirmed components.
+- 64 KiB entropy windows, ASCII and both UTF-16 byte orders, 4-byte-aligned little-endian pointer-like values, and alignment statistics are recorded in the JSON report. Pointer matches and printable strings remain leads only.
+- gzip, zlib, raw deflate, bzip2, xz and LZMA-Alone were bounded-probed over every mapped payload range; no stream produced a complete decoded output. LZ4 is listed as not tested (no implementation installed). XOR/byte-word swaps and vendor transforms were not asserted without a validation oracle. Each raw carve was rescanned for nested signatures; marker hits remain unvalidated and no transformed output is recursively promoted.
+
+The phase completes its inventory and evidence-led carving tasks, not recovery of protected plaintext. The transform/key question remains explicitly in PHASE 04. Re-run `make verify03` to verify report input identity and byte-for-byte equality/hash of every raw slice.
+
 **Objective:** discover embedded executables, compressed blocks, resources, configuration sections, and proprietary subcontainers.
 
 **Tasks**

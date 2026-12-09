@@ -14,7 +14,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
-| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **03** | Candidate fingerprinting and evidence-led carving | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
+| 04–10 | Transform recovery, disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 
@@ -40,7 +41,10 @@ make verify02  # PHASE 02: re-check the platform invariants
 make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
-make phase02   # identify, verify02, test
+make phase02  # identify, verify02, test
+make carve    # PHASE 03: signature/fingerprint survey + raw descriptor payload carves
+make verify03 # PHASE 03: verify report identity and raw slice hashes/bytes
+make phase03  # carve, verify03, test
 ```
 
 Then:
@@ -52,6 +56,8 @@ python3 tools/scan_image markers         # documented anchor offsets
 python3 tools/scan_image regions         # byte-accurate region map
 python3 tools/identify_platform candidates  # ISA/endian/load-address/entry-point table
 python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
+python3 tools/carve_segments summary         # the PHASE 03 survey summary
+python3 tools/carve_segments verify --json   # machine-readable PHASE 03 checks
 ```
 
 ## Layout
@@ -119,8 +125,21 @@ The phase's pivotal result is negative and confirmed: the stored payloads are
 standard compressor (LZMA/xz/zlib/gzip/deflate/bzip2 all probed). A 16-byte
 block structure (1,064 aligned repeats of one block, plus a 48-byte-stride
 record table) covers the metadata regions and payload-1 — consistent with an
-ECB-mode block cipher over structured plaintext. Decoding is PHASE 03; Ghidra
-covers every ISA candidate (`MIPS:LE:32` primary) once code bytes exist.
+ECB-mode block cipher over structured plaintext. Carving and fingerprinting are PHASE 03; transform recovery is PHASE 04. Ghidra
+covers every ISA candidate (`MIPS:LE:32` primary) once validated code bytes exist.
+
+## What PHASE 03 established
+
+A complete 47-signature sweep found no 3+-byte executable, compression, archive,
+filesystem, image, document, database, or media signature. The observed 1–2-byte
+markers occur at rates consistent with chance in high-entropy regions and are not
+treated as valid embedded objects. Three descriptor-declared payloads have been
+carved byte-for-byte into `segments/raw/` with source ranges and output SHA-256
+in `segments/manifest.csv`; no transform has been guessed or accepted. Standard
+compression probes did not produce a complete decoded stream. LZ4 and proprietary
+transforms remain unresolved, and the PHASE 01 high-entropy areas remain
+unclassified. See [`reports/signature-scan.md`](reports/signature-scan.md) and
+run `make verify03` to re-check the evidence.
 
 ## Verification
 

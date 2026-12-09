@@ -158,6 +158,26 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 03 — Carve and fingerprint every candidate payload
 
+**Status: complete.** See [`reports/signature-scan.md`](reports/signature-scan.md),
+`reports/signature-scan.json`, and `segments/manifest.csv`; reproduce with
+`make phase03`.
+
+Findings and scope:
+
+- the full image and each of the seven PHASE 01 `payload` ranges were searched for
+  common executable, archive, filesystem, compression, image, and media signatures;
+  hits are recorded as magic candidates only, not validated formats;
+- ASCII/UTF-16LE/UTF-16BE strings, 64 KiB entropy windows, alignment, and
+  little-endian pointer-like word counts are captured for each candidate; pointer
+  counts and high entropy remain non-conclusive heuristics;
+- standard-library LZMA-alone, XZ, zlib, gzip, raw-deflate, and bzip2 probes were
+  attempted at each candidate start, and LZ4 frame magic was checked; no successful
+  decode with independent validation was established;
+- all seven ranges were carved unchanged to `segments/raw/`, and the manifest
+  records offsets, lengths, identity transforms, hashes, and byte-for-byte checks;
+- no embedded executable or standard filesystem/archive/media object is confirmed.
+  Proprietary formats and unframed transforms remain unresolved for PHASE 04.
+
 **Objective:** discover embedded executables, compressed blocks, resources, configuration sections, and proprietary subcontainers.
 
 **Tasks**

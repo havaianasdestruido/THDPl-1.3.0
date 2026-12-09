@@ -14,7 +14,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **00** | Preserve the evidence and establish a baseline | **complete** — see [`reports/baseline.md`](reports/baseline.md) |
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
-| 03–10 | Carving, decoding, disassembly, decompilation, reconstruction | not started |
+| **03** | Carve and fingerprint candidate payloads | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
+| 04–10 | Decode, disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 
@@ -41,6 +42,8 @@ make test      # run the test suite
 make all       # init, tooling, verify, test
 make phase01   # scan, verify01, test
 make phase02   # identify, verify02, test
+make carve     # PHASE 03: scan mapped payload ranges and carve raw identity slices
+make phase03   # carve + test suite
 ```
 
 Then:
@@ -52,6 +55,7 @@ python3 tools/scan_image markers         # documented anchor offsets
 python3 tools/scan_image regions         # byte-accurate region map
 python3 tools/identify_platform candidates  # ISA/endian/load-address/entry-point table
 python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
+python3 tools/carve_segments scan            # PHASE 03: reports, manifest, raw slices
 ```
 
 ## Layout
@@ -121,6 +125,25 @@ block structure (1,064 aligned repeats of one block, plus a 48-byte-stride
 record table) covers the metadata regions and payload-1 — consistent with an
 ECB-mode block cipher over structured plaintext. Decoding is PHASE 03; Ghidra
 covers every ISA candidate (`MIPS:LE:32` primary) once code bytes exist.
+
+## What PHASE 03 established
+
+PHASE 03 fingerprints all seven `payload` ranges in the PHASE 01 map, including
+all three descriptor-declared payloads and four high-entropy candidate ranges.
+`tools/carve_segments` sweeps the full image for common executable, archive,
+filesystem, compression, image, and media magic; measures entropy in 64 KiB
+windows; extracts ASCII and UTF-16 strings; records alignment and pointer-like
+word heuristics; and probes standard compression formats at each candidate
+start with a 64 MiB decoded-output safety cap. Each candidate is copied byte-for-byte to `segments/raw/`, with its
+source offset/length, transform, SHA-256 values, and identity-validation result
+in `segments/manifest.csv`.
+
+The scan did **not** validate any embedded executable, filesystem, archive, or
+standard compressed stream. Magic-prefix hits are only leads (many are expected
+by chance in high-entropy data), and high entropy is not evidence of encryption.
+The carved files therefore remain `raw-unresolved`; decoding and any cipher
+hypothesis are deferred to PHASE 04. Reproduce the outputs using `make phase03`.
+The full machine-readable census is [`reports/signature-scan.json`](reports/signature-scan.json).
 
 ## Verification
 

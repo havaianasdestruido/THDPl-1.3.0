@@ -19,6 +19,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Establish the baseline evidence copy
+        run: make init
+
       - name: Recreate PHASE 03 report, manifest, and identity carves
         run: make carve
 

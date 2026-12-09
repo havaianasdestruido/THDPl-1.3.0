@@ -9,7 +9,7 @@ PYTHON ?= python3
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 fingerprint clean-work clean-reports
 
 help:
 	@echo "PHASE 00"
@@ -37,6 +37,8 @@ help:
 	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
+	@echo "PHASE 03"
+	@echo "  make phase03    - scan signatures, strings, entropy windows and decoder probes"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -93,6 +95,13 @@ psummary:
 	$(PYTHON) tools/identify_platform summary
 
 phase02-all: verify scan verify01 identify verify02 test
+
+# --- PHASE 03 ---------------------------------------------------------------
+
+phase03: fingerprint test
+
+fingerprint:
+	$(PYTHON) tools/carve_segments
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

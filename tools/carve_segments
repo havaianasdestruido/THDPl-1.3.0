@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""PHASE 03: reproducible signature/entropy/string/compression triage.
+
+Read-only input scanner. It deliberately does not label high-entropy bytes encrypted.
+"""
+from __future__ import annotations
+import argparse, bz2, csv, gzip, hashlib, json, math, re, zlib
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT = ROOT / 'bin/TroyHDPlatinum_v1_3_0.bin'
+SIGS = {
+    'ELF': b'\x7fELF', 'MZ/PE': b'MZ', 'gzip': b'\x1f\x8b\x08', 'bzip2': b'BZh',
+    'xz': b'\xfd7zXZ\x00', '7-Zip': b'7z\xbc\xaf\x27\x1c', 'ZIP': b'PK\x03\x04',
+    'PNG': b'\x89PNG\r\n\x1a\n', 'JPEG': b'\xff\xd8\xff', 'GIF': b'GIF8',
+    'SQLite': b'SQLite format 3\x00', 'SquashFS': b'hsqs', 'CramFS': b'\x45\x3d\xcd\x28',
+    'U-Boot legacy': b'\x27\x05\x19\x56', 'SPHE15': b'SPHE15', 'LZ4 frame': b'\x04\x22\x4d\x18',
+}
+
+def entropy(data):
+    if not data: return 0.0
+    n=len(data); return -sum((c/n)*math.log2(c/n) for c in Counter(data).values())
+
+def occurrences(data, needle):
+    pos=0
+    while True:
+        pos=data.find(needle,pos)
+        if pos<0: return
+        yield pos; pos+=1
+
+def scan(path, window=4096):
+    data=path.read_bytes(); signatures=[]
+    for name, sig in SIGS.items():
+        signatures.extend({'name':name,'offset':p,'signature_hex':sig.hex()} for p in occurrences(data,sig))
+    strings=[]
+    for m in re.finditer(rb'[\x20-\x7e]{6,}', data):
+        strings.append({'encoding':'ascii','offset':m.start(),'text':m.group().decode('ascii')})
+    for m in re.finditer(rb'(?:[\x20-\x7e]\x00){6,}', data):
+        strings.append({'encoding':'utf-16le','offset':m.start(),'text':m.group()[::2].decode('ascii')})
+    runs=[]
+    for m in re.finditer(rb'(\x00{32,}|\xff{32,})',data):
+        runs.append({'offset':m.start(),'length':len(m.group()),'byte':m.group()[0]})
+    windows=[]
+    for off in range(0,len(data),window):
+        chunk=data[off:off+window]
+        if len(chunk)>=window//2:
+            windows.append({'offset':off,'length':len(chunk),'entropy_bits_per_byte':round(entropy(chunk),5)})
+    # Standard stream probes are strictly non-destructive and accepted only if decoder validates.
+    probes=[]
+    for label, dec in [('gzip',gzip.decompress),('zlib',zlib.decompress),('bzip2',bz2.decompress),('deflate-raw',lambda b:zlib.decompress(b,-15))]:
+        hits=[]
+        for s in signatures:
+            if s['name']!=label: continue
+            try:
+                out=dec(data[s['offset']:])
+                hits.append({'offset':s['offset'],'output_size':len(out),'sha256':hashlib.sha256(out).hexdigest()})
+            except Exception: pass
+        probes.append({'decoder':label,'validated_streams':hits,'result':'validated' if hits else 'no validated stream at matching signatures'})
+    return data, {'schema':'thdpl/phase03-scan/v1','input':str(path.relative_to(ROOT) if path.is_relative_to(ROOT) else path),'size':len(data),'sha256':hashlib.sha256(data).hexdigest(),'signature_hits':signatures,'strings':strings,'constant_runs':runs,'entropy_windows':windows,'decoder_probes':probes,'carved_files':[]}
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('--input',type=Path,default=DEFAULT); ap.add_argument('--out-dir',type=Path,default=ROOT/'reports'); ap.add_argument('--window',type=int,default=4096); ap.add_argument('--scan-only',action='store_true'); args=ap.parse_args()
+    if args.window<256: ap.error('--window must be at least 256')
+    data, result=scan(args.input.resolve(),args.window); out=args.out_dir.resolve(); out.mkdir(parents=True,exist_ok=True)
+    (out/'signature-scan.json').write_text(json.dumps(result,indent=2)+'\n')
+    with (out/'signature-scan.csv').open('w',newline='') as f:
+        w=csv.writer(f); w.writerow(['offset','length','kind','details'])
+        for x in result['signature_hits']: w.writerow([f"0x{x['offset']:08x}",len(bytes.fromhex(x['signature_hex'])),'signature',x['name']])
+        for x in result['constant_runs']: w.writerow([f"0x{x['offset']:08x}",x['length'],'constant-run',f"0x{x['byte']:02x}"])
+    print(f"{len(data):,} bytes; {len(result['signature_hits'])} signature hits; {len(result['strings'])} strings; wrote {out/'signature-scan.json'}")
+if __name__=='__main__': main()

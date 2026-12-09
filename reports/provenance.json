@@ -6,7 +6,7 @@
     "version": "0.1.0"
   },
   "command": "python3 tools/baseline.py init",
-  "timestamp_utc": "2026-12-08T20:45:09Z",
+  "timestamp_utc": "2026-12-08T22:23:21Z",
   "artifact": {
     "name": "TroyHDPlatinum_v1_3_0.bin",
     "source_path": "bin/TroyHDPlatinum_v1_3_0.bin",
@@ -16,8 +16,8 @@
       "size_hex": "0xCBC010",
       "mode": "0644",
       "readonly": false,
-      "mtime_utc": "2026-12-08T20:40:18Z",
-      "ctime_utc": "2026-12-08T20:40:18Z"
+      "mtime_utc": "2026-12-08T21:12:41Z",
+      "ctime_utc": "2026-12-08T21:12:41Z"
     },
     "digests": {
       "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
@@ -57,8 +57,8 @@
       "size_hex": "0xCBC010",
       "mode": "0444",
       "readonly": true,
-      "mtime_utc": "2026-12-08T20:45:08Z",
-      "ctime_utc": "2026-12-08T20:45:08Z"
+      "mtime_utc": "2026-12-08T22:23:21Z",
+      "ctime_utc": "2026-12-08T22:23:21Z"
     },
     "digests": {
       "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
@@ -85,10 +85,10 @@
     "mem_total": "4034452 kB"
   },
   "repository": {
-    "commit": "38f5e3ca6ec9fdc427afad97e196bcaef207f897",
-    "branch": "arena/95d81bce-thdpl-1-3-0",
+    "commit": "7ef23f041ed35981e027053aee7153b37534133d",
+    "branch": "arena/0e1f2605-thdpl-1-3-0",
     "dirty": true,
-    "dirty_entries": 4
+    "dirty_entries": 9
   },
   "storage_policy": {
     "canonical_artifact": "bin/TroyHDPlatinum_v1_3_0.bin (tracked, never modified)",

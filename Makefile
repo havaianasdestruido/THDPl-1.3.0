@@ -1,13 +1,14 @@
-# Reproducible commands for the PHASE 00–01 work.
+# Reproducible commands for the PHASE 00–02 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
-# `scan` only reads the image to regenerate the region map.
+# `scan`/`identify` only read the image to regenerate the maps and reports.
 
 PYTHON ?= python3
 
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
+        phase02 identify verify02 candidates evidence02 psummary phase02-all \
         clean-work clean-reports
 
 help:
@@ -26,7 +27,16 @@ help:
 	@echo "  make regions   - print the byte-accurate region map"
 	@echo "  make summary   - one-screen summary of the container"
 	@echo ""
+	@echo "PHASE 02"
+	@echo "  make identify  - write reports/platform-evidence.json and reports/platform-identification.md"
+	@echo "  make verify02  - re-check every PHASE 02 invariant (non-zero exit on mismatch)"
+	@echo "  make phase02   - identify + verify02 + tests"
+	@echo "  make candidates- print the ISA/endian/load-address/entry-point candidate table"
+	@echo "  make evidence02- print the PHASE 02 evidence ledger"
+	@echo "  make psummary  - one-screen summary of the platform analysis"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
+	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -63,10 +73,32 @@ summary:
 
 phase01-all: verify scan verify01 test
 
+# --- PHASE 02 ---------------------------------------------------------------
+
+identify:
+	$(PYTHON) tools/identify_platform scan
+
+verify02:
+	$(PYTHON) tools/identify_platform verify
+
+phase02: identify verify02 test
+
+candidates:
+	$(PYTHON) tools/identify_platform candidates
+
+evidence02:
+	$(PYTHON) tools/identify_platform evidence
+
+psummary:
+	$(PYTHON) tools/identify_platform summary
+
+phase02-all: verify scan verify01 identify verify02 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01 products (they are reproducible from the image).
+# Remove the *generated* PHASE 01/02 products (they are reproducible from the image).
 clean-reports:
-	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md
+	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
+	      reports/platform-evidence.json reports/platform-identification.md

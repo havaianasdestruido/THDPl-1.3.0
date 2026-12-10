@@ -15,7 +15,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
 | **03** | Carve and fingerprint every candidate payload | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
-| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
+| **04** | Recover the compression / encryption / obfuscation layer | **complete** — see [`reports/transform-pipeline.md`](reports/transform-pipeline.md) |
+| 05–10 | Disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 
@@ -45,6 +46,9 @@ make phase02   # identify, verify02, test
 make carve     # PHASE 03: signature scan + segments/manifest.{csv,json} + segments/raw/*.bin
 make verify03  # PHASE 03: re-check every carving invariant
 make phase03   # carve, verify03, test
+make decode    # PHASE 04: transform recovery (reports/transform-pipeline.md + decoded/)
+make verify04  # PHASE 04: re-check every transform-recovery invariant
+make phase04   # decode, verify04, test
 ```
 
 Then:
@@ -59,6 +63,9 @@ python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
 python3 tools/carve_segments manifest     # the PHASE 03 carving manifest
 python3 tools/carve_segments segments     # carved segments with entropy/chi2
 python3 tools/carve_segments summary      # carving summary (JSON)
+python3 tools/decode_payloads regions     # derived region table + per-region transform class
+python3 tools/decode_payloads digests     # descriptor digest hunt (7 digests x 19 algorithms)
+python3 tools/decode_payloads verify      # re-check every PHASE 04 invariant
 ```
 
 ## Layout
@@ -164,6 +171,43 @@ tables PHASE 01 only skimmed:
   is validated by geometry instead), the semantics of the `SPHE15` load
   address, the two empty slots that carry stale-looking digests, and the whole
   pre-descriptor head/config area, which no descriptor covers.
+
+## What PHASE 04 established
+
+Every descriptor-declared and pre-descriptor payload is **encrypted** under a
+16-byte-block cipher (AES-class). The transform layer is now identified even
+though the ciphertext cannot be inverted without the key — see
+[`reports/transform-pipeline.md`](reports/transform-pipeline.md):
+
+- **Two cipher regimes, split by a 16-byte block census** (not by entropy):
+  `payload-1`, `head-block-2`, `config-area` and `pre-header` are **ECB** (they
+  contain a *consecutive run* of one identical 16-byte block, block-aligned);
+  `payload-2`, `mid-payload`, `payload-3` and `bulk-tail` are **chained / stream**
+  (8.0 bits/byte, effectively zero repeated blocks — impossible by birthday
+  statistics for ECB). A repeated block is the defining ECB fingerprint.
+- **A cross-region known-plaintext anchor (PATTERN_A)**. The block
+  `556db9bb92d37f2d9464a989b6ac7902` is identical across all four ECB regions
+  (1064 occurrences, fully block-aligned), so they share one key. Because the
+  run is a *consecutive* head-of-region run, the underlying plaintext constant
+  is almost certainly `0x00*16`, i.e. `PATTERN_A == E_K(0x00*16)`. This anchor
+  is what any future known-plaintext / differential attack would use.
+- **The descriptor digests are not standard**. All 7 stored digests (3 header
+  magics + 4 sub-entry checksums) were tested against 19 candidate algorithms
+  (12 CRC variants + crc32/adler32/fletcher16-32/fnv1a32/sum/xorsum) over the
+  header-field ranges and each declared payload: none matched. The per-payload
+  checksum is therefore proprietary, keyed, or computed over the decrypted bytes,
+  so it cannot validate carving from ciphertext alone.
+- **No reversible transform recovered plaintext**. Six standard decompressors,
+  a 256-key single-byte XOR scan, and six keyless permutation probes were logged
+  against every region; all reject or only reshuffle uniform-random bytes. The
+  payloads are therefore not compressed, not single-byte-XORed, and not raw
+  machine code — they are ciphertext.
+- **What was decoded vs. blocked**. PHASE 04 delivers a *structural* partial
+  decode: `decoded/ecb-blockmap-*.json` for every ECB region (which plaintext
+  blocks repeat) plus the shared anchor. No payload was byte-decrypted to
+  plaintext; full inversion is blocked on the secret key (or a matching sample
+  such as v1.2.9 for a differential attack), and those blockers are listed
+  explicitly in the report rather than claimed as decoded.
 
 ## Verification
 

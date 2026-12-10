@@ -1,0 +1,63 @@
+name: PHASE 03 payload carving
+
+# Enforces the PHASE 03 invariants on every change: the signature scan, the
+# carving manifest and the raw segment hashes must re-derive from the supplied
+# image, every declared payload must stay documented, and the committed report
+# must be reproducible byte for byte (a stale report fails CI).
+#
+# segments/raw/*.bin are deliberately not tracked (they are verbatim image
+# slices, regenerated deterministically -- see .gitignore and the manifest);
+# the staleness check therefore covers the manifest and the reports only.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  carve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Carve segments and write the signature scan
+        run: python3 tools/carve_segments scan --no-log
+
+      - name: Fail if the committed PHASE 03 products are stale
+        run: git diff --exit-code -- reports/signature-scan.json reports/signature-scan.md segments/manifest.csv segments/manifest.json
+
+      - name: Verify the carved segments against the manifest
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, pathlib, sys
+          rows = list(csv.DictReader(open("segments/manifest.csv", encoding="utf-8")))
+          bad = []
+          for row in rows:
+              path = pathlib.Path(row["output"])
+              if not path.is_file():
+                  bad.append((row["segment"], "missing"))
+                  continue
+              data = path.read_bytes()
+              if len(data) != int(row["output_size"]) or hashlib.sha256(data).hexdigest() != row["sha256"]:
+                  bad.append((row["segment"], "hash/size mismatch"))
+          print(f"{len(rows)} segments checked, {len(bad)} bad")
+          if bad:
+              print(bad)
+              sys.exit(1)
+          PY
+
+      - name: Verify PHASE 03 invariants
+        run: make verify03
+
+      - name: Run tests
+        run: make test

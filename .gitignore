@@ -23,3 +23,12 @@ venv/
 # --- OS noise ---------------------------------------------------------------
 .DS_Store
 Thumbs.db
+
+# --- PHASE 03 carved segments ----------------------------------------------
+# segments/raw/*.bin are byte-identical slices of bin/TroyHDPlatinum_v1_3_0.bin
+# (transform "none"), regenerated deterministically by `make carve`. Tracking a
+# second 13 MB copy would buy nothing the manifest does not already give: every
+# file's offset, length, SHA-256 and MD5 are recorded in segments/manifest.csv,
+# and `tools/carve_segments scan` re-creates them byte for byte. Same reasoning
+# as evidence/*.bin above.
+segments/raw/*.bin

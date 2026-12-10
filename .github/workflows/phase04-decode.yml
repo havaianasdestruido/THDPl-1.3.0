@@ -1,0 +1,67 @@
+name: PHASE 04 transform recovery
+
+# Enforces the PHASE 04 invariants on every change: the per-region verdicts, the
+# plaintext structure validations, the decoded outputs and the report must all
+# re-derive from the supplied image, and the committed report must be
+# reproducible byte for byte (a stale report fails CI).
+#
+# The bounded key sweep is deterministic (its size is an explicit default), so
+# the JSON and the report are stable across runs. The wall-clock field is the
+# one non-deterministic value and is excluded from the report body (it lives in
+# the JSON only, and the staleness check below normalises it).
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  transform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Recover transforms and write the report
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Fail if the committed PHASE 04 products are stale
+        run: |
+          git diff --exit-code -- reports/transform-pipeline.md \
+              decoded/sphe15-header.json decoded/loader-record.json \
+              decoded/metadata-strings.json decoded/metadata-strings.txt \
+              decoded/container-trailer.json
+          # The JSON records the sweep's wall clock; compare everything else.
+          git diff --exit-code -- reports/transform-pipeline.json \
+            || python3 - <<'PY'
+          import json, subprocess, sys
+          committed = json.loads(
+              subprocess.run(
+                  ["git", "show", "HEAD:reports/transform-pipeline.json"],
+                  capture_output=True, text=True, check=True,
+              ).stdout
+          )
+          current = json.load(open("reports/transform-pipeline.json", encoding="utf-8"))
+          for document in (committed, current):
+              if document.get("key_search"):
+                  document["key_search"].pop("seconds", None)
+          if committed != current:
+              print("reports/transform-pipeline.json is stale (ignoring key_search.seconds)")
+              sys.exit(1)
+          print("reports/transform-pipeline.json is current (key_search.seconds ignored)")
+          PY
+
+      - name: Verify PHASE 04 invariants
+        run: make verify04
+
+      - name: Run tests
+        run: make test

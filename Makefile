@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–03 work.
+# Reproducible commands for the PHASE 00–04 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -10,7 +10,8 @@ PYTHON ?= python3
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
-        clean-work clean-reports clean-segments
+        phase04 decode verify04 regions04 probes04 digests04 keys04 dsummary phase04-all \
+        clean-work clean-reports clean-segments clean-decoded
 
 help:
 	@echo "PHASE 00"
@@ -47,6 +48,18 @@ help:
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
+	@echo ""
+	@echo "PHASE 04"
+	@echo "  make decode    - write reports/transform-pipeline.{json,md} and decoded/*"
+	@echo "  make verify04  - re-check every PHASE 04 invariant (non-zero exit on mismatch)"
+	@echo "  make phase04   - decode + verify04 + tests"
+	@echo "  make regions04 - per-region transform verdict table"
+	@echo "  make probes04  - every transform experiment and its result"
+	@echo "  make digests04 - stored digest fields vs. standard algorithms"
+	@echo "  make keys04    - the bounded in-image key sweep result"
+	@echo "  make dsummary  - one-screen summary of the transform analysis"
+	@echo ""
+	@echo "  make phase04-all - phase04 together with the PHASE 00-03 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -125,6 +138,33 @@ ssummary:
 
 phase03-all: verify scan verify01 identify verify02 carve verify03 test
 
+# --- PHASE 04 ---------------------------------------------------------------
+
+decode:
+	$(PYTHON) tools/decode_payloads scan
+
+verify04:
+	$(PYTHON) tools/decode_payloads verify
+
+phase04: decode verify04 test
+
+regions04:
+	$(PYTHON) tools/decode_payloads regions
+
+probes04:
+	$(PYTHON) tools/decode_payloads probes
+
+digests04:
+	$(PYTHON) tools/decode_payloads digests
+
+keys04:
+	$(PYTHON) tools/decode_payloads keys
+
+dsummary:
+	$(PYTHON) tools/decode_payloads summary
+
+phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -133,7 +173,14 @@ clean-work:
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
 	      reports/platform-evidence.json reports/platform-identification.md \
-	      reports/signature-scan.json reports/signature-scan.md
+	      reports/signature-scan.json reports/signature-scan.md \
+	      reports/transform-pipeline.json reports/transform-pipeline.md
+
+# Remove the validated decoded structures (regenerate with `make decode`).
+clean-decoded:
+	rm -f decoded/sphe15-header.json decoded/loader-record.json \
+	      decoded/metadata-strings.json decoded/metadata-strings.txt \
+	      decoded/container-trailer.json
 
 # Remove the carved segments (regenerate with `make carve`).
 clean-segments:

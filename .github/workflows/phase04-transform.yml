@@ -1,0 +1,74 @@
+name: PHASE 04 transform pipeline
+
+# Enforces the PHASE 04 invariants on every change: the transform pipeline,
+# the blocked-region ledger and the decoded manifests must re-derive from the
+# supplied image, the committed report must be reproducible byte for byte, and
+# every decoded product must still match its recorded digest.
+#
+# decoded/block-unique.bin is deliberately not tracked (it is a regenerable
+# binary residual -- see .gitignore and decoded/manifest.csv); the hash check
+# below regenerates it with `scan --no-log` and then verifies it.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  transform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Rebuild the transform pipeline and decoded products
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Fail if the committed PHASE 04 products are stale
+        run: |
+          git diff --exit-code -- \
+            reports/transform-pipeline.json \
+            reports/transform-pipeline.md \
+            decoded/manifest.csv \
+            decoded/manifest.json \
+            decoded/structures.json \
+            decoded/block-codebook.csv \
+            decoded/block-symbol-map.json \
+            decoded/zero-block-map.csv
+
+      - name: Verify every decoded product against the manifest
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, pathlib, sys
+          rows = list(csv.DictReader(open("decoded/manifest.csv", encoding="utf-8")))
+          bad = []
+          for row in rows:
+              path = pathlib.Path(row["output"])
+              if not path.is_file():
+                  bad.append((row["output"], "missing"))
+                  continue
+              data = path.read_bytes()
+              if len(data) != int(row["output_size"]):
+                  bad.append((row["output"], "size mismatch"))
+              if hashlib.sha256(data).hexdigest() != row["output_sha256"]:
+                  bad.append((row["output"], "sha256 mismatch"))
+          print(f"{len(rows)} decoded products checked, {len(bad)} bad")
+          if bad:
+              print(bad)
+              sys.exit(1)
+          PY
+
+      - name: Verify PHASE 04 invariants
+        run: make verify04
+
+      - name: Run tests
+        run: make test

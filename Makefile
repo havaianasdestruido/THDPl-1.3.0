@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–02 work.
+# Reproducible commands for the PHASE 00–03 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -9,7 +9,8 @@ PYTHON ?= python3
 .PHONY: help init tooling verify test all \
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
-        clean-work clean-reports
+        phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
+        clean-work clean-reports clean-segments
 
 help:
 	@echo "PHASE 00"
@@ -35,8 +36,17 @@ help:
 	@echo "  make evidence02- print the PHASE 02 evidence ledger"
 	@echo "  make psummary  - one-screen summary of the platform analysis"
 	@echo ""
+	@echo "PHASE 03"
+	@echo "  make carve     - write reports/signature-scan.{json,md}, segments/manifest.{csv,json} + segments/raw/*.bin"
+	@echo "  make verify03  - re-check every PHASE 03 invariant (non-zero exit on mismatch)"
+	@echo "  make phase03   - carve + verify03 + tests"
+	@echo "  make manifest03- print the carving manifest"
+	@echo "  make segments03- print the carved segment table with fingerprints"
+	@echo "  make ssummary  - one-screen summary of the carving analysis"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
+	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -94,11 +104,38 @@ psummary:
 
 phase02-all: verify scan verify01 identify verify02 test
 
+# --- PHASE 03 ---------------------------------------------------------------
+
+carve:
+	$(PYTHON) tools/carve_segments scan
+
+verify03:
+	$(PYTHON) tools/carve_segments verify
+
+phase03: carve verify03 test
+
+manifest03:
+	$(PYTHON) tools/carve_segments manifest
+
+segments03:
+	$(PYTHON) tools/carve_segments segments
+
+ssummary:
+	$(PYTHON) tools/carve_segments summary
+
+phase03-all: verify scan verify01 identify verify02 carve verify03 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01/02 products (they are reproducible from the image).
+# Remove the *generated* PHASE 01/02/03 products (they are reproducible from the image).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
-	      reports/platform-evidence.json reports/platform-identification.md
+	      reports/platform-evidence.json reports/platform-identification.md \
+	      reports/signature-scan.json reports/signature-scan.md
+
+# Remove the carved segments (regenerate with `make carve`).
+clean-segments:
+	rm -f segments/manifest.csv segments/manifest.json
+	find segments/raw -maxdepth 1 -name '*.bin' -delete

@@ -1,0 +1,44 @@
+name: PHASE 04 transform pipeline
+
+# Enforces the PHASE 04 invariants on every change: the digest, cipher and
+# keyless batteries must re-derive their negatives from the supplied image
+# (with the trailer-CRC positive control proving the harness can hit), every
+# region must keep its classification, every blocked region must keep its
+# precise blocker, and the committed report and decode manifest must
+# reproduce byte for byte (a stale report fails CI).
+#
+# decoded/manifest.* are tracked (they are small); there are deliberately no
+# decoded output files until a transform passes an acceptance oracle.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Run the PHASE 04 battery and write the products
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Fail if the committed PHASE 04 products are stale
+        run: git diff --exit-code -- reports/transform-pipeline.json reports/transform-pipeline.md decoded/manifest.csv decoded/manifest.json
+
+      - name: Verify PHASE 04 invariants
+        run: make verify04
+
+      - name: Run tests
+        run: make test

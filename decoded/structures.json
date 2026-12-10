@@ -1,0 +1,235 @@
+{
+  "schema": "thdpl/plaintext-structures/v1",
+  "phase": "04",
+  "descriptor_records": [
+    {
+      "record_offset": "0x0010000",
+      "record_offset_int": 65536,
+      "magic_le": "0x0297290C",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": "0x0026400",
+      "data_offset": "0x0010400",
+      "data_length": "0x0015F90",
+      "data_end": "0x0026390",
+      "field_18": "0x8FF00000",
+      "field_1c": "0x00015F90",
+      "header_size": "0x0000400",
+      "padding_after_payload": "0x0000070",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    },
+    {
+      "record_offset": "0x0026400",
+      "record_offset_int": 156672,
+      "magic_le": "0x6EC6DBD0",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": "0x0080000",
+      "data_offset": "0x0026800",
+      "data_length": "0x0015058",
+      "data_end": "0x003B858",
+      "field_18": "0x81600000",
+      "field_1c": "0x0002F460",
+      "header_size": "0x0000400",
+      "padding_after_payload": "0x00003A8",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    },
+    {
+      "record_offset": "0x0080000",
+      "record_offset_int": 524288,
+      "magic_le": "0x644738E5",
+      "flags": "0x00000001",
+      "sentinel": "0x40000000",
+      "next_record": null,
+      "data_offset": "0x0081000",
+      "data_length": "0x017CC58",
+      "data_end": "0x01FDC58",
+      "field_18": "0x80010000",
+      "field_1c": "0x003E5538",
+      "header_size": "0x0001000",
+      "padding_after_payload": "0x00003A8",
+      "confidence": "probable",
+      "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+    }
+  ],
+  "subentries": [
+    {
+      "record_offset": "0x0026400",
+      "index": 0,
+      "entry_offset": "0x0026420",
+      "type": "0x80000001",
+      "reserved": "0x00000000",
+      "checksum": "0xFB91043A",
+      "file_off": "0x003BC00",
+      "file_len": "0x0018E78",
+      "file_end": "0x0054A78",
+      "load_addr": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "ratio": 2.5249,
+      "empty": false
+    },
+    {
+      "record_offset": "0x0080000",
+      "index": 0,
+      "entry_offset": "0x0080020",
+      "type": "0x80000002",
+      "reserved": "0x00000000",
+      "checksum": "0x969A46B2",
+      "file_off": "0x01FE000",
+      "file_len": "0x0ABAE68",
+      "file_end": "0x0CB8E68",
+      "load_addr": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "ratio": 5.8405,
+      "empty": false
+    },
+    {
+      "record_offset": "0x0080000",
+      "index": 75,
+      "entry_offset": "0x0080854",
+      "type": "0x80000002",
+      "reserved": "0x00000000",
+      "checksum": "0x00000000",
+      "file_off": "0x0CB9000",
+      "file_len": "0x0000508",
+      "file_end": "0x0CB9508",
+      "load_addr": "0x85D67400",
+      "unpacked": "0x0000400",
+      "ratio": 0.795,
+      "empty": false
+    },
+    {
+      "record_offset": "0x0080000",
+      "index": 76,
+      "entry_offset": "0x0080870",
+      "type": "0x80000000",
+      "reserved": "0x00000000",
+      "checksum": "0x00000000",
+      "file_off": "0x0CBA000",
+      "file_len": "0x0002000",
+      "file_end": "0x0CBC000",
+      "load_addr": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "empty": false
+    }
+  ],
+  "unexplained_digest_fields": [
+    {
+      "field": "header@0x0010000+0x00",
+      "value": "0x0297290C",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "header@0x0026400+0x00",
+      "value": "0x6EC6DBD0",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "header@0x0080000+0x00",
+      "value": "0x644738E5",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "sub0@0x0026420+0x08",
+      "value": "0xFB91043A",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "sub0@0x0080020+0x08",
+      "value": "0x969A46B2",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "sub75@0x0080854+0x08",
+      "value": "0x00000000",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "sub76@0x0080870+0x08",
+      "value": "0x00000000",
+      "role": "unexplained digest"
+    },
+    {
+      "field": "sphe15@+0x08",
+      "value": "0x29644D21",
+      "role": "unexplained dword"
+    },
+    {
+      "field": "sphe15@0xCBA0FC",
+      "value": "0xDB1E7B0A",
+      "role": "unexplained dword"
+    }
+  ],
+  "metadata_tlv_records": [
+    {
+      "offset": "0x007F01C",
+      "length_prefix": 75,
+      "body_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ]
+    },
+    {
+      "offset": "0x0CBA100",
+      "length_prefix": 75,
+      "body_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ]
+    }
+  ],
+  "sphe15_header": {
+    "offset": "0x0CBA000",
+    "magic": "SPHE15",
+    "dword_08_le": "0x29644D21",
+    "length_field_le": "0x00C3A000",
+    "length_field_implies_end": "0x0CBA000",
+    "build_stamp_hex": "e907031811072f3223106200"
+  },
+  "loader_record": {
+    "offset": "0x0054A78",
+    "tag": "LOADER\\n",
+    "build_stamp_hex": "e907031811072f3223106200",
+    "dwords": [
+      "0x00010000",
+      "0x66DF0002",
+      "0xE678358E",
+      "0x07E90002",
+      "0x07111803",
+      "0x1023322F",
+      "0x00620062",
+      "0xFF000013",
+      "0x1105FF04",
+      "0x55443322",
+      "0x00887766",
+      "0x00000800",
+      "0x00080000",
+      "0x08000000",
+      "0x00000000",
+      "0x040007F0",
+      "0x00000000",
+      "0x00080000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000",
+      "0x00000000"
+    ]
+  },
+  "container_trailer": {
+    "offset": "0x0CBC000",
+    "magic": "!BCV",
+    "stored_crc32_be": "0x53EF35DD",
+    "computed_crc32": "0x53EF35DD",
+    "verified": true
+  },
+  "note": "identity transform: these bytes are plaintext in the image. This record parses their fields; it does not decrypt anything."
+}

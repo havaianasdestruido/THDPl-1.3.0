@@ -32,3 +32,10 @@ Thumbs.db
 # and `tools/carve_segments scan` re-creates them byte for byte. Same reasoning
 # as evidence/*.bin above.
 segments/raw/*.bin
+
+# --- PHASE 04 decoded products ---------------------------------------------
+# block-unique.bin is the binary residual of the lossless 16-byte block
+# dictionary. It is regenerated deterministically by `make decode`, and its
+# SHA-256/size are recorded in decoded/manifest.{csv,json}; the text/JSON
+# products stay tracked so the pipeline report can be diffed in CI.
+decoded/block-unique.bin

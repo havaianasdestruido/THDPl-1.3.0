@@ -1,0 +1,77 @@
+{
+  "schema": "thdpl/decoded-manifest/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "outputs": [
+    {
+      "output": "decoded/structures.json",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "identity + field parse",
+      "parameters": "little-endian descriptor fields, 0x004B TLV, BE CRC-32",
+      "output_size": 6792,
+      "output_sha256": "e728823e2a8684ae03509112b94b404af4428e19b6a0d0ba8d6f0cc795d5a5ce",
+      "output_md5": "074d42333bb98fedbf2af1af7f4189fd",
+      "validation": "descriptor chain + TLV copies + SPHE15 geometry + CRC-32",
+      "claim": "structural decode (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/block-codebook.csv",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "16-byte block census",
+      "parameters": "16-byte aligned blocks, repeat threshold >=3",
+      "output_size": 8764,
+      "output_sha256": "78518fffe26c74410f9780e28f32541773faeb8f69fc281316b4926ea654ad37",
+      "output_md5": "fe970db57104b364999484b0b033cc73",
+      "validation": "all occurrences 16-byte aligned; repeat count above random expectation",
+      "claim": "structural decomposition (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/block-symbol-map.json",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "block dictionary encode",
+      "parameters": "Bxxx tokens + ? residuals + per-region tail",
+      "output_size": 23747,
+      "output_sha256": "8443ae45a9dac0501dc6fbde8bf521572f792bd6430be2b9488c578b47ac2d26",
+      "output_md5": "32495d7cc254a3dacb7f24900c5202f3",
+      "validation": "lossless re-encode SHA-256 equals source SHA-256",
+      "claim": "structural decomposition (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/block-unique.bin",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "block dictionary residual",
+      "parameters": "non-codebook blocks in file order, then region tails",
+      "output_size": 118152,
+      "output_sha256": "b72fd55d4b7986ca804ae734ec7b00cc0b30972260aad1b8b669bf1d94486096",
+      "output_md5": "e2230adb4adf2944cd8e20a4cf2b2d46",
+      "validation": "lossless re-encode SHA-256 equals source SHA-256",
+      "claim": "structural decomposition (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/zero-block-map.csv",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "known-plaintext block substitution (hypothesis)",
+      "parameters": "ciphertext block 556db9bb92d37f2d9464a989b6ac7902",
+      "output_size": 85048,
+      "output_sha256": "7ce104e854dce204444e2c227e7ba35ac14e97e037920e209fe750fcc523bdf2",
+      "output_md5": "8a811655e033740b36c862d634379d33",
+      "validation": "all offsets 16-byte aligned and inside block-structured regions",
+      "claim": "known-plaintext candidate (not decryption)",
+      "confidence": "hypothesis"
+    }
+  ],
+  "note": "No encrypted payload is claimed as decoded. These products are validated structure parses and lossless structural decompositions."
+}

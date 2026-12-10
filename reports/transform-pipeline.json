@@ -1,0 +1,2489 @@
+{
+  "schema": "thdpl/transform-pipeline/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "summary": {
+    "size": 13352976,
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "segments": 16,
+    "decoded_structures": 7,
+    "blocked_regions": 9,
+    "distinct_repeated_blocks": 105,
+    "repeated_block_occurrences": 1598,
+    "pattern_a_occurrences": 1064,
+    "decoder_probes": 552,
+    "simple_transform_probes": 7002,
+    "checksum_oracle_probes": 1820,
+    "aes_key_encryptions": 1647,
+    "decoded_outputs": 5,
+    "evidence_entries": 7,
+    "checks_passed": 19,
+    "checks_total": 19
+  },
+  "regions": [
+    {
+      "segment": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "length_dec": 792,
+      "kind": "encoded-uniform",
+      "transform": "unresolved (compression / stream cipher / random data)",
+      "status": "blocked",
+      "confidence": "unresolved",
+      "entropy": 7.6593,
+      "evidence": "uniform byte histogram; no repeated 16-byte block, no standard framing",
+      "validation": [
+        "standard-decoder negative",
+        "simple-transform negative"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "length_dec": 19664,
+      "kind": "encoded-block-structured",
+      "transform": "unresolved 16-byte block transform",
+      "status": "blocked",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)",
+      "entropy": 7.9806,
+      "evidence": ">=3x repeated 16-byte blocks, all file-offset aligned; no key",
+      "validation": [
+        "block-dictionary round trip",
+        "16-byte alignment census"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "length_dec": 32768,
+      "kind": "encoded-block-structured",
+      "transform": "unresolved 16-byte block transform",
+      "status": "blocked",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)",
+      "entropy": 6.9523,
+      "evidence": ">=3x repeated 16-byte blocks, all file-offset aligned; no key",
+      "validation": [
+        "block-dictionary round trip",
+        "16-byte alignment census"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "length": "0x0000400",
+      "length_dec": 1024,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 0.3573,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "descriptor-chain",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    },
+    {
+      "segment": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "length_dec": 90000,
+      "kind": "encoded-block-structured",
+      "transform": "unresolved 16-byte block transform",
+      "status": "blocked",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)",
+      "entropy": 7.9969,
+      "evidence": ">=3x repeated 16-byte blocks, all file-offset aligned; no key",
+      "validation": [
+        "block-dictionary round trip",
+        "16-byte alignment census"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "length": "0x0000400",
+      "length_dec": 1024,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 0.955,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "descriptor-chain",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    },
+    {
+      "segment": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "length_dec": 86104,
+      "kind": "encoded-uniform",
+      "transform": "unresolved (compression / stream cipher / random data)",
+      "status": "blocked",
+      "confidence": "unresolved",
+      "entropy": 7.9978,
+      "evidence": "uniform byte histogram; no repeated 16-byte block, no standard framing",
+      "validation": [
+        "standard-decoder negative",
+        "simple-transform negative"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "length_dec": 102008,
+      "kind": "encoded-uniform",
+      "transform": "unresolved (compression / stream cipher / random data)",
+      "status": "blocked",
+      "confidence": "unresolved",
+      "entropy": 7.9983,
+      "evidence": "uniform byte histogram; no repeated 16-byte block, no standard framing",
+      "validation": [
+        "standard-decoder negative",
+        "simple-transform negative"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "loader-record",
+      "offset": "0x0054A78",
+      "length": "0x0000080",
+      "length_dec": 128,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 2.8847,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "structure-fields",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    },
+    {
+      "segment": "metadata-block-1",
+      "offset": "0x007F01C",
+      "length": "0x000004D",
+      "length_dec": 77,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 4.5185,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "structure-fields",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "length": "0x0001000",
+      "length_dec": 4096,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 1.3749,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "descriptor-chain",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    },
+    {
+      "segment": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "length_dec": 1559640,
+      "kind": "encoded-uniform",
+      "transform": "unresolved (compression / stream cipher / random data)",
+      "status": "blocked",
+      "confidence": "unresolved",
+      "entropy": 7.9999,
+      "evidence": "uniform byte histogram; no repeated 16-byte block, no standard framing",
+      "validation": [
+        "standard-decoder negative",
+        "simple-transform negative"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "length_dec": 11251304,
+      "kind": "encoded-uniform",
+      "transform": "unresolved (compression / stream cipher / random data)",
+      "status": "blocked",
+      "confidence": "unresolved",
+      "entropy": 8.0,
+      "evidence": "uniform byte histogram; no repeated 16-byte block, no standard framing",
+      "validation": [
+        "standard-decoder negative",
+        "simple-transform negative"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "length_dec": 1288,
+      "kind": "encoded-block-structured",
+      "transform": "unresolved 16-byte block transform",
+      "status": "blocked",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)",
+      "entropy": 5.4873,
+      "evidence": ">=3x repeated 16-byte blocks, all file-offset aligned; no key",
+      "validation": [
+        "block-dictionary round trip",
+        "16-byte alignment census"
+      ],
+      "blocker": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields."
+    },
+    {
+      "segment": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "length": "0x0002000",
+      "length_dec": 8192,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 0.3669,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "structure-fields",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    },
+    {
+      "segment": "container-trailer",
+      "offset": "0x0CBC000",
+      "length": "0x0000010",
+      "length_dec": 16,
+      "kind": "plaintext-structure",
+      "transform": "identity + field parse",
+      "status": "decoded (structure)",
+      "confidence": "confirmed",
+      "entropy": 2.5,
+      "evidence": "vendor tag/field geometry + independent CRC/trailer checks",
+      "validation": [
+        "structure-fields",
+        "sha256(input slice) == sha256(decoded structure source)"
+      ],
+      "blocker": ""
+    }
+  ],
+  "structures": {
+    "schema": "thdpl/plaintext-structures/v1",
+    "phase": "04",
+    "descriptor_records": [
+      {
+        "record_offset": "0x0010000",
+        "record_offset_int": 65536,
+        "magic_le": "0x0297290C",
+        "flags": "0x00000001",
+        "sentinel": "0x40000000",
+        "next_record": "0x0026400",
+        "data_offset": "0x0010400",
+        "data_length": "0x0015F90",
+        "data_end": "0x0026390",
+        "field_18": "0x8FF00000",
+        "field_1c": "0x00015F90",
+        "header_size": "0x0000400",
+        "padding_after_payload": "0x0000070",
+        "confidence": "probable",
+        "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+      },
+      {
+        "record_offset": "0x0026400",
+        "record_offset_int": 156672,
+        "magic_le": "0x6EC6DBD0",
+        "flags": "0x00000001",
+        "sentinel": "0x40000000",
+        "next_record": "0x0080000",
+        "data_offset": "0x0026800",
+        "data_length": "0x0015058",
+        "data_end": "0x003B858",
+        "field_18": "0x81600000",
+        "field_1c": "0x0002F460",
+        "header_size": "0x0000400",
+        "padding_after_payload": "0x00003A8",
+        "confidence": "probable",
+        "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+      },
+      {
+        "record_offset": "0x0080000",
+        "record_offset_int": 524288,
+        "magic_le": "0x644738E5",
+        "flags": "0x00000001",
+        "sentinel": "0x40000000",
+        "next_record": null,
+        "data_offset": "0x0081000",
+        "data_length": "0x017CC58",
+        "data_end": "0x01FDC58",
+        "field_18": "0x80010000",
+        "field_1c": "0x003E5538",
+        "header_size": "0x0001000",
+        "padding_after_payload": "0x00003A8",
+        "confidence": "probable",
+        "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed"
+      }
+    ],
+    "subentries": [
+      {
+        "record_offset": "0x0026400",
+        "index": 0,
+        "entry_offset": "0x0026420",
+        "type": "0x80000001",
+        "reserved": "0x00000000",
+        "checksum": "0xFB91043A",
+        "file_off": "0x003BC00",
+        "file_len": "0x0018E78",
+        "file_end": "0x0054A78",
+        "load_addr": "0x816B8B40",
+        "unpacked": "0x003EE18",
+        "ratio": 2.5249,
+        "empty": false
+      },
+      {
+        "record_offset": "0x0080000",
+        "index": 0,
+        "entry_offset": "0x0080020",
+        "type": "0x80000002",
+        "reserved": "0x00000000",
+        "checksum": "0x969A46B2",
+        "file_off": "0x01FE000",
+        "file_len": "0x0ABAE68",
+        "file_end": "0x0CB8E68",
+        "load_addr": "0x81EBC170",
+        "unpacked": "0x3EAB290",
+        "ratio": 5.8405,
+        "empty": false
+      },
+      {
+        "record_offset": "0x0080000",
+        "index": 75,
+        "entry_offset": "0x0080854",
+        "type": "0x80000002",
+        "reserved": "0x00000000",
+        "checksum": "0x00000000",
+        "file_off": "0x0CB9000",
+        "file_len": "0x0000508",
+        "file_end": "0x0CB9508",
+        "load_addr": "0x85D67400",
+        "unpacked": "0x0000400",
+        "ratio": 0.795,
+        "empty": false
+      },
+      {
+        "record_offset": "0x0080000",
+        "index": 76,
+        "entry_offset": "0x0080870",
+        "type": "0x80000000",
+        "reserved": "0x00000000",
+        "checksum": "0x00000000",
+        "file_off": "0x0CBA000",
+        "file_len": "0x0002000",
+        "file_end": "0x0CBC000",
+        "load_addr": "0x9E000000",
+        "unpacked": "0x0002000",
+        "ratio": 1.0,
+        "empty": false
+      }
+    ],
+    "unexplained_digest_fields": [
+      {
+        "field": "header@0x0010000+0x00",
+        "value": "0x0297290C",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "header@0x0026400+0x00",
+        "value": "0x6EC6DBD0",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "header@0x0080000+0x00",
+        "value": "0x644738E5",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "sub0@0x0026420+0x08",
+        "value": "0xFB91043A",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "sub0@0x0080020+0x08",
+        "value": "0x969A46B2",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "sub75@0x0080854+0x08",
+        "value": "0x00000000",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "sub76@0x0080870+0x08",
+        "value": "0x00000000",
+        "role": "unexplained digest"
+      },
+      {
+        "field": "sphe15@+0x08",
+        "value": "0x29644D21",
+        "role": "unexplained dword"
+      },
+      {
+        "field": "sphe15@0xCBA0FC",
+        "value": "0xDB1E7B0A",
+        "role": "unexplained dword"
+      }
+    ],
+    "metadata_tlv_records": [
+      {
+        "offset": "0x007F01C",
+        "length_prefix": 75,
+        "body_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+        "strings": [
+          "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+          "demo_1500",
+          "demo_1500@sunmedia"
+        ]
+      },
+      {
+        "offset": "0x0CBA100",
+        "length_prefix": 75,
+        "body_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+        "strings": [
+          "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+          "demo_1500",
+          "demo_1500@sunmedia"
+        ]
+      }
+    ],
+    "sphe15_header": {
+      "offset": "0x0CBA000",
+      "magic": "SPHE15",
+      "dword_08_le": "0x29644D21",
+      "length_field_le": "0x00C3A000",
+      "length_field_implies_end": "0x0CBA000",
+      "build_stamp_hex": "e907031811072f3223106200"
+    },
+    "loader_record": {
+      "offset": "0x0054A78",
+      "tag": "LOADER\\n",
+      "build_stamp_hex": "e907031811072f3223106200",
+      "dwords": [
+        "0x00010000",
+        "0x66DF0002",
+        "0xE678358E",
+        "0x07E90002",
+        "0x07111803",
+        "0x1023322F",
+        "0x00620062",
+        "0xFF000013",
+        "0x1105FF04",
+        "0x55443322",
+        "0x00887766",
+        "0x00000800",
+        "0x00080000",
+        "0x08000000",
+        "0x00000000",
+        "0x040007F0",
+        "0x00000000",
+        "0x00080000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ]
+    },
+    "container_trailer": {
+      "offset": "0x0CBC000",
+      "magic": "!BCV",
+      "stored_crc32_be": "0x53EF35DD",
+      "computed_crc32": "0x53EF35DD",
+      "verified": true
+    },
+    "note": "identity transform: these bytes are plaintext in the image. This record parses their fields; it does not decrypt anything."
+  },
+  "structural_validation": {
+    "descriptor-chain": {
+      "passed": true,
+      "observed": "3 records, next=[156672, 524288, 0]",
+      "expected": "3 records, chain 0x10000 -> 0x26400 -> 0x80000 -> 0"
+    },
+    "sphe15-length-geometry": {
+      "passed": true,
+      "observed": "SPHE15 at 0x0CBA000, field 0x00C3A000",
+      "expected": "0xCBA000 and 0x00C3A000 (0x80000 + field == header offset)"
+    },
+    "metadata-tlv-copies": {
+      "passed": true,
+      "observed": "2 copies, identical=True",
+      "expected": "2 byte-identical 0x004B-length records with the TFTP URL"
+    },
+    "loader-and-shared-fragment": {
+      "passed": true,
+      "observed": "LOADER at 0x0054A78, stamp match=True, ff04ff05 hits=2",
+      "expected": "0x54A78, matching 12-byte build stamp, 2 shared fragments"
+    },
+    "container-trailer-crc32": {
+      "passed": true,
+      "observed": "stored=0x53EF35DD computed=0x53EF35DD",
+      "expected": "big-endian CRC-32 over [0x0, size-16)"
+    }
+  },
+  "block_layer": {
+    "block_size": 16,
+    "regions": [
+      "head-block-2",
+      "config-area",
+      "payload-1",
+      "pre-header"
+    ],
+    "total_blocks": 8982,
+    "distinct_repeated_blocks": 105,
+    "repeated_occurrences": 1598,
+    "repeat_share": 0.177911,
+    "unaligned_occurrences_in_encoded_regions": 0,
+    "random_expectation_for_one_triple_repeat": "3.549e-28",
+    "codebook": [
+      {
+        "symbol": "B000",
+        "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+        "count": 1064,
+        "first_offset": "0x0001010",
+        "last_offset": "0x0CB93F0",
+        "regions": "config-area:953,head-block-2:11,payload-1:39,pre-header:61",
+        "aligned": true
+      },
+      {
+        "symbol": "B001",
+        "block_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+        "count": 37,
+        "first_offset": "0x0001340",
+        "last_offset": "0x0001BD0",
+        "regions": "head-block-2:37",
+        "aligned": true
+      },
+      {
+        "symbol": "B002",
+        "block_hex": "d3cf326fc991d5393a3dc06bfa5942ab",
+        "count": 15,
+        "first_offset": "0x00105C0",
+        "last_offset": "0x00106A0",
+        "regions": "payload-1:15",
+        "aligned": true
+      },
+      {
+        "symbol": "B003",
+        "block_hex": "e745314ad760123b85263224fd7eb21d",
+        "count": 15,
+        "first_offset": "0x0008120",
+        "last_offset": "0x00083C0",
+        "regions": "config-area:15",
+        "aligned": true
+      },
+      {
+        "symbol": "B004",
+        "block_hex": "f64630e2f2b46ea3d16819f4084602ec",
+        "count": 13,
+        "first_offset": "0x0005AA0",
+        "last_offset": "0x001EDF0",
+        "regions": "head-block-2:1,payload-1:12",
+        "aligned": true
+      },
+      {
+        "symbol": "B005",
+        "block_hex": "551069415c17e71448ace4e2bbf7fd2b",
+        "count": 12,
+        "first_offset": "0x000BF40",
+        "last_offset": "0x0019FB0",
+        "regions": "config-area:2,payload-1:10",
+        "aligned": true
+      },
+      {
+        "symbol": "B006",
+        "block_hex": "6bc208300093858477d909b932f9b691",
+        "count": 12,
+        "first_offset": "0x0022DE0",
+        "last_offset": "0x0023230",
+        "regions": "payload-1:12",
+        "aligned": true
+      },
+      {
+        "symbol": "B007",
+        "block_hex": "c11edce1083cbcb3368e089d35856dda",
+        "count": 12,
+        "first_offset": "0x0004450",
+        "last_offset": "0x0020BE0",
+        "regions": "head-block-2:3,payload-1:9",
+        "aligned": true
+      },
+      {
+        "symbol": "B008",
+        "block_hex": "8e7ef5aae2871abe0fd8a5910ef4fc75",
+        "count": 11,
+        "first_offset": "0x00131A0",
+        "last_offset": "0x001EE80",
+        "regions": "payload-1:11",
+        "aligned": true
+      },
+      {
+        "symbol": "B009",
+        "block_hex": "00d9d0dd4fd3df0e2c03ebc3be9cfba0",
+        "count": 9,
+        "first_offset": "0x0022DB0",
+        "last_offset": "0x0023030",
+        "regions": "payload-1:9",
+        "aligned": true
+      },
+      {
+        "symbol": "B010",
+        "block_hex": "24772875f8fd859f5c9828355c6d9b44",
+        "count": 9,
+        "first_offset": "0x0004C00",
+        "last_offset": "0x0020F10",
+        "regions": "head-block-2:2,payload-1:7",
+        "aligned": true
+      },
+      {
+        "symbol": "B011",
+        "block_hex": "64c82ab0f9e2971b98dfd6b402c615cb",
+        "count": 9,
+        "first_offset": "0x0023850",
+        "last_offset": "0x0023CA0",
+        "regions": "payload-1:9",
+        "aligned": true
+      },
+      {
+        "symbol": "B012",
+        "block_hex": "f0d269cb4e819861daee5fa07a877683",
+        "count": 9,
+        "first_offset": "0x000A8C0",
+        "last_offset": "0x0021620",
+        "regions": "config-area:1,payload-1:8",
+        "aligned": true
+      },
+      {
+        "symbol": "B013",
+        "block_hex": "193c0272eb3b5a6889e9cd4d3f896854",
+        "count": 8,
+        "first_offset": "0x0004800",
+        "last_offset": "0x0020A30",
+        "regions": "head-block-2:2,payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B014",
+        "block_hex": "1c07daa8796e728f6a74c3f9c92bd18b",
+        "count": 8,
+        "first_offset": "0x0008450",
+        "last_offset": "0x00085E0",
+        "regions": "config-area:8",
+        "aligned": true
+      },
+      {
+        "symbol": "B015",
+        "block_hex": "3d0adffc1bffc9954633045015c696a8",
+        "count": 8,
+        "first_offset": "0x0022DC0",
+        "last_offset": "0x0022FF0",
+        "regions": "payload-1:8",
+        "aligned": true
+      },
+      {
+        "symbol": "B016",
+        "block_hex": "a5f96f6d50b3a6662f05b82a506a6515",
+        "count": 8,
+        "first_offset": "0x0025040",
+        "last_offset": "0x00253D0",
+        "regions": "payload-1:8",
+        "aligned": true
+      },
+      {
+        "symbol": "B017",
+        "block_hex": "cf85c4872978ad81928765010290961d",
+        "count": 8,
+        "first_offset": "0x00033E0",
+        "last_offset": "0x00206A0",
+        "regions": "config-area:1,head-block-2:2,payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B018",
+        "block_hex": "4f225d293c33741ab94e4e167f5ddaca",
+        "count": 7,
+        "first_offset": "0x0005940",
+        "last_offset": "0x00171A0",
+        "regions": "head-block-2:1,payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B019",
+        "block_hex": "52f4b2c626cf40c8f442a1d974b9d2fa",
+        "count": 7,
+        "first_offset": "0x0001C20",
+        "last_offset": "0x0001D40",
+        "regions": "head-block-2:7",
+        "aligned": true
+      },
+      {
+        "symbol": "B020",
+        "block_hex": "ea293d2544176cef89d28edbd2710d49",
+        "count": 7,
+        "first_offset": "0x0001330",
+        "last_offset": "0x00082F0",
+        "regions": "config-area:2,head-block-2:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B021",
+        "block_hex": "0755f60e02d837030f0b8b61d41aba47",
+        "count": 6,
+        "first_offset": "0x0014BF0",
+        "last_offset": "0x00179F0",
+        "regions": "payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B022",
+        "block_hex": "0c63d0f58967808924c959e8c4de72dd",
+        "count": 6,
+        "first_offset": "0x000BAE0",
+        "last_offset": "0x000BBD0",
+        "regions": "config-area:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B023",
+        "block_hex": "3a612c73cdaede06933f2c32d6fbccd9",
+        "count": 6,
+        "first_offset": "0x00237F0",
+        "last_offset": "0x0023D70",
+        "regions": "payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B024",
+        "block_hex": "844b3757824aac42e1c4fbca37b9b7ea",
+        "count": 6,
+        "first_offset": "0x001CCD0",
+        "last_offset": "0x001D360",
+        "regions": "payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B025",
+        "block_hex": "af7312dc8e7bf253ca1f416911db01cc",
+        "count": 6,
+        "first_offset": "0x0023DF0",
+        "last_offset": "0x00240C0",
+        "regions": "payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B026",
+        "block_hex": "b1499f41e5d933200ace556b7c0c7169",
+        "count": 6,
+        "first_offset": "0x001D1C0",
+        "last_offset": "0x001D490",
+        "regions": "payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B027",
+        "block_hex": "cd2a97fb8e958e1c84df567360d3ce31",
+        "count": 6,
+        "first_offset": "0x000CC30",
+        "last_offset": "0x0020880",
+        "regions": "config-area:1,payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B028",
+        "block_hex": "ebfdc4bf68bf93428c757bd37f4b64b4",
+        "count": 6,
+        "first_offset": "0x0018CA0",
+        "last_offset": "0x0018D90",
+        "regions": "payload-1:6",
+        "aligned": true
+      },
+      {
+        "symbol": "B029",
+        "block_hex": "2c5d0766d7318104f8e9510fbe267f2c",
+        "count": 5,
+        "first_offset": "0x00052F0",
+        "last_offset": "0x0014160",
+        "regions": "head-block-2:1,payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B030",
+        "block_hex": "2f3c8eb619c0f42d6d7d5a17790719ed",
+        "count": 5,
+        "first_offset": "0x00014B0",
+        "last_offset": "0x0001AC0",
+        "regions": "head-block-2:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B031",
+        "block_hex": "3811c5dd9564d5371af5b7b1382f5904",
+        "count": 5,
+        "first_offset": "0x0022700",
+        "last_offset": "0x0023270",
+        "regions": "payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B032",
+        "block_hex": "42adbaa3d9478a4af3145c21e620e6aa",
+        "count": 5,
+        "first_offset": "0x00129C0",
+        "last_offset": "0x00200F0",
+        "regions": "payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B033",
+        "block_hex": "a228fc40ffc690a14b6042d9d2aa76c0",
+        "count": 5,
+        "first_offset": "0x00129B0",
+        "last_offset": "0x00200E0",
+        "regions": "payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B034",
+        "block_hex": "c022deb978529a12d4b0bf2c0e64eac6",
+        "count": 5,
+        "first_offset": "0x0013890",
+        "last_offset": "0x001E1D0",
+        "regions": "payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B035",
+        "block_hex": "e9a339bbf10389bdeb20e1765cb2f8e0",
+        "count": 5,
+        "first_offset": "0x0011900",
+        "last_offset": "0x0021110",
+        "regions": "payload-1:5",
+        "aligned": true
+      },
+      {
+        "symbol": "B036",
+        "block_hex": "010c15ab8a883b1ad5a69249fc12f579",
+        "count": 4,
+        "first_offset": "0x001CC40",
+        "last_offset": "0x001DF80",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B037",
+        "block_hex": "07041442ddd645ecb44e6232c7af1a2f",
+        "count": 4,
+        "first_offset": "0x001CC10",
+        "last_offset": "0x001CD80",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B038",
+        "block_hex": "144ec9e9bc861efe028ca03aeb6bcb6e",
+        "count": 4,
+        "first_offset": "0x0017920",
+        "last_offset": "0x0018BC0",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B039",
+        "block_hex": "18e0898723290b02a425dd513c29f7af",
+        "count": 4,
+        "first_offset": "0x001C890",
+        "last_offset": "0x001DD10",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B040",
+        "block_hex": "1d160933c5d372978010a268d0866263",
+        "count": 4,
+        "first_offset": "0x0023060",
+        "last_offset": "0x0023210",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B041",
+        "block_hex": "390b629ac7a925f5dc3ed54b59306d94",
+        "count": 4,
+        "first_offset": "0x0005600",
+        "last_offset": "0x001BDE0",
+        "regions": "head-block-2:1,payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B042",
+        "block_hex": "3b05c53f021ec0eaf394cdbf36033bb3",
+        "count": 4,
+        "first_offset": "0x0005BD0",
+        "last_offset": "0x00202B0",
+        "regions": "head-block-2:3,payload-1:1",
+        "aligned": true
+      },
+      {
+        "symbol": "B043",
+        "block_hex": "481a85405fc248cef273bdadb3fdf53e",
+        "count": 4,
+        "first_offset": "0x00166B0",
+        "last_offset": "0x0019070",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B044",
+        "block_hex": "48fec1e8893c3234c2ab61dd0520313b",
+        "count": 4,
+        "first_offset": "0x00012B0",
+        "last_offset": "0x0001570",
+        "regions": "head-block-2:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B045",
+        "block_hex": "560665824c1d1f8bcfe820e9cca185f2",
+        "count": 4,
+        "first_offset": "0x00230A0",
+        "last_offset": "0x0023250",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B046",
+        "block_hex": "563e5f0217f7b3fe1775d0611168779f",
+        "count": 4,
+        "first_offset": "0x0001130",
+        "last_offset": "0x0007EC0",
+        "regions": "config-area:1,head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B047",
+        "block_hex": "58bb517ab811f96ecfc55270fb803ed4",
+        "count": 4,
+        "first_offset": "0x0023050",
+        "last_offset": "0x0023200",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B048",
+        "block_hex": "87d7abf5394d67fd661fb8a5ccb0f1f3",
+        "count": 4,
+        "first_offset": "0x00014F0",
+        "last_offset": "0x0008350",
+        "regions": "config-area:2,head-block-2:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B049",
+        "block_hex": "a3f031920f419292f0e3bfa342b50743",
+        "count": 4,
+        "first_offset": "0x00014C0",
+        "last_offset": "0x0001B60",
+        "regions": "head-block-2:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B050",
+        "block_hex": "a93e2434bc09894606a013867bf003bf",
+        "count": 4,
+        "first_offset": "0x00140F0",
+        "last_offset": "0x001C8E0",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B051",
+        "block_hex": "af6758e8c1fd9157d5238e9f710ed8cf",
+        "count": 4,
+        "first_offset": "0x00173F0",
+        "last_offset": "0x001FBC0",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B052",
+        "block_hex": "c00598f4d13f38f1b8a9b60aee0083ba",
+        "count": 4,
+        "first_offset": "0x00013B0",
+        "last_offset": "0x0001AF0",
+        "regions": "head-block-2:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B053",
+        "block_hex": "c8d5defeae7e60af01738197373ba1e6",
+        "count": 4,
+        "first_offset": "0x00242E0",
+        "last_offset": "0x0024340",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B054",
+        "block_hex": "ca54002c0632680e086c12482a9ed7f4",
+        "count": 4,
+        "first_offset": "0x0012750",
+        "last_offset": "0x0012D40",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B055",
+        "block_hex": "dbf6d894ce343dbed28ea80fde50fd9c",
+        "count": 4,
+        "first_offset": "0x0012C30",
+        "last_offset": "0x0012D20",
+        "regions": "payload-1:4",
+        "aligned": true
+      },
+      {
+        "symbol": "B056",
+        "block_hex": "0939f5990ff288d256ada606cfd6a70a",
+        "count": 3,
+        "first_offset": "0x0004410",
+        "last_offset": "0x0014450",
+        "regions": "head-block-2:2,payload-1:1",
+        "aligned": true
+      },
+      {
+        "symbol": "B057",
+        "block_hex": "161241d8397e32657a11d2c2e97faeee",
+        "count": 3,
+        "first_offset": "0x0013EB0",
+        "last_offset": "0x001D900",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B058",
+        "block_hex": "1c29c336665f3296f8592987d9b5f5d1",
+        "count": 3,
+        "first_offset": "0x0009110",
+        "last_offset": "0x0009170",
+        "regions": "config-area:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B059",
+        "block_hex": "2b0e2cd71dad65384bec43cc5666b40f",
+        "count": 3,
+        "first_offset": "0x0022680",
+        "last_offset": "0x00232C0",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B060",
+        "block_hex": "2b745f5c1f50d3934567d9920d2c38e2",
+        "count": 3,
+        "first_offset": "0x0018170",
+        "last_offset": "0x0018550",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B061",
+        "block_hex": "3654df39e66ba6a1182c71265762846e",
+        "count": 3,
+        "first_offset": "0x000CAD0",
+        "last_offset": "0x000CC00",
+        "regions": "config-area:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B062",
+        "block_hex": "37cd3cbdaf205c2bfe32908b617953eb",
+        "count": 3,
+        "first_offset": "0x0012830",
+        "last_offset": "0x0020030",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B063",
+        "block_hex": "3bfce94ebdbaa07c7ffc4f3bd1ce31dc",
+        "count": 3,
+        "first_offset": "0x0015700",
+        "last_offset": "0x001C9D0",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B064",
+        "block_hex": "3c0ee3e676102cf8b9ed4c170aaa62c3",
+        "count": 3,
+        "first_offset": "0x0001FF0",
+        "last_offset": "0x00200A0",
+        "regions": "head-block-2:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B065",
+        "block_hex": "3c4decaa84e428b327fbdcec53bca9f8",
+        "count": 3,
+        "first_offset": "0x0021AA0",
+        "last_offset": "0x00224C0",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B066",
+        "block_hex": "47bac2e1554ecf61ab1c6306de06fd55",
+        "count": 3,
+        "first_offset": "0x0005650",
+        "last_offset": "0x0016DA0",
+        "regions": "head-block-2:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B067",
+        "block_hex": "49e82b5fce565c1364c1fcd2132bc698",
+        "count": 3,
+        "first_offset": "0x0001480",
+        "last_offset": "0x0001A00",
+        "regions": "head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B068",
+        "block_hex": "4d6d0839aded30dff0f843303aee8081",
+        "count": 3,
+        "first_offset": "0x00018C0",
+        "last_offset": "0x0001EC0",
+        "regions": "head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B069",
+        "block_hex": "5a15d6b5c052ba28c0b459c3027e59bc",
+        "count": 3,
+        "first_offset": "0x000C850",
+        "last_offset": "0x000CB50",
+        "regions": "config-area:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B070",
+        "block_hex": "5d9532fca6c394e7d3a0e6b4f04fb212",
+        "count": 3,
+        "first_offset": "0x0016BC0",
+        "last_offset": "0x0019C30",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B071",
+        "block_hex": "5eef0ccf3646ce200dee2264150deaa8",
+        "count": 3,
+        "first_offset": "0x001C580",
+        "last_offset": "0x001C620",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B072",
+        "block_hex": "61483a30bbbbbde7f6c75d32bc81dfcd",
+        "count": 3,
+        "first_offset": "0x001E370",
+        "last_offset": "0x001E480",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B073",
+        "block_hex": "734be447df8c39685a3884a71ee72bd7",
+        "count": 3,
+        "first_offset": "0x0005A50",
+        "last_offset": "0x001D050",
+        "regions": "head-block-2:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B074",
+        "block_hex": "73b30396b0c7536b52f2918ce716d9e5",
+        "count": 3,
+        "first_offset": "0x0011FC0",
+        "last_offset": "0x0020C90",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B075",
+        "block_hex": "7586f9496174b74542e44d96f272bc22",
+        "count": 3,
+        "first_offset": "0x00238D0",
+        "last_offset": "0x0023A30",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B076",
+        "block_hex": "75fa07044e772e0d82aa8b4c1a51f0fd",
+        "count": 3,
+        "first_offset": "0x000B5D0",
+        "last_offset": "0x0021690",
+        "regions": "config-area:2,payload-1:1",
+        "aligned": true
+      },
+      {
+        "symbol": "B077",
+        "block_hex": "7c012f07fdca831d75e83b838748c0d6",
+        "count": 3,
+        "first_offset": "0x0001350",
+        "last_offset": "0x0001540",
+        "regions": "head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B078",
+        "block_hex": "83049b897f81f7e1d1a886be897c4066",
+        "count": 3,
+        "first_offset": "0x0002210",
+        "last_offset": "0x0012D50",
+        "regions": "head-block-2:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B079",
+        "block_hex": "85446b4184abf27002f4e2c80bf0c7bb",
+        "count": 3,
+        "first_offset": "0x00050D0",
+        "last_offset": "0x0020D10",
+        "regions": "head-block-2:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B080",
+        "block_hex": "92c56c07e9bf097f0bdb610c1b102dfe",
+        "count": 3,
+        "first_offset": "0x0013510",
+        "last_offset": "0x001E5F0",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B081",
+        "block_hex": "953572ec167a8268c3d18224ef1a1b21",
+        "count": 3,
+        "first_offset": "0x00017B0",
+        "last_offset": "0x0008260",
+        "regions": "config-area:2,head-block-2:1",
+        "aligned": true
+      },
+      {
+        "symbol": "B082",
+        "block_hex": "9867e384c09b949edbad57ed73893c22",
+        "count": 3,
+        "first_offset": "0x0012760",
+        "last_offset": "0x0012AC0",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B083",
+        "block_hex": "9a2aa559a23137912329fdc2dcc398ee",
+        "count": 3,
+        "first_offset": "0x001B0E0",
+        "last_offset": "0x0020F00",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B084",
+        "block_hex": "a0f1e10bb057ea379fa5df5716590917",
+        "count": 3,
+        "first_offset": "0x000BF60",
+        "last_offset": "0x0019F70",
+        "regions": "config-area:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B085",
+        "block_hex": "a238ad0f4be5a62c965ec93162fc5502",
+        "count": 3,
+        "first_offset": "0x0023AF0",
+        "last_offset": "0x0023D40",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B086",
+        "block_hex": "acaff0a96c1e663dda56c148d9ee2c5b",
+        "count": 3,
+        "first_offset": "0x0025130",
+        "last_offset": "0x0025240",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B087",
+        "block_hex": "ad5fca3fe1886c0773163f7d356942ea",
+        "count": 3,
+        "first_offset": "0x000BA20",
+        "last_offset": "0x0018BB0",
+        "regions": "config-area:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B088",
+        "block_hex": "aeee34990c54c22f97dda14c108dc1d2",
+        "count": 3,
+        "first_offset": "0x0024520",
+        "last_offset": "0x0024560",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B089",
+        "block_hex": "b6b3fcab9ebd7bd943d16e33b7546970",
+        "count": 3,
+        "first_offset": "0x0001750",
+        "last_offset": "0x0008200",
+        "regions": "config-area:1,head-block-2:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B090",
+        "block_hex": "be1cde7bf25c71d9d23f8a26c31d4a67",
+        "count": 3,
+        "first_offset": "0x0025DF0",
+        "last_offset": "0x0025E10",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B091",
+        "block_hex": "c70a51652f3244b2ee3a5fd8d90c70fd",
+        "count": 3,
+        "first_offset": "0x000C900",
+        "last_offset": "0x000D660",
+        "regions": "config-area:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B092",
+        "block_hex": "c8d8c7142216d121d406ea9f75f1287d",
+        "count": 3,
+        "first_offset": "0x00015C0",
+        "last_offset": "0x0001AD0",
+        "regions": "head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B093",
+        "block_hex": "caf453f43dfb2e1ee4ad484f66360bd2",
+        "count": 3,
+        "first_offset": "0x0023610",
+        "last_offset": "0x0023780",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B094",
+        "block_hex": "cfe49cd11ad06db24be8740ddde1cbdb",
+        "count": 3,
+        "first_offset": "0x00127C0",
+        "last_offset": "0x0020130",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B095",
+        "block_hex": "d76d7b06f32696b792408468afe70ccb",
+        "count": 3,
+        "first_offset": "0x0005440",
+        "last_offset": "0x0017F90",
+        "regions": "head-block-2:1,payload-1:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B096",
+        "block_hex": "e1516e06a96bc3e50b5ab257c89a5234",
+        "count": 3,
+        "first_offset": "0x0021ED0",
+        "last_offset": "0x0021EF0",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B097",
+        "block_hex": "e4b3ebbb83631a0e2f110f39151700a8",
+        "count": 3,
+        "first_offset": "0x0009100",
+        "last_offset": "0x0009160",
+        "regions": "config-area:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B098",
+        "block_hex": "e5e01d5c5dfe4c46bd467dc4d1059330",
+        "count": 3,
+        "first_offset": "0x0005B20",
+        "last_offset": "0x0005B40",
+        "regions": "head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B099",
+        "block_hex": "e93f9a52378ca74c0bc7a3cfac03a709",
+        "count": 3,
+        "first_offset": "0x0001380",
+        "last_offset": "0x0001B80",
+        "regions": "head-block-2:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B100",
+        "block_hex": "edde9c254811c957062fc661a9a04e30",
+        "count": 3,
+        "first_offset": "0x0001650",
+        "last_offset": "0x00083E0",
+        "regions": "config-area:1,head-block-2:2",
+        "aligned": true
+      },
+      {
+        "symbol": "B101",
+        "block_hex": "f071d79385cfe51941274e285a22d438",
+        "count": 3,
+        "first_offset": "0x0012240",
+        "last_offset": "0x0012530",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B102",
+        "block_hex": "fa501c4d761bff2d085126b396d1328b",
+        "count": 3,
+        "first_offset": "0x00123C0",
+        "last_offset": "0x0020F60",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B103",
+        "block_hex": "fafa5d931e5ffcebcb4deadd3613c7b2",
+        "count": 3,
+        "first_offset": "0x0013600",
+        "last_offset": "0x001D120",
+        "regions": "payload-1:3",
+        "aligned": true
+      },
+      {
+        "symbol": "B104",
+        "block_hex": "fc6ca2a75882f3d15c233da3ab9c386f",
+        "count": 3,
+        "first_offset": "0x00225B0",
+        "last_offset": "0x0023DD0",
+        "regions": "payload-1:3",
+        "aligned": true
+      }
+    ],
+    "symbol_rows": [
+      {
+        "region": "head-block-2",
+        "offset": "0x0001000",
+        "length": "0x0004CD0",
+        "block_count": 1229,
+        "tail_bytes": 0,
+        "tail_hex": "",
+        "symbols": "? B000 B000 B000 B000 B000 B000 ? ? B000 ? ? ? ? ? ? ? ? ? B046 ? ? ? ? B046 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B044 ? ? B044 ? ? B044 ? B020 B001 B077 ? B001 B099 ? B001 B052 ? B001 ? ? B001 ? B020 B001 B077 ? ? B001 B067 ? B001 B030 B049 B001 ? B048 B001 B099 B020 B001 B077 ? ? B044 ? ? B001 ? B092 B001 ? B092 B001 ? ? B001 ? B100 ? ? ? ? ? ? ? B001 ? B049 B001 B067 ? B001 B030 B089 B001 B052 ? B001 ? B081 B001 ? ? B001 B052 ? B001 ? B048 B001 ? B020 B001 ? ? ? B068 ? ? ? ? ? ? ? ? ? ? B046 ? ? ? ? B001 B030 B049 B001 B067 ? B001 B030 B089 B001 ? B100 B001 ? ? B001 B030 B092 B001 B052 ? B001 ? ? B001 ? B049 B001 B099 ? B001 ? B020 B001 ? ? ? ? B019 ? ? B019 ? ? B019 ? ? B019 ? ? B019 ? ? B019 ? ? B019 ? ? ? ? ? ? ? ? ? ? ? B000 ? ? ? ? ? ? ? B068 ? ? ? B068 ? ? ? B000 ? B000 ? ? ? ? ? ? ? ? B000 ? ? ? B064 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B078 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B017 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B056 ? ? ? B007 ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? B056 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B010 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B079 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B029 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B095 ? ? ? ? ? ? ? ? ? ? ? ? B017 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B041 ? ? ? ? B066 ? ? ? ? ? ? ? ? ? ? ? B010 ? ? ? ? ? ? ? ? ? ? B013 ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? ? ? ? ? ? ? ? B018 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B073 ? ? ? ? B004 ? ? ? ? ? ? ? B098 B098 B098 ? ? ? ? ? ? ? ? B042 B042 B042 ? ? ? ? ? ? ? ? ? ? ? ? ?"
+      },
+      {
+        "region": "config-area",
+        "offset": "0x0007E00",
+        "length": "0x0008000",
+        "block_count": 2048,
+        "tail_bytes": 0,
+        "tail_hex": "",
+        "symbols": "? ? ? ? ? ? ? ? ? ? ? ? B046 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B020 B003 ? ? B003 ? ? B003 ? ? B003 ? ? B003 ? B089 B003 ? B081 B003 ? B081 B003 ? ? B003 ? ? B003 ? B020 B003 ? B048 B003 ? B048 B003 ? ? B003 ? ? B003 ? B100 ? ? ? ? ? ? B014 ? ? B014 ? ? B014 ? ? ? ? B014 ? ? B014 ? ? B014 ? ? B014 ? ? ? ? B014 ? ? ? ? ? ? ? B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B097 B058 ? B097 B058 ? B097 B058 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B012 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B076 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B087 ? ? ? ? ? ? ? ? ? ? ? B022 ? ? B022 ? ? B022 ? ? B022 ? ? B022 ? ? B022 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B005 ? B084 ? ? B005 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B076 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B069 ? B069 ? ? ? ? ? ? ? ? B091 ? ? ? ? ? ? B091 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B061 ? B061 ? ? ? ? ? B069 ? ? ? ? ? ? ? ? ? ? B061 ? ? B027 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B017 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B091 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 ? ?"
+      },
+      {
+        "region": "payload-1",
+        "offset": "0x0010400",
+        "length": "0x0015F90",
+        "block_count": 5625,
+        "tail_bytes": 0,
+        "tail_hex": "",
+        "symbols": "? ? ? B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 ? ? ? ? B002 B002 B002 B002 B002 B002 B002 B002 B002 B002 B002 B002 B002 B002 B002 ? B000 B000 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B029 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B035 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B074 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B018 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B018 ? B101 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B101 ? ? ? ? ? ? B102 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B101 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B054 B082 ? ? ? ? ? B094 ? ? B054 B082 ? ? B062 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B033 B032 ? ? ? ? ? ? ? ? ? ? ? B078 ? ? B054 B082 ? ? ? ? ? ? ? B094 ? ? B062 ? ? ? ? ? ? ? ? ? ? ? B055 ? ? ? ? B055 ? ? ? ? B055 ? ? ? ? B055 ? B054 B078 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? ? ? ? ? ? ? ? ? B033 B032 ? ? ? ? ? ? ? ? ? ? ? ? ? B008 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B012 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B035 ? ? ? ? ? B008 ? ? ? ? ? ? ? ? B080 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B103 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B029 ? ? ? ? ? ? ? ? ? ? ? ? B034 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B029 ? ? B004 ? ? ? ? ? ? ? B004 ? ? B004 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B027 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B057 ? ? ? ? ? ? ? ? ? ? ? ? ? B057 ? ? ? ? ? ? ? B027 ? ? ? ? ? ? ? ? ? ? ? ? ? B050 ? ? ? ? ? ? B029 ? ? ? ? ? B050 ? ? B050 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? B056 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B010 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B095 ? ? ? B035 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B033 B032 ? ? B064 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B021 ? B021 ? B021 ? B021 ? ? ? B008 ? B008 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B010 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B017 ? ? ? ? B063 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B080 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B018 ? ? ? ? ? ? ? ? ? B018 ? B018 ? ? B008 ? ? ? ? ? B103 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B004 ? ? B004 ? ? ? ? ? B021 ? B034 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B073 ? ? ? ? ? ? ? ? B004 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B043 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B070 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B066 ? ? ? ? B066 ? ? ? ? ? ? ? ? ? ? B017 ? ? ? B012 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B043 ? ? ? ? ? ? ? ? ? ? B018 ? ? ? ? ? ? B007 ? ? ? ? ? ? B004 ? ? ? ? B004 ? ? ? ? ? ? ? ? ? ? ? ? B004 ? ? ? ? B051 ? ? ? ? ? ? ? ? ? B004 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B038 ? ? B038 ? B087 B038 ? ? ? ? ? ? B021 ? ? ? ? ? ? ? ? ? ? B084 ? ? B005 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B017 ? B012 ? ? ? ? ? ? ? ? ? ? B008 ? ? ? ? ? ? ? ? ? ? ? ? B043 ? ? ? ? ? ? B008 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B095 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B010 ? ? B010 ? ? B060 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? B060 ? ? B060 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? B102 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B005 ? ? ? B087 B038 ? ? ? ? ? ? ? ? ? ? ? ? B005 B028 ? B005 B028 ? B005 B028 ? B005 B028 ? B005 B028 ? B005 B028 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B043 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B070 ? B004 ? B070 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B005 ? B084 ? ? ? B005 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B063 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B012 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B083 B010 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B051 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B041 ? B041 ? B041 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B074 ? ? B007 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B071 ? ? B071 ? ? ? ? ? ? B071 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? B039 ? ? ? ? B050 ? ? ? ? B039 ? ? ? ? ? ? ? ? ? B063 ? ? ? ? B012 ? ? ? ? ? ? ? ? B017 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B034 ? ? ? ? B037 ? ? B036 ? ? ? ? ? B037 ? ? B024 ? ? ? B037 ? ? B024 ? ? ? B037 ? ? B024 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B008 ? ? ? ? ? ? ? ? ? ? ? ? B073 ? ? ? ? ? ? ? ? ? ? ? ? B103 ? ? ? ? ? ? ? ? ? B026 ? ? B036 ? ? ? ? ? B026 ? ? B024 ? ? ? B026 ? ? B024 ? ? ? B026 ? ? B024 ? ? ? B026 ? ? ? ? ? ? ? ? ? ? ? ? ? B079 B026 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B008 ? ? ? ? ? ? ? ? B057 ? ? ? ? ? ? B039 ? ? ? ? ? ? ? B036 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B039 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B034 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B036 ? ? ? ? ? ? ? ? ? ? ? B008 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B034 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B072 ? ? ? ? ? ? ? ? ? ? ? ? B072 ? ? ? B072 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B080 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B004 ? ? ? ? ? B000 ? ? B008 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B051 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B051 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B027 ? ? ? ? ? ? ? ? ? ? B027 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B033 B032 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B062 ? ? ? ? ? ? B064 ? ? ? B033 B032 ? ? ? B094 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B042 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B012 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B017 ? ? ? B012 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B027 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B013 ? ? ? B083 B010 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B007 ? ? ? ? ? ? ? ? ? ? B074 ? ? ? ? ? ? ? B079 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B083 B010 ? ? ? ? B102 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B035 ? B035 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B012 ? ? ? ? ? ? B076 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B065 B065 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B096 B096 B096 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B065 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B104 ? ? ? ? ? ? ? ? ? ? ? ? B059 ? ? ? ? ? ? ? B031 ? B059 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 B015 ? B006 ? B009 ? B047 B040 ? B006 ? B045 ? B031 ? B047 B040 ? B006 ? B045 ? B031 ? B047 B040 ? B006 ? B045 ? B031 ? B047 B040 ? B006 ? B045 ? B031 ? ? ? ? B059 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B093 ? ? ? ? ? ? ? ? ? ? ? ? ? ? B093 ? ? ? ? ? B104 ? B093 ? ? ? ? ? ? B023 ? ? ? ? ? B011 ? ? ? ? B011 ? ? B075 ? ? ? B011 ? ? B075 ? ? ? ? ? B023 ? ? ? ? ? B011 ? ? B075 ? ? ? ? B023 ? ? ? B023 ? ? B085 ? ? ? B011 ? ? ? B011 ? ? ? ? ? B011 ? ? ? ? B011 ? ? B085 ? ? ? ? B011 ? ? ? ? ? ? B023 ? ? B085 ? ? B023 ? ? ? ? ? B104 ? B025 ? ? B025 ? ? B025 ? ? ? ? ? ? ? ? ? B025 ? ? ? ? ? ? ? ? ? B025 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B025 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B053 ? B053 ? B053 ? B053 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B088 ? B088 ? B088 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B016 ? ? ? ? ? B016 ? ? ? ? B016 ? ? ? B086 ? ? B016 ? ? ? B086 ? ? ? ? ? ? ? ? ? B086 ? ? B016 ? ? B016 ? ? ? ? ? ? ? ? B016 ? ? ? ? ? ? ? ? ? B016 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B090 B090 B090 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? B000 B000 ? ? B000 B000 B000 ? B000 B000 B000 B000 ? B000 B000 B000 ? B000 B000 B000 ? ? ? ? ? ? ? ? ?"
+      },
+      {
+        "region": "pre-header",
+        "offset": "0x0CB9000",
+        "length": "0x0000508",
+        "block_count": 80,
+        "tail_bytes": 8,
+        "tail_hex": "46c34b7371f5f02a",
+        "symbols": "? ? ? B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 B000 ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?"
+      }
+    ],
+    "unique_blocks_sha256": "b72fd55d4b7986ca804ae734ec7b00cc0b30972260aad1b8b669bf1d94486096",
+    "unique_blocks_size": 118152,
+    "original_sha256": "76bfc2d44a7c44753ca282423ed314ba7962cb17a6892963f01b03414d3321e3",
+    "roundtrip_sha256": "76bfc2d44a7c44753ca282423ed314ba7962cb17a6892963f01b03414d3321e3",
+    "roundtrip_verified": true
+  },
+  "zero_block_map": {
+    "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+    "plaintext_hypothesis": "16 zero bytes (ECB-like repeated plaintext block)",
+    "confidence": "hypothesis",
+    "occurrences": 1064,
+    "all_16_byte_aligned": true,
+    "by_region": {
+      "config-area": 953,
+      "head-block-2": 11,
+      "payload-1": 39,
+      "pre-header": 61
+    },
+    "runs": [
+      {
+        "start": "0x0001010",
+        "end": "0x0001070",
+        "blocks": 6
+      },
+      {
+        "start": "0x0001090",
+        "end": "0x00010A0",
+        "blocks": 1
+      },
+      {
+        "start": "0x0001E00",
+        "end": "0x0001E10",
+        "blocks": 1
+      },
+      {
+        "start": "0x0001F00",
+        "end": "0x0001F10",
+        "blocks": 1
+      },
+      {
+        "start": "0x0001F20",
+        "end": "0x0001F30",
+        "blocks": 1
+      },
+      {
+        "start": "0x0001FB0",
+        "end": "0x0001FC0",
+        "blocks": 1
+      },
+      {
+        "start": "0x0008660",
+        "end": "0x0008E00",
+        "blocks": 122
+      },
+      {
+        "start": "0x0009450",
+        "end": "0x0009E00",
+        "blocks": 155
+      },
+      {
+        "start": "0x0009F50",
+        "end": "0x000A5E0",
+        "blocks": 105
+      },
+      {
+        "start": "0x000DA30",
+        "end": "0x000FDE0",
+        "blocks": 571
+      },
+      {
+        "start": "0x0010430",
+        "end": "0x0010580",
+        "blocks": 21
+      },
+      {
+        "start": "0x00106C0",
+        "end": "0x00106E0",
+        "blocks": 2
+      },
+      {
+        "start": "0x001EE50",
+        "end": "0x001EE60",
+        "blocks": 1
+      },
+      {
+        "start": "0x00261C0",
+        "end": "0x00261E0",
+        "blocks": 2
+      },
+      {
+        "start": "0x0026200",
+        "end": "0x0026230",
+        "blocks": 3
+      },
+      {
+        "start": "0x0026240",
+        "end": "0x0026280",
+        "blocks": 4
+      },
+      {
+        "start": "0x0026290",
+        "end": "0x00262C0",
+        "blocks": 3
+      },
+      {
+        "start": "0x00262D0",
+        "end": "0x0026300",
+        "blocks": 3
+      },
+      {
+        "start": "0x0CB9030",
+        "end": "0x0CB9400",
+        "blocks": 61
+      }
+    ],
+    "first_offset": "0x0001010",
+    "last_offset": "0x0CB93F0",
+    "note": "known-plaintext *candidate* only; without a key it cannot be extended to other blocks"
+  },
+  "checksum_oracle": {
+    "stored_digest_fields": [
+      "0x00000000",
+      "0x0297290C",
+      "0x29644D21",
+      "0x53EF35DD",
+      "0x644738E5",
+      "0x6EC6DBD0",
+      "0x969A46B2",
+      "0xDB1E7B0A",
+      "0xFB91043A"
+    ],
+    "stored_field_count": 9,
+    "payloads_tested": 7,
+    "transforms_per_payload": 260,
+    "digest_algorithms": [
+      "adler32",
+      "crc32",
+      "crc32_inverted",
+      "md5_prefix_le",
+      "sha1_prefix_le",
+      "sum32"
+    ],
+    "probes": 1820,
+    "matches": [],
+    "per_payload": [
+      {
+        "segment": "payload-1",
+        "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+        "input_size": 90000,
+        "transforms_tested": 260,
+        "matches": 0
+      },
+      {
+        "segment": "payload-2",
+        "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+        "input_size": 86104,
+        "transforms_tested": 260,
+        "matches": 0
+      },
+      {
+        "segment": "mid-payload",
+        "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+        "input_size": 102008,
+        "transforms_tested": 260,
+        "matches": 0
+      },
+      {
+        "segment": "payload-3",
+        "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+        "input_size": 1559640,
+        "transforms_tested": 260,
+        "matches": 0
+      },
+      {
+        "segment": "bulk-tail",
+        "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+        "input_size": 11251304,
+        "transforms_tested": 260,
+        "matches": 0
+      },
+      {
+        "segment": "pre-header",
+        "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+        "input_size": 1288,
+        "transforms_tested": 260,
+        "matches": 0
+      },
+      {
+        "segment": "sphe-header-area",
+        "input_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+        "input_size": 8192,
+        "transforms_tested": 260,
+        "matches": 0
+      }
+    ],
+    "verdict": "no standard 32-bit digest of any simply transformed stored payload matches any unexplained digest field",
+    "limitation": "custom CRC polynomials, truncated cryptographic digests other than MD5/SHA-1 prefixes, and digests over unpacked plaintext are not covered; the latter cannot be tested until a decoder exists"
+  },
+  "decoder_probes": {
+    "decoders": [
+      "zlib",
+      "gzip",
+      "raw-deflate",
+      "bzip2",
+      "lzma-alone",
+      "xz"
+    ],
+    "offsets": [
+      "0x0000000",
+      "0x0000010",
+      "0x0000020",
+      "0x0000040",
+      "0x0000100",
+      "0x0000400",
+      "0x0001000"
+    ],
+    "probe_window": 262144,
+    "attempts": 552,
+    "per_segment": {
+      "bulk-tail": 42,
+      "config-area": 42,
+      "container-trailer": 6,
+      "descriptor-record@0x0010000": 30,
+      "descriptor-record@0x0026400": 30,
+      "descriptor-record@0x0080000": 36,
+      "head-block-1": 30,
+      "head-block-2": 42,
+      "loader-record": 24,
+      "metadata-block-1": 24,
+      "mid-payload": 42,
+      "payload-1": 42,
+      "payload-2": 42,
+      "payload-3": 42,
+      "pre-header": 36,
+      "sphe-header-area": 42
+    },
+    "non_rejecting_probes": [
+      {
+        "segment": "metadata-block-1",
+        "offset": "0x007F01C",
+        "decoder": "raw-deflate",
+        "output_size": 1,
+        "entropy": -0.0,
+        "magic": "",
+        "rich_run": 0,
+        "accepted": false
+      },
+      {
+        "segment": "descriptor-record@0x0080000",
+        "offset": "0x0080100",
+        "decoder": "lzma-alone",
+        "output_size": 0,
+        "entropy": 0.0,
+        "magic": "",
+        "rich_run": 0,
+        "accepted": false
+      },
+      {
+        "segment": "sphe-header-area",
+        "offset": "0x0CBA020",
+        "decoder": "raw-deflate",
+        "output_size": 1,
+        "entropy": -0.0,
+        "magic": "",
+        "rich_run": 0,
+        "accepted": false
+      },
+      {
+        "segment": "sphe-header-area",
+        "offset": "0x0CBA100",
+        "decoder": "raw-deflate",
+        "output_size": 1,
+        "entropy": -0.0,
+        "magic": "",
+        "rich_run": 0,
+        "accepted": false
+      }
+    ],
+    "accepted": [],
+    "acceptance_rule": "output >= 1024 bytes AND (entropy < 7.5 OR known 4+ byte magic OR text-like run >= 32) AND output <= 1.5x declared unpacked size when known"
+  },
+  "simple_transform_probes": {
+    "sample_bytes": 16384,
+    "segments_tested": 9,
+    "transforms_per_segment": 778,
+    "families": {
+      "add8": {
+        "tested": 2295,
+        "best_rich_run": 0,
+        "best_mips": 0.45962732919254656,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "identity": {
+        "tested": 9,
+        "best_rich_run": 0,
+        "best_mips": 0.45652173913043476,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "nibble-swap": {
+        "tested": 9,
+        "best_rich_run": 0,
+        "best_mips": 0.27639751552795033,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "rotl8": {
+        "tested": 63,
+        "best_rich_run": 0,
+        "best_mips": 0.453416149068323,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "sub8": {
+        "tested": 2295,
+        "best_rich_run": 0,
+        "best_mips": 0.45962732919254656,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "swap16": {
+        "tested": 9,
+        "best_rich_run": 0,
+        "best_mips": 0.2777777777777778,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "swap32": {
+        "tested": 9,
+        "best_rich_run": 0,
+        "best_mips": 0.2727272727272727,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "xor16-a": {
+        "tested": 9,
+        "best_rich_run": 0,
+        "best_mips": 0.8043478260869565,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "xor16-b": {
+        "tested": 9,
+        "best_rich_run": 0,
+        "best_mips": 0.269775390625,
+        "best_magic": 0,
+        "accepted": 0
+      },
+      "xor8": {
+        "tested": 2295,
+        "best_rich_run": 0,
+        "best_mips": 0.45652173913043476,
+        "best_magic": 0,
+        "accepted": 0
+      }
+    },
+    "best_candidates": [
+      {
+        "segment": "pre-header",
+        "transform": "xor16-a",
+        "parameters": "556db9bb92d37f2d9464a989b6ac7902",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.8043
+      },
+      {
+        "segment": "config-area",
+        "transform": "xor16-a",
+        "parameters": "556db9bb92d37f2d9464a989b6ac7902",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.5427
+      },
+      {
+        "segment": "pre-header",
+        "transform": "add8",
+        "parameters": "0xFE",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4596
+      },
+      {
+        "segment": "pre-header",
+        "transform": "sub8",
+        "parameters": "0x02",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4596
+      },
+      {
+        "segment": "pre-header",
+        "transform": "identity",
+        "parameters": "none",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x01",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x02",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x03",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x04",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x05",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x06",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      },
+      {
+        "segment": "pre-header",
+        "transform": "xor8",
+        "parameters": "0x07",
+        "magic_hits": 0,
+        "rich_run": 0,
+        "mips_high_byte_ratio": 0.4565
+      }
+    ],
+    "notable_rejections": [
+      {
+        "segment": "pre-header",
+        "transform": "xor16-a",
+        "parameters": "556db9bb92d37f2d9464a989b6ac7902",
+        "mips_high_byte_ratio": 0.8043,
+        "prologues": 0,
+        "epilogues": 0,
+        "reason": "high-byte ratio alone is not MIPS code; no stack prologues"
+      }
+    ],
+    "accepted": [],
+    "acceptance_rule": "non-identity transform AND (known 4+ byte magic OR text-like run >= 32 OR MIPS high-byte ratio >= 0.70 with >= 4 stack prologues)",
+    "note": "byte bijections leave entropy unchanged, so entropy is deliberately not used as an acceptance oracle here"
+  },
+  "aes_key_census": {
+    "primitive": "FIPS-197 AES forward cipher (pure Python, thdpl/aes.py)",
+    "hypothesis": "PATTERN_A == block_cipher(key, 16 zero bytes)",
+    "confidence": "hypothesis",
+    "keys_tested": 549,
+    "key_lengths": [
+      16,
+      24,
+      32
+    ],
+    "modes": [
+      "ecb/zero-iv",
+      "cbc/all-ff-iv",
+      "cbc/header-magic-iv"
+    ],
+    "encryptions": 1647,
+    "matches": [],
+    "verdict": "no tested weak or vendor-derived key reproduces the repeated block; the cipher and key remain unidentified",
+    "limitation": "a single known plaintext/ciphertext block does not permit key recovery for a secure block cipher; this census only rules out weak/derived keys"
+  },
+  "differential": {
+    "status": "blocked",
+    "reference_version": "v1.2.9 (2025-03-10)",
+    "reference_listing": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum",
+    "reference_zip_url": "https://vitordasani.com/user/images/atulizacoes/duosat/Duosat-Troy-HD-Platinum_v1.2.9_2025-03-10.zip",
+    "blocker": "the analysis sandbox permits outbound network access only to the code/package hosts listed by the environment; a direct fetch of the vendor ZIP was attempted and refused by the network policy. No v1.2.9 bytes were available for a diff.",
+    "tooling": "python3 tools/decode_payloads diff --reference <path-to-v1.2.9.bin>",
+    "requirement": "obtain the v1.2.9 image from an authorised source outside this sandbox, verify its own container CRC, and run the diff command to look for shared plaintext blocks, stable metadata and changed ciphertext blocks",
+    "note": "no byte-level diff is claimed; the attempt is recorded, not skipped"
+  },
+  "transform_attempts": [
+    {
+      "family": "identity + field parse",
+      "parameters": "7 plaintext structures",
+      "oracle": "descriptor chain, metadata TLV copies, SPHE15 geometry, whole-image CRC-32",
+      "tested": 7,
+      "accepted": 7,
+      "claim": "structural decode only (no encryption layer)"
+    },
+    {
+      "family": "standard decompressors",
+      "parameters": "6 decoders x 7 offsets",
+      "oracle": "output >= 1024 bytes AND (entropy < 7.5 OR known 4+ byte magic OR text-like run >= 32) AND output <= 1.5x declared unpacked size when known",
+      "tested": 552,
+      "accepted": 0,
+      "claim": "no framed compressed stream found"
+    },
+    {
+      "family": "simple byte/word transforms",
+      "parameters": "778 transforms x 9 segments",
+      "oracle": "non-identity transform AND (known 4+ byte magic OR text-like run >= 32 OR MIPS high-byte ratio >= 0.70 with >= 4 stack prologues)",
+      "tested": 7002,
+      "accepted": 0,
+      "claim": "no XOR/add/rotate/swap transform validated"
+    },
+    {
+      "family": "stored-digest known-answer test",
+      "parameters": "260 transforms x 7 payloads x 6 digests",
+      "oracle": "match one of the 9 unique stored 32-bit digest fields",
+      "tested": 1820,
+      "accepted": 0,
+      "claim": "digest is not a standard hash of simply transformed stored bytes"
+    },
+    {
+      "family": "AES weak-key census",
+      "parameters": "549 keys x 3 modes",
+      "oracle": "block_cipher(key, 0^16) == PATTERN_A",
+      "tested": 1647,
+      "accepted": 0,
+      "claim": "no weak/vendor-derived key found; cipher remains a hypothesis"
+    },
+    {
+      "family": "16-byte block dictionary",
+      "parameters": "105 repeated blocks, 8982 total blocks",
+      "oracle": "lossless re-encode SHA-256 equals source SHA-256",
+      "tested": 8982,
+      "accepted": 1,
+      "claim": "structural decomposition, explicitly NOT decryption"
+    },
+    {
+      "family": "differential known plaintext",
+      "parameters": "v1.2.9 (2025-03-10)",
+      "oracle": "byte-level diff against a board-matched sibling image",
+      "tested": 0,
+      "accepted": 0,
+      "claim": "blocked: sibling image not retrievable in this environment"
+    }
+  ],
+  "decoded_outputs": [
+    {
+      "output": "decoded/structures.json",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "identity + field parse",
+      "parameters": "little-endian descriptor fields, 0x004B TLV, BE CRC-32",
+      "output_size": 6792,
+      "output_sha256": "e728823e2a8684ae03509112b94b404af4428e19b6a0d0ba8d6f0cc795d5a5ce",
+      "output_md5": "074d42333bb98fedbf2af1af7f4189fd",
+      "validation": "descriptor chain + TLV copies + SPHE15 geometry + CRC-32",
+      "claim": "structural decode (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/block-codebook.csv",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "16-byte block census",
+      "parameters": "16-byte aligned blocks, repeat threshold >=3",
+      "output_size": 8764,
+      "output_sha256": "78518fffe26c74410f9780e28f32541773faeb8f69fc281316b4926ea654ad37",
+      "output_md5": "fe970db57104b364999484b0b033cc73",
+      "validation": "all occurrences 16-byte aligned; repeat count above random expectation",
+      "claim": "structural decomposition (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/block-symbol-map.json",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "block dictionary encode",
+      "parameters": "Bxxx tokens + ? residuals + per-region tail",
+      "output_size": 23747,
+      "output_sha256": "8443ae45a9dac0501dc6fbde8bf521572f792bd6430be2b9488c578b47ac2d26",
+      "output_md5": "32495d7cc254a3dacb7f24900c5202f3",
+      "validation": "lossless re-encode SHA-256 equals source SHA-256",
+      "claim": "structural decomposition (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/block-unique.bin",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "block dictionary residual",
+      "parameters": "non-codebook blocks in file order, then region tails",
+      "output_size": 118152,
+      "output_sha256": "b72fd55d4b7986ca804ae734ec7b00cc0b30972260aad1b8b669bf1d94486096",
+      "output_md5": "e2230adb4adf2944cd8e20a4cf2b2d46",
+      "validation": "lossless re-encode SHA-256 equals source SHA-256",
+      "claim": "structural decomposition (not decryption)",
+      "confidence": "confirmed"
+    },
+    {
+      "output": "decoded/zero-block-map.csv",
+      "input": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "transform": "known-plaintext block substitution (hypothesis)",
+      "parameters": "ciphertext block 556db9bb92d37f2d9464a989b6ac7902",
+      "output_size": 85048,
+      "output_sha256": "7ce104e854dce204444e2c227e7ba35ac14e97e037920e209fe750fcc523bdf2",
+      "output_md5": "8a811655e033740b36c862d634379d33",
+      "validation": "all offsets 16-byte aligned and inside block-structured regions",
+      "claim": "known-plaintext candidate (not decryption)",
+      "confidence": "hypothesis"
+    }
+  ],
+  "blocked_regions": [
+    {
+      "segment": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "class": "encoded-uniform",
+      "entropy": 7.6593,
+      "declared_unpacked": null,
+      "load_addr": null,
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "unresolved"
+    },
+    {
+      "segment": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "class": "encoded-block-structured",
+      "entropy": 7.9806,
+      "declared_unpacked": null,
+      "load_addr": null,
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)"
+    },
+    {
+      "segment": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "class": "encoded-block-structured",
+      "entropy": 6.9523,
+      "declared_unpacked": null,
+      "load_addr": null,
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)"
+    },
+    {
+      "segment": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "class": "encoded-block-structured",
+      "entropy": 7.9969,
+      "declared_unpacked": "0x0015F90",
+      "load_addr": "0x8FF00000",
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)"
+    },
+    {
+      "segment": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "class": "encoded-uniform",
+      "entropy": 7.9978,
+      "declared_unpacked": "0x002F460",
+      "load_addr": "0x81600000",
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "unresolved"
+    },
+    {
+      "segment": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "class": "encoded-uniform",
+      "entropy": 7.9983,
+      "declared_unpacked": "0x003EE18",
+      "load_addr": "0x816B8B40",
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "unresolved"
+    },
+    {
+      "segment": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "class": "encoded-uniform",
+      "entropy": 7.9999,
+      "declared_unpacked": "0x03E5538",
+      "load_addr": "0x80010000",
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "unresolved"
+    },
+    {
+      "segment": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "class": "encoded-uniform",
+      "entropy": 8.0,
+      "declared_unpacked": "0x3EAB290",
+      "load_addr": "0x81EBC170",
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "unresolved"
+    },
+    {
+      "segment": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "class": "encoded-block-structured",
+      "entropy": 5.4873,
+      "declared_unpacked": "0x0000400",
+      "load_addr": "0x85D67400",
+      "probes_failed": "standard decoders, simple byte/word transforms, checksum oracle, weak-key AES census, known-plaintext block substitution",
+      "remaining_requirement": "the 16-byte block-cipher key and mode/IV (AES-128/256-ECB or an equivalent vendor block cipher is consistent with the aligned repeated blocks), plus the transform used by the four uniform high-entropy regions; both must come from a vendor updater/loader binary, a decrypted matching dump, or a differential known-plaintext pair. The digest algorithm behind the header +0x00 / sub-entry +0x08 fields must also be identified before any candidate plaintext can be validated against those fields.",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E25",
+      "offset": "0x0010000, 0x0026400, 0x0080000, 0x0054A78, 0x007F01C, 0x0CBA000, 0x0CBC000",
+      "observation": "7 plaintext vendor structures parse with passing field/CRC checks",
+      "hypothesis": "these ranges need no transform; they are the readable boot/update metadata",
+      "confidence": "confirmed",
+      "reproduce": "python3 tools/decode_payloads decoded"
+    },
+    {
+      "id": "E26",
+      "offset": "0x0001010-0x0CB9400",
+      "observation": "1064 occurrences of 556db9bb92d37f2d9464a989b6ac7902, all 16-byte aligned, confined to config-area, head-block-2, payload-1, pre-header",
+      "hypothesis": "dominant block is an ECB-like encryption of a zero plaintext block",
+      "confidence": "confirmed (pattern) / hypothesis (plaintext)",
+      "reproduce": "python3 tools/decode_payloads blocked; decoded/zero-block-map.csv"
+    },
+    {
+      "id": "E27",
+      "offset": "head-block-2, config-area, payload-1, pre-header",
+      "observation": "105 distinct 16-byte blocks repeat >=3 times (1598 occurrences of 8982 aligned blocks); random expectation 3.549e-28",
+      "hypothesis": "a deterministic 16-byte block transform (ECB-like block cipher) covers these regions",
+      "confidence": "confirmed (pattern) / hypothesis (cipher)",
+      "reproduce": "python3 tools/decode_payloads verify; decoded/block-codebook.csv"
+    },
+    {
+      "id": "E28",
+      "offset": "encoded payload ranges",
+      "observation": "552 decoder probes and 7002 simple transform probes produce no accepted output",
+      "hypothesis": "no standard compressor or trivial XOR/swap obfuscation applies",
+      "confidence": "confirmed (negative)",
+      "reproduce": "python3 tools/decode_payloads pipeline"
+    },
+    {
+      "id": "E29",
+      "offset": "descriptor +0x00 / sub-entry +0x08 / SPHE15 dwords",
+      "observation": "1820 known-answer digest probes find 0 matches",
+      "hypothesis": "digest fields cover unpacked plaintext or use a non-standard algorithm",
+      "confidence": "confirmed (negative) / hypothesis (semantics)",
+      "reproduce": "python3 tools/decode_payloads verify"
+    },
+    {
+      "id": "E30",
+      "offset": "whole image",
+      "observation": "549 weak/vendor-derived AES keys and 3 ECB/CBC IV variants fail the zero-block test",
+      "hypothesis": "the block-cipher key is not a trivial constant or a hash of a vendor string",
+      "confidence": "confirmed (negative)",
+      "reproduce": "python3 tools/decode_payloads verify"
+    },
+    {
+      "id": "E31",
+      "offset": "(external)",
+      "observation": "v1.2.9 (2025-03-10) is publicly listed at https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum",
+      "hypothesis": "a board-matched sibling image would provide differential known plaintext",
+      "confidence": "unresolved (sample unavailable)",
+      "reproduce": "python3 tools/decode_payloads diff --reference <path>"
+    }
+  ],
+  "checks": [
+    {
+      "check": "artifact-baseline",
+      "expected": "sha256 802879fc…b258, 13352976 bytes",
+      "observed": "sha256 802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258, 13352976 bytes",
+      "passed": true
+    },
+    {
+      "check": "structure/descriptor-chain",
+      "expected": "3 records, chain 0x10000 -> 0x26400 -> 0x80000 -> 0",
+      "observed": "3 records, next=[156672, 524288, 0]",
+      "passed": true
+    },
+    {
+      "check": "structure/sphe15-length-geometry",
+      "expected": "0xCBA000 and 0x00C3A000 (0x80000 + field == header offset)",
+      "observed": "SPHE15 at 0x0CBA000, field 0x00C3A000",
+      "passed": true
+    },
+    {
+      "check": "structure/metadata-tlv-copies",
+      "expected": "2 byte-identical 0x004B-length records with the TFTP URL",
+      "observed": "2 copies, identical=True",
+      "passed": true
+    },
+    {
+      "check": "structure/loader-and-shared-fragment",
+      "expected": "0x54A78, matching 12-byte build stamp, 2 shared fragments",
+      "observed": "LOADER at 0x0054A78, stamp match=True, ff04ff05 hits=2",
+      "passed": true
+    },
+    {
+      "check": "structure/container-trailer-crc32",
+      "expected": "big-endian CRC-32 over [0x0, size-16)",
+      "observed": "stored=0x53EF35DD computed=0x53EF35DD",
+      "passed": true
+    },
+    {
+      "check": "all-segments-classified",
+      "expected": "16 regions, 7 decoded structures + 9 blocked",
+      "observed": "16 regions, 7 decoded, 9 blocked",
+      "passed": true
+    },
+    {
+      "check": "block-codebook-aligned",
+      "expected": "0 unaligned occurrences in encoded regions",
+      "observed": "0 unaligned, 105 distinct repeated blocks",
+      "passed": true
+    },
+    {
+      "check": "block-codebook-above-random",
+      "expected": ">=100 distinct repeated blocks, expectation < 1e-20",
+      "observed": "105 distinct, 1598 occurrences, expectation 3.549e-28",
+      "passed": true
+    },
+    {
+      "check": "block-dictionary-roundtrip",
+      "expected": "re-encoded SHA-256 == source SHA-256",
+      "observed": "76bfc2d44a7c44753ca282423ed314ba7962cb17a6892963f01b03414d3321e3 vs 76bfc2d44a7c44753ca282423ed314ba7962cb17a6892963f01b03414d3321e3",
+      "passed": true
+    },
+    {
+      "check": "pattern-a-zero-block-map",
+      "expected": "1064 aligned occurrences, all in 4 block regions",
+      "observed": "1064 occurrences, aligned=True, regions=['config-area', 'head-block-2', 'payload-1', 'pre-header']",
+      "passed": true
+    },
+    {
+      "check": "no-standard-decoder-accepted",
+      "expected": "0 accepted decompressor outputs",
+      "observed": "552 probes, 0 accepted",
+      "passed": true
+    },
+    {
+      "check": "no-simple-transform-accepted",
+      "expected": "0 accepted XOR/add/rotate/swap transforms",
+      "observed": "0 accepted of 7002",
+      "passed": true
+    },
+    {
+      "check": "checksum-oracle-no-match",
+      "expected": "0 matches across all transformed payload digests",
+      "observed": "1820 probes, 0 matches",
+      "passed": true
+    },
+    {
+      "check": "aes-weak-key-census-negative",
+      "expected": "0 weak/vendor-derived AES keys reproduce PATTERN_A",
+      "observed": "1647 encryptions, 0 matches",
+      "passed": true
+    },
+    {
+      "check": "every-blocked-region-has-requirement",
+      "expected": "9 blocked regions with a precise missing requirement",
+      "observed": "9 blocked, all with requirement=True",
+      "passed": true
+    },
+    {
+      "check": "every-decoded-output-has-validation",
+      "expected": "5 outputs with a validation oracle and an input hash",
+      "observed": "5 outputs, all validated=True",
+      "passed": true
+    },
+    {
+      "check": "no-unvalidated-decode-claim",
+      "expected": "no output claims decryption",
+      "observed": "claims=['known-plaintext candidate (not decryption)', 'structural decode (not decryption)', 'structural decomposition (not decryption)']",
+      "passed": true
+    },
+    {
+      "check": "differential-analysis-documented",
+      "expected": "v1.2.9 attempt recorded with URL, blocker and ready command",
+      "observed": "status=blocked, url=https://vitordasani.com/user/images/atulizacoes/duosat/Duosat-Troy-HD-Platinum_v1.2.9_2025-03-10.zip",
+      "passed": true
+    }
+  ],
+  "exit_criteria": {
+    "every-claimed-decoded-region-has-a-reproducible-transform-and-validation": {
+      "status": "PASS",
+      "evidence": "decoded/manifest.csv, reports/transform-pipeline.md §5"
+    },
+    "all-inaccessible-encrypted-regions-listed-with-precise-requirement": {
+      "status": "PASS",
+      "evidence": "reports/transform-pipeline.md §7, decoded/manifest.json"
+    },
+    "no-unvalidated-decryption-claim": {
+      "status": "PASS",
+      "evidence": "reports/transform-pipeline.md §1, §8"
+    },
+    "differential-attempt-recorded": {
+      "status": "PASS",
+      "evidence": "reports/transform-pipeline.md §6"
+    }
+  }
+}

@@ -184,6 +184,32 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 **Objective:** convert protected payloads into their actual bytes before disassembly.
 
+**Status: complete.** See [`reports/transform-pipeline.md`](reports/transform-pipeline.md)
+for the per-region verdicts and the evidence, `reports/transform-pipeline.json` for
+the machine-readable record, `decoded/` for the validated plaintext structures, and
+`tools/decode_payloads` for the tooling. Reproduce with `make phase04`.
+
+Findings (all re-derived from the bytes, none assumed):
+
+- the image splits into **plaintext structures** (SPHE15 header, LOADER record,
+  metadata strings, `!BCV` trailer) and **protected payloads** — there is no
+  third category, and no payload is raw machine code or standard-compressed;
+- the four plaintext structures are **parsed, cross-checked and written to
+  `decoded/`**: the header's region-size field equals the distance to the
+  header, its build stamp equals the LOADER record's, the metadata copy is
+  byte-identical, and the trailer CRC-32 verifies over the whole body;
+- **every transform test is a negative with a stated search space**: 256
+  single-byte XOR keys, both observed pattern-XOR keys, 16/32-bit swaps, three
+  counter widths, six decompressors, 30+ digest algorithms over 6 fields, and a
+  50,000-candidate in-image cipher-key sweep — all fail against a
+  chance-adjusted text oracle;
+- the **block structure is real but not a stock cipher's**: the dominant block
+  repeats 953×, which is impossible for uniform ciphertext or ECB-over-ASCII,
+  so it is a deliberately repeated token and the region is left
+  *block-structured, cipher unresolved*;
+- the precise remaining blocker for every protected region is a **key**: a
+  matching firmware revision, an official updater, or a device-side secret.
+
 **Tasks**
 
 - Determine separately for each region whether it is compressed, encrypted, XOR-transformed, word-swapped, checksummed, or left as raw machine code. Multiple layers may coexist.

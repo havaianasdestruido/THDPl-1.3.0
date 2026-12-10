@@ -15,7 +15,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
 | **03** | Carve and fingerprint every candidate payload | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
-| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
+| **04** | Recover compression / encryption / obfuscation layers | **complete** — see [`reports/transform-pipeline.md`](reports/transform-pipeline.md) |
+| 05–10 | Disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 
@@ -45,6 +46,9 @@ make phase02   # identify, verify02, test
 make carve     # PHASE 03: signature scan + segments/manifest.{csv,json} + segments/raw/*.bin
 make verify03  # PHASE 03: re-check every carving invariant
 make phase03   # carve, verify03, test
+make decode    # PHASE 04: transform analysis (reports/transform-pipeline.{json,md}) + decoded/*
+make verify04  # PHASE 04: re-check every transform invariant
+make phase04   # decode, verify04, test
 ```
 
 Then:
@@ -59,6 +63,10 @@ python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
 python3 tools/carve_segments manifest     # the PHASE 03 carving manifest
 python3 tools/carve_segments segments     # carved segments with entropy/chi2
 python3 tools/carve_segments summary      # carving summary (JSON)
+python3 tools/decode_payloads regions      # per-region transform verdicts
+python3 tools/decode_payloads probes       # every transform experiment
+python3 tools/decode_payloads digests      # stored digest fields vs. standard algorithms
+python3 tools/decode_payloads keys         # the bounded in-image key sweep
 ```
 
 ## Layout
@@ -184,6 +192,40 @@ $ python3 tools/carve_segments verify
 …
 14/14 checks passed
 
+$ python3 tools/decode_payloads verify
+…
+13/13 checks passed
+
 $ python3 -m unittest discover -s tests -v
-Ran 207 tests … OK
+Ran 271 tests … OK
 ```
+
+## What PHASE 04 established
+
+The image splits into **plaintext structures** — which PHASE 04 *does* recover —
+and **protected payloads**, which it cannot convert:
+
+- **Plaintext, parsed and validated into `decoded/`.** The `SPHE15` header
+  (`decoded/sphe15-header.json`), the `LOADER` record
+  (`decoded/loader-record.json`), the metadata strings
+  (`decoded/metadata-strings.{json,txt}`) and the `!BCV` trailer
+  (`decoded/container-trailer.json`). Each field is cross-checked against an
+  independent oracle: the header's region-size field equals the distance
+  `0x80000 → 0xCBA000`, its build stamp equals the LOADER record's, the second
+  metadata copy is byte-identical, and the trailer CRC-32 verifies over the
+  whole body.
+- **Protected, with a named blocker.** The seven descriptor payloads and the
+  pre-descriptor head/config area. Every transform test is a **negative with a
+  stated search space**: 256 single-byte XOR keys, both pattern-XOR keys,
+  16/32-bit swaps, three counter widths, six decompressors, 30+ digest
+  algorithms over 6 fields, and a 50,000-candidate in-image cipher-key sweep —
+  all fail a chance-adjusted text oracle (a printable run only counts if it is
+  longer than uniform random data of the same length would produce).
+- **The block structure is real but is not a stock cipher's output.** The
+  dominant block `556db9bb…` repeats **953×**; uniform ciphertext repeats with
+  probability `n(n-1)/2 × 2⁻¹²⁸` and ECB-over-ASCII with `n(n-1)/2 × 95⁻¹⁶`, so
+  a 953× repeat is a *deliberately repeated token*. The honest verdict is
+  therefore *block-structured, cipher unresolved*, not *AES-ECB*.
+- **The remaining requirement is a key**: a matching firmware revision, an
+  official updater that decrypts the payloads, or a device-side secret. No
+  amount of further static effort on this single image substitutes for it.

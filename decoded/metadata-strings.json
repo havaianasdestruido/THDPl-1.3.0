@@ -1,0 +1,42 @@
+{
+  "block_length": 75,
+  "copy_present_at_sphe": true,
+  "offset": "0x007F01C",
+  "prefix_length": 75,
+  "strings": [
+    "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+    "demo_1500",
+    "demo_1500@sunmedia"
+  ],
+  "validated": true,
+  "validations": [
+    {
+      "check": "length-prefix",
+      "expected": 75,
+      "note": "the little-endian 0x004B prefix is the block length",
+      "observed": 75,
+      "passed": true
+    },
+    {
+      "check": "string-block-verbatim",
+      "expected": "tftp://cdtftp01/user nam\u2026",
+      "note": "",
+      "observed": "tftp://cdtftp01/user nam\u2026",
+      "passed": true
+    },
+    {
+      "check": "url-scheme",
+      "expected": "tftp://",
+      "note": "the URL is well formed; the host is not assumed reachable",
+      "observed": "tftp://c",
+      "passed": true
+    },
+    {
+      "check": "copy-identical",
+      "expected": "identical",
+      "note": "second copy at 0xCBA102",
+      "observed": "identical",
+      "passed": true
+    }
+  ]
+}

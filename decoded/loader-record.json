@@ -1,0 +1,43 @@
+{
+  "dwords": [
+    "0x00000800",
+    "0x00080000",
+    "0x08000000"
+  ],
+  "offset": "0x0054A78",
+  "stamp": "e907031811072f3223106200",
+  "tag": "LOADER",
+  "tag_raw": "4c4f414445520a",
+  "test_pattern": "1122334455667788",
+  "validated": true,
+  "validations": [
+    {
+      "check": "tag",
+      "expected": "LOADER",
+      "note": "",
+      "observed": "LOADER\n",
+      "passed": true
+    },
+    {
+      "check": "test-pattern-present",
+      "expected": "1122334455667788",
+      "note": "a verbatim 8-byte test vector inside a plaintext record",
+      "observed": "1122334455667788",
+      "passed": true
+    },
+    {
+      "check": "stamp-matches-sphe-header",
+      "expected": "e907031811072f3223106200",
+      "note": "",
+      "observed": "e907031811072f3223106200",
+      "passed": true
+    },
+    {
+      "check": "tail-is-zero-filled-description",
+      "expected": "> 50% zero bytes after the test pattern",
+      "note": "the LOADER tail is a sparse numeric description, not machine code",
+      "observed": "91% zero bytes",
+      "passed": true
+    }
+  ]
+}

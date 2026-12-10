@@ -1,0 +1,39 @@
+{
+  "body_length": 13352960,
+  "computed_crc32": "0x53EF35DD",
+  "magic": "!BCV",
+  "offset": "0x0CBC000",
+  "padding": "0000000000000000",
+  "stored_crc32": "0x53EF35DD",
+  "validated": true,
+  "validations": [
+    {
+      "check": "padding-zero",
+      "expected": "8 zero bytes",
+      "note": "",
+      "observed": "0000000000000000",
+      "passed": true
+    },
+    {
+      "check": "magic",
+      "expected": "!BCV",
+      "note": "",
+      "observed": "!BCV",
+      "passed": true
+    },
+    {
+      "check": "crc32-big-endian-over-body",
+      "expected": "0x53EF35DD",
+      "note": "CRC-32/zlib over all preceding bytes, stored big-endian",
+      "observed": "0x53EF35DD",
+      "passed": true
+    },
+    {
+      "check": "body-length",
+      "expected": 13352960,
+      "note": "",
+      "observed": 13352960,
+      "passed": true
+    }
+  ]
+}

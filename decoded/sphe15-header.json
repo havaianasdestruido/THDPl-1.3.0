@@ -1,0 +1,65 @@
+{
+  "build_stamp": "e907031811072f3223106200",
+  "build_stamp_ascii": "....../2#.b.",
+  "dwords_0x1c_0x28": [
+    {
+      "load": "0x00620001",
+      "size": "0x0000013"
+    },
+    {
+      "load": "0x00000013",
+      "size": "0x00000E0"
+    },
+    {
+      "load": "0x000000E0",
+      "size": "0x0000005"
+    }
+  ],
+  "dwords_0x1c_0x28_note": "hypothesis: PHASE 02 read these as load/size pairs; no independent check confirms the split, so they are recorded, not validated",
+  "fields": {
+    "+0x06": "0x0000080",
+    "+0x08": "0x29644D21",
+    "+0x0C": "0x0C3A000"
+  },
+  "magic": "SPHE15",
+  "metadata_copy_length": 76,
+  "offset": "0x0CBA000",
+  "validated": true,
+  "validations": [
+    {
+      "check": "magic",
+      "expected": "SPHE15",
+      "note": "",
+      "observed": "SPHE15",
+      "passed": true
+    },
+    {
+      "check": "region-size-field",
+      "expected": "0x0C3A000",
+      "note": "PLAN.md's 0x00C3A000 hypothesis: +0x0C == distance 0x80000 -> 0xCBA000",
+      "observed": "0x0C3A000",
+      "passed": true
+    },
+    {
+      "check": "build-stamp-matches-loader-record",
+      "expected": "e907031811072f3223106200",
+      "note": "the SPHE15 header and the LOADER record carry the same stamp",
+      "observed": "e907031811072f3223106200",
+      "passed": true
+    },
+    {
+      "check": "metadata-copy-identical",
+      "expected": "4b00746674703a2f2f63647466747030\u2026",
+      "note": "the string block at 0xCBA102 is byte-identical to the one at 0x7F01E",
+      "observed": "4b00746674703a2f2f63647466747030\u2026",
+      "passed": true
+    },
+    {
+      "check": "erased-flash-fill-after-metadata",
+      "expected": ">= 90% 0xFF after the metadata list",
+      "note": "the remainder of the 8 KiB window is erased-flash fill, not a payload",
+      "observed": "100.0% 0xFF (0x1e98 bytes)",
+      "passed": true
+    }
+  ]
+}

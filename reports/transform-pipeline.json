@@ -1,0 +1,2179 @@
+{
+  "schema": "thdpl/transform-evidence/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "summary": {
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "regions": 13,
+    "structured_regions": 5,
+    "plaintext_regions": 4,
+    "unresolved_regions": 9,
+    "digest_fields": 6,
+    "digest_matches": 0,
+    "key_candidates": 50000,
+    "key_hits": 0,
+    "probes": 63,
+    "claimed_decodes": 5,
+    "decoded_bytes": 4871,
+    "checks_passed": 13,
+    "checks_total": 13
+  },
+  "regions": [
+    {
+      "region": "head-block-1",
+      "kind": "head",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "end": "0x0000318",
+      "entropy": 7.6593,
+      "zero_fraction": 0.0328,
+      "ff_fraction": 0.0038,
+      "block_structure": {
+        "region": "head-block-1",
+        "length": 792,
+        "blocks": 49,
+        "distinct": 49,
+        "repeated_values": 0,
+        "bytes_in_repeats": 0,
+        "fill_block": "",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 1,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "none (no repeated 16-byte block)"
+      },
+      "text": {
+        "length": 792,
+        "ascii_runs_ge6": 2,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 6,
+        "longest_rich_run": 0,
+        "text_threshold": 14,
+        "chance_longest_run": 6.73,
+        "wordlike_fraction": 0.2184,
+        "entropy": 7.659333
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0x20",
+          "candidates": 256,
+          "produced_bytes": 792,
+          "entropy_after": 7.659333,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 792,
+          "entropy_after": 7.740863,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 7,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 792,
+          "entropy_after": 7.730001,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 792,
+          "entropy_after": 7.659333,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 7,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 792,
+          "entropy_after": 7.668402,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 6,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 792,
+          "entropy_after": 7.664299,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 6,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 792,
+          "entropy_after": 7.646587,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 6,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "opaque small block (no repeats, no text, no standard framing)",
+      "confidence": "unresolved",
+      "blocker": "too small to classify: no repeated block, no text, and no standard framing; a key/algorithm hypothesis would be untestable at this size",
+      "note": "49 aligned blocks of high-entropy data; neither plaintext nor a structurally identifiable transform",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "head-block-2",
+      "kind": "head",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "end": "0x0005CD0",
+      "entropy": 7.9806,
+      "zero_fraction": 0.0037,
+      "ff_fraction": 0.0041,
+      "block_structure": {
+        "region": "head-block-2",
+        "length": 19664,
+        "blocks": 1229,
+        "distinct": 1106,
+        "repeated_values": 53,
+        "bytes_in_repeats": 2816,
+        "fill_block": "",
+        "meaningful_repeats": 53,
+        "meaningful_duplicate_blocks": 176,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 37,
+            "block": "15cd6fdefe60ce92c0a58c2efabc9b3e"
+          },
+          {
+            "count": 11,
+            "block": "556db9bb92d37f2d9464a989b6ac7902"
+          },
+          {
+            "count": 7,
+            "block": "52f4b2c626cf40c8f442a1d974b9d2fa"
+          },
+          {
+            "count": 5,
+            "block": "ea293d2544176cef89d28edbd2710d49"
+          },
+          {
+            "count": 5,
+            "block": "2f3c8eb619c0f42d6d7d5a17790719ed"
+          },
+          {
+            "count": 4,
+            "block": "48fec1e8893c3234c2ab61dd0520313b"
+          }
+        ],
+        "pattern_a_count": 11,
+        "pattern_b_count": 37,
+        "longest_run": 6,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "53 repeated non-fill blocks (heavy block structure)"
+      },
+      "text": {
+        "length": 19664,
+        "ascii_runs_ge6": 36,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 10,
+        "longest_rich_run": 10,
+        "text_threshold": 17,
+        "chance_longest_run": 9.97,
+        "wordlike_fraction": 0.218,
+        "entropy": 7.980589
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0xA1",
+          "candidates": 256,
+          "produced_bytes": 19664,
+          "entropy_after": 7.980589,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 19664,
+          "entropy_after": 7.970782,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 19664,
+          "entropy_after": 7.923441,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 19664,
+          "entropy_after": 7.980589,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 19664,
+          "entropy_after": 7.981161,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 9,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 19664,
+          "entropy_after": 7.981682,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 19664,
+          "entropy_after": 7.980992,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 8,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "block-structured, cipher unresolved (fixed 16-byte width)",
+      "confidence": "probable",
+      "blocker": "missing cipher key/IV: no key in the image satisfies the pad oracle (see key_search) and no known plaintext block is available to test an ECB/CBC hypothesis",
+      "note": "1,229 aligned blocks, 53 repeated values, dominant block x37; 53 repeated non-fill blocks (heavy block structure)",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "config-area",
+      "kind": "head",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "end": "0x000FE00",
+      "entropy": 6.9523,
+      "zero_fraction": 0.0023,
+      "ff_fraction": 0.0021,
+      "block_structure": {
+        "region": "config-area",
+        "length": 32768,
+        "blocks": 2048,
+        "distinct": 1028,
+        "repeated_values": 41,
+        "bytes_in_repeats": 16976,
+        "fill_block": "",
+        "meaningful_repeats": 41,
+        "meaningful_duplicate_blocks": 1061,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 953,
+            "block": "556db9bb92d37f2d9464a989b6ac7902"
+          },
+          {
+            "count": 15,
+            "block": "e745314ad760123b85263224fd7eb21d"
+          },
+          {
+            "count": 8,
+            "block": "1c07daa8796e728f6a74c3f9c92bd18b"
+          },
+          {
+            "count": 6,
+            "block": "0c63d0f58967808924c959e8c4de72dd"
+          },
+          {
+            "count": 3,
+            "block": "e4b3ebbb83631a0e2f110f39151700a8"
+          },
+          {
+            "count": 3,
+            "block": "1c29c336665f3296f8592987d9b5f5d1"
+          }
+        ],
+        "pattern_a_count": 953,
+        "pattern_b_count": 0,
+        "longest_run": 571,
+        "longest_run_offset": "0x0005C30",
+        "repeat_signature": "41 repeated non-fill blocks (heavy block structure)"
+      },
+      "text": {
+        "length": 32768,
+        "ascii_runs_ge6": 27,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 9,
+        "longest_rich_run": 9,
+        "text_threshold": 18,
+        "chance_longest_run": 10.49,
+        "wordlike_fraction": 0.2344,
+        "entropy": 6.952265
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0xA0",
+          "candidates": 256,
+          "produced_bytes": 32768,
+          "entropy_after": 6.952265,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 32768,
+          "entropy_after": 5.249505,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 32768,
+          "entropy_after": 6.953201,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 32768,
+          "entropy_after": 6.952265,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 9,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 32768,
+          "entropy_after": 7.066584,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 32768,
+          "entropy_after": 7.070256,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 9,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 32768,
+          "entropy_after": 7.053231,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 8,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "block-structured, cipher unresolved (fixed 16-byte width)",
+      "confidence": "probable",
+      "blocker": "missing cipher key/IV: no key in the image satisfies the pad oracle (see key_search) and no known plaintext block is available to test an ECB/CBC hypothesis",
+      "note": "2,048 aligned blocks, 41 repeated values, dominant block x953; 41 repeated non-fill blocks (heavy block structure)",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "payload-1",
+      "kind": "payload",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "end": "0x0026390",
+      "entropy": 7.9969,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0039,
+      "block_structure": {
+        "region": "payload-1",
+        "length": 90000,
+        "blocks": 5625,
+        "distinct": 5137,
+        "repeated_values": 250,
+        "bytes_in_repeats": 11808,
+        "fill_block": "",
+        "meaningful_repeats": 250,
+        "meaningful_duplicate_blocks": 738,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 39,
+            "block": "556db9bb92d37f2d9464a989b6ac7902"
+          },
+          {
+            "count": 15,
+            "block": "d3cf326fc991d5393a3dc06bfa5942ab"
+          },
+          {
+            "count": 12,
+            "block": "f64630e2f2b46ea3d16819f4084602ec"
+          },
+          {
+            "count": 12,
+            "block": "6bc208300093858477d909b932f9b691"
+          },
+          {
+            "count": 11,
+            "block": "8e7ef5aae2871abe0fd8a5910ef4fc75"
+          },
+          {
+            "count": 10,
+            "block": "551069415c17e71448ace4e2bbf7fd2b"
+          }
+        ],
+        "pattern_a_count": 39,
+        "pattern_b_count": 0,
+        "longest_run": 21,
+        "longest_run_offset": "0x0000030",
+        "repeat_signature": "250 repeated non-fill blocks (heavy block structure)"
+      },
+      "text": {
+        "length": 90000,
+        "ascii_runs_ge6": 168,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 11,
+        "longest_rich_run": 11,
+        "text_threshold": 19,
+        "chance_longest_run": 11.51,
+        "wordlike_fraction": 0.2239,
+        "entropy": 7.996909
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0xC0",
+          "candidates": 256,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996235,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 13,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.991475,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.995809,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996235,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.99652,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996223,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.995915,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "block-structured, cipher unresolved (fixed 16-byte width)",
+      "confidence": "probable",
+      "blocker": "missing cipher key/IV: no key in the image satisfies the pad oracle (see key_search) and no known plaintext block is available to test an ECB/CBC hypothesis",
+      "note": "5,625 aligned blocks, 250 repeated values, dominant block x39; 250 repeated non-fill blocks (heavy block structure)",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "payload-2",
+      "kind": "payload",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "end": "0x003B858",
+      "entropy": 7.9978,
+      "zero_fraction": 0.0042,
+      "ff_fraction": 0.0039,
+      "block_structure": {
+        "region": "payload-2",
+        "length": 86104,
+        "blocks": 5381,
+        "distinct": 5381,
+        "repeated_values": 0,
+        "bytes_in_repeats": 0,
+        "fill_block": "",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 1,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "none (no repeated 16-byte block)"
+      },
+      "text": {
+        "length": 86104,
+        "ascii_runs_ge6": 143,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 9,
+        "longest_rich_run": 9,
+        "text_threshold": 19,
+        "chance_longest_run": 11.46,
+        "wordlike_fraction": 0.2238,
+        "entropy": 7.997833
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0x40",
+          "candidates": 256,
+          "produced_bytes": 65536,
+          "entropy_after": 7.99734,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 13,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996987,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.99725,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "32-bit swap",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.99734,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997321,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997296,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 9,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997364,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 9,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "uniform random, cipher unresolved (no standard framing)",
+      "confidence": "unresolved",
+      "blocker": "missing cipher key/IV: no standard compressor, XOR key, byte swap or counter stream decodes it, and the key is not recoverable from the supplied file",
+      "note": "entropy 7.9978 bits/byte, zero repeats in 5,381 aligned blocks; indistinguishable from a high-quality stream cipher or a compressed stream without its dictionary",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "mid-payload",
+      "kind": "payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "end": "0x0054A78",
+      "entropy": 7.9983,
+      "zero_fraction": 0.004,
+      "ff_fraction": 0.004,
+      "block_structure": {
+        "region": "mid-payload",
+        "length": 102008,
+        "blocks": 6375,
+        "distinct": 6375,
+        "repeated_values": 0,
+        "bytes_in_repeats": 0,
+        "fill_block": "",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 1,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "none (no repeated 16-byte block)"
+      },
+      "text": {
+        "length": 102008,
+        "ascii_runs_ge6": 160,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 12,
+        "longest_rich_run": 12,
+        "text_threshold": 19,
+        "chance_longest_run": 11.63,
+        "wordlike_fraction": 0.2225,
+        "entropy": 7.998294
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0x00",
+          "candidates": 256,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997402,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997127,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997166,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997402,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997168,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997464,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997361,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "uniform random, cipher unresolved (no standard framing)",
+      "confidence": "unresolved",
+      "blocker": "missing cipher key/IV: no standard compressor, XOR key, byte swap or counter stream decodes it, and the key is not recoverable from the supplied file",
+      "note": "entropy 7.9983 bits/byte, zero repeats in 6,375 aligned blocks; indistinguishable from a high-quality stream cipher or a compressed stream without its dictionary",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "loader-record",
+      "kind": "structure",
+      "offset": "0x0054A78",
+      "length": "0x0000080",
+      "end": "0x0054AF8",
+      "entropy": 2.8847,
+      "zero_fraction": 0.6172,
+      "ff_fraction": 0.0156,
+      "block_structure": {
+        "region": "loader-record",
+        "length": 128,
+        "blocks": 8,
+        "distinct": 6,
+        "repeated_values": 1,
+        "bytes_in_repeats": 48,
+        "fill_block": "00000000000000000000000000000000",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 3,
+            "block": "00000000000000000000000000000000"
+          }
+        ],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 3,
+        "longest_run_offset": "0x0000050",
+        "repeat_signature": "fill block only (constant plaintext fills, not a cipher)"
+      },
+      "text": {
+        "length": 128,
+        "ascii_runs_ge6": 2,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 6,
+        "longest_rich_run": 0,
+        "text_threshold": 12,
+        "chance_longest_run": 4.89,
+        "wordlike_fraction": 0.1172,
+        "entropy": 2.884738
+      },
+      "probes": [],
+      "transform": "none (vendor plaintext)",
+      "confidence": "confirmed",
+      "blocker": "",
+      "note": "LOADER\\n tag + build stamp + test pattern; 62% zero bytes. The trailing dwords describe a load, they are not code.",
+      "validation": "structure parsers + field cross-checks (see structures)"
+    },
+    {
+      "region": "metadata-block-1",
+      "kind": "structure",
+      "offset": "0x007F01C",
+      "length": "0x000004D",
+      "end": "0x007F069",
+      "entropy": 4.5185,
+      "zero_fraction": 0.0519,
+      "ff_fraction": 0.0,
+      "block_structure": {
+        "region": "metadata-block-1",
+        "length": 77,
+        "blocks": 4,
+        "distinct": 4,
+        "repeated_values": 0,
+        "bytes_in_repeats": 0,
+        "fill_block": "",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 1,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "none (no repeated 16-byte block)"
+      },
+      "text": {
+        "length": 77,
+        "ascii_runs_ge6": 3,
+        "rich_runs_ge16": 2,
+        "longest_ascii_run": 45,
+        "longest_rich_run": 45,
+        "text_threshold": 12,
+        "chance_longest_run": 4.38,
+        "wordlike_fraction": 0.6883,
+        "entropy": 4.518483
+      },
+      "probes": [],
+      "transform": "none (vendor plaintext)",
+      "confidence": "confirmed",
+      "blocker": "",
+      "note": "0x00 0x4B length prefix + NUL-terminated tftp URL + 'demo_1500' + 'demo_1500@sunmedia' (the upgrade template).",
+      "validation": "structure parsers + field cross-checks (see structures)"
+    },
+    {
+      "region": "payload-3",
+      "kind": "payload",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "end": "0x01FDC58",
+      "entropy": 7.9999,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.004,
+      "block_structure": {
+        "region": "payload-3",
+        "length": 1559640,
+        "blocks": 97477,
+        "distinct": 97477,
+        "repeated_values": 0,
+        "bytes_in_repeats": 0,
+        "fill_block": "",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 1,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "none (no repeated 16-byte block)"
+      },
+      "text": {
+        "length": 1559640,
+        "ascii_runs_ge6": 2608,
+        "rich_runs_ge16": 1,
+        "longest_ascii_run": 16,
+        "longest_rich_run": 16,
+        "text_threshold": 22,
+        "chance_longest_run": 14.39,
+        "wordlike_fraction": 0.2229,
+        "entropy": 7.999882
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0x00",
+          "candidates": 256,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997084,
+          "rich_runs_ge16": 1,
+          "longest_ascii_run": 16,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997548,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996515,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997084,
+          "rich_runs_ge16": 1,
+          "longest_ascii_run": 18,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996902,
+          "rich_runs_ge16": 1,
+          "longest_ascii_run": 16,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996979,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997231,
+          "rich_runs_ge16": 1,
+          "longest_ascii_run": 16,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "uniform random, cipher unresolved (no standard framing)",
+      "confidence": "unresolved",
+      "blocker": "missing cipher key/IV: no standard compressor, XOR key, byte swap or counter stream decodes it, and the key is not recoverable from the supplied file",
+      "note": "entropy 7.9999 bits/byte, zero repeats in 97,477 aligned blocks; indistinguishable from a high-quality stream cipher or a compressed stream without its dictionary",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "bulk-tail",
+      "kind": "payload",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "end": "0x0CB8E68",
+      "entropy": 8.0,
+      "zero_fraction": 0.0039,
+      "ff_fraction": 0.0039,
+      "block_structure": {
+        "region": "bulk-tail",
+        "length": 11251304,
+        "blocks": 703206,
+        "distinct": 703205,
+        "repeated_values": 1,
+        "bytes_in_repeats": 32,
+        "fill_block": "",
+        "meaningful_repeats": 1,
+        "meaningful_duplicate_blocks": 2,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 2,
+            "block": "9c5e685ff83531833273f54f1a712b8b"
+          }
+        ],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 1,
+        "longest_run_offset": "0x0000010",
+        "repeat_signature": "1 repeated non-fill block(s) (structured plaintext)"
+      },
+      "text": {
+        "length": 11251304,
+        "ascii_runs_ge6": 18500,
+        "rich_runs_ge16": 2,
+        "longest_ascii_run": 16,
+        "longest_rich_run": 16,
+        "text_threshold": 24,
+        "chance_longest_run": 16.38,
+        "wordlike_fraction": 0.223,
+        "entropy": 7.999981
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0x20",
+          "candidates": 256,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997412,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 15,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.996756,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997199,
+          "rich_runs_ge16": 1,
+          "longest_ascii_run": 16,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "32-bit swap",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997412,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 11,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997174,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 9,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997059,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 65536,
+          "entropy_after": 7.997233,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 12,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "uniform random, cipher unresolved (no standard framing)",
+      "confidence": "unresolved",
+      "blocker": "missing cipher key/IV: no standard compressor, XOR key, byte swap or counter stream decodes it, and the key is not recoverable from the supplied file",
+      "note": "entropy 8.0000 bits/byte, zero repeats in 703,206 aligned blocks; indistinguishable from a high-quality stream cipher or a compressed stream without its dictionary",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "pre-header",
+      "kind": "payload",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "end": "0x0CB9508",
+      "entropy": 5.4873,
+      "zero_fraction": 0.0078,
+      "ff_fraction": 0.0,
+      "block_structure": {
+        "region": "pre-header",
+        "length": 1288,
+        "blocks": 80,
+        "distinct": 20,
+        "repeated_values": 1,
+        "bytes_in_repeats": 976,
+        "fill_block": "",
+        "meaningful_repeats": 1,
+        "meaningful_duplicate_blocks": 61,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 61,
+            "block": "556db9bb92d37f2d9464a989b6ac7902"
+          }
+        ],
+        "pattern_a_count": 61,
+        "pattern_b_count": 0,
+        "longest_run": 61,
+        "longest_run_offset": "0x0000030",
+        "repeat_signature": "1 repeated non-fill block(s) (structured plaintext)"
+      },
+      "text": {
+        "length": 1288,
+        "ascii_runs_ge6": 0,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 0,
+        "longest_rich_run": 0,
+        "text_threshold": 15,
+        "chance_longest_run": 7.22,
+        "wordlike_fraction": 0.2384,
+        "entropy": 5.487297
+      },
+      "probes": [
+        {
+          "name": "single-byte XOR",
+          "category": "xor",
+          "parameters": "key=0x20",
+          "candidates": 256,
+          "produced_bytes": 1288,
+          "entropy_after": 5.487297,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 10,
+          "decoded": false,
+          "note": "best of 256 keys"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=556db9bb92d37f2d9464a989b6ac7902 (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 1288,
+          "entropy_after": 2.558625,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "repeating XOR",
+          "category": "xor",
+          "parameters": "key=15cd6fdefe60ce92c0a58c2efabc9b3e (16 bytes)",
+          "candidates": 1,
+          "produced_bytes": 1288,
+          "entropy_after": 5.495327,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": "keystream = repeated pattern block"
+        },
+        {
+          "name": "word swap",
+          "category": "swap",
+          "parameters": "16-bit swap",
+          "candidates": 1,
+          "produced_bytes": 1288,
+          "entropy_after": 5.487297,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": ""
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 1288,
+          "entropy_after": 5.647867,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=64 endian=little start=0",
+          "candidates": 1,
+          "produced_bytes": 1288,
+          "entropy_after": 5.668686,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        },
+        {
+          "name": "counter XOR",
+          "category": "xor",
+          "parameters": "width=32 endian=big start=0",
+          "candidates": 1,
+          "produced_bytes": 1288,
+          "entropy_after": 5.706835,
+          "rich_runs_ge16": 0,
+          "longest_ascii_run": 0,
+          "decoded": false,
+          "note": "keystream = linear counter"
+        }
+      ],
+      "transform": "block-structured, cipher unresolved (fixed 16-byte width)",
+      "confidence": "probable",
+      "blocker": "missing cipher key/IV: no key in the image satisfies the pad oracle (see key_search) and no known plaintext block is available to test an ECB/CBC hypothesis",
+      "note": "80 aligned blocks, 1 repeated values, dominant block x61; 1 repeated non-fill block(s) (structured plaintext)",
+      "validation": "no decode claimed; blocker recorded"
+    },
+    {
+      "region": "sphe-header-area",
+      "kind": "payload",
+      "offset": "0x0CBA000",
+      "length": "0x0002000",
+      "end": "0x0CBC000",
+      "entropy": 0.3669,
+      "zero_fraction": 0.0251,
+      "ff_fraction": 0.9596,
+      "block_structure": {
+        "region": "sphe-header-area",
+        "length": 8192,
+        "blocks": 512,
+        "distinct": 15,
+        "repeated_values": 2,
+        "bytes_in_repeats": 7984,
+        "fill_block": "ffffffffffffffffffffffffffffffff",
+        "meaningful_repeats": 1,
+        "meaningful_duplicate_blocks": 8,
+        "chance_repeats": 0.0,
+        "top_blocks": [
+          {
+            "count": 491,
+            "block": "ffffffffffffffffffffffffffffffff"
+          },
+          {
+            "count": 8,
+            "block": "00000000000000000000000000000000"
+          }
+        ],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 491,
+        "longest_run_offset": "0x0000150",
+        "repeat_signature": "1 repeated non-fill block(s) (structured plaintext)"
+      },
+      "text": {
+        "length": 8192,
+        "ascii_runs_ge6": 4,
+        "rich_runs_ge16": 2,
+        "longest_ascii_run": 45,
+        "longest_rich_run": 45,
+        "text_threshold": 17,
+        "chance_longest_run": 9.09,
+        "wordlike_fraction": 0.0078,
+        "entropy": 0.366949
+      },
+      "probes": [],
+      "transform": "none (vendor plaintext)",
+      "confidence": "confirmed",
+      "blocker": "",
+      "note": "",
+      "validation": "structure parsers + field cross-checks (see structures)"
+    },
+    {
+      "region": "container-trailer",
+      "kind": "structure",
+      "offset": "0x0CBC000",
+      "length": "0x0000010",
+      "end": "0x0CBC010",
+      "entropy": 2.5,
+      "zero_fraction": 0.5,
+      "ff_fraction": 0.0,
+      "block_structure": {
+        "region": "container-trailer",
+        "length": 16,
+        "blocks": 1,
+        "distinct": 1,
+        "repeated_values": 0,
+        "bytes_in_repeats": 0,
+        "fill_block": "",
+        "meaningful_repeats": 0,
+        "meaningful_duplicate_blocks": 0,
+        "chance_repeats": 0.0,
+        "top_blocks": [],
+        "pattern_a_count": 0,
+        "pattern_b_count": 0,
+        "longest_run": 0,
+        "longest_run_offset": "0x0000000",
+        "repeat_signature": "none (no repeated 16-byte block)"
+      },
+      "text": {
+        "length": 16,
+        "ascii_runs_ge6": 0,
+        "rich_runs_ge16": 0,
+        "longest_ascii_run": 0,
+        "longest_rich_run": 0,
+        "text_threshold": 10,
+        "chance_longest_run": 2.8,
+        "wordlike_fraction": 0.25,
+        "entropy": 2.5
+      },
+      "probes": [],
+      "transform": "none (vendor plaintext)",
+      "confidence": "confirmed",
+      "blocker": "",
+      "note": "8 zero bytes + '!BCV' + CRC-32 (stored 0x53EF35DD vs computed 0x53EF35DD: matches).",
+      "validation": "structure parsers + field cross-checks (see structures)"
+    }
+  ],
+  "digest_fields": [
+    {
+      "field": "header@0x1000+0x00",
+      "region": "payload-1",
+      "stored": "0x0297290C",
+      "payload": {
+        "offset": "0x0010400",
+        "length": "0x0015F90"
+      },
+      "matches": [],
+      "closest": [
+        {
+          "algorithm": "dsum_le_inv",
+          "value": "0x00172F82",
+          "hamming": 8
+        },
+        {
+          "algorithm": "crc32_zlib_inv",
+          "value": "0x6217CF2D",
+          "hamming": 10
+        },
+        {
+          "algorithm": "crc32_jamcrc",
+          "value": "0x6217CF2D",
+          "hamming": 10
+        }
+      ],
+      "resolved": false,
+      "note": "no standard 32-bit digest of the stored payload equals the field"
+    },
+    {
+      "field": "header@0x26400+0x00",
+      "region": "payload-2",
+      "stored": "0x6EC6DBD0",
+      "payload": {
+        "offset": "0x0026800",
+        "length": "0x0015058"
+      },
+      "matches": [],
+      "closest": [
+        {
+          "algorithm": "sha256_first4_be",
+          "value": "0xAC68E9D0",
+          "hamming": 11
+        },
+        {
+          "algorithm": "crc32k",
+          "value": "0x34CC5EC7",
+          "hamming": 13
+        },
+        {
+          "algorithm": "crc32_xfer",
+          "value": "0x8C9EF696",
+          "hamming": 14
+        }
+      ],
+      "resolved": false,
+      "note": "no standard 32-bit digest of the stored payload equals the field"
+    },
+    {
+      "field": "header@0x80000+0x00",
+      "region": "payload-3",
+      "stored": "0x644738E5",
+      "payload": {
+        "offset": "0x0081000",
+        "length": "0x017CC58"
+      },
+      "matches": [],
+      "closest": [
+        {
+          "algorithm": "sha1_first4_be",
+          "value": "0x61A939E9",
+          "hamming": 11
+        },
+        {
+          "algorithm": "crc32c",
+          "value": "0x6812A826",
+          "hamming": 12
+        },
+        {
+          "algorithm": "crc32_iso_forward",
+          "value": "0x24868C86",
+          "hamming": 12
+        }
+      ],
+      "resolved": false,
+      "note": "no standard 32-bit digest of the stored payload equals the field"
+    },
+    {
+      "field": "sub0@0x26400+0x08",
+      "region": "mid-payload",
+      "stored": "0xFB91043A",
+      "payload": {
+        "offset": "0x003BC00",
+        "length": "0x0018E78"
+      },
+      "matches": [],
+      "closest": [
+        {
+          "algorithm": "crc32_zlib",
+          "value": "0x97BB8578",
+          "hamming": 11
+        },
+        {
+          "algorithm": "crc32_bzip2",
+          "value": "0x97BB8578",
+          "hamming": 11
+        },
+        {
+          "algorithm": "sha256_first4_le",
+          "value": "0xFF9A368F",
+          "hamming": 12
+        }
+      ],
+      "resolved": false,
+      "note": "no standard 32-bit digest of the stored payload equals the field"
+    },
+    {
+      "field": "sub0@0x80000+0x08",
+      "region": "bulk-tail",
+      "stored": "0x969A46B2",
+      "payload": {
+        "offset": "0x01FE000",
+        "length": "0x0ABAE68"
+      },
+      "matches": [],
+      "closest": [
+        {
+          "algorithm": "sha256_first4_le",
+          "value": "0xF4D81732",
+          "hamming": 9
+        },
+        {
+          "algorithm": "md5_xor_dwords",
+          "value": "0xDF184006",
+          "hamming": 11
+        },
+        {
+          "algorithm": "crc32_koopman_alt",
+          "value": "0xAFF86012",
+          "hamming": 12
+        }
+      ],
+      "resolved": false,
+      "note": "no standard 32-bit digest of the stored payload equals the field"
+    },
+    {
+      "field": "sphe15@0xCBA000+0x08",
+      "region": "sphe-header-area",
+      "stored": "0x29644D21",
+      "payload": {
+        "offset": "0x0CBA000",
+        "length": "0x0000058"
+      },
+      "matches": [],
+      "closest": [
+        {
+          "algorithm": "fletcher32",
+          "value": "0xACA0C121",
+          "hamming": 9
+        },
+        {
+          "algorithm": "crc32_posix",
+          "value": "0x2B37FD85",
+          "hamming": 11
+        },
+        {
+          "algorithm": "md5_xor_dwords",
+          "value": "0xA95400BD",
+          "hamming": 11
+        }
+      ],
+      "resolved": false,
+      "note": "no standard 32-bit digest of the stored payload equals the field"
+    }
+  ],
+  "known_plaintext": [
+    {
+      "token": "SPHE15",
+      "length": 6,
+      "occurrences": [
+        "0x0CBA000"
+      ],
+      "count": 1
+    },
+    {
+      "token": "LOADER\n",
+      "length": 7,
+      "occurrences": [
+        "0x0054A78"
+      ],
+      "count": 1
+    },
+    {
+      "token": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "length": 45,
+      "occurrences": [
+        "0x007F01E",
+        "0x0CBA102"
+      ],
+      "count": 2
+    },
+    {
+      "token": "demo_1500",
+      "length": 9,
+      "occurrences": [
+        "0x007F04C",
+        "0x007F056",
+        "0x0CBA130",
+        "0x0CBA13A"
+      ],
+      "count": 4
+    },
+    {
+      "token": "demo_1500@sunmedia",
+      "length": 18,
+      "occurrences": [
+        "0x007F056",
+        "0x0CBA13A"
+      ],
+      "count": 2
+    },
+    {
+      "token": "!BCV",
+      "length": 4,
+      "occurrences": [
+        "0x0CBC008"
+      ],
+      "count": 1
+    }
+  ],
+  "key_search": {
+    "oracle": "E(16 x 0x00) == 556db9bb92d37f2d9464a989b6ac7902",
+    "candidates_tested": 50000,
+    "search_space": "300 dictionary terms x 10 derivations + 16367 byte offsets x {16,24,32}-byte windows (AES encrypt/decrypt) and 8-byte windows (DES)",
+    "algorithms": [
+      "aes-128",
+      "aes-192",
+      "aes-256",
+      "des",
+      "3des"
+    ],
+    "hits": [],
+    "dictionary_terms": 300,
+    "window_stride": 1,
+    "seconds": 34.209,
+    "resolved": false
+  },
+  "decoder_retest": [
+    {
+      "region": "head-block-1",
+      "offset": "0x0000000",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "pre-header",
+      "offset": "0x0CB9000",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    },
+    {
+      "region": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "results": {
+        "zlib": "rejected: error",
+        "gzip": "rejected: error",
+        "raw-deflate": "rejected: error",
+        "lzma-alone": "rejected: LZMAError",
+        "xz": "rejected: LZMAError",
+        "bzip2": "rejected: OSError"
+      }
+    }
+  ],
+  "structures": {
+    "sphe15-header": {
+      "offset": "0x0CBA000",
+      "magic": "SPHE15",
+      "fields": {
+        "+0x06": "0x0000080",
+        "+0x08": "0x29644D21",
+        "+0x0C": "0x0C3A000"
+      },
+      "build_stamp": "e907031811072f3223106200",
+      "build_stamp_ascii": "....../2#.b.",
+      "dwords_0x1c_0x28": [
+        {
+          "load": "0x00620001",
+          "size": "0x0000013"
+        },
+        {
+          "load": "0x00000013",
+          "size": "0x00000E0"
+        },
+        {
+          "load": "0x000000E0",
+          "size": "0x0000005"
+        }
+      ],
+      "dwords_0x1c_0x28_note": "hypothesis: PHASE 02 read these as load/size pairs; no independent check confirms the split, so they are recorded, not validated",
+      "metadata_copy_length": 76,
+      "validations": [
+        {
+          "check": "magic",
+          "expected": "SPHE15",
+          "observed": "SPHE15",
+          "passed": true,
+          "note": ""
+        },
+        {
+          "check": "region-size-field",
+          "expected": "0x0C3A000",
+          "observed": "0x0C3A000",
+          "passed": true,
+          "note": "PLAN.md's 0x00C3A000 hypothesis: +0x0C == distance 0x80000 -> 0xCBA000"
+        },
+        {
+          "check": "build-stamp-matches-loader-record",
+          "expected": "e907031811072f3223106200",
+          "observed": "e907031811072f3223106200",
+          "passed": true,
+          "note": "the SPHE15 header and the LOADER record carry the same stamp"
+        },
+        {
+          "check": "metadata-copy-identical",
+          "expected": "4b00746674703a2f2f63647466747030…",
+          "observed": "4b00746674703a2f2f63647466747030…",
+          "passed": true,
+          "note": "the string block at 0xCBA102 is byte-identical to the one at 0x7F01E"
+        },
+        {
+          "check": "erased-flash-fill-after-metadata",
+          "expected": ">= 90% 0xFF after the metadata list",
+          "observed": "100.0% 0xFF (0x1e98 bytes)",
+          "passed": true,
+          "note": "the remainder of the 8 KiB window is erased-flash fill, not a payload"
+        }
+      ],
+      "validated": true
+    },
+    "loader-record": {
+      "offset": "0x0054A78",
+      "tag": "LOADER",
+      "tag_raw": "4c4f414445520a",
+      "stamp": "e907031811072f3223106200",
+      "test_pattern": "1122334455667788",
+      "dwords": [
+        "0x00000800",
+        "0x00080000",
+        "0x08000000"
+      ],
+      "validations": [
+        {
+          "check": "tag",
+          "expected": "LOADER",
+          "observed": "LOADER\n",
+          "passed": true,
+          "note": ""
+        },
+        {
+          "check": "test-pattern-present",
+          "expected": "1122334455667788",
+          "observed": "1122334455667788",
+          "passed": true,
+          "note": "a verbatim 8-byte test vector inside a plaintext record"
+        },
+        {
+          "check": "stamp-matches-sphe-header",
+          "expected": "e907031811072f3223106200",
+          "observed": "e907031811072f3223106200",
+          "passed": true,
+          "note": ""
+        },
+        {
+          "check": "tail-is-zero-filled-description",
+          "expected": "> 50% zero bytes after the test pattern",
+          "observed": "91% zero bytes",
+          "passed": true,
+          "note": "the LOADER tail is a sparse numeric description, not machine code"
+        }
+      ],
+      "validated": true
+    },
+    "metadata-block": {
+      "offset": "0x007F01C",
+      "prefix_length": 75,
+      "block_length": 75,
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ],
+      "copy_present_at_sphe": true,
+      "validations": [
+        {
+          "check": "length-prefix",
+          "expected": 75,
+          "observed": 75,
+          "passed": true,
+          "note": "the little-endian 0x004B prefix is the block length"
+        },
+        {
+          "check": "string-block-verbatim",
+          "expected": "tftp://cdtftp01/user nam…",
+          "observed": "tftp://cdtftp01/user nam…",
+          "passed": true,
+          "note": ""
+        },
+        {
+          "check": "url-scheme",
+          "expected": "tftp://",
+          "observed": "tftp://c",
+          "passed": true,
+          "note": "the URL is well formed; the host is not assumed reachable"
+        },
+        {
+          "check": "copy-identical",
+          "expected": "identical",
+          "observed": "identical",
+          "passed": true,
+          "note": "second copy at 0xCBA102"
+        }
+      ],
+      "validated": true
+    },
+    "container-trailer": {
+      "offset": "0x0CBC000",
+      "padding": "0000000000000000",
+      "magic": "!BCV",
+      "stored_crc32": "0x53EF35DD",
+      "computed_crc32": "0x53EF35DD",
+      "body_length": 13352960,
+      "validations": [
+        {
+          "check": "padding-zero",
+          "expected": "8 zero bytes",
+          "observed": "0000000000000000",
+          "passed": true,
+          "note": ""
+        },
+        {
+          "check": "magic",
+          "expected": "!BCV",
+          "observed": "!BCV",
+          "passed": true,
+          "note": ""
+        },
+        {
+          "check": "crc32-big-endian-over-body",
+          "expected": "0x53EF35DD",
+          "observed": "0x53EF35DD",
+          "passed": true,
+          "note": "CRC-32/zlib over all preceding bytes, stored big-endian"
+        },
+        {
+          "check": "body-length",
+          "expected": 13352960,
+          "observed": 13352960,
+          "passed": true,
+          "note": ""
+        }
+      ],
+      "validated": true
+    }
+  },
+  "decoded": [
+    {
+      "region": "sphe15-header",
+      "output": "decoded/sphe15-header.json",
+      "bytes": 1859,
+      "sha256": "94227619643eb4826d1cf9ddd907144a8ee3e2739e45efe593e9113f02b71b45",
+      "transform": "structured parse (no cipher)",
+      "validated": true,
+      "validation": "field cross-checks all pass (see structures)"
+    },
+    {
+      "region": "loader-record",
+      "output": "decoded/loader-record.json",
+      "bytes": 1077,
+      "sha256": "fd5de6d586d0e03139d3e6a93d338f3ccb898c98bfb5364a19c75b0d9e39aab1",
+      "transform": "structured parse (no cipher)",
+      "validated": true,
+      "validation": "field cross-checks all pass (see structures)"
+    },
+    {
+      "region": "metadata-strings",
+      "output": "decoded/metadata-strings.json",
+      "bytes": 1006,
+      "sha256": "54e665ad70380b920a845e319f19c81becbd7fd77be1e507fed3c70914f22325",
+      "transform": "structured parse (no cipher)",
+      "validated": true,
+      "validation": "field cross-checks all pass (see structures)"
+    },
+    {
+      "region": "container-trailer",
+      "output": "decoded/container-trailer.json",
+      "bytes": 854,
+      "sha256": "3807ac744f50ad23bd4239a47ec9ec4d49d0b924676bdfc83e7897fc54cda04b",
+      "transform": "structured parse (no cipher)",
+      "validated": true,
+      "validation": "field cross-checks all pass (see structures)"
+    },
+    {
+      "region": "metadata-strings",
+      "output": "decoded/metadata-strings.txt",
+      "bytes": 75,
+      "sha256": "3b04779cfe52a4ab52e486d848c21cbeb138828edf0bc74bbbe613bb7ff29a55",
+      "transform": "structured parse (no cipher)",
+      "validated": true,
+      "validation": "field cross-checks all pass (see structures)"
+    }
+  ],
+  "checks": [
+    {
+      "check": "regions-covered",
+      "expected": "13 regions",
+      "observed": "13 regions",
+      "passed": true,
+      "note": "every declared payload, head region and plaintext structure has a verdict"
+    },
+    {
+      "check": "block-structure-split",
+      "expected": "config-area, head-block-2, payload-1, pre-header",
+      "observed": "config-area, head-block-2, payload-1, pre-header",
+      "passed": true,
+      "note": "repeats only in the four regions PHASE 03 identified"
+    },
+    {
+      "check": "uniform-payloads-have-no-repeats",
+      "expected": "bulk-tail, mid-payload, payload-2, payload-3",
+      "observed": "bulk-tail, mid-payload, payload-2, payload-3",
+      "passed": true,
+      "note": "the four uniform payloads carry zero repeated 16-byte blocks"
+    },
+    {
+      "check": "plaintext-regions-identified",
+      "expected": "loader-record, metadata-block-1, container-trailer, sphe-header-area + head regions",
+      "observed": "container-trailer, loader-record, metadata-block-1, sphe-header-area",
+      "passed": true,
+      "note": "plaintext structures are separated from protected payloads"
+    },
+    {
+      "check": "trailer-crc-verified",
+      "expected": "computed == stored",
+      "observed": "computed == stored",
+      "passed": true,
+      "note": "PHASE 01 trailer oracle re-derived"
+    },
+    {
+      "check": "no-standard-transform-decoded",
+      "expected": "no payload probe produces text",
+      "observed": "none",
+      "passed": true,
+      "note": "single-byte XOR (256 keys), pattern XOR, swap and counter XOR all fail"
+    },
+    {
+      "check": "unresolved-regions-carry-blocker",
+      "expected": "every unresolved region names its blocker",
+      "observed": "9/9 regions",
+      "passed": true,
+      "note": "no inaccessible region is left silent"
+    },
+    {
+      "check": "digest-fields-unresolved",
+      "expected": "no standard digest matches a stored field",
+      "observed": "6 fields tested, 0 matches",
+      "passed": true,
+      "note": "the digest algorithm stays unresolved after 30+ standard candidates"
+    },
+    {
+      "check": "key-search-recorded",
+      "expected": "bounded sweep recorded, no hit",
+      "observed": "50000 candidates, 0 hits",
+      "passed": true,
+      "note": "no key in the image satisfies E(0^16) == PATTERN_A"
+    },
+    {
+      "check": "known-plaintext-anchors-present",
+      "expected": "6 anchors present",
+      "observed": "6/6 present",
+      "passed": true,
+      "note": "the plan's known plaintext is actually in the file"
+    },
+    {
+      "check": "plaintext-structures-validated",
+      "expected": "SPHE15 header, LOADER record, metadata block and trailer all validate",
+      "observed": "all validate",
+      "passed": true,
+      "note": "each recovered field is cross-checked against an independent oracle"
+    },
+    {
+      "check": "decoded-output-validated",
+      "expected": "every claimed decode passes a text oracle",
+      "observed": "5 claimed decodes, 5 validated",
+      "passed": true,
+      "note": "PHASE 04 claims no decode it cannot validate"
+    },
+    {
+      "check": "standard-decoders-still-reject",
+      "expected": "no payload decodes with a standard decompressor",
+      "observed": "all reject or decode only an accidental prefix",
+      "passed": true,
+      "note": "independent re-run of the PHASE 03 decoder probes"
+    }
+  ]
+}

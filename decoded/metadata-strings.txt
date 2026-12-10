@@ -1,0 +1,3 @@
+tftp://cdtftp01/user name/rom_net_upgrade.bin
+demo_1500
+demo_1500@sunmedia

@@ -1,0 +1,3469 @@
+{
+  "schema": "thdpl/transform-pipeline/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "summary": {
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "container_crcs_verified": 4,
+    "container_crcs_present": 4,
+    "declared_payloads": 7,
+    "decoded_payloads": 0,
+    "verified_slices": 4,
+    "regions_classified": 16,
+    "protected_regions_blocked": 9,
+    "blockers": 13,
+    "shared_16b_blocks": 72,
+    "shared_16b_blocks_non_pattern_a": 71,
+    "reference_status": "not-supplied",
+    "checks_passed": 16,
+    "checks_total": 16
+  },
+  "crc_contract": {
+    "name": "CRC-32/MPEG-2",
+    "poly": "0x04C11DB7",
+    "init": "0xFFFFFFFF",
+    "refin": false,
+    "refout": false,
+    "xorout": "0x00000000",
+    "check_123456789": "0x0376E6E7",
+    "stored_endian": "little (including unaligned LOADER+0x0E)"
+  },
+  "container_integrity": [
+    {
+      "name": "sphe15-region-crc",
+      "present": true,
+      "algorithm": "CRC-32/MPEG-2 (poly 0x04C11DB7, refin=false, refout=false, init=0xFFFFFFFF, xorout=0)",
+      "span": {
+        "start": "0x0080000",
+        "end": "0x0CBA000",
+        "length": "0x0C3A000"
+      },
+      "computed": "0x29644D21",
+      "stored": "0x29644D21",
+      "stored_offset": "0x0CBA008",
+      "stored_endian": "little",
+      "verified": true,
+      "length_field": {
+        "offset": "0x0CBA00C",
+        "value": "0x0C3A000",
+        "endian": "little",
+        "matches_span": true
+      },
+      "anchor": "sphe - u32le(+0x0C) = 0x0080000 == last descriptor record 0x0080000",
+      "alternative_readings": {
+        "stored_be": "0x214D6429",
+        "zlib_crc32_le": "0x99E18DA0",
+        "length_be": "0x0A0C300"
+      },
+      "note": "u32le(SPHE15+0x08) equals CRC-32/MPEG-2 over [sphe - u32le(+0x0C), sphe); the length field upgrades from probable (PHASE 01) to confirmed because the CRC authenticates exactly that span (anchor: sphe - u32le(+0x0C) = 0x0080000 == last descriptor record 0x0080000)",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "sphe15-table-crc",
+      "present": true,
+      "algorithm": "CRC-32/MPEG-2 (poly 0x04C11DB7, refin=false, refout=false, init=0xFFFFFFFF, xorout=0)",
+      "span": {
+        "start": "0x0CBA000",
+        "end": "0x0CBA0FC",
+        "length": "0x00000FC"
+      },
+      "computed": "0xDB1E7B0A",
+      "stored": "0xDB1E7B0A",
+      "stored_offset": "0x0CBA0FC",
+      "stored_endian": "little",
+      "verified": true,
+      "length_field": null,
+      "anchor": "fixed 0xFC-byte SPHE15 table immediately preceding its own CRC dword",
+      "alternative_readings": {
+        "stored_be": "0x0A7B1EDB",
+        "zlib_crc32_le": "0x94C18F5C"
+      },
+      "note": "dword formerly listed only as an unexplained prefix before the second TFTP block (PHASE 01) is CRC-32/MPEG-2 over SPHE15[0x00:0xFC]; it covers SPHE15+0x08 (region CRC) but not the +0x100 string block",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "loader-record-crc",
+      "present": true,
+      "algorithm": "CRC-32/MPEG-2 (poly 0x04C11DB7, refin=false, refout=false, init=0xFFFFFFFF, xorout=0)",
+      "span": {
+        "start": "0x0026400",
+        "end": "0x0054A78",
+        "length": "0x002E678"
+      },
+      "computed": "0x358E66DF",
+      "stored": "0x358E66DF",
+      "stored_offset": "0x0054A86",
+      "stored_endian": "little (unaligned)",
+      "verified": true,
+      "length_field": {
+        "offset": "0x0054A8A",
+        "value": "0x002E678",
+        "endian": "little (unaligned)",
+        "matches_span": true
+      },
+      "anchor": "descriptor-2@0x0026400",
+      "alternative_readings": {
+        "stored_be": "0xDF668E35",
+        "length_be": "0x78E60200",
+        "candidate_trials": "descriptor-1@0x0010000: crc=0x836C7A7D dist=0x0044A78; descriptor-2@0x0026400: crc=0x358E66DF dist=0x002E678; image-start: crc=0x22E5BBB1 dist=0x0054A78; payload-1-end@0x0026390: crc=0x27939B45 dist=0x002E6E8"
+      },
+      "note": "unaligned u32le(LOADER+0x0E) equals CRC-32/MPEG-2 over [0x0026400, 0x0054A78) and unaligned u32le(LOADER+0x12) = 0x002E678 = LOADER - 0x0026400; descriptor-2@0x0026400 is the unique candidate anchor satisfying both length and CRC",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "bcv-trailer-crc",
+      "present": true,
+      "algorithm": "CRC-32/ISO-HDLC (zlib: poly 0xEDB88320 reflected, init=0xFFFFFFFF, xorout=0xFFFFFFFF)",
+      "span": {
+        "start": "0x0000000",
+        "end": "0x0CBC000",
+        "length": "0x0CBC000"
+      },
+      "computed": "0x53EF35DD",
+      "stored": "0x53EF35DD",
+      "stored_offset": "0x0CBC00C",
+      "stored_endian": "big",
+      "verified": true,
+      "length_field": null,
+      "anchor": "final 16 bytes: 8 x 0x00 + '!BCV' + u32be CRC-32",
+      "alternative_readings": {
+        "stored_le": "0xDD35EF53"
+      },
+      "note": "whole-image CRC-32/zlib stored big-endian; covers both MPEG-2 spans, the head area and both SPHE15 CRC fields",
+      "confidence": "confirmed"
+    }
+  ],
+  "descriptor_integrity_coverage": [
+    {
+      "record": "0x0010000",
+      "header_end": "0x0010400",
+      "integrity_layers": [
+        "bcv-trailer-crc"
+      ],
+      "note": "record +0x00 and non-empty sub-entry +0x08 remain unresolved per-entry digests; the container CRCs above authenticate the stored bytes of the record/table, not the payload decode"
+    },
+    {
+      "record": "0x0026400",
+      "header_end": "0x0026800",
+      "integrity_layers": [
+        "loader-record-crc (header + sub-entry table)",
+        "bcv-trailer-crc"
+      ],
+      "note": "record +0x00 and non-empty sub-entry +0x08 remain unresolved per-entry digests; the container CRCs above authenticate the stored bytes of the record/table, not the payload decode"
+    },
+    {
+      "record": "0x0080000",
+      "header_end": "0x0081000",
+      "integrity_layers": [
+        "sphe15-region-crc (header + sub-entry table)",
+        "bcv-trailer-crc"
+      ],
+      "note": "record +0x00 and non-empty sub-entry +0x08 remain unresolved per-entry digests; the container CRCs above authenticate the stored bytes of the record/table, not the payload decode"
+    }
+  ],
+  "sphe_strings": {
+    "length_prefix_offset": "0x0CBA100",
+    "strings_offset": "0x0CBA102",
+    "end": "0x0CBA14D",
+    "declared_length": 75,
+    "consumed": 75,
+    "strings": [
+      "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "demo_1500",
+      "demo_1500@sunmedia"
+    ],
+    "valid": true,
+    "note": "3 printable NUL-terminated strings, consumed 75 of 75 bytes"
+  },
+  "copy1_strings": {
+    "length_prefix_offset": "0x007F01C",
+    "strings_offset": "0x007F01E",
+    "end": "0x007F069",
+    "declared_length": 75,
+    "consumed": 75,
+    "strings": [
+      "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "demo_1500",
+      "demo_1500@sunmedia"
+    ],
+    "valid": true,
+    "note": "3 printable NUL-terminated strings, consumed 75 of 75 bytes"
+  },
+  "unresolved_header_fields": [
+    {
+      "field": "SPHE15+0x06 (and overlapping dword SPHE15+0x04)",
+      "offset": "0x0CBA004",
+      "raw": "31358000",
+      "u32le": "0x00803531",
+      "u32be": "0x31358000",
+      "u16le_at_0x06": 128,
+      "status": "unresolved",
+      "note": "SPHE15 is a 6-byte tag, so +0x04..+0x05 are ASCII '15'; +0x06..+0x07 is 80 00 (u16le 0x0080 / u16be 0x8000), identical in Echolink 1506A; covered by SPHE15+0xFC table CRC, but its semantics (flags/model/attribute) are unproven"
+    },
+    {
+      "field": "LOADER+0x07..+0x0E",
+      "offset": "0x0054A7F",
+      "raw": "01000001000200",
+      "u16le_at_0x0A": 1,
+      "u16le_at_0x0C": 2,
+      "status": "unresolved",
+      "note": "bytes between the 7-byte 'LOADER\\n' tag and the unaligned CRC at +0x0E: +0x07=0x01, +0x08..+0x0B=00 00 01 00 (u16le(+0x0A)=1; LE dword 0x00010000, not the 0x0002E678 span length), +0x0C..+0x0D=02 00 (u16le=2); small version/flags candidates, semantics unproven; +0x14..+0x1B repeats SPHE15+0x10..+0x17"
+    }
+  ],
+  "declared_payloads": [
+    {
+      "name": "payload-1",
+      "source": "header@0x0010000",
+      "digest_field": "0x0010000",
+      "stored_digest": "0x0297290C",
+      "file_off": "0x0010400",
+      "file_len": "0x0015F90",
+      "file_end": "0x0026390",
+      "load_addr": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "ratio": 1.0,
+      "length_mod_16": 0,
+      "entry_type": "header"
+    },
+    {
+      "name": "payload-2",
+      "source": "header@0x0026400",
+      "digest_field": "0x0026400",
+      "stored_digest": "0x6EC6DBD0",
+      "file_off": "0x0026800",
+      "file_len": "0x0015058",
+      "file_end": "0x003B858",
+      "load_addr": "0x81600000",
+      "unpacked": "0x002F460",
+      "ratio": 2.2488,
+      "length_mod_16": 8,
+      "entry_type": "header"
+    },
+    {
+      "name": "mid-payload",
+      "source": "sub0@0x0026400",
+      "digest_field": "0x0026428",
+      "stored_digest": "0xFB91043A",
+      "file_off": "0x003BC00",
+      "file_len": "0x0018E78",
+      "file_end": "0x0054A78",
+      "load_addr": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "ratio": 2.5249,
+      "length_mod_16": 8,
+      "entry_type": "0x80000001"
+    },
+    {
+      "name": "payload-3",
+      "source": "header@0x0080000",
+      "digest_field": "0x0080000",
+      "stored_digest": "0x644738E5",
+      "file_off": "0x0081000",
+      "file_len": "0x017CC58",
+      "file_end": "0x01FDC58",
+      "load_addr": "0x80010000",
+      "unpacked": "0x03E5538",
+      "ratio": 2.6192,
+      "length_mod_16": 8,
+      "entry_type": "header"
+    },
+    {
+      "name": "bulk-tail",
+      "source": "sub0@0x0080000",
+      "digest_field": "0x0080028",
+      "stored_digest": "0x969A46B2",
+      "file_off": "0x01FE000",
+      "file_len": "0x0ABAE68",
+      "file_end": "0x0CB8E68",
+      "load_addr": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "ratio": 5.8405,
+      "length_mod_16": 8,
+      "entry_type": "0x80000002"
+    },
+    {
+      "name": "pre-header",
+      "source": "sub75@0x0080000",
+      "digest_field": "0x008085C",
+      "stored_digest": "0x00000000",
+      "file_off": "0x0CB9000",
+      "file_len": "0x0000508",
+      "file_end": "0x0CB9508",
+      "load_addr": "0x85D67400",
+      "unpacked": "0x0000400",
+      "ratio": 0.795,
+      "length_mod_16": 8,
+      "entry_type": "0x80000002"
+    },
+    {
+      "name": "sphe-header-area",
+      "source": "sub76@0x0080000",
+      "digest_field": "0x0080878",
+      "stored_digest": "0x00000000",
+      "file_off": "0x0CBA000",
+      "file_len": "0x0002000",
+      "file_end": "0x0CBC000",
+      "load_addr": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "length_mod_16": 0,
+      "entry_type": "0x80000000"
+    }
+  ],
+  "per_entry_digest_probes": [
+    {
+      "name": "payload-1",
+      "source": "header@0x0010000",
+      "digest_field": "0x0010000",
+      "stored_digest": "0x0297290C",
+      "file_off": "0x0010400",
+      "file_len": "0x0015F90",
+      "file_end": "0x0026390",
+      "load_addr": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "ratio": 1.0,
+      "length_mod_16": 0,
+      "entry_type": "header",
+      "candidates": {
+        "crc32_mpeg2": "0xAD0804BA",
+        "crc32_bzip2": "0x52F7FB45",
+        "crc32_zlib": "0x9DE830D2",
+        "crc32_jamcrc": "0x6217CF2D",
+        "adler32": "0x05C9A2F8",
+        "sum32": "0x00AE98C5",
+        "neg_sum32": "0xFF51673B",
+        "xor32_le": "0xC7F97A1F"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    },
+    {
+      "name": "payload-2",
+      "source": "header@0x0026400",
+      "digest_field": "0x0026400",
+      "stored_digest": "0x6EC6DBD0",
+      "file_off": "0x0026800",
+      "file_len": "0x0015058",
+      "file_end": "0x003B858",
+      "load_addr": "0x81600000",
+      "unpacked": "0x002F460",
+      "ratio": 2.2488,
+      "length_mod_16": 8,
+      "entry_type": "header",
+      "candidates": {
+        "crc32_mpeg2": "0xCB88C8A3",
+        "crc32_bzip2": "0x3477375C",
+        "crc32_zlib": "0x8FE1E279",
+        "crc32_jamcrc": "0x701E1D86",
+        "adler32": "0x085F2E10",
+        "sum32": "0x00A72446",
+        "neg_sum32": "0xFF58DBBA",
+        "xor32_le": "0x79EE2865"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    },
+    {
+      "name": "mid-payload",
+      "source": "sub0@0x0026400",
+      "digest_field": "0x0026428",
+      "stored_digest": "0xFB91043A",
+      "file_off": "0x003BC00",
+      "file_len": "0x0018E78",
+      "file_end": "0x0054A78",
+      "load_addr": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "ratio": 2.5249,
+      "length_mod_16": 8,
+      "entry_type": "0x80000001",
+      "candidates": {
+        "crc32_mpeg2": "0x334375AE",
+        "crc32_bzip2": "0xCCBC8A51",
+        "crc32_zlib": "0x97BB8578",
+        "crc32_jamcrc": "0x68447A87",
+        "adler32": "0x8389987F",
+        "sum32": "0x00C68CE4",
+        "neg_sum32": "0xFF39731C",
+        "xor32_le": "0x96F4A07E"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    },
+    {
+      "name": "payload-3",
+      "source": "header@0x0080000",
+      "digest_field": "0x0080000",
+      "stored_digest": "0x644738E5",
+      "file_off": "0x0081000",
+      "file_len": "0x017CC58",
+      "file_end": "0x01FDC58",
+      "load_addr": "0x80010000",
+      "unpacked": "0x03E5538",
+      "ratio": 2.6192,
+      "length_mod_16": 8,
+      "entry_type": "header",
+      "candidates": {
+        "crc32_mpeg2": "0xDB797379",
+        "crc32_bzip2": "0x24868C86",
+        "crc32_zlib": "0x30FD1CCC",
+        "crc32_jamcrc": "0xCF02E333",
+        "adler32": "0xD98451A0",
+        "sum32": "0x0BD89FE8",
+        "neg_sum32": "0xF4276018",
+        "xor32_le": "0x74AE2DF9"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    },
+    {
+      "name": "bulk-tail",
+      "source": "sub0@0x0080000",
+      "digest_field": "0x0080028",
+      "stored_digest": "0x969A46B2",
+      "file_off": "0x01FE000",
+      "file_len": "0x0ABAE68",
+      "file_end": "0x0CB8E68",
+      "load_addr": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "ratio": 5.8405,
+      "length_mod_16": 8,
+      "entry_type": "0x80000002",
+      "candidates": {
+        "crc32_mpeg2": "0xF8BC6D9E",
+        "crc32_bzip2": "0x07439261",
+        "crc32_zlib": "0xB2E7EC49",
+        "crc32_jamcrc": "0x4D1813B6",
+        "adler32": "0x2AC3E87F",
+        "sum32": "0x557CE5EF",
+        "neg_sum32": "0xAA831A11",
+        "xor32_le": "0x151C734B"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    },
+    {
+      "name": "pre-header",
+      "source": "sub75@0x0080000",
+      "digest_field": "0x008085C",
+      "stored_digest": "0x00000000",
+      "file_off": "0x0CB9000",
+      "file_len": "0x0000508",
+      "file_end": "0x0CB9508",
+      "load_addr": "0x85D67400",
+      "unpacked": "0x0000400",
+      "ratio": 0.795,
+      "length_mod_16": 8,
+      "entry_type": "0x80000002",
+      "candidates": {
+        "crc32_mpeg2": "0x5395A4A0",
+        "crc32_bzip2": "0xAC6A5B5F",
+        "crc32_zlib": "0xD7DE41C3",
+        "crc32_jamcrc": "0x2821BE3C",
+        "adler32": "0x5B209659",
+        "sum32": "0x0002963A",
+        "neg_sum32": "0xFFFD69C6",
+        "xor32_le": "0xA462FF0F"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    },
+    {
+      "name": "sphe-header-area",
+      "source": "sub76@0x0080000",
+      "digest_field": "0x0080878",
+      "stored_digest": "0x00000000",
+      "file_off": "0x0CBA000",
+      "file_len": "0x0002000",
+      "file_end": "0x0CBC000",
+      "load_addr": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "length_mod_16": 0,
+      "entry_type": "0x80000000",
+      "candidates": {
+        "crc32_mpeg2": "0x0D35C344",
+        "crc32_bzip2": "0xF2CA3CBB",
+        "crc32_zlib": "0x0180919B",
+        "crc32_jamcrc": "0xFE7F6E64",
+        "adler32": "0xEBC8C3D2",
+        "sum32": "0x001EC20F",
+        "neg_sum32": "0xFFE13DF1",
+        "xor32_le": "0x7C44CB78"
+      },
+      "matches": [],
+      "verified": false,
+      "status": "confirmed-negative (stdlib battery) / unresolved algorithm"
+    }
+  ],
+  "lzma_alone_attempts": [
+    {
+      "name": "payload-1",
+      "offset": "0x0010400",
+      "stored_length": "0x0015F90",
+      "declared_unpacked": "0x0015F90",
+      "accepted": false,
+      "reason": "implausible LZMA dictionary size 0x831C8C5C",
+      "header": {
+        "props": "0xA4",
+        "dict_size": "0x831C8C5C",
+        "unpacked_u64le": "0x974F5634612771A9"
+      },
+      "output_size": null,
+      "output_sha256": null,
+      "consumed": null,
+      "trailing_bytes": null,
+      "oracle": "not met"
+    },
+    {
+      "name": "payload-2",
+      "offset": "0x0026800",
+      "stored_length": "0x0015058",
+      "declared_unpacked": "0x002F460",
+      "accepted": false,
+      "reason": "implausible LZMA dictionary size 0x03ACD4D",
+      "header": {
+        "props": "0x29",
+        "dict_size": "0x03ACD4D",
+        "unpacked_u64le": "0x29F30437569B5B1E"
+      },
+      "output_size": null,
+      "output_sha256": null,
+      "consumed": null,
+      "trailing_bytes": null,
+      "oracle": "not met"
+    },
+    {
+      "name": "mid-payload",
+      "offset": "0x003BC00",
+      "stored_length": "0x0018E78",
+      "declared_unpacked": "0x003EE18",
+      "accepted": false,
+      "reason": "invalid LZMA properties byte 0xE3 (>= 225)",
+      "header": {
+        "props": "0xE3",
+        "dict_size": "0x438BF74E",
+        "unpacked_u64le": "0xE8ED744DD1B9CF6E"
+      },
+      "output_size": null,
+      "output_sha256": null,
+      "consumed": null,
+      "trailing_bytes": null,
+      "oracle": "not met"
+    },
+    {
+      "name": "payload-3",
+      "offset": "0x0081000",
+      "stored_length": "0x017CC58",
+      "declared_unpacked": "0x03E5538",
+      "accepted": false,
+      "reason": "implausible LZMA dictionary size 0xE0BA515",
+      "header": {
+        "props": "0x7C",
+        "dict_size": "0xE0BA515",
+        "unpacked_u64le": "0x475A3EC6AB25963A"
+      },
+      "output_size": null,
+      "output_sha256": null,
+      "consumed": null,
+      "trailing_bytes": null,
+      "oracle": "not met"
+    },
+    {
+      "name": "bulk-tail",
+      "offset": "0x01FE000",
+      "stored_length": "0x0ABAE68",
+      "declared_unpacked": "0x3EAB290",
+      "accepted": false,
+      "reason": "implausible LZMA dictionary size 0xD126533E",
+      "header": {
+        "props": "0x0B",
+        "dict_size": "0xD126533E",
+        "unpacked_u64le": "0x3C57E25DFE1B7443"
+      },
+      "output_size": null,
+      "output_sha256": null,
+      "consumed": null,
+      "trailing_bytes": null,
+      "oracle": "not met"
+    },
+    {
+      "name": "pre-header",
+      "offset": "0x0CB9000",
+      "stored_length": "0x0000508",
+      "declared_unpacked": "0x0000400",
+      "accepted": false,
+      "reason": "implausible LZMA dictionary size 0xB413E089",
+      "header": {
+        "props": "0x28",
+        "dict_size": "0xB413E089",
+        "unpacked_u64le": "0x9182A5C2B4ABE5A5"
+      },
+      "output_size": null,
+      "output_sha256": null,
+      "consumed": null,
+      "trailing_bytes": null,
+      "oracle": "not met"
+    }
+  ],
+  "block_analysis": {
+    "structured_regions": {
+      "head-block-2": {
+        "span": {
+          "offset": "0x0001000",
+          "length": "0x0004CD0",
+          "end": "0x0005CD0"
+        },
+        "repeated_distinct_16b": 53,
+        "max_count_16b": 37,
+        "pattern_a_count": 11,
+        "pattern_a_runs": [
+          {
+            "offset": "0x0001010",
+            "blocks": 6,
+            "end": "0x0001070"
+          },
+          {
+            "offset": "0x0001090",
+            "blocks": 1,
+            "end": "0x00010A0"
+          },
+          {
+            "offset": "0x0001E00",
+            "blocks": 1,
+            "end": "0x0001E10"
+          },
+          {
+            "offset": "0x0001F00",
+            "blocks": 1,
+            "end": "0x0001F10"
+          },
+          {
+            "offset": "0x0001F20",
+            "blocks": 1,
+            "end": "0x0001F30"
+          },
+          {
+            "offset": "0x0001FB0",
+            "blocks": 1,
+            "end": "0x0001FC0"
+          }
+        ],
+        "pattern_b_count": 37,
+        "pattern_b_first_last": [
+          "0x0001340",
+          "0x0001BE0"
+        ],
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "config-area": {
+        "span": {
+          "offset": "0x0007E00",
+          "length": "0x0008000",
+          "end": "0x000FE00"
+        },
+        "repeated_distinct_16b": 41,
+        "max_count_16b": 953,
+        "pattern_a_count": 953,
+        "pattern_a_runs": [
+          {
+            "offset": "0x000DA30",
+            "blocks": 571,
+            "end": "0x000FDE0"
+          },
+          {
+            "offset": "0x0009450",
+            "blocks": 155,
+            "end": "0x0009E00"
+          },
+          {
+            "offset": "0x0008660",
+            "blocks": 122,
+            "end": "0x0008E00"
+          },
+          {
+            "offset": "0x0009F50",
+            "blocks": 105,
+            "end": "0x000A5E0"
+          }
+        ],
+        "pattern_b_count": 0,
+        "pattern_b_first_last": null,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "payload-1": {
+        "span": {
+          "offset": "0x0010400",
+          "length": "0x0015F90",
+          "end": "0x0026390"
+        },
+        "repeated_distinct_16b": 250,
+        "max_count_16b": 39,
+        "pattern_a_count": 39,
+        "pattern_a_runs": [
+          {
+            "offset": "0x0010430",
+            "blocks": 21,
+            "end": "0x0010580"
+          },
+          {
+            "offset": "0x0026240",
+            "blocks": 4,
+            "end": "0x0026280"
+          },
+          {
+            "offset": "0x0026200",
+            "blocks": 3,
+            "end": "0x0026230"
+          },
+          {
+            "offset": "0x0026290",
+            "blocks": 3,
+            "end": "0x00262C0"
+          },
+          {
+            "offset": "0x00262D0",
+            "blocks": 3,
+            "end": "0x0026300"
+          },
+          {
+            "offset": "0x00106C0",
+            "blocks": 2,
+            "end": "0x00106E0"
+          },
+          {
+            "offset": "0x00261C0",
+            "blocks": 2,
+            "end": "0x00261E0"
+          },
+          {
+            "offset": "0x001EE50",
+            "blocks": 1,
+            "end": "0x001EE60"
+          }
+        ],
+        "pattern_b_count": 0,
+        "pattern_b_first_last": null,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "pre-header": {
+        "span": {
+          "offset": "0x0CB9000",
+          "length": "0x0000400",
+          "end": "0x0CB9400"
+        },
+        "repeated_distinct_16b": 1,
+        "max_count_16b": 61,
+        "pattern_a_count": 61,
+        "pattern_a_runs": [
+          {
+            "offset": "0x0CB9030",
+            "blocks": 61,
+            "end": "0x0CB9400"
+          }
+        ],
+        "pattern_b_count": 0,
+        "pattern_b_first_last": null,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      }
+    },
+    "nonrepeating_regions": {
+      "head-block-1": {
+        "span": {
+          "offset": "0x0000000",
+          "length": "0x0000318"
+        },
+        "repeated_distinct_16b": 0,
+        "max_count_16b": 1,
+        "length_mod_16": 8
+      },
+      "payload-2": {
+        "span": {
+          "offset": "0x0026800",
+          "length": "0x0015058"
+        },
+        "repeated_distinct_16b": 0,
+        "max_count_16b": 1,
+        "length_mod_16": 8
+      },
+      "mid-payload": {
+        "span": {
+          "offset": "0x003BC00",
+          "length": "0x0018E78"
+        },
+        "repeated_distinct_16b": 0,
+        "max_count_16b": 1,
+        "length_mod_16": 8
+      },
+      "payload-3": {
+        "span": {
+          "offset": "0x0081000",
+          "length": "0x017CC58"
+        },
+        "repeated_distinct_16b": 0,
+        "max_count_16b": 1,
+        "length_mod_16": 8
+      },
+      "bulk-tail": {
+        "span": {
+          "offset": "0x01FE000",
+          "length": "0x0ABAE68"
+        },
+        "repeated_distinct_16b": 1,
+        "max_count_16b": 2,
+        "length_mod_16": 8
+      }
+    },
+    "shared_blocks_total": 72,
+    "shared_blocks_non_pattern_a": 71,
+    "random_collision_estimate": "1.18e-31",
+    "shared_blocks": [
+      {
+        "block": "556db9bb92d37f2d9464a989b6ac7902",
+        "regions": [
+          "config-area",
+          "head-block-2",
+          "payload-1",
+          "pre-header"
+        ],
+        "is_pattern_a": true,
+        "sample_offsets": {
+          "config-area": [
+            "0x0008660",
+            "0x0008670",
+            "0x0008680",
+            "0x0008690",
+            "0x00086A0",
+            "0x00086B0",
+            "0x00086C0",
+            "0x00086D0"
+          ],
+          "head-block-2": [
+            "0x0001010",
+            "0x0001020",
+            "0x0001030",
+            "0x0001040",
+            "0x0001050",
+            "0x0001060",
+            "0x0001090",
+            "0x0001E00"
+          ],
+          "payload-1": [
+            "0x0010430",
+            "0x0010440",
+            "0x0010450",
+            "0x0010460",
+            "0x0010470",
+            "0x0010480",
+            "0x0010490",
+            "0x00104A0"
+          ],
+          "pre-header": [
+            "0x0CB9030",
+            "0x0CB9040",
+            "0x0CB9050",
+            "0x0CB9060",
+            "0x0CB9070",
+            "0x0CB9080",
+            "0x0CB9090",
+            "0x0CB90A0"
+          ]
+        }
+      },
+      {
+        "block": "cf85c4872978ad81928765010290961d",
+        "regions": [
+          "config-area",
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000D070"
+          ],
+          "head-block-2": [
+            "0x00033E0",
+            "0x0005510"
+          ],
+          "payload-1": [
+            "0x00156B0",
+            "0x0016E50",
+            "0x0017BD0",
+            "0x001CAB0",
+            "0x00206A0"
+          ]
+        }
+      },
+      {
+        "block": "001e214034003f655c4d20f530d883f8",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004BB0"
+          ],
+          "payload-1": [
+            "0x0014E80"
+          ]
+        }
+      },
+      {
+        "block": "0653770852c98c109fe47097322c04d1",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004C10"
+          ],
+          "payload-1": [
+            "0x0014F00"
+          ]
+        }
+      },
+      {
+        "block": "07556371a1a82567daeccb1fcae39d68",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001D70"
+          ],
+          "payload-1": [
+            "0x0021DE0"
+          ]
+        }
+      },
+      {
+        "block": "08ed4fae50697263314392c00637c88b",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001D90"
+          ],
+          "payload-1": [
+            "0x0010D80"
+          ]
+        }
+      },
+      {
+        "block": "0939f5990ff288d256ada606cfd6a70a",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004410",
+            "0x0004550"
+          ],
+          "payload-1": [
+            "0x0014450"
+          ]
+        }
+      },
+      {
+        "block": "0d180db896d4c0fc75759d8c152cf0fe",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004460"
+          ],
+          "payload-1": [
+            "0x0014360"
+          ]
+        }
+      },
+      {
+        "block": "1030769871461ddca04cbcaab1fd7678",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00044C0"
+          ],
+          "payload-1": [
+            "0x00143C0"
+          ]
+        }
+      },
+      {
+        "block": "13c9037b5bb4e4e0317b3e0d462247d3",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000AAD0"
+          ],
+          "payload-1": [
+            "0x0013240"
+          ]
+        }
+      },
+      {
+        "block": "1463b2f1549007c59610b287274907e6",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001DE0"
+          ],
+          "payload-1": [
+            "0x0010DD0"
+          ]
+        }
+      },
+      {
+        "block": "17697cc46c13be0879e413d5e07cdbe6",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001DC0"
+          ],
+          "payload-1": [
+            "0x0010DB0"
+          ]
+        }
+      },
+      {
+        "block": "193c0272eb3b5a6889e9cd4d3f896854",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004800",
+            "0x00057C0"
+          ],
+          "payload-1": [
+            "0x0013000",
+            "0x0013B70",
+            "0x0015350",
+            "0x00184F0",
+            "0x0018770",
+            "0x0020A30"
+          ]
+        }
+      },
+      {
+        "block": "1d2fcba4ed2d4208188273cbd4b19dd3",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005520"
+          ],
+          "payload-1": [
+            "0x001C8A0"
+          ]
+        }
+      },
+      {
+        "block": "2389aec06a84a98811470e09b9ea839e",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005580"
+          ],
+          "payload-1": [
+            "0x0013BE0"
+          ]
+        }
+      },
+      {
+        "block": "2464fe10044228aac05bdc7b30acc26b",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00045A0"
+          ],
+          "payload-1": [
+            "0x00144B0"
+          ]
+        }
+      },
+      {
+        "block": "24772875f8fd859f5c9828355c6d9b44",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004C00",
+            "0x0005710"
+          ],
+          "payload-1": [
+            "0x00147A0",
+            "0x0014EF0",
+            "0x0018110",
+            "0x0018140",
+            "0x001B0F0",
+            "0x0020A80",
+            "0x0020F10"
+          ]
+        }
+      },
+      {
+        "block": "24ce02ac14cbfedb3504c03f541f4ef5",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005540"
+          ],
+          "payload-1": [
+            "0x0013BA0"
+          ]
+        }
+      },
+      {
+        "block": "2c5d0766d7318104f8e9510fbe267f2c",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00052F0"
+          ],
+          "payload-1": [
+            "0x0011770",
+            "0x00137C0",
+            "0x0013980",
+            "0x0014160"
+          ]
+        }
+      },
+      {
+        "block": "2ccc14365d36a16f26961f3bb3100f98",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004680"
+          ],
+          "payload-1": [
+            "0x00145D0"
+          ]
+        }
+      },
+      {
+        "block": "3718210f30c537713a035d5a12a984c7",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001DB0"
+          ],
+          "payload-1": [
+            "0x0010DA0"
+          ]
+        }
+      },
+      {
+        "block": "390b629ac7a925f5dc3ed54b59306d94",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005600"
+          ],
+          "payload-1": [
+            "0x001BDA0",
+            "0x001BDC0",
+            "0x001BDE0"
+          ]
+        }
+      },
+      {
+        "block": "3b05c53f021ec0eaf394cdbf36033bb3",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005BD0",
+            "0x0005BE0",
+            "0x0005BF0"
+          ],
+          "payload-1": [
+            "0x00202B0"
+          ]
+        }
+      },
+      {
+        "block": "3c0ee3e676102cf8b9ed4c170aaa62c3",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001FF0"
+          ],
+          "payload-1": [
+            "0x0014AD0",
+            "0x00200A0"
+          ]
+        }
+      },
+      {
+        "block": "4795145f3d631aa2aff0b16eaa6ad386",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004480"
+          ],
+          "payload-1": [
+            "0x0014380"
+          ]
+        }
+      },
+      {
+        "block": "47bac2e1554ecf61ab1c6306de06fd55",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005650"
+          ],
+          "payload-1": [
+            "0x0016D50",
+            "0x0016DA0"
+          ]
+        }
+      },
+      {
+        "block": "4bb0dcf7a35d053ec31314239e31bc5e",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001DA0"
+          ],
+          "payload-1": [
+            "0x0010D90"
+          ]
+        }
+      },
+      {
+        "block": "4f225d293c33741ab94e4e167f5ddaca",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005940"
+          ],
+          "payload-1": [
+            "0x0012100",
+            "0x0012220",
+            "0x0015A90",
+            "0x0015B30",
+            "0x0015B50",
+            "0x00171A0"
+          ]
+        }
+      },
+      {
+        "block": "51961e3c130c586b18edd26e4571dc92",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004C20"
+          ],
+          "payload-1": [
+            "0x0014F10"
+          ]
+        }
+      },
+      {
+        "block": "551069415c17e71448ace4e2bbf7fd2b",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000BF40",
+            "0x000BF90"
+          ],
+          "payload-1": [
+            "0x0017AD0",
+            "0x0018B70",
+            "0x0018C90",
+            "0x0018CC0",
+            "0x0018CF0",
+            "0x0018D20",
+            "0x0018D50",
+            "0x0018D80"
+          ]
+        }
+      },
+      {
+        "block": "563e5f0217f7b3fe1775d0611168779f",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0007EC0"
+          ],
+          "head-block-2": [
+            "0x0001130",
+            "0x0001180",
+            "0x0001970"
+          ]
+        }
+      },
+      {
+        "block": "5acdf6df222420e0a662507a1f5326b1",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000BC60"
+          ],
+          "payload-1": [
+            "0x0019CA0"
+          ]
+        }
+      },
+      {
+        "block": "5cac6b3b8cb9de0e35d2727e9f61b576",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000BA60"
+          ],
+          "payload-1": [
+            "0x0018C00"
+          ]
+        }
+      },
+      {
+        "block": "6030b8e05862ea3487cb48c19753006f",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000B610"
+          ],
+          "payload-1": [
+            "0x0016250"
+          ]
+        }
+      },
+      {
+        "block": "6141952a2d5db9f58170815b204e2b8d",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004D70"
+          ],
+          "payload-1": [
+            "0x00150C0"
+          ]
+        }
+      },
+      {
+        "block": "69c722acc9f6f36ead6dca7e7debfaff",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0007ED0"
+          ],
+          "head-block-2": [
+            "0x0001140"
+          ]
+        }
+      },
+      {
+        "block": "6ca7757b0ea07e594147fb02b584245a",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004EF0"
+          ],
+          "payload-1": [
+            "0x00150E0"
+          ]
+        }
+      },
+      {
+        "block": "702ef9c0ad8a4fc89508ee2a939f0f66",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000D060"
+          ],
+          "payload-1": [
+            "0x001CAA0"
+          ]
+        }
+      },
+      {
+        "block": "734be447df8c39685a3884a71ee72bd7",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005A50"
+          ],
+          "payload-1": [
+            "0x0016350",
+            "0x001D050"
+          ]
+        }
+      },
+      {
+        "block": "75fa07044e772e0d82aa8b4c1a51f0fd",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000B5D0",
+            "0x000C1A0"
+          ],
+          "payload-1": [
+            "0x0021690"
+          ]
+        }
+      },
+      {
+        "block": "7cbb0bdd5d8eb45be342c363eea79409",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004690"
+          ],
+          "payload-1": [
+            "0x00145E0"
+          ]
+        }
+      },
+      {
+        "block": "7e3c7dcc8bd3bb0fda2c50b0948d99e5",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004BD0"
+          ],
+          "payload-1": [
+            "0x0014EA0"
+          ]
+        }
+      },
+      {
+        "block": "83049b897f81f7e1d1a886be897c4066",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0002210"
+          ],
+          "payload-1": [
+            "0x0012A80",
+            "0x0012D50"
+          ]
+        }
+      },
+      {
+        "block": "8425b681a0d941c7f86fa722b8750fd8",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00044D0"
+          ],
+          "payload-1": [
+            "0x00143D0"
+          ]
+        }
+      },
+      {
+        "block": "85446b4184abf27002f4e2c80bf0c7bb",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00050D0"
+          ],
+          "payload-1": [
+            "0x001D480",
+            "0x0020D10"
+          ]
+        }
+      },
+      {
+        "block": "87d7abf5394d67fd661fb8a5ccb0f1f3",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0008320",
+            "0x0008350"
+          ],
+          "head-block-2": [
+            "0x00014F0",
+            "0x0001840"
+          ]
+        }
+      },
+      {
+        "block": "94781612190b41539a6bb7af82ad99f9",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00052C0"
+          ],
+          "payload-1": [
+            "0x0013950"
+          ]
+        }
+      },
+      {
+        "block": "953572ec167a8268c3d18224ef1a1b21",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0008230",
+            "0x0008260"
+          ],
+          "head-block-2": [
+            "0x00017B0"
+          ]
+        }
+      },
+      {
+        "block": "95ad7b948fc2d037f2c1f2b3a8080dc1",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000A690"
+          ],
+          "payload-1": [
+            "0x00132B0"
+          ]
+        }
+      },
+      {
+        "block": "a0f1e10bb057ea379fa5df5716590917",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000BF60"
+          ],
+          "payload-1": [
+            "0x0017AA0",
+            "0x0019F70"
+          ]
+        }
+      },
+      {
+        "block": "aab63a030dcbe96b3ab23279ce3fc1cc",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001280"
+          ],
+          "payload-1": [
+            "0x0010710"
+          ]
+        }
+      },
+      {
+        "block": "ad5fca3fe1886c0773163f7d356942ea",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000BA20"
+          ],
+          "payload-1": [
+            "0x0017970",
+            "0x0018BB0"
+          ]
+        }
+      },
+      {
+        "block": "ad7cba80c014d115dc804235d441b303",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00046A0"
+          ],
+          "payload-1": [
+            "0x00145F0"
+          ]
+        }
+      },
+      {
+        "block": "b6b3fcab9ebd7bd943d16e33b7546970",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0008200"
+          ],
+          "head-block-2": [
+            "0x0001750",
+            "0x0001A40"
+          ]
+        }
+      },
+      {
+        "block": "b6e2680fac18abdfca53c7e983c1da36",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x00082C0"
+          ],
+          "head-block-2": [
+            "0x00017E0"
+          ]
+        }
+      },
+      {
+        "block": "bfc034b109c19a49df912dd3d9177bbb",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0007F30"
+          ],
+          "head-block-2": [
+            "0x0001190"
+          ]
+        }
+      },
+      {
+        "block": "c11edce1083cbcb3368e089d35856dda",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004450",
+            "0x0004510",
+            "0x0005880"
+          ],
+          "payload-1": [
+            "0x0014350",
+            "0x0014410",
+            "0x0017210",
+            "0x00189D0",
+            "0x00193A0",
+            "0x001BED0",
+            "0x001C120",
+            "0x001C840"
+          ]
+        }
+      },
+      {
+        "block": "c9ec7846523700e823c8b083b06f1d20",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00047F0"
+          ],
+          "payload-1": [
+            "0x0018760"
+          ]
+        }
+      },
+      {
+        "block": "cb6cbefa51fc5befcfb6c8d9392b0c03",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004F00"
+          ],
+          "payload-1": [
+            "0x00150F0"
+          ]
+        }
+      },
+      {
+        "block": "cd2a97fb8e958e1c84df567360d3ce31",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000CC30"
+          ],
+          "payload-1": [
+            "0x0013DB0",
+            "0x0014010",
+            "0x001FCB0",
+            "0x001FD60",
+            "0x0020880"
+          ]
+        }
+      },
+      {
+        "block": "cf9c751e3b2c2b9b53518b52b4e13584",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x00059C0"
+          ],
+          "payload-1": [
+            "0x0021270"
+          ]
+        }
+      },
+      {
+        "block": "d42a18a907efebc6d2f13ade9349a7f9",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0008290"
+          ],
+          "head-block-2": [
+            "0x0001360"
+          ]
+        }
+      },
+      {
+        "block": "d76d7b06f32696b792408468afe70ccb",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005440"
+          ],
+          "payload-1": [
+            "0x00148C0",
+            "0x0017F90"
+          ]
+        }
+      },
+      {
+        "block": "e70887cade58b82687033e8edd89484c",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005530"
+          ],
+          "payload-1": [
+            "0x0013B90"
+          ]
+        }
+      },
+      {
+        "block": "e95e1078c165d5e467ad08a3437e25ff",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0001DD0"
+          ],
+          "payload-1": [
+            "0x0010DC0"
+          ]
+        }
+      },
+      {
+        "block": "ea293d2544176cef89d28edbd2710d49",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x0008110",
+            "0x00082F0"
+          ],
+          "head-block-2": [
+            "0x0001330",
+            "0x0001420",
+            "0x0001520",
+            "0x0001870",
+            "0x0001BC0"
+          ]
+        }
+      },
+      {
+        "block": "edde9c254811c957062fc661a9a04e30",
+        "regions": [
+          "config-area",
+          "head-block-2"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x00083E0"
+          ],
+          "head-block-2": [
+            "0x0001650",
+            "0x0001A70"
+          ]
+        }
+      },
+      {
+        "block": "ef911bb95b2432e6f04eadff1253962d",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000B380"
+          ],
+          "payload-1": [
+            "0x0021920"
+          ]
+        }
+      },
+      {
+        "block": "f0d269cb4e819861daee5fa07a877683",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000A8C0"
+          ],
+          "payload-1": [
+            "0x0013330",
+            "0x0016E90",
+            "0x0017BF0",
+            "0x001AE60",
+            "0x001CA20",
+            "0x0020500",
+            "0x00206E0",
+            "0x0021620"
+          ]
+        }
+      },
+      {
+        "block": "f64630e2f2b46ea3d16819f4084602ec",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0005AA0"
+          ],
+          "payload-1": [
+            "0x00139B0",
+            "0x0013A30",
+            "0x0013A60",
+            "0x0015E50",
+            "0x0015E80",
+            "0x00163E0",
+            "0x0017280",
+            "0x00172D0"
+          ]
+        }
+      },
+      {
+        "block": "f98937d0cd55ea148ac0a4008e988960",
+        "regions": [
+          "head-block-2",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "head-block-2": [
+            "0x0004470"
+          ],
+          "payload-1": [
+            "0x0014370"
+          ]
+        }
+      },
+      {
+        "block": "fe1309c94f73dc71464f06bec9375e8c",
+        "regions": [
+          "config-area",
+          "payload-1"
+        ],
+        "is_pattern_a": false,
+        "sample_offsets": {
+          "config-area": [
+            "0x000BF50"
+          ],
+          "payload-1": [
+            "0x0019F60"
+          ]
+        }
+      }
+    ],
+    "pattern_a_total": 1064,
+    "pattern_b_total_in_structured": 37,
+    "pattern_b_elsewhere": [],
+    "payload_1_head_repeats": [
+      {
+        "block_index": 0,
+        "block": "a45c8c1c83a971276134564f977f2d37",
+        "count": 2,
+        "offsets_rel": [
+          "0x0000000",
+          "0x0000470"
+        ]
+      },
+      {
+        "block_index": 1,
+        "block": "0d4a3d1b40562d2a8b724dda198ffae2",
+        "count": 2,
+        "offsets_rel": [
+          "0x0000010",
+          "0x0000180"
+        ]
+      },
+      {
+        "block_index": 2,
+        "block": "3224e88242ea5bb002fd1c1b11616a40",
+        "count": 2,
+        "offsets_rel": [
+          "0x0000020",
+          "0x0000190"
+        ]
+      }
+    ],
+    "pre_header_detail": {
+      "declared_unpacked": "0x0000400",
+      "stored_length": "0x0000508",
+      "block_part_length": "0x0000400",
+      "leading_blocks": [
+        "2889e013b4a5e5abb4c2a58291f12ade",
+        "63ed1dcaed1bf9c34ec85362c9fb0045",
+        "c2bdb910951a522b3f2a3b0ac1e381e0"
+      ],
+      "pattern_a_runs": [
+        {
+          "offset": "0x0CB9030",
+          "blocks": 61,
+          "end": "0x0CB9400"
+        }
+      ],
+      "tail_offset": "0x0CB9400",
+      "tail_length": "0x0000108",
+      "tail_prefix_hex": "0000000000000000",
+      "tail_body_length": "0x0000100",
+      "tail_body_entropy": 7.1333,
+      "tail_body_repeated_16b": 0
+    },
+    "interpretation": "same deterministic 16-byte block transform and key/schedule across head-block-2, config-area, payload-1 and pre-header[0:0x400] (confirmed sharing; cipher family consistent with AES-class 128-bit ECB, exact cipher/key unresolved)"
+  },
+  "keyless_probes": [
+    {
+      "segment": "payload-2",
+      "sample_length": "0x0010000",
+      "base_entropy": 7.9973,
+      "lags": [
+        {
+          "lag": 1,
+          "xor_entropy": 7.9972,
+          "sub_entropy": 7.9973,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 2,
+          "xor_entropy": 7.9969,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 4,
+          "xor_entropy": 7.9971,
+          "sub_entropy": 7.9976,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 8,
+          "xor_entropy": 7.997,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 16,
+          "xor_entropy": 7.9971,
+          "sub_entropy": 7.9965,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 32,
+          "xor_entropy": 7.9971,
+          "sub_entropy": 7.9976,
+          "head_lzma_prop_at_lag": false
+        }
+      ],
+      "feedback_anomalies": [],
+      "known_plaintext_keystream": {
+        "tested": 36,
+        "model_evaluations": 648,
+        "shifts": [
+          0,
+          8
+        ],
+        "models": [
+          "direct LZMA-Alone header",
+          "byte-affine LCG mod 256 (solved from 3 bytes, verified over 12)",
+          "u32 LCG mod 2^32 LE/BE (solved from 3 words, verified on byte 13)",
+          "6 standard u32 LCG constants (verified over 3 words)",
+          "xorshift32(13,17,5) LE/BE (verified over 3 words)"
+        ],
+        "hits": []
+      },
+      "accepted": false
+    },
+    {
+      "segment": "mid-payload",
+      "sample_length": "0x0010000",
+      "base_entropy": 7.9974,
+      "lags": [
+        {
+          "lag": 1,
+          "xor_entropy": 7.9973,
+          "sub_entropy": 7.9968,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 2,
+          "xor_entropy": 7.9974,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 4,
+          "xor_entropy": 7.9975,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 8,
+          "xor_entropy": 7.9968,
+          "sub_entropy": 7.9969,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 16,
+          "xor_entropy": 7.9963,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 32,
+          "xor_entropy": 7.9973,
+          "sub_entropy": 7.9969,
+          "head_lzma_prop_at_lag": false
+        }
+      ],
+      "feedback_anomalies": [],
+      "known_plaintext_keystream": {
+        "tested": 36,
+        "model_evaluations": 648,
+        "shifts": [
+          0,
+          8
+        ],
+        "models": [
+          "direct LZMA-Alone header",
+          "byte-affine LCG mod 256 (solved from 3 bytes, verified over 12)",
+          "u32 LCG mod 2^32 LE/BE (solved from 3 words, verified on byte 13)",
+          "6 standard u32 LCG constants (verified over 3 words)",
+          "xorshift32(13,17,5) LE/BE (verified over 3 words)"
+        ],
+        "hits": []
+      },
+      "accepted": false
+    },
+    {
+      "segment": "payload-3",
+      "sample_length": "0x0010000",
+      "base_entropy": 7.9971,
+      "lags": [
+        {
+          "lag": 1,
+          "xor_entropy": 7.997,
+          "sub_entropy": 7.9975,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 2,
+          "xor_entropy": 7.9971,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 4,
+          "xor_entropy": 7.9971,
+          "sub_entropy": 7.9973,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 8,
+          "xor_entropy": 7.9967,
+          "sub_entropy": 7.9973,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 16,
+          "xor_entropy": 7.9971,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 32,
+          "xor_entropy": 7.9973,
+          "sub_entropy": 7.9974,
+          "head_lzma_prop_at_lag": false
+        }
+      ],
+      "feedback_anomalies": [],
+      "known_plaintext_keystream": {
+        "tested": 36,
+        "model_evaluations": 648,
+        "shifts": [
+          0,
+          8
+        ],
+        "models": [
+          "direct LZMA-Alone header",
+          "byte-affine LCG mod 256 (solved from 3 bytes, verified over 12)",
+          "u32 LCG mod 2^32 LE/BE (solved from 3 words, verified on byte 13)",
+          "6 standard u32 LCG constants (verified over 3 words)",
+          "xorshift32(13,17,5) LE/BE (verified over 3 words)"
+        ],
+        "hits": []
+      },
+      "accepted": false
+    },
+    {
+      "segment": "bulk-tail",
+      "sample_length": "0x0010000",
+      "base_entropy": 7.9974,
+      "lags": [
+        {
+          "lag": 1,
+          "xor_entropy": 7.9969,
+          "sub_entropy": 7.9971,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 2,
+          "xor_entropy": 7.9968,
+          "sub_entropy": 7.9974,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 4,
+          "xor_entropy": 7.9975,
+          "sub_entropy": 7.9971,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 8,
+          "xor_entropy": 7.9974,
+          "sub_entropy": 7.9971,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 16,
+          "xor_entropy": 7.997,
+          "sub_entropy": 7.997,
+          "head_lzma_prop_at_lag": false
+        },
+        {
+          "lag": 32,
+          "xor_entropy": 7.9972,
+          "sub_entropy": 7.9972,
+          "head_lzma_prop_at_lag": false
+        }
+      ],
+      "feedback_anomalies": [],
+      "known_plaintext_keystream": {
+        "tested": 36,
+        "model_evaluations": 648,
+        "shifts": [
+          0,
+          8
+        ],
+        "models": [
+          "direct LZMA-Alone header",
+          "byte-affine LCG mod 256 (solved from 3 bytes, verified over 12)",
+          "u32 LCG mod 2^32 LE/BE (solved from 3 words, verified on byte 13)",
+          "6 standard u32 LCG constants (verified over 3 words)",
+          "xorshift32(13,17,5) LE/BE (verified over 3 words)"
+        ],
+        "hits": []
+      },
+      "accepted": false
+    }
+  ],
+  "regions": [
+    {
+      "segment": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "end": "0x0000318",
+      "kind": "payload",
+      "input_sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "input_md5": "0d96067bde5fb9084071222360435ef0",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "nonrepeating-boot-area-head",
+      "layers": [
+        "8 leading zero bytes + 49x16B non-repeating body",
+        "!BCV whole-image CRC only"
+      ],
+      "compression": "no standard framing (PHASE 03)",
+      "xor_or_swap": "no single-byte XOR / swap gain",
+      "block_evidence": {
+        "body_repeated_16b": 0,
+        "body_blocks": 49
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (layout/negatives) / unresolved (content)",
+      "note": "TrID's SPHE15xx definition (6 samples) matches a plaintext MIPS-LE boot stub at 0x0 starting b5 6f 00 24 19 08 1a 3c with ZEROBOOT V1.0 strings; Echolink starts at 0x0 with that same plaintext opcode prefix; Troy's 0x0 does not",
+      "blocker_category": "transformed boot block vs plaintext stock ZEROBOOT",
+      "remaining_requirement": "recovery/boot ROM or matching plaintext/encrypted boot pair (v1.2.9 or SPI boot dump) to test whole-block chaining vs ROM-time transform",
+      "acceptance_oracle": "MIPS32-LE ZEROBOOT boot flow + SPHE15 register initialisation and valid vectors after inverse transform"
+    },
+    {
+      "segment": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "end": "0x0005CD0",
+      "kind": "payload",
+      "input_sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "input_md5": "c253478b9213a76174f405f14f1e0e1a",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "block-structured-16b-deterministic",
+      "layers": [
+        "shared 16B block transform (ECB-like)",
+        "container CRC coverage varies (see integrity)"
+      ],
+      "compression": "not standard-framed; stored/unpacked ratio 1.000",
+      "xor_or_swap": "ruled out for single-byte XOR / swap16 / swap32 / PATTERN repeating-XOR (PHASE 03)",
+      "block_evidence": {
+        "repeated_distinct_16b": 53,
+        "pattern_a_count": 11,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (shared block transform) / unresolved (cipher & key)",
+      "note": "deterministic 16-byte permutation shared across all four structured regions",
+      "blocker_category": "missing block-cipher key / mode contract",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match"
+    },
+    {
+      "segment": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "end": "0x000FE00",
+      "kind": "data",
+      "input_sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "input_md5": "f603c0a0dcbb11c0a03c64581ae01286",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "block-structured-16b-deterministic",
+      "layers": [
+        "shared 16B block transform (ECB-like)",
+        "container CRC coverage varies (see integrity)"
+      ],
+      "compression": "not standard-framed; stored/unpacked ratio 1.000",
+      "xor_or_swap": "ruled out for single-byte XOR / swap16 / swap32 / PATTERN repeating-XOR (PHASE 03)",
+      "block_evidence": {
+        "repeated_distinct_16b": 41,
+        "pattern_a_count": 953,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (shared block transform) / unresolved (cipher & key)",
+      "note": "deterministic 16-byte permutation shared across all four structured regions",
+      "blocker_category": "missing block-cipher key / mode contract",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match"
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "length": "0x0000400",
+      "end": "0x0010400",
+      "kind": "structure",
+      "input_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "input_md5": "778cf7e2e5a56d03c8c36ad6424b0fe7",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "descriptor geometry + sub-entry bounds + bcv-trailer-crc",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    },
+    {
+      "segment": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "end": "0x0026390",
+      "kind": "payload",
+      "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "input_md5": "af78986251fb5048eb2c47750a0d077b",
+      "load_addr": "0x8FF00000",
+      "declared_unpacked": "0x0015F90",
+      "classification": "block-structured-16b-deterministic",
+      "layers": [
+        "shared 16B block transform (ECB-like)",
+        "container CRC coverage varies (see integrity)"
+      ],
+      "compression": "not standard-framed; stored/unpacked ratio 1.000",
+      "xor_or_swap": "ruled out for single-byte XOR / swap16 / swap32 / PATTERN repeating-XOR (PHASE 03)",
+      "block_evidence": {
+        "repeated_distinct_16b": 250,
+        "pattern_a_count": 39,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (shared block transform) / unresolved (cipher & key)",
+      "note": "deterministic 16-byte permutation shared across all four structured regions",
+      "blocker_category": "missing block-cipher key / mode contract",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match"
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "length": "0x0000400",
+      "end": "0x0026800",
+      "kind": "structure",
+      "input_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "input_md5": "8cbc2d32970ceae08913a5fefd59e38a",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "descriptor geometry + sub-entry bounds + loader-record-crc (header + sub-entry table), bcv-trailer-crc",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    },
+    {
+      "segment": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "end": "0x003B858",
+      "kind": "payload",
+      "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "input_md5": "078a0058d091746492475f4374904745",
+      "load_addr": "0x81600000",
+      "declared_unpacked": "0x002F460",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "layers": [
+        "stored/unpacked ratio < 1 (compression-like size declaration)",
+        "no 16B block repeats (chained cipher, stream cipher, or compressed+wrapped)",
+        "covered by container CRC over stored bytes"
+      ],
+      "compression": "implausible LZMA dictionary size 0x03ACD4D",
+      "xor_or_swap": "no single-byte XOR / swap / feedback lag-XOR or lag-sub gain",
+      "keyless_probes": {
+        "known_lzma_keystream_tests": 36,
+        "known_lzma_keystream_hits": 0,
+        "feedback_anomalies": 0
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (negatives) / unresolved (cipher/codec stack)",
+      "note": "stock SDK equivalents at this ratio are LZMA-Alone; here raw LZMA-Alone, shifted headers, affine/LCG/xorshift keystreams and lag unwrapping all fail",
+      "blocker_category": "missing outer cipher/stream key + inner codec contract",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x002F460) AND matching per-entry digest once identified"
+    },
+    {
+      "segment": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "end": "0x0054A78",
+      "kind": "payload",
+      "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "input_md5": "0e7bb2ff038b5e7f747b0a4a38fc8508",
+      "load_addr": "0x816B8B40",
+      "declared_unpacked": "0x003EE18",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "layers": [
+        "stored/unpacked ratio < 1 (compression-like size declaration)",
+        "no 16B block repeats (chained cipher, stream cipher, or compressed+wrapped)",
+        "covered by container CRC over stored bytes"
+      ],
+      "compression": "invalid LZMA properties byte 0xE3 (>= 225)",
+      "xor_or_swap": "no single-byte XOR / swap / feedback lag-XOR or lag-sub gain",
+      "keyless_probes": {
+        "known_lzma_keystream_tests": 36,
+        "known_lzma_keystream_hits": 0,
+        "feedback_anomalies": 0
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (negatives) / unresolved (cipher/codec stack)",
+      "note": "stock SDK equivalents at this ratio are LZMA-Alone; here raw LZMA-Alone, shifted headers, affine/LCG/xorshift keystreams and lag unwrapping all fail",
+      "blocker_category": "missing outer cipher/stream key + inner codec contract",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x003EE18) AND matching per-entry digest once identified"
+    },
+    {
+      "segment": "loader-record",
+      "offset": "0x0054A78",
+      "length": "0x0000080",
+      "end": "0x0054AF8",
+      "kind": "structure",
+      "input_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "input_md5": "ee4b7609d387f4b3af09e4e7bdb46fc2",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "LOADER\\n tag + unaligned CRC-32/MPEG-2 at +0x0E and span length at +0x12",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    },
+    {
+      "segment": "metadata-block-1",
+      "offset": "0x007F01C",
+      "length": "0x000004D",
+      "end": "0x007F069",
+      "kind": "data",
+      "input_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "input_md5": "4014fa387381ff6913a28170e1458147",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "u16le length == 3-string block length + byte-identical SPHE15 copy + !BCV",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "length": "0x0001000",
+      "end": "0x0081000",
+      "kind": "structure",
+      "input_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "input_md5": "f1d656ccc463570b300b37a4d5d0f6e1",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "descriptor geometry + sub-entry bounds + sphe15-region-crc (header + sub-entry table), bcv-trailer-crc",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    },
+    {
+      "segment": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "end": "0x01FDC58",
+      "kind": "payload",
+      "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "input_md5": "27d7c6412d6c8d0e9ed0e7ec9f64aa7e",
+      "load_addr": "0x80010000",
+      "declared_unpacked": "0x03E5538",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "layers": [
+        "stored/unpacked ratio < 1 (compression-like size declaration)",
+        "no 16B block repeats (chained cipher, stream cipher, or compressed+wrapped)",
+        "covered by container CRC over stored bytes"
+      ],
+      "compression": "implausible LZMA dictionary size 0xE0BA515",
+      "xor_or_swap": "no single-byte XOR / swap / feedback lag-XOR or lag-sub gain",
+      "keyless_probes": {
+        "known_lzma_keystream_tests": 36,
+        "known_lzma_keystream_hits": 0,
+        "feedback_anomalies": 0
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (negatives) / unresolved (cipher/codec stack)",
+      "note": "stock SDK equivalents at this ratio are LZMA-Alone; here raw LZMA-Alone, shifted headers, affine/LCG/xorshift keystreams and lag unwrapping all fail",
+      "blocker_category": "missing outer cipher/stream key + inner codec contract",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x03E5538) AND matching per-entry digest once identified"
+    },
+    {
+      "segment": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "end": "0x0CB8E68",
+      "kind": "payload",
+      "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "input_md5": "3d516ba358ae7a85a2c6e1dac179e823",
+      "load_addr": "0x81EBC170",
+      "declared_unpacked": "0x3EAB290",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "layers": [
+        "stored/unpacked ratio < 1 (compression-like size declaration)",
+        "no 16B block repeats (chained cipher, stream cipher, or compressed+wrapped)",
+        "covered by container CRC over stored bytes"
+      ],
+      "compression": "implausible LZMA dictionary size 0xD126533E",
+      "xor_or_swap": "no single-byte XOR / swap / feedback lag-XOR or lag-sub gain",
+      "keyless_probes": {
+        "known_lzma_keystream_tests": 36,
+        "known_lzma_keystream_hits": 0,
+        "feedback_anomalies": 0
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (negatives) / unresolved (cipher/codec stack)",
+      "note": "stock SDK equivalents at this ratio are LZMA-Alone; here raw LZMA-Alone, shifted headers, affine/LCG/xorshift keystreams and lag unwrapping all fail",
+      "blocker_category": "missing outer cipher/stream key + inner codec contract",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x3EAB290) AND matching per-entry digest once identified"
+    },
+    {
+      "segment": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "end": "0x0CB9508",
+      "kind": "payload",
+      "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "input_md5": "d1027ad7b13f163a89e4726a026ec0fe",
+      "load_addr": "0x85D67400",
+      "declared_unpacked": "0x0000400",
+      "classification": "block-structured-16b-deterministic",
+      "layers": [
+        "shared 16B block transform (ECB-like)",
+        "container CRC coverage varies (see integrity)"
+      ],
+      "compression": "stored 0x508 vs unpacked 0x400: extra 0x108 tail outside block part",
+      "xor_or_swap": "ruled out for single-byte XOR / swap16 / swap32 / PATTERN repeating-XOR (PHASE 03)",
+      "block_evidence": {
+        "repeated_distinct_16b": 1,
+        "pattern_a_count": 61,
+        "half_block_test": {
+          "left_halves_multi_partner": 0,
+          "right_halves_multi_partner": 0,
+          "pattern_a_left_partners": 1,
+          "pattern_a_right_partners": 1,
+          "verdict": "16-byte block width supported (no 8-byte half recombines with another partner)"
+        }
+      },
+      "decode_status": "blocked",
+      "decoded_output": null,
+      "confidence": "confirmed (shared block transform) / unresolved (cipher & key)",
+      "note": "deterministic 16-byte permutation shared across all four structured regions; [+0x30,+0x400) = 61 PATTERN_A blocks ending at declared unpacked 0x0000400; extra stored tail 0x0CB9400+0x0000108 (8x00 + 0x0000100 non-repeating bytes) analysed separately",
+      "blocker_category": "missing block-cipher key / mode contract",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match"
+    },
+    {
+      "segment": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "length": "0x0002000",
+      "end": "0x0CBC000",
+      "kind": "payload",
+      "input_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "input_md5": "ae966fb541e580cbab379c899e03cc48",
+      "load_addr": "0x9E000000",
+      "declared_unpacked": "0x0002000",
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "SPHE15 magic + table CRC-32/MPEG-2 (+0xFC) + region CRC (+0x08) + u16 string block (+0x100) + !BCV",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "declared_payload": {
+        "name": "sphe-header-area",
+        "source": "sub76@0x0080000",
+        "digest_field": "0x0080878",
+        "stored_digest": "0x00000000",
+        "file_off": "0x0CBA000",
+        "file_len": "0x0002000",
+        "file_end": "0x0CBC000",
+        "load_addr": "0x9E000000",
+        "unpacked": "0x0002000",
+        "ratio": 1.0,
+        "length_mod_16": 0,
+        "entry_type": "0x80000000"
+      },
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    },
+    {
+      "segment": "container-trailer",
+      "offset": "0x0CBC000",
+      "length": "0x0000010",
+      "end": "0x0CBC010",
+      "kind": "structure",
+      "input_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "input_md5": "b0589405b5f57065b5a57b8be440781e",
+      "load_addr": null,
+      "declared_unpacked": null,
+      "classification": "plaintext-container-structure",
+      "layers": [
+        "none (stored plaintext)",
+        "container CRC as listed in validation"
+      ],
+      "compression": "none",
+      "xor_or_swap": "not encoded",
+      "decode_status": "accessible-plaintext",
+      "decoded_output": null,
+      "validation": "8x00 + !BCV + big-endian CRC-32/zlib over [0, size-16)",
+      "confidence": "confirmed",
+      "note": "already readable bytes; not machine code and not claimed decoded",
+      "blocker_category": null,
+      "remaining_requirement": null,
+      "acceptance_oracle": null
+    }
+  ],
+  "verified_slices": [
+    {
+      "name": "sphe15-fixed-table",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0CBA000",
+      "input_length": "0x00000FC",
+      "input_slice_sha256": "e5732a9ea93fa0c4601c34c6afe6db90e0f781fa6b00f1c9313dfd8c8803a757",
+      "output": "decoded/verified/sphe15-fixed-table.bin",
+      "output_size": 252,
+      "output_sha256": "e5732a9ea93fa0c4601c34c6afe6db90e0f781fa6b00f1c9313dfd8c8803a757",
+      "output_md5": "0bd3d7e5c4ac2a97c1abef7a60b77d11",
+      "parameters": {
+        "magic": "SPHE15",
+        "table_bytes": 252,
+        "crc_at": "0x0CBA0FC",
+        "crc": "0xDB1E7B0A"
+      },
+      "validation": {
+        "passed": true,
+        "method": "CRC-32/MPEG-2 == 0xDB1E7B0A over [start, start+0xFC); also inside !BCV CRC"
+      }
+    },
+    {
+      "name": "sphe15-upgrade-strings",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0CBA102",
+      "input_length": "0x000004B",
+      "input_slice_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "output": "decoded/verified/sphe15-upgrade-strings.bin",
+      "output_size": 75,
+      "output_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "output_md5": "ebc41092ff1f93affd735e0d16e4f068",
+      "parameters": {
+        "length_prefix_at": "0x0CBA100",
+        "length_u16le": 75,
+        "strings": [
+          "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+          "demo_1500",
+          "demo_1500@sunmedia"
+        ]
+      },
+      "validation": {
+        "passed": true,
+        "method": "u16le length equals 3 NUL-terminated strings; byte-identical to copy 1; inside !BCV CRC"
+      }
+    },
+    {
+      "name": "loader-record",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0054A78",
+      "input_length": "0x0000080",
+      "input_slice_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output": "decoded/verified/loader-record.bin",
+      "output_size": 128,
+      "output_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output_md5": "ee4b7609d387f4b3af09e4e7bdb46fc2",
+      "parameters": {
+        "tag": "LOADER\\n",
+        "crc_at": "0x0054A86",
+        "crc": "0x358E66DF",
+        "span_len_at": "0x0054A8A",
+        "span_len": "0x002E678",
+        "authenticated_span_start": "0x0026400"
+      },
+      "validation": {
+        "passed": true,
+        "method": "LOADER\\n tag + unaligned CRC-32/MPEG-2 == 0x358E66DF + unaligned length == LOADER - 0x0026400; inside !BCV CRC (LOADER sits below 0x80000, outside the SPHE region span)"
+      }
+    },
+    {
+      "name": "container-trailer",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0CBC000",
+      "input_length": "0x0000010",
+      "input_slice_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output": "decoded/verified/container-trailer.bin",
+      "output_size": 16,
+      "output_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output_md5": "b0589405b5f57065b5a57b8be440781e",
+      "parameters": {
+        "pad": "00*8",
+        "magic": "!BCV",
+        "crc_endian": "big",
+        "crc": "0x53EF35DD"
+      },
+      "validation": {
+        "passed": true,
+        "method": "8x00 + !BCV + u32be CRC-32/zlib == 0x53EF35DD over [0, size-16)"
+      }
+    }
+  ],
+  "blockers": [
+    {
+      "region": "head-block-1",
+      "span": "0x0000000+0x0000318",
+      "category": "transformed boot block vs plaintext stock ZEROBOOT",
+      "observed": "00*8 + 0x310 high-entropy bytes; 0 repeated 16B blocks; no ZEROBOOT V1.0 / 'COPY FW TO RAM' strings",
+      "remaining_requirement": "recovery/boot ROM or matching plaintext/encrypted boot pair (v1.2.9 or SPI boot dump) to test whole-block chaining vs ROM-time transform",
+      "acceptance_oracle": "MIPS32-LE ZEROBOOT boot flow + SPHE15 register initialisation and valid vectors after inverse transform",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "head-block-2",
+      "span": "0x0001000+0x0004CD0",
+      "category": "missing block-cipher key / mode contract",
+      "observed": "53 distinct repeated 16B blocks; 71 non-PATTERN_A blocks shared across regions; 28,096 candidate keys x 7 byte-lane conventions + stdlib keyless probes negative",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "config-area",
+      "span": "0x0007E00+0x0008000",
+      "category": "missing block-cipher key / mode contract",
+      "observed": "41 distinct repeated 16B blocks; 71 non-PATTERN_A blocks shared across regions; 28,096 candidate keys x 7 byte-lane conventions + stdlib keyless probes negative",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "payload-1",
+      "span": "0x0010400+0x0015F90",
+      "category": "missing block-cipher key / mode contract",
+      "observed": "250 distinct repeated 16B blocks; 71 non-PATTERN_A blocks shared across regions; 28,096 candidate keys x 7 byte-lane conventions + stdlib keyless probes negative",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "payload-2",
+      "span": "0x0026800+0x0015058",
+      "category": "missing outer cipher/stream key + inner codec contract",
+      "observed": "stored 0x0015058 vs unpacked 0x002F460 (len%16=8); 0 repeated 16B blocks; LZMA-Alone rejected; 36 known-header keystream cases -> 0 hits",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x002F460) AND matching per-entry digest once identified",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "mid-payload",
+      "span": "0x003BC00+0x0018E78",
+      "category": "missing outer cipher/stream key + inner codec contract",
+      "observed": "stored 0x0018E78 vs unpacked 0x003EE18 (len%16=8); 0 repeated 16B blocks; LZMA-Alone rejected; 36 known-header keystream cases -> 0 hits",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x003EE18) AND matching per-entry digest once identified",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "payload-3",
+      "span": "0x0081000+0x017CC58",
+      "category": "missing outer cipher/stream key + inner codec contract",
+      "observed": "stored 0x017CC58 vs unpacked 0x03E5538 (len%16=8); 0 repeated 16B blocks; LZMA-Alone rejected; 36 known-header keystream cases -> 0 hits",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x03E5538) AND matching per-entry digest once identified",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "bulk-tail",
+      "span": "0x01FE000+0x0ABAE68",
+      "category": "missing outer cipher/stream key + inner codec contract",
+      "observed": "stored 0x0ABAE68 vs unpacked 0x3EAB290 (len%16=8); 1 repeated 16B blocks; LZMA-Alone rejected; 36 known-header keystream cases -> 0 hits",
+      "remaining_requirement": "official pack/updater or recovery/ROM decrypt-decompress pipeline (key, IV/CTR/CBC or stream seed, 8-byte length residue convention, inner LZMA parameters); same-board v1.2.9 for diff; per-entry digest algorithm to validate unpacked bytes",
+      "acceptance_oracle": "after outer unwrap: LZMA-Alone EOS + exact output length == declared unpacked (0x3EAB290) AND matching per-entry digest once identified",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "pre-header[0:0x400]",
+      "span": "0x0CB9000+0x0000400",
+      "category": "missing block-cipher key / mode contract",
+      "observed": "1 distinct repeated 16B blocks; 71 non-PATTERN_A blocks shared across regions; 28,096 candidate keys x 7 byte-lane conventions + stdlib keyless probes negative",
+      "remaining_requirement": "the 128-bit block key and exact mode/lane convention (from official pack/updater tool, ROM/OTP/SoC SunplusIT_AES_IP path, or recovery loader), OR a same-board v1.2.9 image (--reference) for differential block analysis; per-entry digest algorithm needed as an independent decode oracle",
+      "acceptance_oracle": "decrypt -> PATTERN_A run becomes 00*16 blocks (including all 61 blocks at pre-header+0x30..+0x400) AND structured header/code/table invariants plus resolved per-entry digest match",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "pre-header-tail",
+      "span": "0x0CB9400+0x0000108",
+      "category": "undescribed non-block tail",
+      "observed": "8 zero bytes then 0x100 high-entropy bytes with no repeated 16B block; stored past declared unpacked 0x400",
+      "remaining_requirement": "matching v1.2.9 pre-header or pack/updater tool showing whether this is IV/tag/key-slot material or an appended record",
+      "acceptance_oracle": "matching format contract in official tooling or cross-version diff + integrity coverage",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "descriptor +0x00 / sub-entry +0x08 (5 non-zero + 2 zero declared; 2 non-zero empty slots)",
+      "span": "records 0x10000 / 0x26400 / 0x80000 (+0x20 tables)",
+      "category": "unresolved per-entry digest algorithm",
+      "observed": "stdlib MPEG-2/BZIP2/zlib/JAMCRC/Adler/sum32/neg-sum32/XOR32 over stored bytes: 0/7 declared fields match (5 non-zero digests; pre-header & SPHE sub-entries store 0x00000000); offline 19-poly CRC + pad/prefix/span + stored&unpacked stock vectors + MD5/SHA folds + FNV/DJB2/SDBM/Jenkins/ELF/BKDR/RS/Fletcher/rot/Murmur3: 0 validated matches",
+      "remaining_requirement": "boot/updater module-verification routine (in recovery loader, official updater/packer, or SoC hardware CRC/DMA semantics) showing exact span, padding, word/bit order or key",
+      "acceptance_oracle": "one algorithm matching independent non-empty entries across >=2 images (or stored+unpacked pairs) with no trivial self-word inclusion",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "same-board v1.2.9 differential sample",
+      "span": "external reference (not in repository)",
+      "category": "absent matching sample",
+      "observed": "sandbox egress allowlist permits only GitHub/PyPI/npm hosts; direct HTTPS download from vitordasani.com fails at TLS connect (SSL_ERROR_SYSCALL), so the v1.2.9 archive and its inner .bin could not be fetched or hashed here",
+      "remaining_requirement": "python3 tools/decode_payloads scan --reference <local-v1.2.9.bin> --reference-kind same-board  (or: ... diff --reference <local-v1.2.9.bin>)",
+      "acceptance_oracle": "reference SHA-256 recorded; SPHE15/LOADER/!BCV integrity checked; aligned & shifted shared-block diff produced",
+      "confidence": "unresolved",
+      "decoded": false
+    },
+    {
+      "region": "raw LZ4-block / zstd-block / custom range-coder",
+      "span": "all high-entropy payloads",
+      "category": "stdlib codec coverage boundary",
+      "observed": "framed LZ4/zstd magics are absent (PHASE 03); frameless raw blocks have no self-validating header",
+      "remaining_requirement": "either outer decrypt first (sizes/ratios match SDK LZMA modules) or official packer confirming raw LZ4/zstd parameters",
+      "acceptance_oracle": "exact declared unpacked size + resolved per-entry digest + structural content check",
+      "confidence": "unresolved",
+      "decoded": false
+    }
+  ],
+  "reference": {
+    "status": "not-supplied",
+    "target": {
+      "version": "v1.2.9",
+      "board": "Duosat Troy HD Platinum (same-board target, unverified until supplied)",
+      "page": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum",
+      "archive_url": "https://vitordasani.com/user/images/atulizacoes/duosat/Duosat-Troy-HD-Platinum_v1.2.9_2025-03-10.zip",
+      "listed_archive_size": "12.73 Mb",
+      "v130_archive_url": "https://vitordasani.com/user/images/atulizacoes/duosat/Duosat-Troy-HD-Platinum_v1.3.0_2025-03-26.zip",
+      "older_v119_listing": "https://eletronicabr.com/en/files/file/44838-firmware-duosat-troy-hd-platinum-v119-receiver/",
+      "sha256": null,
+      "acquisition_blocker": "sandbox egress allowlist permits only GitHub/PyPI/npm hosts; direct HTTPS download from vitordasani.com fails at TLS connect (SSL_ERROR_SYSCALL), so the v1.2.9 archive and its inner .bin could not be fetched or hashed here",
+      "unblock_command": "python3 tools/decode_payloads scan --reference <local-v1.2.9.bin> --reference-kind same-board  (or: ... diff --reference <local-v1.2.9.bin>)"
+    }
+  },
+  "offline_campaign": {
+    "scope": "reconnaissance performed in git-ignored work/; committed verify re-checks all positive contracts and stdlib probes without network or third-party packages",
+    "tools": {
+      "pycryptodome": "4.7.0 (work/venv only)",
+      "capstone": "5.0.7 (work/venv only)",
+      "c_scanners": "work/crcmulti (19 CRC polys x reflected/direct x init/xorout x output variants), work/mpeg2.so, work/hashbattery"
+    },
+    "results": [
+      {
+        "probe": "AES-128-ECB known-block key hunt",
+        "detail": "28,096 candidate keys (constants, inc/dec sequences, SDK/model/token zero-pad/repeat/MD5/SHA-1/SHA-256 derivations, plaintext header windows, repeated dwords, opaque head/pre-header windows) x 7 byte-lane conventions (id, rev, sw16, sw32, bitrev, sw32+bitrev, rev+bitrev) against E_k(0^16)==PATTERN_A / E_k(FF^16)==PATTERN_A / PATTERN_B, plus 450 base keys",
+        "outcome": "0 hits (negative; does not rule out AES with an external/OTP/ROM key)"
+      },
+      {
+        "probe": "per-entry +0x00 / sub-entry +0x08 digest hunt",
+        "detail": "4 ground-truth stock Echolink vectors (stored AND exact LZMA-unpacked bytes) + 5 Troy stored vectors; 19 32-bit CRC polynomials x refin/refout x init {0,FFFFFFFF,len,unpacked} x xorout {0,FFFFFFFF} x LE/BE/bswap, sums/XOR/Adler, MD5/SHA-1/SHA-256/SHA-512 windows and 4-byte folds, 00/FF pads (4..0x10000), entry/metadata prefixes, record/subentry/[0,end)/[off,sphe) spans, word-reversed & u32-XOR CRCs, FNV-1/1a, DJB2 add/xor, SDBM, Jenkins OAAT, ELF, BKDR31/131, RS, Fletcher-16/32, rotate-add/xor, Murmur3",
+        "outcome": "0 validated per-entry hits; only SPHE15 region/table and LOADER multi-structure spans matched (all CRC-32/MPEG-2)"
+      },
+      {
+        "probe": "public tooling / key search",
+        "detail": "GitHub code/repository search + web search for SPHE15 / !BCV / STB_Develop_Tool / GetModuleTypeFrHeader / ZEROBOOT / Sunplus AES keys; linux-sunplus-15xx, sunplus-channel-studio, TrID SPHE15xx definition (6 plaintext-ZEROBOOT samples)",
+        "outcome": "no public Troy decryptor, packer key or Sunplus AES default key found"
+      }
+    ],
+    "sdk_disassembly": {
+      "reference": "FrenchPythonLover/echolink_hacking: firmware/20170213_ECHOLINK-S1+NEW_1506A_1100_M10_N0_UI0_V.bin",
+      "reference_sha256": "a99772d0b3c3b2d7287a7b3fd09576d30cc5ecd962cc28cb83306c0f11ef9424",
+      "scope": "cross-vendor Sunplus SDK format lead only; not same-board, not a key source",
+      "main_module": {
+        "file_off": "0x0081000",
+        "stored": "0x007D041",
+        "unpacked": "0x013DFD8",
+        "lma": "0x80010000"
+      },
+      "findings": [
+        {
+          "where": "main+0x88620..+0x88668 (0x80098620), table at main+0x45BDC (0x80055BDC)",
+          "observation": "MIPS32-LE crc32_mpeg2(ptr,len): v0=-1; per byte index=((v0>>24)^byte)&0xFF into LE table starting 0x00000000, 0x04C11DB7; v0=(v0<<8)^table[index]; returns v0 uncomplemented",
+          "confirms": "CRC-32/MPEG-2 parameters (poly 0x04C11DB7, non-reflected, init 0xFFFFFFFF, xorout 0)",
+          "tool": "Capstone 5.0.7 linear MIPS32-LE disassembly (offline scratch)"
+        },
+        {
+          "where": "main+0x6EAB8..+0x6EB34 (0x8007EAB8)",
+          "observation": "compares bytes 'S','P','H','E','1','5', loads unaligned LE dword at +0xFC via lwl +0xFF / lwr +0xFC, calls crc32_mpeg2(sphe, 0xFC) and branches on mismatch",
+          "confirms": "SPHE15+0xFC = crc32_mpeg2(sphe[0:0xFC]) including unaligned LE storage",
+          "tool": "Capstone 5.0.7 (offline scratch)"
+        },
+        {
+          "where": "main+0x6EC50..+0x6ECB8 (0x8007EC50)",
+          "observation": "same upgrader scans 0x100-byte blocks and tests 'L','O','A','D','E','R' magic",
+          "confirms": "LOADER record magic role in the SDK upgrade parser (CRC span verified arithmetically on Troy)",
+          "tool": "Capstone 5.0.7 (offline scratch)"
+        },
+        {
+          "where": "main+0x6ED44..+0x6EE04 (0x8007ED44)",
+          "observation": "reads lhu length at sphe+0x100, copies that many bytes from sphe+0x102 and walks three NUL-terminated strings (URL, account, identity)",
+          "confirms": "u16le length + three NUL-terminated strings at SPHE15+0x100",
+          "tool": "Capstone 5.0.7 (offline scratch)"
+        },
+        {
+          "where": "main+0x658F0..+0x6590C (0x800758F0)",
+          "observation": "computes slot*32 - slot*4 = slot*0x1C and reads 0x1C bytes per sub-entry",
+          "confirms": "0x1C-byte sub-entry stride first parsed structurally in PHASE 03",
+          "tool": "Capstone 5.0.7 (offline scratch)"
+        }
+      ],
+      "pre_header_contrast": "Echolink pre-header (0x76F000, 0x400 stored / 0x400 unpacked) holds a short plaintext ID ('Sample_v_2010_08_20') in [+0x00,+0x30) and 976 zero bytes in [+0x30,+0x400) -- exactly 61 sixteen-byte zero blocks where Troy pre-header carries 61 PATTERN_A blocks over [+0x30,+0x400)",
+      "absence_note": "neither Echolink main nor E_sub contains software AES S-boxes; stock SDK payloads are raw or LZMA-Alone, so Troy's block layer sits outside the plain stock path"
+    }
+  },
+  "evidence": [
+    {
+      "id": "T01",
+      "offsets": "SPHE15+0x08/+0x0C over [0x0080000, 0x0CBA000)",
+      "observation": "u32le(+0x08) = 0x29644D21 == crc32_mpeg2(span); u32le(+0x0C) = 0x0C3A000 == SPHE15 - third descriptor record",
+      "hypothesis": "SPHE15+0x08/+0x0C are the MPEG-2 CRC and length of [0x80000, SPHE15); PHASE 01 length upgraded probable -> confirmed",
+      "confidence": "confirmed",
+      "method": "thdpl.transform.crc32_mpeg2 + independent Echolink 1506A match (0x3E12D876 / 0x6F0000) + SDK code main+0x88620",
+      "reproduce": "python3 tools/decode_payloads checksums"
+    },
+    {
+      "id": "T02",
+      "offsets": "SPHE15 [+0x00, +0xFC) -> +0xFC (0x0CBA0FC)",
+      "observation": "dword 0xDB1E7B0A before the nested string block equals crc32_mpeg2(SPHE15[0:0xFC])",
+      "hypothesis": "PHASE 01's unexplained 0xDB1E7B0A prefix is the fixed-table CRC, not a checksum of the TFTP strings",
+      "confidence": "confirmed",
+      "method": "crc32_mpeg2 on Troy (0xDB1E7B0A) & Echolink (0x747FAE40) + SDK code main+0x6EAB8..+0x6EB34 (lwl/lwr +0xFC, len 0xFC)",
+      "reproduce": "python3 tools/decode_payloads checksums"
+    },
+    {
+      "id": "T03",
+      "offsets": "LOADER [0x0026400, 0x0054A78) -> +0x0E / +0x12",
+      "observation": "unaligned u32le(+0x0E)=0x358E66DF == crc32_mpeg2([0x26400, LOADER)); unaligned u32le(+0x12)=0x002E678 == LOADER - 0x26400",
+      "hypothesis": "LOADER record authenticates descriptor record 2, payload-2, mid-payload and padding up to LOADER",
+      "confidence": "confirmed",
+      "method": "candidate-anchor length + CRC test (unique match at descriptor 2) + SDK LOADER magic parser main+0x6EC50",
+      "reproduce": "python3 tools/decode_payloads checksums"
+    },
+    {
+      "id": "T04",
+      "offsets": "[0x26400,0x54A78) then [0x80000,0xCBA000), both < [0,0xCBC000); SPHE+0x08 < SPHE[0:0xFC)",
+      "observation": "LOADER and SPHE region spans are disjoint and ordered (LOADER ends below 0x80000); both lie inside !BCV; SPHE table CRC covers SPHE+0x08/+0x0C",
+      "hypothesis": "container integrity branches LOADER -> !BCV and SPHE region -> SPHE table -> !BCV; documented read-only, never re-sealed",
+      "confidence": "confirmed",
+      "method": "span containment/ordering arithmetic over verified CRC contracts",
+      "reproduce": "python3 tools/decode_payloads verify"
+    },
+    {
+      "id": "T05",
+      "offsets": "head-block-2 / config-area / payload-1 / pre-header[0:0x400]",
+      "observation": "72 non-00/FF 16B blocks occur in >=2 of these regions (71 excluding PATTERN_A); random collision ~1.18e-31",
+      "hypothesis": "one deterministic 16-byte block transform under one key/schedule covers all four regions (AES-128-ECB-consistent)",
+      "confidence": "confirmed (sharing) / probable (single block transform) / unresolved (cipher & key)",
+      "method": "cross-region 16B block map + birthday collision bound",
+      "reproduce": "python3 tools/decode_payloads blocks"
+    },
+    {
+      "id": "T06",
+      "offsets": "pre-header+0x30..+0x400 (0x0CB9400 tail +0x0000108)",
+      "observation": "61 consecutive PATTERN_A blocks occupy [+0x30,+0x400) ending exactly at declared unpacked 0x400; Echolink's plain pre-header has 61 zero blocks at the same relative offsets",
+      "hypothesis": "PATTERN_A is the image of 0^16 under the shared block transform; pre-header is a 1 KiB SDK ID page plus an appended 0x108-byte tail",
+      "confidence": "probable (PATTERN_A = E(0^16)) / confirmed (61-block run & 0x400 boundary)",
+      "method": "maximal run scan + declared unpacked comparison + cross-vendor SDK pre-header contrast",
+      "reproduce": "python3 tools/decode_payloads blocks"
+    },
+    {
+      "id": "T07",
+      "offsets": "all four block-structured regions (8-byte half contexts)",
+      "observation": "no 8-byte half-block ever pairs with more than one distinct partner half in any of the four regions",
+      "hypothesis": "true block width is 16 bytes, not an 8-byte cipher with independent half reuse",
+      "confidence": "confirmed (measurement) / probable (16B width)",
+      "method": "half_block_partners left/right context census",
+      "reproduce": "python3 tools/decode_payloads blocks"
+    },
+    {
+      "id": "T08",
+      "offsets": "payload-2 / mid-payload / payload-3 / bulk-tail",
+      "observation": "compressed-ratio payloads have 0 (bulk: 1) repeated 16B blocks, len%16==8, fail stdlib LZMA-Alone, 2592 known-LZMA keystream model evaluations across 144 header cases give 0 hits, and no lag-XOR/sub entropy collapse",
+      "hypothesis": "an outer chained/stream transform (or non-stock wrapper) sits over compressed modules rather than bare LZMA-Alone or ECB",
+      "confidence": "confirmed (negatives) / hypothesis (stack order)",
+      "method": "try_lzma_alone + probe_known_lzma_keystream + probe_feedback + repeated_16b",
+      "reproduce": "python3 tools/decode_payloads regions"
+    },
+    {
+      "id": "T09",
+      "offsets": "descriptor +0x00 & sub-entry +0x08 (5 non-zero + 2 zero declared; 2 non-zero empty slots)",
+      "observation": "container CRCs verify, but the 5 non-zero per-entry digests match none of the stdlib candidates nor the offline stored/unpacked multi-poly/hash battery (pre-header & SPHE slots store 0)",
+      "hypothesis": "per-entry digest is keyed, hardware-unit, unpacked-domain with padding/metadata, or proprietary; without it there is no per-payload decode oracle yet",
+      "confidence": "unresolved",
+      "method": "probe_entry_digests + logged offline campaign",
+      "reproduce": "python3 tools/decode_payloads regions --json"
+    },
+    {
+      "id": "T10",
+      "offsets": "0x0..0x318 vs stock SPHE15xx boot stub",
+      "observation": "Troy starts 00*8 + high-entropy 16B blocks; TrID's SPHE15xx def (6 samples) has plaintext MIPS-LE b5 6f 00 24 19 08 1a 3c + ZEROBOOT V1.0 at 0x0, and Echolink starts with that same plaintext opcode prefix",
+      "hypothesis": "Troy's first-stage boot/config path is transformed (or encapsulated) relative to stock SDK images",
+      "confidence": "confirmed (contrast) / unresolved (mechanism)",
+      "method": "head hexdump + TrID SPHE15xx signature + Echolink boot sector comparison",
+      "reproduce": "python3 tools/decode_payloads regions"
+    },
+    {
+      "id": "T11",
+      "offsets": "external v1.2.9 / offline key & tooling search",
+      "observation": "exact official v1.2.9 zip URL identified, but sandbox TLS egress blocks vitordasani.com; 28,096 candidate keys x 7 byte-lane conventions and public tooling searches found no key",
+      "hypothesis": "decoding requires a locally supplied same-board v1.2.9 (differential route) or official updater/ROM/OTP key material",
+      "confidence": "unresolved",
+      "method": "vendor release page + curl error record + PyCryptodome 4.7.0 sweep + GitHub/web searches",
+      "reproduce": "python3 tools/decode_payloads scan --reference <local-v1.2.9.bin> --reference-kind same-board  (or: ... diff --reference <local-v1.2.9.bin>)"
+    }
+  ],
+  "checks": [
+    {
+      "check": "sphe15-region-mpeg2-crc-and-length",
+      "expected": "u32le(SPHE+08)==crc32_mpeg2([SPHE-len,SPHE)) and SPHE-len==record3 (0x80000)",
+      "observed": "verified=True start=0x0080000 rec3=0x0080000 stored=0x29644D21",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "sphe15-table-mpeg2-crc-and-nested-strings",
+      "expected": "u32le(SPHE+FC)==crc32_mpeg2(SPHE[0:FC]); +100 u16 length + 3 strings valid & identical to copy 1",
+      "observed": "table_ok=True strings=3 valid=True identical=True",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "loader-unaligned-mpeg2-crc-and-length",
+      "expected": "unaligned u32le(LOADER+0E)==crc32_mpeg2([rec2,LOADER)) and +12==LOADER-rec2 (rec2=0x26400)",
+      "observed": "verified=True start=0x0026400 rec2=0x0026400 stored=0x358E66DF",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "bcv-trailer-big-endian-zlib-crc",
+      "expected": "00*8 + !BCV + u32be CRC-32/zlib([0,size-16)); LE reading differs",
+      "observed": "verified=True stored=0x53EF35DD",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "container-crc-dependency-ordering",
+      "expected": "0 <= LOADER start < LOADER end <= SPHE-region start < SPHE-region end <= !BCV end; SPHE+08/+0C inside SPHE[0:FC)",
+      "observed": "ordering_and_containment=True",
+      "passed": true,
+      "note": "verification only; no image writer/re-sealer is provided"
+    },
+    {
+      "check": "cross-region-shared-16b-blocks",
+      "expected": ">=70 non-pad 16B blocks shared across >=2 structured regions (>=70 excluding PATTERN_A)",
+      "observed": "shared=72 non_pattern_a=71 random_collision~1.18e-31",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "pre-header-pattern-a-zero-tail-anchor",
+      "expected": "pre-header [+0x30,+0x400) = 61 PATTERN_A blocks; unpacked=0x400; tail at +0x400 len 0x108; PATTERN_A total=1064",
+      "observed": "run={'offset': '0x0CB9030', 'blocks': 61, 'end': '0x0CB9400'} unpacked=0x0000400 tail=0x0CB9400+0x0000108 total=1064",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "block-width-16b-not-8b",
+      "expected": "0 eight-byte halves with >1 distinct partner half in all 4 structured regions",
+      "observed": "violations=none",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "pattern-b-scope-and-payload1-head-repeats",
+      "expected": "PATTERN_B only in head-block-2 (37 blocks); first 3 blocks of payload-1 each repeat later in payload-1",
+      "observed": "hb2_pb=37 elsewhere=none p1_head_counts=[2, 2, 2]",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "compressed-ratio-nonrepeating-class",
+      "expected": "payload-2/mid/payload-3 have 0 repeated 16B blocks, bulk-tail <=1; all stored lengths % 16 == 8",
+      "observed": "repeats=[0, 0, 0, 1] mod16=[8, 8, 8, 8]",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "stock-lzma-alone-rejects-troy-payloads",
+      "expected": "0 of 6 non-SPHE declared payloads accepted by LZMA-Alone EOS + exact unpacked size",
+      "observed": "probed=6 accepted=none",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "keyless-keystream-and-feedback-probes-negative",
+      "expected": "4 payloads: 0 known-LZMA keystream PRNG hits and 0 lag-XOR/sub entropy anomalies",
+      "observed": "keystream_cases=144 hits=0 feedback_anomalies=none",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "per-entry-digests-explicitly-unresolved",
+      "expected": "7 declared digest fields (5 non-zero + 2 zero slots) tested against stdlib CRC/sum battery; 0 verified; unresolved blocker recorded",
+      "observed": "probes=7 nonzero=5 verified=none",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "every-region-classified-and-protected-regions-blocked",
+      "expected": "16 regions classified; all 9 protected regions marked blocked with exact remaining requirements",
+      "observed": "regions=16 protected=9 bad=none blockers=13",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "no-unvalidated-decoded-output",
+      "expected": "0 protected payloads claimed decoded; >=4 verified container slices with exact slice/output SHA-256",
+      "observed": "decoded_payloads=0 verified_slices=4 hashes_ok=True",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "reference-sample-or-exact-blocker-present",
+      "expected": "either v1.2.9 acquisition blocker + local --reference command, or a hashed/verified reference diff",
+      "observed": "not-supplied; v1.2.9 URL + TLS egress blocker + local --reference command recorded",
+      "passed": true,
+      "note": ""
+    }
+  ]
+}

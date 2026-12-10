@@ -1,0 +1,223 @@
+{
+  "schema": "thdpl/decode-manifest/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "policy": "only oracle-validated decodes or CRC-authenticated container slices are emitted; protected Troy regions without a passing decode oracle stay blocked with no output",
+  "counts": {
+    "verified_slices": 4,
+    "decoded_primary_payloads": 0,
+    "blocked_regions": 9,
+    "reference_decodes_written": 0
+  },
+  "entries": [
+    {
+      "name": "sphe15-fixed-table",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0CBA000",
+      "input_length": "0x00000FC",
+      "input_slice_sha256": "e5732a9ea93fa0c4601c34c6afe6db90e0f781fa6b00f1c9313dfd8c8803a757",
+      "output": "decoded/verified/sphe15-fixed-table.bin",
+      "output_size": 252,
+      "output_sha256": "e5732a9ea93fa0c4601c34c6afe6db90e0f781fa6b00f1c9313dfd8c8803a757",
+      "output_md5": "0bd3d7e5c4ac2a97c1abef7a60b77d11",
+      "parameters": {
+        "magic": "SPHE15",
+        "table_bytes": 252,
+        "crc_at": "0x0CBA0FC",
+        "crc": "0xDB1E7B0A"
+      },
+      "validation": "CRC-32/MPEG-2 == 0xDB1E7B0A over [start, start+0xFC); also inside !BCV CRC"
+    },
+    {
+      "name": "sphe15-upgrade-strings",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0CBA102",
+      "input_length": "0x000004B",
+      "input_slice_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "output": "decoded/verified/sphe15-upgrade-strings.bin",
+      "output_size": 75,
+      "output_sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "output_md5": "ebc41092ff1f93affd735e0d16e4f068",
+      "parameters": {
+        "length_prefix_at": "0x0CBA100",
+        "length_u16le": 75,
+        "strings": [
+          "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+          "demo_1500",
+          "demo_1500@sunmedia"
+        ]
+      },
+      "validation": "u16le length equals 3 NUL-terminated strings; byte-identical to copy 1; inside !BCV CRC"
+    },
+    {
+      "name": "loader-record",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0054A78",
+      "input_length": "0x0000080",
+      "input_slice_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output": "decoded/verified/loader-record.bin",
+      "output_size": 128,
+      "output_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output_md5": "ee4b7609d387f4b3af09e4e7bdb46fc2",
+      "parameters": {
+        "tag": "LOADER\\n",
+        "crc_at": "0x0054A86",
+        "crc": "0x358E66DF",
+        "span_len_at": "0x0054A8A",
+        "span_len": "0x002E678",
+        "authenticated_span_start": "0x0026400"
+      },
+      "validation": "LOADER\\n tag + unaligned CRC-32/MPEG-2 == 0x358E66DF + unaligned length == LOADER - 0x0026400; inside !BCV CRC (LOADER sits below 0x80000, outside the SPHE region span)"
+    },
+    {
+      "name": "container-trailer",
+      "status": "verified-slice",
+      "transform": "slice (identity; no decryption or decompression)",
+      "input_artifact": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "input_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+      "input_offset": "0x0CBC000",
+      "input_length": "0x0000010",
+      "input_slice_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output": "decoded/verified/container-trailer.bin",
+      "output_size": 16,
+      "output_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output_md5": "b0589405b5f57065b5a57b8be440781e",
+      "parameters": {
+        "pad": "00*8",
+        "magic": "!BCV",
+        "crc_endian": "big",
+        "crc": "0x53EF35DD"
+      },
+      "validation": "8x00 + !BCV + u32be CRC-32/zlib == 0x53EF35DD over [0, size-16)"
+    }
+  ],
+  "blocked_regions": [
+    {
+      "segment": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "input_sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "classification": "nonrepeating-boot-area-head",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "input_sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "classification": "block-structured-16b-deterministic",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "input_sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "classification": "block-structured-16b-deterministic",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "classification": "block-structured-16b-deterministic",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "classification": "nonrepeating-high-entropy-compressed-ratio",
+      "status": "blocked",
+      "output": null
+    },
+    {
+      "segment": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "classification": "block-structured-16b-deterministic",
+      "status": "blocked",
+      "output": null
+    }
+  ],
+  "written_round_trips": [
+    {
+      "name": "sphe15-fixed-table",
+      "output": "decoded/verified/sphe15-fixed-table.bin",
+      "size": 252,
+      "sha256": "e5732a9ea93fa0c4601c34c6afe6db90e0f781fa6b00f1c9313dfd8c8803a757",
+      "round_trip_ok": true
+    },
+    {
+      "name": "sphe15-upgrade-strings",
+      "output": "decoded/verified/sphe15-upgrade-strings.bin",
+      "size": 75,
+      "sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "round_trip_ok": true
+    },
+    {
+      "name": "loader-record",
+      "output": "decoded/verified/loader-record.bin",
+      "size": 128,
+      "sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "round_trip_ok": true
+    },
+    {
+      "name": "container-trailer",
+      "output": "decoded/verified/container-trailer.bin",
+      "size": 16,
+      "sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "round_trip_ok": true
+    }
+  ],
+  "reference": {
+    "status": "not-supplied"
+  }
+}

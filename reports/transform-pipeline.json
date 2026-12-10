@@ -1,0 +1,1474 @@
+{
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "checksum_assessment": {
+    "evidence": "PHASE 03 computed CRC-32, Adler-32, byte/word sums, XOR and CRC-16 candidates for all seven descriptor-declared payloads; no candidate matched any stored descriptor field (reports/signature-scan.json checksum_probes).",
+    "scope_limitation": "This is not an exhaustive search over undocumented checksums, seeds, byte ranges, or keyed MACs.",
+    "status": "unresolved"
+  },
+  "differential_assessment": {
+    "available_firmware_versions": [
+      "v1.3.0 only"
+    ],
+    "comparison_sample": null,
+    "status": "blocked: no matching comparison image available in repository"
+  },
+  "interpretation": {
+    "confirmed": [
+      "No standard full-segment zlib, gzip, raw-deflate, bzip2, LZMA-Alone, or XZ stream was accepted as decoded output in this run.",
+      "No transform output is written: candidates lack a validated structural/checksum oracle.",
+      "Every examined input slice is byte-identical to its PHASE 03 manifest fingerprint."
+    ],
+    "probable": [
+      "The payload inventory falls into different aligned 16-byte repetition classes; the class split is consistent with heterogeneous data paths or block-oriented processing, but does not identify a cipher."
+    ],
+    "unresolved": [
+      "Whether opaque payloads are encrypted, compressed by a proprietary codec, obfuscated, or encoded data.",
+      "The meaning/algorithm of descriptor digest fields and any keyed protection.",
+      "Transform order and any keys/initialization data."
+    ]
+  },
+  "key_or_official_tool_assessment": {
+    "brute_force_attempted": false,
+    "known_plaintext_attempted": false,
+    "known_plaintext_reason": "No validated plaintext-to-ciphertext block correspondence or cryptographic primitive was identified; visible metadata strings are already plaintext and do not provide a cipher oracle.",
+    "status": "unresolved; no key schedule, matching updater, or decoder is present in this checkout"
+  },
+  "method": "read-only full-segment probes; input slices checked against segments/manifest.json",
+  "phase": "04",
+  "safety": "Input firmware is only read. No image is patched, repacked, or written to hardware.",
+  "schema": "thdpl/transform-investigation/v1",
+  "segments": [
+    {
+      "block16": {
+        "aligned_blocks": 49,
+        "distinct_blocks": 49,
+        "max_frequency": 1,
+        "repeated_blocks_beyond_first": 0,
+        "repeated_distinct": 0,
+        "tail_bytes": 8,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.659333,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.659333,
+          "printable_ascii_fraction": 0.363636,
+          "sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.659333,
+          "printable_ascii_fraction": 0.363636,
+          "sha256": "62356304f1cd1aaa4be38782b134637dad8e8f535adfbd528fbfd009d66976c6"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.659333,
+          "printable_ascii_fraction": 0.363636,
+          "sha256": "10c92a0cf9d19f7849b413f3d362254ac46a2cee065380be5ab7860a25c81aaa"
+        }
+      },
+      "segment": "head-block-1",
+      "sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "size": 792,
+      "source_length": "0x0000318",
+      "source_offset": "0x0000000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 1229,
+        "distinct_blocks": 1106,
+        "max_frequency": 37,
+        "repeated_blocks_beyond_first": 123,
+        "repeated_distinct": 53,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.980589,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.980589,
+          "printable_ascii_fraction": 0.364524,
+          "sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.980589,
+          "printable_ascii_fraction": 0.364524,
+          "sha256": "9307be3750d2845f1e0708fa0d83baee0b2ce1b28d0d414b1231ec57a46ddc42"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.980589,
+          "printable_ascii_fraction": 0.364524,
+          "sha256": "f11b003b342602222e485d0e00577db716781becedf249378036829cbd01c97a"
+        }
+      },
+      "segment": "head-block-2",
+      "sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "size": 19664,
+      "source_length": "0x0004CD0",
+      "source_offset": "0x0001000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 2048,
+        "distinct_blocks": 1028,
+        "max_frequency": 953,
+        "repeated_blocks_beyond_first": 1020,
+        "repeated_distinct": 41,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "data region; encoding unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 6.952265,
+      "kind": "data",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 6.952265,
+          "printable_ascii_fraction": 0.34552,
+          "sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 6.952265,
+          "printable_ascii_fraction": 0.34552,
+          "sha256": "9f2f8e83c3a1ef7743f8d3f454d7cec52eefc7fa00d0c45bdf5a9178231a91d0"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 6.952265,
+          "printable_ascii_fraction": 0.34552,
+          "sha256": "a9b8ff353b596e377179d91e05d8c285e9d1c224d682ebb578283a721f83dfc6"
+        }
+      },
+      "segment": "config-area",
+      "sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "size": 32768,
+      "source_length": "0x0008000",
+      "source_offset": "0x0007E00"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 64,
+        "distinct_blocks": 4,
+        "max_frequency": 61,
+        "repeated_blocks_beyond_first": 60,
+        "repeated_distinct": 1,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "container structure; no payload transform inferred",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 0.357308,
+      "kind": "structure",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 0.357308,
+          "printable_ascii_fraction": 0.004883,
+          "sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 0.357308,
+          "printable_ascii_fraction": 0.004883,
+          "sha256": "806a94a4b6919291d8ebc9bd9b3c3e429cb8006c736cb515122446e255786810"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 0.357308,
+          "printable_ascii_fraction": 0.004883,
+          "sha256": "d02389f49a86d79099b6a6f5f2b2f262a34acb80ca0c8464458f1a7c45a5229e"
+        }
+      },
+      "segment": "descriptor-record@0x0010000",
+      "sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "size": 1024,
+      "source_length": "0x0000400",
+      "source_offset": "0x0010000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 5625,
+        "distinct_blocks": 5137,
+        "max_frequency": 39,
+        "repeated_blocks_beyond_first": 488,
+        "repeated_distinct": 250,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.996909,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.996909,
+          "printable_ascii_fraction": 0.373033,
+          "sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.996909,
+          "printable_ascii_fraction": 0.373033,
+          "sha256": "888605a58b04344c74f12b205b54f705d4312d76349b4f235d3a2b9c0f8e6d19"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.996909,
+          "printable_ascii_fraction": 0.373033,
+          "sha256": "1629b4859808f2d780cd1a15c2bf4fb077a412c218c557f1573ce7e23f7ee767"
+        }
+      },
+      "segment": "payload-1",
+      "sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "size": 90000,
+      "source_length": "0x0015F90",
+      "source_offset": "0x0010400"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 64,
+        "distinct_blocks": 10,
+        "max_frequency": 54,
+        "repeated_blocks_beyond_first": 54,
+        "repeated_distinct": 2,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "container structure; no payload transform inferred",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 0.954985,
+      "kind": "structure",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 0.954985,
+          "printable_ascii_fraction": 0.010742,
+          "sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 0.954985,
+          "printable_ascii_fraction": 0.010742,
+          "sha256": "1b971985c6566cc9e05a599ef69929041ea08dc1366a13cb97724713aafab5c9"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 0.954985,
+          "printable_ascii_fraction": 0.010742,
+          "sha256": "86a67b54dac5d29b1c9346007f48b2ad47b20998cadd382365ec4f5228f00b95"
+        }
+      },
+      "segment": "descriptor-record@0x0026400",
+      "sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "size": 1024,
+      "source_length": "0x0000400",
+      "source_offset": "0x0026400"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 5381,
+        "distinct_blocks": 5381,
+        "max_frequency": 1,
+        "repeated_blocks_beyond_first": 0,
+        "repeated_distinct": 0,
+        "tail_bytes": 8,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.997833,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.997833,
+          "printable_ascii_fraction": 0.37162,
+          "sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.997833,
+          "printable_ascii_fraction": 0.37162,
+          "sha256": "d4dba2e0e7af8ab78e45504cbd165774889b9f0a003b574b04cf902e89c189f3"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.997833,
+          "printable_ascii_fraction": 0.37162,
+          "sha256": "af0ac9f5d0428ff1dbfee54f6c1dc2f1181d0f70aa70e65d6bd4365e59ba0bf9"
+        }
+      },
+      "segment": "payload-2",
+      "sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "size": 86104,
+      "source_length": "0x0015058",
+      "source_offset": "0x0026800"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 6375,
+        "distinct_blocks": 6375,
+        "max_frequency": 1,
+        "repeated_blocks_beyond_first": 0,
+        "repeated_distinct": 0,
+        "tail_bytes": 8,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.998294,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.998294,
+          "printable_ascii_fraction": 0.369255,
+          "sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.998294,
+          "printable_ascii_fraction": 0.369255,
+          "sha256": "e9e92482f547b65b8ff5fd396c827b8e9b8a50755fde3d39f5c73fa49798c3d0"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.998294,
+          "printable_ascii_fraction": 0.369255,
+          "sha256": "6d6635dba373d59d0a064acced0c3b7dad55f0d2b42af93df80a0809c29ea846"
+        }
+      },
+      "segment": "mid-payload",
+      "sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "size": 102008,
+      "source_length": "0x0018E78",
+      "source_offset": "0x003BC00"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 8,
+        "distinct_blocks": 6,
+        "max_frequency": 3,
+        "repeated_blocks_beyond_first": 2,
+        "repeated_distinct": 1,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "container structure; no payload transform inferred",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 2.884738,
+      "kind": "structure",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 2.884738,
+          "printable_ascii_fraction": 0.15625,
+          "sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 2.884738,
+          "printable_ascii_fraction": 0.15625,
+          "sha256": "be5b16b729751919bc2ea718aa4205925db811f1fe33f65ba6fc9cbd1d39b939"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 2.884738,
+          "printable_ascii_fraction": 0.15625,
+          "sha256": "3c9d63b40453ff394a3d353a4c4d676282ba415d56941ec17002bbd6a96641b8"
+        }
+      },
+      "segment": "loader-record",
+      "sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "size": 128,
+      "source_length": "0x0000080",
+      "source_offset": "0x0054A78"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 4,
+        "distinct_blocks": 4,
+        "max_frequency": 1,
+        "repeated_blocks_beyond_first": 0,
+        "repeated_distinct": 0,
+        "tail_bytes": 13,
+        "width": 16
+      },
+      "classification": "data region; encoding unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+          "output_size": 1,
+          "reason": "decoder did not consume the entire segment as one complete stream",
+          "status": "incomplete-or-trailing-data"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 4.518483,
+      "kind": "data",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 4.518483,
+          "printable_ascii_fraction": 0.948052,
+          "sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 4.518483,
+          "printable_ascii_fraction": 0.948052,
+          "sha256": "6eb85047148a4aa92625989ababe3e37bb51892e44bf987ae723e553a6931034"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 4.518483,
+          "printable_ascii_fraction": 0.948052,
+          "sha256": "0a90ddb48f41eea86e853a098c43462ee19212c52028a2d66c0152ca720f1a28"
+        }
+      },
+      "segment": "metadata-block-1",
+      "sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "size": 77,
+      "source_length": "0x000004D",
+      "source_offset": "0x007F01C"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 256,
+        "distinct_blocks": 15,
+        "max_frequency": 118,
+        "repeated_blocks_beyond_first": 241,
+        "repeated_distinct": 6,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "container structure; no payload transform inferred",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 1.374876,
+      "kind": "structure",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 1.374876,
+          "printable_ascii_fraction": 0.003662,
+          "sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 1.374876,
+          "printable_ascii_fraction": 0.003662,
+          "sha256": "640a79c88f7ca243bc15f68c41238e18b3a1f359a5f2a28952b55fac553e2eb5"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 1.374876,
+          "printable_ascii_fraction": 0.003662,
+          "sha256": "782588bca7540ceb8c166df55cfb8eb4f1dd83d5423a5d9850e7a3741dcd2825"
+        }
+      },
+      "segment": "descriptor-record@0x0080000",
+      "sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "size": 4096,
+      "source_length": "0x0001000",
+      "source_offset": "0x0080000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 97477,
+        "distinct_blocks": 97477,
+        "max_frequency": 1,
+        "repeated_blocks_beyond_first": 0,
+        "repeated_distinct": 0,
+        "tail_bytes": 8,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.999882,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.999882,
+          "printable_ascii_fraction": 0.371027,
+          "sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.999882,
+          "printable_ascii_fraction": 0.371027,
+          "sha256": "cf293f2a4049078dba8e7a8daba5742ff278add3b1c9c05be69be2c34a6c2092"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.999882,
+          "printable_ascii_fraction": 0.371027,
+          "sha256": "d65ee1e0502e3e540f6c5045c976a2ec3d38341726bcda1f85f3d146a686344c"
+        }
+      },
+      "segment": "payload-3",
+      "sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "size": 1559640,
+      "source_length": "0x017CC58",
+      "source_offset": "0x0081000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 703206,
+        "distinct_blocks": 703205,
+        "max_frequency": 2,
+        "repeated_blocks_beyond_first": 1,
+        "repeated_distinct": 1,
+        "tail_bytes": 8,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 7.999981,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 7.999981,
+          "printable_ascii_fraction": 0.371285,
+          "sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 7.999981,
+          "printable_ascii_fraction": 0.371285,
+          "sha256": "d36765fe1a6bd150b213fd7a22e23864901925ccc82117f9390ee463561b74a3"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 7.999981,
+          "printable_ascii_fraction": 0.371285,
+          "sha256": "8c78878f0c06493031da6c0e0ae2c7fbd06ee34949d94cc1b43d8d7b8a42db95"
+        }
+      },
+      "segment": "bulk-tail",
+      "sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "size": 11251304,
+      "source_length": "0x0ABAE68",
+      "source_offset": "0x01FE000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 80,
+        "distinct_blocks": 20,
+        "max_frequency": 61,
+        "repeated_blocks_beyond_first": 60,
+        "repeated_distinct": 1,
+        "tail_bytes": 8,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 5.487297,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 5.487297,
+          "printable_ascii_fraction": 0.317547,
+          "sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 5.487297,
+          "printable_ascii_fraction": 0.317547,
+          "sha256": "050583d64122e603dce0dc49e6384acb1a0b06e44d633fd6069116c777d22b1e"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 5.487297,
+          "printable_ascii_fraction": 0.317547,
+          "sha256": "08cdbd4486922382f9820e770c873514d4b8d91910abec98b4d5915c06d74c33"
+        }
+      },
+      "segment": "pre-header",
+      "sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "size": 1288,
+      "source_length": "0x0000508",
+      "source_offset": "0x0CB9000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 512,
+        "distinct_blocks": 15,
+        "max_frequency": 491,
+        "repeated_blocks_beyond_first": 497,
+        "repeated_distinct": 2,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "opaque / transform unresolved",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 0.366949,
+      "kind": "payload",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 0.366949,
+          "printable_ascii_fraction": 0.01123,
+          "sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 0.366949,
+          "printable_ascii_fraction": 0.01123,
+          "sha256": "0e91266d6ef45c77ba346fc2c40621108593798b3d3ce059d62526f80b74b5bc"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 0.366949,
+          "printable_ascii_fraction": 0.01123,
+          "sha256": "1f76a2d4fea47500090d50aa39f8b8c6e034986e3c69ab065091ddf7cbfab8e3"
+        }
+      },
+      "segment": "sphe-header-area",
+      "sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "size": 8192,
+      "source_length": "0x0002000",
+      "source_offset": "0x0CBA000"
+    },
+    {
+      "block16": {
+        "aligned_blocks": 1,
+        "distinct_blocks": 1,
+        "max_frequency": 1,
+        "repeated_blocks_beyond_first": 0,
+        "repeated_distinct": 0,
+        "tail_bytes": 0,
+        "width": 16
+      },
+      "classification": "container structure; no payload transform inferred",
+      "decoded_output": null,
+      "decoder_complete_streams": 0,
+      "decoder_probes": [
+        {
+          "accepted_as_decoded": false,
+          "decoder": "zlib",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "gzip",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "raw-deflate",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "error",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "bzip2",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "OSError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "lzma-alone",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        },
+        {
+          "accepted_as_decoded": false,
+          "decoder": "xz",
+          "output_sha256": null,
+          "output_size": 0,
+          "reason": "LZMAError",
+          "status": "rejected"
+        }
+      ],
+      "entropy_bits_per_byte": 2.5,
+      "kind": "structure",
+      "rearrangement_probes": {
+        "identity": {
+          "entropy_bits_per_byte": 2.5,
+          "printable_ascii_fraction": 0.375,
+          "sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9"
+        },
+        "swap16": {
+          "entropy_bits_per_byte": 2.5,
+          "printable_ascii_fraction": 0.375,
+          "sha256": "4e4f543f2bb1e5d78036c9f273361530e09b87783c7dc866bd304a1f0991da09"
+        },
+        "swap32": {
+          "entropy_bits_per_byte": 2.5,
+          "printable_ascii_fraction": 0.375,
+          "sha256": "7ad70d1b2c4364dd7bb34fcd6424997d87cc25819f60860956fddb82edabeb51"
+        }
+      },
+      "segment": "container-trailer",
+      "sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "size": 16,
+      "source_length": "0x0000010",
+      "source_offset": "0x0CBC000"
+    }
+  ],
+  "summary": {
+    "block16_repeats_payloads": [
+      "head-block-2",
+      "payload-1",
+      "bulk-tail",
+      "pre-header",
+      "sphe-header-area"
+    ],
+    "complete_standard_streams": 0,
+    "decoded_files_written": 0,
+    "no_repeated_aligned_16_byte_blocks_payloads": [
+      "head-block-1",
+      "payload-2",
+      "mid-payload",
+      "payload-3"
+    ],
+    "payloads_examined": 9,
+    "segments_examined": 16,
+    "validated_decoded_outputs": 0
+  }
+}

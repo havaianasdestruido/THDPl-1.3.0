@@ -1,0 +1,33 @@
+name: PHASE 04 transform investigation
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  transforms:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify source firmware baseline
+        run: make init
+
+      - name: Regenerate transform evidence
+        run: python3 tools/decode_payloads scan
+
+      - name: Fail if committed PHASE 04 evidence is stale
+        run: git diff --exit-code -- reports/transform-pipeline.json reports/transform-pipeline.md
+
+      - name: Verify deterministic analysis
+        run: make verify04
+
+      - name: Run tests
+        run: make test

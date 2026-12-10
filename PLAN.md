@@ -86,6 +86,13 @@ Findings from this phase (all re-derived from the bytes, none assumed):
 - no standard container signature exists at a meaningful offset, and payload content is
   deliberately left **unresolved** for PHASE 03/04.
 
+> **Superseded in part by PHASE 04:** PHASE 01 tested only zlib CRC-32, Adler-32 and
+> sums. PHASE 04 (`reports/transform-pipeline.md`) proves `SPHE15+0x08 = 0x29644D21`
+> is **CRC-32/MPEG-2** over `[0x80000, 0xCBA000)`, upgrading `SPHE15+0x0C`
+> (`0x00C3A000`) from *probable* to **confirmed**; it also solves `SPHE15+0xFC`
+> (`0xDB1E7B0A`) and unaligned `LOADER+0x0E` / `+0x12`, and fixes the metadata
+> length-prefix read (`0x004B` at `start-2`, preceding dword at `start-6`).
+
 **Objective (as planned):** determine whether the file is a vendor container, an update package, a partial flash image, or a concatenation of sections.
 
 **Tasks**
@@ -158,6 +165,27 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 03 — Carve and fingerprint every candidate payload
 
+**Status: complete.** See [`reports/signature-scan.md`](reports/signature-scan.md)
+and `reports/signature-scan.json`, `segments/manifest.{csv,json}` (+ regenerable
+`segments/raw/*.bin`), and `tools/carve_segments` (`tools/thdpl/carve.py`).
+Reproduce with `make phase03`.
+
+Findings from this phase (all re-derived from the bytes):
+
+- **seven declared payloads**, not three: the `0x1C`-byte sub-entry tables at each
+  descriptor `+0x20` add `mid-payload` (`0x3BC00`), `bulk-tail` (`0x1FE000`),
+  `pre-header` (`0xCB9000`) and `sphe-header-area` (`0xCBA000`);
+- **16 sections carved raw** with verbatim round-trip hashes; constant `00`/`FF`
+  runs are documented non-carves, never carved as payloads;
+- `bulk-tail`'s load window ends at `0x85D67400`, exactly `pre-header`'s LMA;
+- breadth-first negatives: no 4+ byte standard magic, no accepting decoder out
+  of 96 probes, and no single-byte XOR / swap / `PATTERN_A`-XOR text recovery;
+- block structure splits `head-block-2` / `config-area` / `payload-1` /
+  `pre-header` (dozens–hundreds of repeated 16 B blocks) from `payload-2` /
+  `mid-payload` / `payload-3` / `bulk-tail` (0–1 repeats);
+- per-entry `+0x00` / `+0x08` digests remain unresolved, so carving is validated
+  by container geometry rather than a guessed checksum.
+
 **Objective:** discover embedded executables, compressed blocks, resources, configuration sections, and proprietary subcontainers.
 
 **Tasks**
@@ -181,6 +209,44 @@ Findings from this phase (each with cited evidence and a confidence rating):
 - No carved output is accepted solely because a decoder produced bytes; it must pass an integrity or structural test.
 
 ## PHASE 04 — Recover any compression, encryption, or obfuscation layer
+
+**Status: complete (container integrity solved; protected payloads explicitly blocked).**
+See [`reports/transform-pipeline.md`](reports/transform-pipeline.md) and
+`reports/transform-pipeline.json`, `decoded/manifest.{csv,json}` (+ four
+CRC-authenticated identity slices in `decoded/verified/`, 471 bytes total), and
+`tools/decode_payloads` (`tools/thdpl/transform.py`, stdlib only, 16 checks).
+Reproduce with `make phase04`; verify with `make verify04`.
+
+Findings from this phase (each re-derived and confidence-labelled):
+
+- **four container CRCs verified:** `SPHE15+0x08 = 0x29644D21` over
+  `[0x80000, 0xCBA000)`, `SPHE15+0xFC = 0xDB1E7B0A` over `SPHE15[0x00:0xFC)`, and
+  unaligned `LOADER+0x0E = 0x358E66DF` over `[0x26400, 0x54A78)` are all
+  **CRC-32/MPEG-2** (`0x04C11DB7`, non-reflected, `init=0xFFFFFFFF`, `xorout=0`,
+  LE), with lengths `SPHE15+0x0C = 0x00C3A000` (upgraded **probable → confirmed**)
+  and unaligned `LOADER+0x12 = 0x0002E678`; `!BCV` remains big-endian CRC-32/zlib
+  `0x53EF35DD` over `[0, 0xCBC000)`. The `LOADER` and `SPHE15` region spans are
+  disjoint and ordered, both inside `!BCV`; no writer/re-sealer exists;
+- **cross-vendor SDK corroboration:** both `SPHE15` CRCs also verify on a public
+  unencrypted Echolink 1506A image, whose MIPS32-LE upgrader code confirms the
+  MPEG-2 CRC routine, `lwl/lwr` `+0xFC` check, `LOADER` scan, `u16 + 3 strings`
+  parser and `0x1C` sub-entry stride (format lead only; never a Troy key source);
+- **shared 16-byte deterministic layer:** 72 non-pad 16 B blocks (71 excluding
+  `PATTERN_A`) repeat across `head-block-2`, `config-area`, `payload-1` and
+  `pre-header[0:0x400]`; zero 8-byte halves recombine with multiple partners;
+  `pre-header[+0x30:+0x400]` holds 61 `PATTERN_A` blocks where the plain SDK
+  pre-header holds 61 zero blocks (`PATTERN_A = E(0^16)`, probable). Key and
+  exact mode stay **unresolved** (28,096 candidate keys × 7 lane orders: 0 hits);
+- **keyless unwrap negatives:** all four compressed-ratio payloads fail stock
+  LZMA-Alone (EOS + exact size), 144 known-header cases / 2,592 model evaluations
+  (direct, byte-affine LCG, u32 LCG, standard LCGs, `xorshift32`) give 0 hits,
+  and lag-XOR/subtract shows no entropy collapse;
+- **no unvalidated decode:** **0 of 9** protected regions (**0 of 7** declared
+  payloads) are emitted as decoded; 13 blockers record each exact requirement
+  and acceptance oracle, including the 5 non-zero per-entry digests (2 declared
+  slots store `0`), and the same-board v1.2.9 sample whose official URL is known
+  but blocked by sandbox TLS egress (`--reference` / `diff` handles local
+  `.bin`/`.zip` with `--reference-kind same-board`).
 
 **Objective:** convert protected payloads into their actual bytes before disassembly.
 
@@ -383,14 +449,15 @@ firmware-research/
 
 These references establish context and provide leads. They do **not** define the attached file's format by themselves.
 
-- [Duosat Troy HD Platinum update listing](https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum) — lists version 1.3.0, size 12.73 MB, and date 2025-03-26.
+- [Duosat Troy HD Platinum update listing](https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum) — lists version 1.3.0, size 12.73 MB, and date 2025-03-26; also links the same-board [v1.2.9 archive (2025-03-10)](https://vitordasani.com/user/images/atulizacoes/duosat/Duosat-Troy-HD-Platinum_v1.2.9_2025-03-10.zip) for local `--reference-kind same-board` differential analysis once fetched outside the sandbox.
+- [Echolink 1506A firmware research (`FrenchPythonLover/echolink_hacking`)](https://github.com/FrenchPythonLover/echolink_hacking) — public unencrypted Sunplus SPHE1506A SDK image used in PHASE 04 as a **cross-vendor format oracle only** (corroborates the `SPHE15` MPEG-2 CRCs, upgrader code contracts and stock LZMA-Alone payloads; different receiver, not a Troy key source).
 - [Earlier Troy HD Platinum v1.1.9 firmware listing](https://eletronicabr.com/en/files/file/44838-firmware-duosat-troy-hd-platinum-v119-receiver/) — corroborates the product family and firmware/flash-image context, but is a different release.
 - [Historical discussion containing the same TFTP/Sunmedia marker](https://www.multimediaforum.de/threads/462877-betriebssystem-fuer-den-ml-bp-fta-und-weitere-erkenntnisse) — associates similar strings with older Sunplus/SPHE-based receiver firmware and speculates about its software layout. It is a lead only; it does not prove this image uses the same SoC or RTOS.
 - [Sunplus file-format reverse-engineering notes](https://www.johnwillis.com/2017/03/czur-sunplus-file-format.html) — useful background on proprietary Sunplus-related firmware formats and extraction, but covers another product family.
 
 ## What would invalidate the current working model?
 
-- A matching official parser proves that `0xC3A000` is not a payload length or that the `0x80000` boundary has another meaning.
+- A matching official parser proves that `0xC3A000` is not the authenticated span length or that the `0x80000` boundary has another meaning. _(PHASE 04 confirms `0xC3A000` as the CRC-32/MPEG-2-authenticated length of `[0x80000, 0xCBA000)` starting at descriptor record 3; whether it is one payload or a multi-module region is answered by PHASE 03: descriptor 3 + sub-entry table + `payload-3` + `bulk-tail` + `pre-header`.)_
 - The `SPHE15` field is shown to be an arbitrary payload string rather than a platform/container identifier.
 - A known-good matching v1.3.0 image demonstrates that the supplied file is truncated, modified, or not the public release indicated by the filename.
 - A successful standard decoder or signature scan reveals a different architecture/container than the initial scan detected.

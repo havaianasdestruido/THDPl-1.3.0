@@ -1,0 +1,104 @@
+name: PHASE 04 transform analysis
+
+# Enforces the PHASE 04 invariants on every change:
+# * all four container CRC contracts (SPHE15 region, SPHE15 fixed table,
+#   unaligned LOADER record, big-endian !BCV trailer) re-derive from the image;
+# * the committed PHASE 04 products -- and the two PHASE 01 products carrying
+#   the metadata-prefix fix / PHASE 04 supersession notes -- regenerate byte for
+#   byte (a stale report fails CI);
+# * decoded/verified/*.bin match the image slices and manifest hashes, no
+#   protected region is emitted without a passing oracle, and no host paths or
+#   third-party reference blobs are committed.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Regenerate PHASE 01 notes and PHASE 04 transform products
+        run: |
+          python3 tools/scan_image scan --no-log
+          python3 tools/decode_payloads scan --no-log
+
+      - name: Fail if any committed product is stale
+        run: >-
+          git diff --exit-code --
+          reports/region-map.json reports/container-format.md
+          reports/transform-pipeline.json reports/transform-pipeline.md
+          decoded/manifest.csv decoded/manifest.json decoded/verified
+
+      - name: Audit verified slices and blocked-region output discipline
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, json, pathlib, sys
+
+          image = pathlib.Path("bin/TroyHDPlatinum_v1_3_0.bin").read_bytes()
+          rows = list(csv.DictReader(open("decoded/manifest.csv", encoding="utf-8")))
+          manifest = json.load(open("decoded/manifest.json", encoding="utf-8"))
+          pipeline = json.load(open("reports/transform-pipeline.json", encoding="utf-8"))
+          bad = []
+          verified = [r for r in rows if r["status"] == "verified"]
+          blocked = [r for r in rows if r["status"] == "blocked"]
+          if manifest["counts"]["decoded_primary_payloads"] != 0:
+              bad.append("non-zero decoded_primary_payloads")
+          for row in verified:
+              path = pathlib.Path(row["output"])
+              if not path.is_file():
+                  bad.append((row["name"], "missing verified slice"))
+                  continue
+              data = path.read_bytes()
+              start, length = int(row["input_offset"], 16), int(row["input_length"], 16)
+              if data != image[start:start + length]:
+                  bad.append((row["name"], "not an exact identity slice"))
+              if len(data) != int(row["output_size"]) or hashlib.sha256(data).hexdigest() != row["output_sha256"]:
+                  bad.append((row["name"], "hash/size mismatch"))
+              if hashlib.md5(data).hexdigest() != row["output_md5"]:
+                  bad.append((row["name"], "md5 mismatch"))
+          on_disk = sorted(p.name for p in pathlib.Path("decoded/verified").glob("*.bin"))
+          if on_disk != sorted(pathlib.Path(r["output"]).name for r in verified):
+              bad.append(("decoded/verified", "unlisted or missing .bin files"))
+          for row in blocked:
+              if row["output"] or row["output_sha256"] or int(row["output_size"]) != 0:
+                  bad.append((row["name"], "blocked row carries an output"))
+          for region in pipeline["regions"]:
+              if region["classification"] == "plaintext-container-structure":
+                  continue
+              if region["decode_status"] != "blocked" or region["decoded_output"] is not None:
+                  bad.append((region["segment"], "protected region not blocked"))
+              if not region.get("remaining_requirement") or not region.get("acceptance_oracle"):
+                  bad.append((region["segment"], "missing requirement/oracle"))
+          for path in (
+              pathlib.Path("reports/transform-pipeline.md"),
+              pathlib.Path("decoded/manifest.json"),
+          ):
+              text = path.read_text(encoding="utf-8")
+              if "/home/" in text or str(pathlib.Path.cwd()) in text:
+                  bad.append((str(path), "host-specific path embedded"))
+          print(f"{len(verified)} verified slices ({sum(int(r['output_size']) for r in verified)} B), "
+                f"{len(blocked)} blocked regions, {len(bad)} problems")
+          if bad:
+              print(bad)
+              sys.exit(1)
+          PY
+
+      - name: Verify PHASE 04 invariants
+        run: make verify04
+
+      - name: Run tests
+        run: make test

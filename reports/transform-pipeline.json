@@ -1,0 +1,2264 @@
+{
+  "schema": "thdpl/transform-pipeline/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "summary": {
+    "segments": 16,
+    "decoded_regions": 0,
+    "blocked_regions": 9,
+    "plaintext_regions": 7,
+    "ecb_regions": 4,
+    "undetermined_regions": 5,
+    "digest_trials": 496,
+    "digest_strong_matches": 0,
+    "decoder_probes": 5183,
+    "decoder_hits": 0,
+    "key_candidates": 6829,
+    "key_hits": 0,
+    "trailer_verified": true,
+    "checks_passed": 16,
+    "checks_total": 16
+  },
+  "cipher_selftests": {
+    "fips197-aes128": "ok",
+    "fips197-aes256": "ok",
+    "nist-sp800-38a-ecb": "ok",
+    "gbt32907-sm4": "ok",
+    "aes128-roundtrip": "ok",
+    "aes256-roundtrip": "ok",
+    "sm4-roundtrip": "ok"
+  },
+  "trailer": {
+    "range": "[0x0, 0x0CBC000)",
+    "algorithm": "CRC-32/ISO-HDLC (zlib), stored big-endian after '!BCV'",
+    "stored": "0x53EF35DD",
+    "computed": "0x53EF35DD",
+    "magic": "!BCV",
+    "verified": true
+  },
+  "digest_fields": [
+    {
+      "field": "header@0x0010000+0x00",
+      "off": 66560,
+      "len": 90000,
+      "stored": 43460876,
+      "offset": "0x0010400",
+      "length": "0x0015F90"
+    },
+    {
+      "field": "header@0x0026400+0x00",
+      "off": 157696,
+      "len": 86104,
+      "stored": 1858526160,
+      "offset": "0x0026800",
+      "length": "0x0015058"
+    },
+    {
+      "field": "sub0@0x0026420+0x08",
+      "off": 244736,
+      "len": 102008,
+      "stored": 4220585018,
+      "offset": "0x003BC00",
+      "length": "0x0018E78"
+    },
+    {
+      "field": "header@0x0080000+0x00",
+      "off": 528384,
+      "len": 1559640,
+      "stored": 1682389221,
+      "offset": "0x0081000",
+      "length": "0x017CC58"
+    },
+    {
+      "field": "sub0@0x0080020+0x08",
+      "off": 2088960,
+      "len": 11251304,
+      "stored": 2526693042,
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68"
+    },
+    {
+      "field": "sub75@0x0080854+0x08",
+      "off": 13340672,
+      "len": 1288,
+      "stored": 0,
+      "offset": "0x0CB9000",
+      "length": "0x0000508"
+    },
+    {
+      "field": "sub76@0x0080870+0x08",
+      "off": 13344768,
+      "len": 8192,
+      "stored": 0,
+      "offset": "0x0CBA000",
+      "length": "0x0002000"
+    }
+  ],
+  "digest_sweep": {
+    "trials": 496,
+    "fields": 7,
+    "matches": [],
+    "strong_matches": 0,
+    "consistent_sub32": [],
+    "algorithm_classes": [
+      "crc32 (7 named configs)",
+      "adler32",
+      "additive sums (8/16/32-bit, byte/word/dword, LE/BE)",
+      "xor8",
+      "length-mixed (crc32/sum32 xor/plus length)",
+      "fnv1/fnv1a/djb2/sdbm/elf/jenkins",
+      "crc16 (8 named configs, both stored halves)",
+      "crc8 (2 configs, all stored bytes)",
+      "md5/sha1/sha256 first4/last4 both endians"
+    ],
+    "range_variants": [
+      "full",
+      "align16",
+      "len-16 (payloads <= 64 KiB)",
+      "pad-1kib (payloads <= 64 KiB)"
+    ]
+  },
+  "decoder_sweep": {
+    "probes": 5183,
+    "hits": [],
+    "offsets": {
+      "standard": "0..31",
+      "lzma-alone-parse": "0..63",
+      "raw-lzma-matrix": "0, 4, 8, 16, 32"
+    },
+    "filters": {
+      "lzma1": [
+        "lc3lp0pb2dict16777216",
+        "lc3lp0pb2dict67108864",
+        "lc3lp0pb2dict65536",
+        "lc0lp0pb0dict16777216",
+        "lc0lp0pb0dict67108864",
+        "lc0lp0pb0dict65536",
+        "lc4lp0pb0dict16777216",
+        "lc4lp0pb0dict67108864",
+        "lc4lp0pb0dict65536",
+        "lc3lp0pb1dict16777216",
+        "lc3lp0pb1dict67108864",
+        "lc3lp0pb1dict65536",
+        "lc2lp0pb2dict16777216",
+        "lc2lp0pb2dict67108864",
+        "lc2lp0pb2dict65536",
+        "lc0lp0pb2dict16777216",
+        "lc0lp0pb2dict67108864",
+        "lc0lp0pb2dict65536",
+        "lc3lp0pb0dict16777216",
+        "lc3lp0pb0dict67108864",
+        "lc3lp0pb0dict65536",
+        "lc1lp0pb1dict16777216",
+        "lc1lp0pb1dict67108864",
+        "lc1lp0pb1dict65536"
+      ],
+      "lzma2": [
+        "lzma2dict16777216",
+        "lzma2dict67108864",
+        "lzma2dict65536"
+      ]
+    },
+    "segments": {
+      "head-block-1": {
+        "offset": "0x0000000",
+        "length": "0x0000318",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 31,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 0,
+            "reject": 0,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "head-block-2": {
+        "offset": "0x0001000",
+        "length": "0x0004CD0",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 3,
+            "reject": 3,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "config-area": {
+        "offset": "0x0007E00",
+        "length": "0x0008000",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 0,
+            "reject": 0,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "descriptor-record@0x0010000": {
+        "offset": "0x0010000",
+        "length": "0x0000400",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 13,
+            "reject": 13,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "payload-1": {
+        "offset": "0x0010400",
+        "length": "0x0015F90",
+        "declared_unpacked": "0x0015F90",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 1,
+            "reject": 1,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "descriptor-record@0x0026400": {
+        "offset": "0x0026400",
+        "length": "0x0000400",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 31,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 22,
+            "reject": 22,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "payload-2": {
+        "offset": "0x0026800",
+        "length": "0x0015058",
+        "declared_unpacked": "0x002F460",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 2,
+            "reject": 2,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "mid-payload": {
+        "offset": "0x003BC00",
+        "length": "0x0018E78",
+        "declared_unpacked": "0x003EE18",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 0,
+            "reject": 0,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "loader-record": {
+        "offset": "0x0054A78",
+        "length": "0x0000080",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 31,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 20,
+            "reject": 20,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "metadata-block-1": {
+        "offset": "0x007F01C",
+        "length": "0x000004D",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 31,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 2,
+            "reject": 2,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "descriptor-record@0x0080000": {
+        "offset": "0x0080000",
+        "length": "0x0001000",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 16,
+            "reject": 16,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "payload-3": {
+        "offset": "0x0081000",
+        "length": "0x017CC58",
+        "declared_unpacked": "0x03E5538",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 0,
+            "reject": 0,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "bulk-tail": {
+        "offset": "0x01FE000",
+        "length": "0x0ABAE68",
+        "declared_unpacked": "0x3EAB290",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 0,
+            "reject": 0,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "pre-header": {
+        "offset": "0x0CB9000",
+        "length": "0x0000508",
+        "declared_unpacked": "0x0000400",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 1,
+            "reject": 1,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "sphe-header-area": {
+        "offset": "0x0CBA000",
+        "length": "0x0002000",
+        "declared_unpacked": "0x0002000",
+        "decoders": {
+          "zlib": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 32,
+            "reject": 31,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 21,
+            "reject": 21,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 120,
+            "reject": 120,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 15,
+            "reject": 15,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 32,
+            "reject": 32,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      },
+      "container-trailer": {
+        "offset": "0x0CBC000",
+        "length": "0x0000010",
+        "declared_unpacked": null,
+        "decoders": {
+          "zlib": {
+            "probes": 16,
+            "reject": 15,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "gzip": {
+            "probes": 16,
+            "reject": 15,
+            "no-stream": 1,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "raw-deflate": {
+            "probes": 16,
+            "reject": 13,
+            "no-stream": 3,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "bzip2": {
+            "probes": 16,
+            "reject": 16,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "xz": {
+            "probes": 16,
+            "reject": 5,
+            "no-stream": 11,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma-alone": {
+            "probes": 0,
+            "reject": 0,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma1-raw": {
+            "probes": 72,
+            "reject": 72,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lzma2-raw": {
+            "probes": 9,
+            "reject": 9,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          },
+          "lz4-block": {
+            "probes": 16,
+            "reject": 16,
+            "no-stream": 0,
+            "size-mismatch": 0,
+            "hit": 0
+          }
+        }
+      }
+    },
+    "note": "LZ4-frame and every framed format are additionally covered by the PHASE 03 whole-image magic census (zero hits); a frame that is not there cannot decode."
+  },
+  "regimes": [
+    {
+      "segment": "head-block-1",
+      "kind": "payload",
+      "verdict": "undetermined-encoded",
+      "why": "entropy 7.6593, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "entropy": 7.6593,
+      "chi2": 450.5,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 49,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "head-block-2",
+      "kind": "payload",
+      "verdict": "ecb-block-cipher",
+      "why": "11 PATTERN_A blocks in 6 runs (longest 6) plus 53 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "entropy": 7.9806,
+      "chi2": 554.0,
+      "distinct_repeats16": 53,
+      "pattern_a_blocks": 11,
+      "pattern_a_runs": 6,
+      "pattern_a_longest_run": 6,
+      "singleton_stats": {
+        "singleton_blocks": 1053,
+        "mean_pos_chi2": 261.2,
+        "max_pos_frac": 0.0142,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "config-area",
+      "kind": "data",
+      "verdict": "ecb-block-cipher",
+      "why": "953 PATTERN_A blocks in 4 runs (longest 571) plus 41 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "entropy": 6.9523,
+      "chi2": 106475.6,
+      "distinct_repeats16": 41,
+      "pattern_a_blocks": 953,
+      "pattern_a_runs": 4,
+      "pattern_a_longest_run": 571,
+      "singleton_stats": {
+        "singleton_blocks": 987,
+        "mean_pos_chi2": 253.9,
+        "max_pos_frac": 0.0132,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "kind": "structure",
+      "verdict": "none-plaintext",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "entropy": 0.3573,
+      "chi2": 239254.0,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 3,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "payload-1",
+      "kind": "payload",
+      "verdict": "ecb-block-cipher",
+      "why": "39 PATTERN_A blocks in 8 runs (longest 21) plus 250 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "entropy": 7.9969,
+      "chi2": 390.5,
+      "distinct_repeats16": 250,
+      "pattern_a_blocks": 39,
+      "pattern_a_runs": 8,
+      "pattern_a_longest_run": 21,
+      "singleton_stats": {
+        "singleton_blocks": 4887,
+        "mean_pos_chi2": 252.5,
+        "max_pos_frac": 0.007,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "kind": "structure",
+      "verdict": "none-plaintext",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "entropy": 0.955,
+      "chi2": 190386.0,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 8,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "payload-2",
+      "kind": "payload",
+      "verdict": "undetermined-encoded",
+      "why": "entropy 7.9978, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "entropy": 7.9978,
+      "chi2": 258.1,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 5381,
+        "mean_pos_chi2": 258.6,
+        "max_pos_frac": 0.0074,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "mid-payload",
+      "kind": "payload",
+      "verdict": "undetermined-encoded",
+      "why": "entropy 7.9983, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "entropy": 7.9983,
+      "chi2": 242.3,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 6375,
+        "mean_pos_chi2": 245.4,
+        "max_pos_frac": 0.0071,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "loader-record",
+      "kind": "structure",
+      "verdict": "none-plaintext",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "entropy": 2.8847,
+      "chi2": 12520.0,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 5,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "metadata-block-1",
+      "kind": "data",
+      "verdict": "none-plaintext",
+      "why": "known vendor plaintext tags readable in the stored bytes",
+      "entropy": 4.5185,
+      "chi2": 890.5,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 4,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "kind": "structure",
+      "verdict": "none-plaintext",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "entropy": 1.3749,
+      "chi2": 470575.9,
+      "distinct_repeats16": 4,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 9,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "payload-3",
+      "kind": "payload",
+      "verdict": "undetermined-encoded",
+      "why": "entropy 7.9999, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "entropy": 7.9999,
+      "chi2": 255.0,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 97477,
+        "mean_pos_chi2": 260.5,
+        "max_pos_frac": 0.0046,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "bulk-tail",
+      "kind": "payload",
+      "verdict": "undetermined-encoded",
+      "why": "entropy 8.0000, 1 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "entropy": 8.0,
+      "chi2": 295.4,
+      "distinct_repeats16": 1,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 703204,
+        "mean_pos_chi2": 249.2,
+        "max_pos_frac": 0.0042,
+        "note": "uniform under a strong cipher; biased under affine transforms"
+      },
+      "affine_excluded": true
+    },
+    {
+      "segment": "pre-header",
+      "kind": "payload",
+      "verdict": "ecb-block-cipher",
+      "why": "61 PATTERN_A blocks in 1 runs (longest 61) plus 1 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "entropy": 5.4873,
+      "chi2": 11160.2,
+      "distinct_repeats16": 1,
+      "pattern_a_blocks": 61,
+      "pattern_a_runs": 1,
+      "pattern_a_longest_run": 61,
+      "singleton_stats": {
+        "singleton_blocks": 19,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "sphe-header-area",
+      "kind": "payload",
+      "verdict": "none-plaintext",
+      "why": "known vendor plaintext tags readable in the stored bytes",
+      "entropy": 0.3669,
+      "chi2": 1924251.1,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 13,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    },
+    {
+      "segment": "container-trailer",
+      "kind": "structure",
+      "verdict": "none-plaintext",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "entropy": 2.5,
+      "chi2": 1136.0,
+      "distinct_repeats16": 0,
+      "pattern_a_blocks": 0,
+      "pattern_a_runs": 0,
+      "pattern_a_longest_run": 0,
+      "singleton_stats": {
+        "singleton_blocks": 1,
+        "mean_pos_chi2": null,
+        "max_pos_frac": null,
+        "note": "too few singleton blocks for the statistic"
+      },
+      "affine_excluded": false
+    }
+  ],
+  "key_hunt": {
+    "candidates": 6829,
+    "by_source": {
+      "blob-md5": 8,
+      "blob-sha1": 16,
+      "blob-sha256": 24,
+      "blob-sha512": 24,
+      "blob-zpad": 1,
+      "blob-zpad32": 2,
+      "container-trailer": 4,
+      "default": 3,
+      "descriptor-record@0x0010000": 213,
+      "descriptor-record@0x0026400": 494,
+      "descriptor-record@0x0080000": 650,
+      "head-block-1": 3869,
+      "loader-record": 384,
+      "metadata-block-1": 294,
+      "sphe-header-area": 535,
+      "str-md5": 42,
+      "str-rep16": 36,
+      "str-rep32": 24,
+      "str-sha1_16": 42,
+      "str-sha256": 42,
+      "str-sha256_16": 42,
+      "str-zpad16": 39,
+      "str-zpad32": 41
+    },
+    "oracles": [
+      "pattern-a-zero-image: dec(PATTERN_A) in {0^16, FF^16}, confirmed by structural reconstruction of the config-area's zero/FF runs (>= 20%)",
+      "standalone-zero-image: PATTERN_B / config constant decrypts to zeros (independent of PATTERN_A; AES+SM4)",
+      "post-whiten-zero-image: ECB with W := PATTERN_A ^ E_K(0) (AES only); the pre-whitening V family is structurally unsatisfiable here and is not run",
+      "trid-known-plaintext: >= 2 head-block-1 / payload-1 sites match the public Sunmedia SPHE15xx front block (AES only)"
+    ],
+    "ciphers": [
+      "AES-128 (FIPS-197)",
+      "AES-256 (FIPS-197)",
+      "SM4 (GB/T 32907-2016)"
+    ],
+    "verify_blocks": [
+      "15cd6fdefe60ce92c0a58c2efabc9b3e",
+      "e745314ad760123b85263224fd7eb21d",
+      "1c07daa8796e728f6a74c3f9c92bd18b"
+    ],
+    "hits": [],
+    "unconfirmed_oracle_passes": [],
+    "hit_count": 0
+  },
+  "key_hunt_positive_control": {
+    "key_source": "control:md5(thdpl-phase04-positive-control)",
+    "found": true,
+    "confirmed": true,
+    "structural_zero_fraction": 0.5,
+    "wrong_key_rejected": true,
+    "trid_pairs_confirmed": true,
+    "sm4_roundtrip": true,
+    "passed": true
+  },
+  "differential": [
+    {
+      "search": "code: rom_net_upgrade.bin",
+      "result": "9 hits, all inside this repository (own reports/tools)"
+    },
+    {
+      "search": "code: \"demo_1500@sunmedia\"",
+      "result": "10 hits, all inside this repository"
+    },
+    {
+      "search": "code: SPHE1502",
+      "result": "11 hits: this repository, Team-Proton/linux-sunplus-15xx (SPHE15xx Linux kernel), public TrID definitions -- no second firmware image"
+    },
+    {
+      "search": "code: \"ZEROBOOT V1.0\" / \"SPI SCS FLOW\"",
+      "result": "public TrID definitions and one research boot log (salmanabulatif/satellite-receiver-security-research.md, a 1506F eCos receiver) -- no image"
+    },
+    {
+      "search": "code: LMA_SIZE sunplus / repo: SPHE8202L rom_net|sunmedia|SPHE15",
+      "result": "0 hits"
+    },
+    {
+      "search": "repos: duosat firmware / Troy HD Platinum",
+      "result": "no repository hosting a second Troy HD Platinum or SPHE15xx image; only this repository matches the product name"
+    },
+    {
+      "search": "repos: sunplus sphe",
+      "result": "3 repositories examined: linux-sunplus-15xx (kernel source), WGWG58/SPHE8202L (DVD-era SDK: libenc_8202.a is an MPEG video encoder by its symbols, css-des.h is DVD CSS, CheckSum.exe is a Windows PE that was not executed), sphe8368 head-unit tools (different SoC)"
+    },
+    {
+      "fetched": "TrID definition bin-sunmedia-fw-sphe15.trid.xml",
+      "result": "front block (416 B of MIPS boot code) and global strings (ZEROBOOT V1.0, TEST KEY, SUNMEDIA ...) recorded; the front block is NOT at this image's offset 0 and the strings are absent from the stored bytes (both checked, see checks)"
+    },
+    {
+      "fetched": "1506F boot log embedded in the research post",
+      "result": "zeroBoot -> second boot -> eCos with 'LZMA Unzip module m_info.lma/lma_size' and 'm_info.vma:=0x80010000' / 'RAM_START:=0x81600000' -- corroborates the LMA/LMA_SIZE field reading and motivated the expanded LZMA matrix (negative)"
+    },
+    {
+      "blocked": "Troy HD Platinum v1.2.9 and any same-family raw flash image",
+      "result": "not hosted on any reachable host (github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org, files.pythonhosted.org); no SPHE15xx packer/unpacker implementation was found on GitHub either"
+    }
+  ],
+  "pipeline": [
+    {
+      "segment": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "kind": "payload",
+      "input_sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "verdict": "undetermined-encoded",
+      "verdict_text": "undetermined encoding (no standard decoder applies)",
+      "confidence": "unresolved",
+      "why": "entropy 7.6593, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "decode_status": "blocked",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted",
+      "evidence": [
+        "entropy 7.6593, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "kind": "payload",
+      "input_sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "verdict": "ecb-block-cipher",
+      "verdict_text": "16-byte block cipher, ECB-like (key unknown)",
+      "confidence": "probable",
+      "why": "11 PATTERN_A blocks in 6 runs (longest 6) plus 53 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "decode_status": "blocked",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format",
+      "evidence": [
+        "11 PATTERN_A blocks in 6 runs (longest 6) plus 53 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "kind": "data",
+      "input_sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "verdict": "ecb-block-cipher",
+      "verdict_text": "16-byte block cipher, ECB-like (key unknown)",
+      "confidence": "probable",
+      "why": "953 PATTERN_A blocks in 4 runs (longest 571) plus 41 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "decode_status": "blocked",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format",
+      "evidence": [
+        "953 PATTERN_A blocks in 4 runs (longest 571) plus 41 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "length": "0x0000400",
+      "kind": "structure",
+      "input_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "carved as a parsed structure (descriptor record / LOADER / trailer)",
+        "parsed structure readable as stored"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "kind": "payload",
+      "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "verdict": "ecb-block-cipher",
+      "verdict_text": "16-byte block cipher, ECB-like (key unknown)",
+      "confidence": "probable",
+      "why": "39 PATTERN_A blocks in 8 runs (longest 21) plus 250 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "decode_status": "blocked",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format",
+      "evidence": [
+        "39 PATTERN_A blocks in 8 runs (longest 21) plus 250 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "length": "0x0000400",
+      "kind": "structure",
+      "input_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "carved as a parsed structure (descriptor record / LOADER / trailer)",
+        "parsed structure readable as stored"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "kind": "payload",
+      "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "verdict": "undetermined-encoded",
+      "verdict_text": "undetermined encoding (no standard decoder applies)",
+      "confidence": "unresolved",
+      "why": "entropy 7.9978, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "decode_status": "blocked",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted",
+      "evidence": [
+        "entropy 7.9978, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "kind": "payload",
+      "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "verdict": "undetermined-encoded",
+      "verdict_text": "undetermined encoding (no standard decoder applies)",
+      "confidence": "unresolved",
+      "why": "entropy 7.9983, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "decode_status": "blocked",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted",
+      "evidence": [
+        "entropy 7.9983, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "loader-record",
+      "offset": "0x0054A78",
+      "length": "0x0000080",
+      "kind": "structure",
+      "input_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "carved as a parsed structure (descriptor record / LOADER / trailer)",
+        "vendor tag 'LOADER' present 1x in the image"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "metadata-block-1",
+      "offset": "0x007F01C",
+      "length": "0x000004D",
+      "kind": "data",
+      "input_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "known vendor plaintext tags readable in the stored bytes",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "known vendor plaintext tags readable in the stored bytes",
+        "vendor tag 'tftp://cdtftp01/user name/rom_net_upgrade.bin' present 2x in the image"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "length": "0x0001000",
+      "kind": "structure",
+      "input_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "carved as a parsed structure (descriptor record / LOADER / trailer)",
+        "parsed structure readable as stored"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "kind": "payload",
+      "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "verdict": "undetermined-encoded",
+      "verdict_text": "undetermined encoding (no standard decoder applies)",
+      "confidence": "unresolved",
+      "why": "entropy 7.9999, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "decode_status": "blocked",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted",
+      "evidence": [
+        "entropy 7.9999, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "kind": "payload",
+      "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "verdict": "undetermined-encoded",
+      "verdict_text": "undetermined encoding (no standard decoder applies)",
+      "confidence": "unresolved",
+      "why": "entropy 8.0000, 1 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "decode_status": "blocked",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted",
+      "evidence": [
+        "entropy 8.0000, 1 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "kind": "payload",
+      "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "verdict": "ecb-block-cipher",
+      "verdict_text": "16-byte block cipher, ECB-like (key unknown)",
+      "confidence": "probable",
+      "why": "61 PATTERN_A blocks in 1 runs (longest 61) plus 1 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "decode_status": "blocked",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format",
+      "evidence": [
+        "61 PATTERN_A blocks in 1 runs (longest 61) plus 1 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+        "decoder sweep: 5183 probes total, 0 hits",
+        "key hunt: 6829 candidates, 0 hits"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "length": "0x0002000",
+      "kind": "payload",
+      "input_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "known vendor plaintext tags readable in the stored bytes",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "known vendor plaintext tags readable in the stored bytes",
+        "vendor tag 'SPHE15' present 1x in the image"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    },
+    {
+      "segment": "container-trailer",
+      "offset": "0x0CBC000",
+      "length": "0x0000010",
+      "kind": "structure",
+      "input_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "verdict": "none-plaintext",
+      "verdict_text": "none -- stored as readable plaintext",
+      "confidence": "confirmed",
+      "why": "carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "decode_status": "not-applicable-plaintext",
+      "blocker": "",
+      "requirement": "",
+      "evidence": [
+        "carved as a parsed structure (descriptor record / LOADER / trailer)",
+        "container CRC-32 verified"
+      ],
+      "output_sha256": null,
+      "decoder": null,
+      "validation": null
+    }
+  ],
+  "decoded": [],
+  "checks": [
+    {
+      "check": "cipher-selftests-pass",
+      "expected": "FIPS-197 AES-128/256, NIST SP 800-38A ECB, GB/T 32907 SM4, round-trips",
+      "observed": "7/7 ok",
+      "passed": true
+    },
+    {
+      "check": "lz4-decoder-self-vectors",
+      "expected": "hand-built literal/match/extended streams decode exactly",
+      "observed": "ok",
+      "passed": true
+    },
+    {
+      "check": "container-trailer-crc-verifies",
+      "expected": "CRC-32 over [0x0, size-16) equals the big-endian trailer field",
+      "observed": "stored=0x53EF35DD computed=0x53EF35DD",
+      "passed": true
+    },
+    {
+      "check": "digest-sweep-no-strong-match",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "digest-sweep-no-consistent-sub32",
+      "expected": [],
+      "observed": [],
+      "passed": true
+    },
+    {
+      "check": "decoder-sweep-size-oracle-hits-zero",
+      "expected": 0,
+      "observed": 0,
+      "passed": true
+    },
+    {
+      "check": "decoder-sweep-covers-every-segment",
+      "expected": [
+        "bulk-tail",
+        "config-area",
+        "container-trailer",
+        "descriptor-record@0x0010000",
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000",
+        "head-block-1",
+        "head-block-2",
+        "loader-record",
+        "metadata-block-1",
+        "mid-payload",
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "pre-header",
+        "sphe-header-area"
+      ],
+      "observed": [
+        "bulk-tail",
+        "config-area",
+        "container-trailer",
+        "descriptor-record@0x0010000",
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000",
+        "head-block-1",
+        "head-block-2",
+        "loader-record",
+        "metadata-block-1",
+        "mid-payload",
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "pre-header",
+        "sphe-header-area"
+      ],
+      "passed": true
+    },
+    {
+      "check": "block-regimes-match-expected",
+      "expected": {
+        "head-block-1": "undetermined-encoded",
+        "head-block-2": "ecb-block-cipher",
+        "config-area": "ecb-block-cipher",
+        "descriptor-record@0x0010000": "none-plaintext",
+        "payload-1": "ecb-block-cipher",
+        "descriptor-record@0x0026400": "none-plaintext",
+        "payload-2": "undetermined-encoded",
+        "mid-payload": "undetermined-encoded",
+        "loader-record": "none-plaintext",
+        "metadata-block-1": "none-plaintext",
+        "descriptor-record@0x0080000": "none-plaintext",
+        "payload-3": "undetermined-encoded",
+        "bulk-tail": "undetermined-encoded",
+        "pre-header": "ecb-block-cipher",
+        "sphe-header-area": "none-plaintext",
+        "container-trailer": "none-plaintext"
+      },
+      "observed": {
+        "head-block-1": "undetermined-encoded",
+        "head-block-2": "ecb-block-cipher",
+        "config-area": "ecb-block-cipher",
+        "descriptor-record@0x0010000": "none-plaintext",
+        "payload-1": "ecb-block-cipher",
+        "descriptor-record@0x0026400": "none-plaintext",
+        "payload-2": "undetermined-encoded",
+        "mid-payload": "undetermined-encoded",
+        "loader-record": "none-plaintext",
+        "metadata-block-1": "none-plaintext",
+        "descriptor-record@0x0080000": "none-plaintext",
+        "payload-3": "undetermined-encoded",
+        "bulk-tail": "undetermined-encoded",
+        "pre-header": "ecb-block-cipher",
+        "sphe-header-area": "none-plaintext",
+        "container-trailer": "none-plaintext"
+      },
+      "passed": true
+    },
+    {
+      "check": "ecb-regions-not-affine",
+      "expected": "mean per-position chi2 <= 600.0, max position fraction <= 0.06",
+      "observed": {
+        "config-area": [
+          253.9,
+          0.0132
+        ],
+        "head-block-2": [
+          261.2,
+          0.0142
+        ],
+        "payload-1": [
+          252.5,
+          0.007
+        ]
+      },
+      "passed": true
+    },
+    {
+      "check": "pattern-a-split-matches-regimes",
+      "expected": {
+        "uniform_segments": 0,
+        "ecb_segments": ">= 8 each"
+      },
+      "observed": {
+        "uniform": {
+          "head-block-1": 0,
+          "payload-2": 0,
+          "mid-payload": 0,
+          "payload-3": 0,
+          "bulk-tail": 0
+        },
+        "ecb": {
+          "head-block-2": 11,
+          "config-area": 953,
+          "payload-1": 39,
+          "pre-header": 61
+        }
+      },
+      "passed": true
+    },
+    {
+      "check": "key-hunt-no-hits",
+      "expected": {
+        "hit_count": 0,
+        "unconfirmed": 0,
+        "candidates": ">= 3000"
+      },
+      "observed": {
+        "hit_count": 0,
+        "unconfirmed": 0,
+        "candidates": 6829
+      },
+      "passed": true
+    },
+    {
+      "check": "key-hunt-positive-control",
+      "expected": "planted synthetic key found and confirmed; wrong key rejected",
+      "observed": {
+        "key_source": "control:md5(thdpl-phase04-positive-control)",
+        "found": true,
+        "confirmed": true,
+        "structural_zero_fraction": 0.5,
+        "wrong_key_rejected": true,
+        "trid_pairs_confirmed": true,
+        "sm4_roundtrip": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    {
+      "check": "every-segment-classified",
+      "expected": 16,
+      "observed": 16,
+      "passed": true
+    },
+    {
+      "check": "blocked-regions-specify-requirement",
+      "expected": "every blocked region has a non-empty blocker and requirement",
+      "observed": "9/9 complete",
+      "passed": true
+    },
+    {
+      "check": "plaintext-tags-present",
+      "expected": {
+        "SPHE15": ">= expected",
+        "LOADER": ">= expected",
+        "tftp://cdtftp01/user nam": ">= expected"
+      },
+      "observed": {
+        "SPHE15": 1,
+        "LOADER": 1,
+        "tftp://cdtftp01/user nam": 2
+      },
+      "passed": true
+    },
+    {
+      "check": "trid-front-block-absent-from-image-head",
+      "expected": "the public Sunmedia front block is not stored at offset 0 (our image starts with 8 zero bytes)",
+      "observed": "equal=False",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "thdpl/decoded-manifest/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "decoded": [],
+  "blocked": [
+    {
+      "region": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "verdict": "undetermined-encoded",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "verdict": "ecb-block-cipher",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format"
+    },
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "verdict": "ecb-block-cipher",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format"
+    },
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "verdict": "ecb-block-cipher",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format"
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "verdict": "undetermined-encoded",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "verdict": "undetermined-encoded",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "verdict": "undetermined-encoded",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "verdict": "undetermined-encoded",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "region": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "verdict": "ecb-block-cipher",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format"
+    }
+  ],
+  "plaintext_regions": [
+    {
+      "region": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "length": "0x0000400"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "length": "0x0000400"
+    },
+    {
+      "region": "loader-record",
+      "offset": "0x0054A78",
+      "length": "0x0000080"
+    },
+    {
+      "region": "metadata-block-1",
+      "offset": "0x007F01C",
+      "length": "0x000004D"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "length": "0x0001000"
+    },
+    {
+      "region": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "length": "0x0002000"
+    },
+    {
+      "region": "container-trailer",
+      "offset": "0x0CBC000",
+      "length": "0x0000010"
+    }
+  ],
+  "verified_checksums": [
+    {
+      "region": "container-trailer",
+      "algorithm": "CRC-32/ISO-HDLC (zlib), stored big-endian after '!BCV'",
+      "stored": "0x53EF35DD",
+      "computed": "0x53EF35DD",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+name: PHASE 04 transform pipeline
+
+# Enforces the PHASE 04 invariants on every change: all four outer container /
+# range CRCs re-derive from the supplied image, only validated outputs enter
+# decoded/, every inaccessible region carries a complete blocker + acceptance
+# oracle, materialised decoded files match the manifest, and the committed
+# reports/manifests are byte-for-byte reproducible (a stale product fails CI).
+#
+# decoded/*.bin and decoded/fixtures/*.{bin,lzma} are deliberately not tracked
+# (deterministic outputs of `make decode` -- see .gitignore); the manifest hash
+# check below verifies every materialised file after regeneration.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Verify transform layers and materialise validated outputs
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Fail if the committed PHASE 04 products are stale
+        run: git diff --exit-code -- reports/transform-pipeline.json reports/transform-pipeline.md decoded/manifest.csv decoded/manifest.json
+
+      - name: Verify materialised outputs and confirm no unvalidated decode is emitted
+        run: |
+          python3 - <<'PY'
+          import csv, hashlib, json, pathlib, sys
+          rows = list(csv.DictReader(open("decoded/manifest.csv", encoding="utf-8")))
+          bad = []
+          for row in rows:
+              path = pathlib.Path(row["output"])
+              if not path.is_file():
+                  bad.append((row["output"], "missing"))
+                  continue
+              data = path.read_bytes()
+              if len(data) != int(row["output_size"]):
+                  bad.append((row["output"], "size mismatch"))
+              if hashlib.sha256(data).hexdigest() != row["sha256"]:
+                  bad.append((row["output"], "sha256 mismatch"))
+              if hashlib.md5(data).hexdigest() != row["md5"]:
+                  bad.append((row["output"], "md5 mismatch"))
+          doc = json.loads(pathlib.Path("reports/transform-pipeline.json").read_text(encoding="utf-8"))
+          for region in doc["regions"]:
+              if region["status"] == "inaccessible" and (region["output"] or region["output_sha256"]):
+                  bad.append((region["region"], "inaccessible region emitted an output"))
+          blockers = {b["region"]: b for b in doc["blockers"]}
+          for region in doc["regions"]:
+              if region["status"] == "inaccessible":
+                  b = blockers.get(region["region"])
+                  if not b or not (b["exact_blocker"] and b["missing_requirements"] and b["validation_oracle"]):
+                      bad.append((region["region"], "incomplete blocker record"))
+          print(f"{len(rows)} decoded outputs checked, {len(doc['blockers'])} blockers checked, {len(bad)} bad")
+          if bad:
+              print(bad)
+              sys.exit(1)
+          PY
+
+      - name: Verify PHASE 04 invariants and products
+        run: make verify04
+
+      - name: Run tests
+        run: make test

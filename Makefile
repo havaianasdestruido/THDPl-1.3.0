@@ -10,6 +10,7 @@ PYTHON ?= python3
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
+        phase04 decode verify04 phase04-all \
         clean-work clean-reports clean-segments
 
 help:
@@ -47,6 +48,12 @@ help:
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
+	@echo ""
+	@echo "PHASE 04"
+	@echo "  make decode    - write reports/transform-pipeline.{json,md}"
+	@echo "  make verify04  - verify PHASE 04 hashes and reproducible reports"
+	@echo "  make phase04   - decode assessment + verify04 + tests"
+	@echo "  make phase04-all - phases 00–04 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -124,6 +131,18 @@ ssummary:
 	$(PYTHON) tools/carve_segments summary
 
 phase03-all: verify scan verify01 identify verify02 carve verify03 test
+
+# --- PHASE 04 ---------------------------------------------------------------
+
+decode:
+	$(PYTHON) tools/decode_payloads scan
+
+verify04:
+	$(PYTHON) tools/decode_payloads verify
+
+phase04: decode verify04 test
+
+phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

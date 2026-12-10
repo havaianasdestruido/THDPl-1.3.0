@@ -204,6 +204,12 @@ Findings from this phase (each with cited evidence and a confidence rating):
 - Every claimed decoded region has a reproducible transform and passes a meaningful validation check.
 - All inaccessible encrypted regions are explicitly listed, with the remaining requirement stated precisely (e.g., missing key, unsupported transform, absent matching sample).
 
+## PHASE 04 completion record
+
+**Implementation:** `tools/decode_payloads` and `make phase04` generate a deterministic per-region transform assessment in `reports/transform-pipeline.{json,md}`. It re-hashes the source image and all 11 manifest-declared payload slices, records aligned 16-byte repetition and entropy as diagnostic observations only, and fails closed on hash drift. No decoded output is emitted or claimed: PHASE 03's standard decoder/XOR/swap probes found no validated transform, and the repository has no matching board sample, vendor unpacker, key, or verified digest oracle. Repeated blocks are a prioritization clue, not evidence sufficient to claim ECB or plaintext.
+
+**Exit status:** partial, with inaccessible regions explicitly unresolved. Safe continuation requires one of the independent validation sources named in the report (verified same-board revision, offline vendor unpacker, key, or independently identified digest algorithm). The phase is reproducible via `make phase04`; `make phase04-all` runs all phases' checks.
+
 ## PHASE 05 — Inventory executable code and establish a correct disassembly project
 
 **Objective:** find all machine-code regions and decode them with the correct processor model.

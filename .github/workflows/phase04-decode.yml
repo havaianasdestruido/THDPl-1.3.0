@@ -1,0 +1,44 @@
+name: PHASE 04 decode pipeline
+
+# Enforces the PHASE 04 invariants on every change: the transform-pipeline
+# report must re-derive byte for byte from the supplied image, every region
+# verdict and blocker must stay stable, the digest / decoder / key sweeps
+# must stay negative at their expected trial counts, and the positive
+# control must keep proving that the oracles can find a planted key.
+#
+# decoded/ outputs are not tracked (no region decodes as of PHASE 04; the
+# tracked decoded/manifest.json records every decoded and blocked region),
+# so the staleness check covers the report products and the manifest only.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Run the decode analysis and write the transform pipeline
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Fail if the committed PHASE 04 products are stale
+        run: git diff --exit-code -- reports/transform-pipeline.json reports/transform-pipeline.md decoded/manifest.json
+
+      - name: Verify PHASE 04 invariants
+        run: make verify04
+
+      - name: Run tests
+        run: make test

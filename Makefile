@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–03 work.
+# Reproducible commands for the PHASE 00–04 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -10,7 +10,8 @@ PYTHON ?= python3
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
-        clean-work clean-reports clean-segments
+        phase04 decode verify04 summary04 phase04-all \
+        clean-work clean-reports clean-segments clean-phase04
 
 help:
 	@echo "PHASE 00"
@@ -47,6 +48,13 @@ help:
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
+	@echo ""
+	@echo "PHASE 04"
+	@echo "  make decode     - write reports/transform-pipeline.{json,md}; no unvalidated outputs"
+	@echo "  make verify04   - re-run and check PHASE 04 evidence and report"
+	@echo "  make phase04    - decode + verify04 + tests"
+	@echo "  make summary04  - one-screen summary"
+	@echo "  make phase04-all - phase04 together with PHASE 00–03 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -124,6 +132,25 @@ ssummary:
 	$(PYTHON) tools/carve_segments summary
 
 phase03-all: verify scan verify01 identify verify02 carve verify03 test
+
+# --- PHASE 04 ---------------------------------------------------------------
+
+decode:
+	$(PYTHON) tools/decode_payloads scan
+
+verify04:
+	$(PYTHON) tools/decode_payloads verify
+
+phase04: decode verify04 test
+
+summary04:
+	$(PYTHON) tools/decode_payloads summary
+
+phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
+
+# Remove the generated PHASE 04 report pair.
+clean-phase04:
+	rm -f reports/transform-pipeline.json reports/transform-pipeline.md
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

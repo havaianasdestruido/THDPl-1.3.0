@@ -15,7 +15,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
 | **03** | Carve and fingerprint every candidate payload | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
-| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
+| **04** | Compression, encryption, and obfuscation investigation | **complete (blocker documented)** — see [`reports/transform-pipeline.md`](reports/transform-pipeline.md) |
+| 05–10 | Disassembly, decompilation, reconstruction | not started |
 
 ## Why?
 
@@ -45,6 +46,9 @@ make phase02   # identify, verify02, test
 make carve     # PHASE 03: signature scan + segments/manifest.{csv,json} + segments/raw/*.bin
 make verify03  # PHASE 03: re-check every carving invariant
 make phase03   # carve, verify03, test
+make decode    # PHASE 04: strict full-segment transform probes + report
+make verify04  # PHASE 04: verify reproducible evidence/report
+make phase04   # decode, verify04, test
 ```
 
 Then:
@@ -103,8 +107,8 @@ The image is a **vendor container**, not a raw flash dump:
   `!BCVS` reading absorbs the first CRC byte `0x53` into the magic).
 
 Every byte of the 13.35 MB image is assigned to exactly one documented range.
-Payload *content* is deliberately left `unresolved`: identifying it is PHASE
-03/04 work, and high entropy alone is not evidence of compression or encryption.
+Payload *content* remains `unresolved`: PHASE 03/04 identified and tested opaque
+regions, but high entropy alone is not evidence of compression or encryption.
 
 ## What PHASE 02 established
 
@@ -165,6 +169,23 @@ tables PHASE 01 only skimmed:
   address, the two empty slots that carry stale-looking digests, and the whole
   pre-descriptor head/config area, which no descriptor covers.
 
+## What PHASE 04 established
+
+The new decoder workflow uses strict full-segment probes for zlib, gzip, raw
+DEFLATE, bzip2, LZMA-Alone and XZ, and independently checks every analyzed slice
+against its PHASE 03 manifest hash. No complete standard stream or validated
+transform was found. Existing PHASE 03 tests of all single-byte XOR keys,
+known-pattern XOR, word swaps and conventional checksum candidates also remain
+negative. The block repetition classes are recorded without equating them to a
+specific cipher. No decoded files are produced unless a future transform has an
+independent validation oracle.
+
+The blocker is explicit: only v1.3.0 is in this checkout, with no matching
+same-board comparison image or offline updater/decoder. Consequently, encryption
+versus proprietary compression/encoding and checksum semantics remain
+unresolved; this is not a claim that all firmware bytes have been decrypted.
+Reproduce with `make phase04`; inspect [`reports/transform-pipeline.md`](reports/transform-pipeline.md).
+
 ## Verification
 
 ```sh
@@ -185,5 +206,5 @@ $ python3 tools/carve_segments verify
 14/14 checks passed
 
 $ python3 -m unittest discover -s tests -v
-Ran 207 tests … OK
+Ran 211 tests … OK
 ```

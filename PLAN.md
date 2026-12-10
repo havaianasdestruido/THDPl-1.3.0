@@ -182,6 +182,18 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 04 — Recover any compression, encryption, or obfuscation layer
 
+**Status: investigation complete; proprietary transforms remain unresolved.** See [`reports/transform-pipeline.md`](reports/transform-pipeline.md) and machine-readable [`reports/transform-pipeline.json`](reports/transform-pipeline.json); reproduce with `make phase04`. No decoder output is accepted or written without validation.
+
+Findings:
+
+- strict whole-segment tests of zlib, gzip, raw DEFLATE, bzip2, LZMA-Alone and XZ yield no complete streams across the 16 mapped sections;
+- PHASE 03's exhaustive one-byte XOR, known-pattern XOR, 16-/32-bit swap, standard compression probes and conventional checksum candidates also produced no validated decode or digest match;
+- block-repetition classes differ across mapped payloads, but do not uniquely identify encryption, cipher, or transform order; no key guessing or known-plaintext attack was justified without a validated plaintext/ciphertext correspondence;
+- no matching v1.2.9/same-board firmware or offline vendor updater/decoder exists in this checkout, so differential and tool-assisted recovery are blocked pending an independently sourced sample/tool;
+- nine sections marked `payload` in the PHASE 03 manifest (including heuristic pre-descriptor sections) remain opaque; no output is classified as decoded.
+
+The phase is complete as an evidence-led investigation, not as a successful decryption. Continue reverse engineering accessible structures in PHASE 05 rather than claiming unavailable bytes were recovered.
+
 **Objective:** convert protected payloads into their actual bytes before disassembly.
 
 **Tasks**

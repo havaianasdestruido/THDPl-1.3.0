@@ -15,7 +15,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **01** | Container parse / byte-accurate region map | **complete** — see [`reports/container-format.md`](reports/container-format.md) |
 | **02** | Platform / executable-architecture identification | **complete** — see [`reports/platform-identification.md`](reports/platform-identification.md) |
 | **03** | Carve and fingerprint every candidate payload | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
-| 04–10 | Decoding, disassembly, decompilation, reconstruction | not started |
+| **04** | Compression / encryption / obfuscation layer | **complete (negative result)** — see [`reports/transform-pipeline.md`](reports/transform-pipeline.md) |
+| 05–10 | Disassembly, decompilation, reconstruction | not started — blocked on the PHASE 04 key/transform |
 
 ## Why?
 
@@ -45,6 +46,9 @@ make phase02   # identify, verify02, test
 make carve     # PHASE 03: signature scan + segments/manifest.{csv,json} + segments/raw/*.bin
 make verify03  # PHASE 03: re-check every carving invariant
 make phase03   # carve, verify03, test
+make decode    # PHASE 04: transform pipeline + decoded/ products + reports/transform-pipeline.{json,md}
+make verify04  # PHASE 04: re-check every transform invariant
+make phase04   # decode, verify04, test
 ```
 
 Then:
@@ -59,6 +63,11 @@ python3 tools/identify_platform evidence    # the PHASE 02 evidence ledger
 python3 tools/carve_segments manifest     # the PHASE 03 carving manifest
 python3 tools/carve_segments segments     # carved segments with entropy/chi2
 python3 tools/carve_segments summary      # carving summary (JSON)
+python3 tools/decode_payloads pipeline    # PHASE 04: transform attempt / oracle table
+python3 tools/decode_payloads decoded     # validated decoded products with input/output hashes
+python3 tools/decode_payloads blocked     # inaccessible regions and their exact requirement
+python3 tools/decode_payloads summary     # transform analysis summary (JSON)
+python3 tools/decode_payloads diff --reference sibling.bin   # byte-level diff against another image
 ```
 
 ## Layout
@@ -165,6 +174,40 @@ tables PHASE 01 only skimmed:
   address, the two empty slots that carry stale-looking digests, and the whole
   pre-descriptor head/config area, which no descriptor covers.
 
+## What PHASE 04 established
+
+PHASE 04 is a **negative result, recorded as such** — no encrypted payload was
+converted to plaintext, and nothing in `decoded/` is claimed to be executable
+code. What the phase *did* prove:
+
+- **Seven plaintext structures decoded and validated**: the three descriptor
+  records, the `LOADER` record, the two byte-identical metadata TLV copies
+  (`tftp://cdtftp01/user name/rom_net_upgrade.bin`, `demo_1500@sunmedia`), the
+  `SPHE15` header (`0xCBA00C` length field `0x00C3A000` proves the geometry)
+  and the whole-image CRC-32 trailer (`!BCV` + `0x53EF35DD`).
+- **A deterministic 16-byte block layer, exactly characterised**: the four
+  block-structured regions hold 8,982 aligned 16-byte blocks, of which 1,598
+  are repeats of 105 distinct values — a random stream would show this about
+  `3.5e-28` times. All occurrences are 16-byte aligned; the lossless block
+  dictionary (`decoded/block-codebook.csv`, `decoded/block-symbol-map.json`)
+  re-encodes to the same SHA-256 as the source. This is *structure, not
+  decryption*.
+- **The dominant block `556db9bb92d37f2d9464a989b6ac7902` occurs 1,064 times**,
+  all 16-byte aligned, only in those four regions (`decoded/zero-block-map.csv`)
+  — the signature of an ECB-like transform of a zero plaintext block. It stays
+  a *hypothesis*: with no key, it cannot be extended to the other blocks.
+- **Every plausible transform is now a known-answer negative**: 552 standard
+  decoder probes (6 decompressors × 7 offsets per segment), 7,002 byte/word
+  transform probes (XOR/add/sub, repeating-XOR with PATTERN_A/B, word swaps,
+  rotations, nibble swap) scored by magic/text/MIPS-instruction oracles, 1,820
+  checksum probes against the nine stored digest fields, and 1,647 AES
+  encryptions of the zero block by weak/vendor-derived keys. Zero acceptances.
+- **Nine regions remain blocked, each with a precise requirement** (the
+  block-cipher key + mode/IV, the transform behind the four uniform regions,
+  and the digest algorithm). The public `v1.2.9` sibling release is listed with
+  a download URL; the sandbox network policy refused the fetch, and
+  `tools/decode_payloads diff --reference` is ready the moment a copy exists.
+
 ## Verification
 
 ```sh
@@ -184,6 +227,10 @@ $ python3 tools/carve_segments verify
 …
 14/14 checks passed
 
+$ python3 tools/decode_payloads verify
+…
+19/19 checks passed
+
 $ python3 -m unittest discover -s tests -v
-Ran 207 tests … OK
+Ran 253 tests … OK
 ```

@@ -182,6 +182,10 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 04 — Recover any compression, encryption, or obfuscation layer
 
+**Status: complete (negative result recorded).** See
+[`reports/transform-pipeline.md`](reports/transform-pipeline.md) and the
+validated products in `decoded/`.
+
 **Objective:** convert protected payloads into their actual bytes before disassembly.
 
 **Tasks**
@@ -203,6 +207,29 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 - Every claimed decoded region has a reproducible transform and passes a meaningful validation check.
 - All inaccessible encrypted regions are explicitly listed, with the remaining requirement stated precisely (e.g., missing key, unsupported transform, absent matching sample).
+
+**Findings from this phase** (each with a confidence rating):
+
+- the seven readable structures (three descriptor records, `LOADER`, the two
+  identical metadata TLVs, `SPHE15`, the CRC-32 trailer) are **decoded by an
+  identity + field parse** with five independent checks passing (confirmed);
+- the four block-structured regions carry a **deterministic 16-byte block
+  transform**: 105 distinct repeated blocks, 1,598 occurrences of 8,982 aligned
+  blocks (random expectation `3.5e-28`), losslessly round-tripped (confirmed);
+  the ECB-like block-cipher reading remains a **hypothesis**;
+- the dominant block `556db9bb92d37f2d9464a989b6ac7902` occurs 1,064 times,
+  16-byte aligned, only inside those regions — an encrypted zero plaintext
+  block is a **hypothesis** (`decoded/zero-block-map.csv`);
+- **confirmed negatives**: 552 standard decoder probes, 7,002 byte/word
+  transform probes, 1,820 stored-digest known-answer probes and 1,647 AES
+  weak-key encryptions, all with documented oracles and zero acceptances;
+- the nine encoded regions stay **blocked** with the precise requirement
+  (block-cipher key + mode/IV, uniform-region transform, digest algorithm);
+  the public `v1.2.9` sibling image is listed with a URL but refused by the
+  sandbox network policy, so the differential attempt is recorded as a blocker
+  with `tools/decode_payloads diff --reference` ready.
+
+Reproduce with `make phase04`.
 
 ## PHASE 05 — Inventory executable code and establish a correct disassembly project
 

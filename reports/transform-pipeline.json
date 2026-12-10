@@ -1,0 +1,2363 @@
+{
+  "schema": "thdpl/transform-pipeline/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "summary": {
+    "regions": 16,
+    "plaintext": 7,
+    "blocked_structured": 4,
+    "blocked_uniform": 4,
+    "unresolved": 1,
+    "digest_combos": 7087,
+    "digest_hits": 0,
+    "candidate_keys": 1931,
+    "cipher_hits": 0,
+    "keyless_hits": 0,
+    "decoded_outputs": 0,
+    "blockers": 12
+  },
+  "regions": [
+    {
+      "name": "head-block-1",
+      "offset": "0x0000000",
+      "offset_int": 0,
+      "length": "0x0000318",
+      "length_int": 792,
+      "kind": "payload",
+      "classification": "unresolved",
+      "confidence": "hypothesis",
+      "rationale": "structured container of uniform-random blobs (8-byte zero separator + 256-byte record stride) with no descriptor declaration: key material, signature or encrypted config are all consistent with the bytes",
+      "facts": {
+        "entropy": 7.6593,
+        "chi2": 450.5,
+        "visible_tags": [],
+        "distinct_repeated": 0,
+        "repeated_top": {},
+        "pattern_a_blocks": 0,
+        "strings_ge6": 2,
+        "mips_idiom_identity": 0.1566,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0000318 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1566,
+          "mips_sample": 198,
+          "accepted": false
+        },
+        "best": {
+          "transform": "identity",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1566,
+          "mips_sample": 198,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "head-block-2",
+      "offset": "0x0001000",
+      "offset_int": 4096,
+      "length": "0x0004CD0",
+      "length_int": 19664,
+      "kind": "payload",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "rationale": "11 PATTERN_A blocks and 53 distinct repeated 16-byte blocks: ciphertext repeats are natural under ECB over repeated plaintext (or a literal fill constant); no keyless transform reveals the content",
+      "facts": {
+        "entropy": 7.9806,
+        "chi2": 554.0,
+        "visible_tags": [],
+        "distinct_repeated": 53,
+        "repeated_top": {
+          "15cd6fdefe60ce92c0a58c2efabc9b3e": {
+            "count": 37,
+            "all_16_aligned": true
+          },
+          "556db9bb92d37f2d9464a989b6ac7902": {
+            "count": 11,
+            "all_16_aligned": true
+          },
+          "52f4b2c626cf40c8f442a1d974b9d2fa": {
+            "count": 7,
+            "all_16_aligned": true
+          },
+          "2f3c8eb619c0f42d6d7d5a17790719ed": {
+            "count": 5,
+            "all_16_aligned": true
+          }
+        },
+        "pattern_a_blocks": 11,
+        "strings_ge6": 36,
+        "position_chi2": {
+          "blocks": 1053,
+          "per_position": [
+            254.2,
+            222.6,
+            276.6,
+            246.4,
+            251.3,
+            264.0,
+            275.6,
+            262.0,
+            278.5,
+            282.9,
+            282.9,
+            244.0,
+            251.8,
+            271.2,
+            213.4,
+            301.9
+          ],
+          "mean": 261.2,
+          "max": 301.9,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1214,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0004CD0 (full)"
+        ],
+        "candidates": 145,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1214,
+          "mips_sample": 4892,
+          "accepted": false
+        },
+        "best": {
+          "transform": "mulsub-pattern-a-23",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1486,
+          "mips_sample": 4892,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "config-area",
+      "offset": "0x0007E00",
+      "offset_int": 32256,
+      "length": "0x0008000",
+      "length_int": 32768,
+      "kind": "data",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "rationale": "953 PATTERN_A blocks and 41 distinct repeated 16-byte blocks: ciphertext repeats are natural under ECB over repeated plaintext (or a literal fill constant); no keyless transform reveals the content",
+      "facts": {
+        "entropy": 6.9523,
+        "chi2": 106475.6,
+        "visible_tags": [],
+        "distinct_repeated": 41,
+        "repeated_top": {
+          "556db9bb92d37f2d9464a989b6ac7902": {
+            "count": 953,
+            "all_16_aligned": true
+          },
+          "e745314ad760123b85263224fd7eb21d": {
+            "count": 15,
+            "all_16_aligned": true
+          },
+          "1c07daa8796e728f6a74c3f9c92bd18b": {
+            "count": 8,
+            "all_16_aligned": true
+          },
+          "0c63d0f58967808924c959e8c4de72dd": {
+            "count": 6,
+            "all_16_aligned": true
+          }
+        },
+        "pattern_a_blocks": 953,
+        "strings_ge6": 27,
+        "position_chi2": {
+          "blocks": 987,
+          "per_position": [
+            248.4,
+            252.0,
+            218.3,
+            232.3,
+            238.5,
+            226.1,
+            272.8,
+            226.6,
+            246.8,
+            246.8,
+            261.9,
+            262.4,
+            297.1,
+            310.6,
+            232.3,
+            288.9
+          ],
+          "mean": 253.9,
+          "max": 310.6,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1304,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0008000 (full)"
+        ],
+        "candidates": 145,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1304,
+          "mips_sample": 4380,
+          "accepted": false
+        },
+        "best": {
+          "transform": "mulsub-pattern-a-201",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1411,
+          "mips_sample": 4380,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "offset_int": 65536,
+      "length": "0x0000400",
+      "length_int": 1024,
+      "kind": "structure",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "structure fields parse directly (descriptor geometry / trailer CRC), no transform between file and reader",
+      "facts": {
+        "entropy": 0.3573,
+        "chi2": 239254.0,
+        "visible_tags": [],
+        "distinct_repeated": 1,
+        "repeated_top": {
+          "ffffffffffffffffffffffffffffffff": {
+            "count": 61,
+            "all_16_aligned": false
+          }
+        },
+        "pattern_a_blocks": 0,
+        "strings_ge6": 0,
+        "position_chi2": {
+          "blocks": 2,
+          "insufficient": true,
+          "per_position": [],
+          "mean": 0.0,
+          "max": 0.0,
+          "controls": {}
+        },
+        "mips_idiom_identity": 0.0833,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0000400 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0833,
+          "mips_sample": 12,
+          "accepted": false
+        },
+        "best": {
+          "transform": "identity",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0833,
+          "mips_sample": 12,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "payload-1",
+      "offset": "0x0010400",
+      "offset_int": 66560,
+      "length": "0x0015F90",
+      "length_int": 90000,
+      "kind": "payload",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "rationale": "39 PATTERN_A blocks and 250 distinct repeated 16-byte blocks: ciphertext repeats are natural under ECB over repeated plaintext (or a literal fill constant); no keyless transform reveals the content",
+      "facts": {
+        "entropy": 7.9969,
+        "chi2": 390.5,
+        "visible_tags": [],
+        "distinct_repeated": 250,
+        "repeated_top": {
+          "556db9bb92d37f2d9464a989b6ac7902": {
+            "count": 39,
+            "all_16_aligned": true
+          },
+          "d3cf326fc991d5393a3dc06bfa5942ab": {
+            "count": 15,
+            "all_16_aligned": true
+          },
+          "6bc208300093858477d909b932f9b691": {
+            "count": 12,
+            "all_16_aligned": true
+          },
+          "f64630e2f2b46ea3d16819f4084602ec": {
+            "count": 12,
+            "all_16_aligned": true
+          }
+        },
+        "pattern_a_blocks": 39,
+        "strings_ge6": 168,
+        "position_chi2": {
+          "blocks": 4887,
+          "per_position": [
+            234.7,
+            279.0,
+            242.7,
+            249.9,
+            215.8,
+            254.5,
+            241.7,
+            263.5,
+            250.3,
+            248.7,
+            235.1,
+            259.0,
+            307.9,
+            252.4,
+            246.7,
+            258.4
+          ],
+          "mean": 252.5,
+          "max": 307.9,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1245,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0015F90 (full)"
+        ],
+        "candidates": 145,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1245,
+          "mips_sample": 22340,
+          "accepted": false
+        },
+        "best": {
+          "transform": "mulsub-pattern-a-7",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1312,
+          "mips_sample": 22340,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "offset_int": 156672,
+      "length": "0x0000400",
+      "length_int": 1024,
+      "kind": "structure",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "structure fields parse directly (descriptor geometry / trailer CRC), no transform between file and reader",
+      "facts": {
+        "entropy": 0.955,
+        "chi2": 190386.0,
+        "visible_tags": [],
+        "distinct_repeated": 2,
+        "repeated_top": {
+          "ffffffffffffffffffffffffffffffff": {
+            "count": 54,
+            "all_16_aligned": false
+          },
+          "00000000000000000000000000000000": {
+            "count": 2,
+            "all_16_aligned": false
+          }
+        },
+        "pattern_a_blocks": 0,
+        "strings_ge6": 0,
+        "position_chi2": {
+          "blocks": 5,
+          "insufficient": true,
+          "per_position": [],
+          "mean": 0.0,
+          "max": 0.0,
+          "controls": {}
+        },
+        "mips_idiom_identity": 0.0,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0000400 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0,
+          "mips_sample": 40,
+          "accepted": false
+        },
+        "best": {
+          "transform": "nibble-swap",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.125,
+          "mips_sample": 40,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "payload-2",
+      "offset": "0x0026800",
+      "offset_int": 157696,
+      "length": "0x0015058",
+      "length_int": 86104,
+      "kind": "payload",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "rationale": "entropy 7.9978 with 0 repeated blocks: statistically indistinguishable from uniform random, consistent with a chained/stream encoding (or compression-before-encryption) whose repeats are destroyed; no tested transform reveals content",
+      "facts": {
+        "entropy": 7.9978,
+        "chi2": 258.1,
+        "visible_tags": [],
+        "distinct_repeated": 0,
+        "repeated_top": {},
+        "pattern_a_blocks": 0,
+        "strings_ge6": 143,
+        "position_chi2": {
+          "blocks": 5381,
+          "per_position": [
+            230.5,
+            223.1,
+            243.1,
+            317.7,
+            257.9,
+            263.8,
+            257.7,
+            262.1,
+            240.9,
+            255.3,
+            228.8,
+            234.2,
+            257.6,
+            310.5,
+            304.0,
+            251.0
+          ],
+          "mean": 258.6,
+          "max": 317.7,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1251,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0015058 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1251,
+          "mips_sample": 21526,
+          "accepted": false
+        },
+        "best": {
+          "transform": "swap32",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1303,
+          "mips_sample": 21526,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "mid-payload",
+      "offset": "0x003BC00",
+      "offset_int": 244736,
+      "length": "0x0018E78",
+      "length_int": 102008,
+      "kind": "payload",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "rationale": "entropy 7.9983 with 0 repeated blocks: statistically indistinguishable from uniform random, consistent with a chained/stream encoding (or compression-before-encryption) whose repeats are destroyed; no tested transform reveals content",
+      "facts": {
+        "entropy": 7.9983,
+        "chi2": 242.3,
+        "visible_tags": [],
+        "distinct_repeated": 0,
+        "repeated_top": {},
+        "pattern_a_blocks": 0,
+        "strings_ge6": 160,
+        "position_chi2": {
+          "blocks": 6375,
+          "per_position": [
+            221.4,
+            241.0,
+            239.4,
+            222.3,
+            288.3,
+            251.1,
+            244.5,
+            280.2,
+            238.5,
+            203.3,
+            260.1,
+            268.9,
+            222.2,
+            247.2,
+            253.7,
+            245.2
+          ],
+          "mean": 245.4,
+          "max": 288.3,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1225,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0018E78 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1225,
+          "mips_sample": 25502,
+          "accepted": false
+        },
+        "best": {
+          "transform": "not",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1272,
+          "mips_sample": 25502,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "loader-record",
+      "offset": "0x0054A78",
+      "offset_int": 346744,
+      "length": "0x0000080",
+      "length_int": 128,
+      "kind": "structure",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "vendor plaintext visible in the stored bytes: LOADER\n",
+      "facts": {
+        "entropy": 2.8847,
+        "chi2": 12520.0,
+        "visible_tags": [
+          "LOADER\n"
+        ],
+        "distinct_repeated": 1,
+        "repeated_top": {
+          "00000000000000000000000000000000": {
+            "count": 3,
+            "all_16_aligned": false
+          }
+        },
+        "pattern_a_blocks": 0,
+        "strings_ge6": 2,
+        "mips_idiom_identity": 0.0938,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0000080 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0938,
+          "mips_sample": 32,
+          "accepted": false
+        },
+        "best": {
+          "transform": "swap16",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.125,
+          "mips_sample": 32,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "metadata-block-1",
+      "offset": "0x007F01C",
+      "offset_int": 520220,
+      "length": "0x000004D",
+      "length_int": 77,
+      "kind": "data",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "vendor plaintext visible in the stored bytes: tftp://, demo_1500, sunmedia",
+      "facts": {
+        "entropy": 4.5185,
+        "chi2": 890.5,
+        "visible_tags": [
+          "tftp://",
+          "demo_1500",
+          "sunmedia"
+        ],
+        "distinct_repeated": 0,
+        "repeated_top": {},
+        "pattern_a_blocks": 0,
+        "strings_ge6": 3,
+        "mips_idiom_identity": 0.0,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (stream ends after 3 of 77 input bytes)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x000004D (full)"
+        ],
+        "candidates": 8,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0,
+          "mips_sample": 19,
+          "accepted": false
+        },
+        "best": {
+          "transform": "delta16",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.2667,
+          "mips_sample": 15,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "offset_int": 524288,
+      "length": "0x0001000",
+      "length_int": 4096,
+      "kind": "structure",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "structure fields parse directly (descriptor geometry / trailer CRC), no transform between file and reader",
+      "facts": {
+        "entropy": 1.3749,
+        "chi2": 470575.9,
+        "visible_tags": [],
+        "distinct_repeated": 6,
+        "repeated_top": {
+          "ffffffffffffffffffffffffffffffff": {
+            "count": 118,
+            "all_16_aligned": false
+          },
+          "00000000000000000000000000000000": {
+            "count": 55,
+            "all_16_aligned": false
+          },
+          "00000000000000000200008000000000": {
+            "count": 19,
+            "all_16_aligned": false
+          },
+          "00000000020000800000000000000000": {
+            "count": 19,
+            "all_16_aligned": false
+          }
+        },
+        "pattern_a_blocks": 0,
+        "strings_ge6": 0,
+        "position_chi2": {
+          "blocks": 6,
+          "insufficient": true,
+          "per_position": [],
+          "mean": 0.0,
+          "max": 0.0,
+          "controls": {}
+        },
+        "mips_idiom_identity": 0.0,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0001000 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0,
+          "mips_sample": 552,
+          "accepted": false
+        },
+        "best": {
+          "transform": "nibble-swap",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1413,
+          "mips_sample": 552,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "payload-3",
+      "offset": "0x0081000",
+      "offset_int": 528384,
+      "length": "0x017CC58",
+      "length_int": 1559640,
+      "kind": "payload",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "rationale": "entropy 7.9999 with 0 repeated blocks: statistically indistinguishable from uniform random, consistent with a chained/stream encoding (or compression-before-encryption) whose repeats are destroyed; no tested transform reveals content",
+      "facts": {
+        "entropy": 7.9999,
+        "chi2": 255.0,
+        "visible_tags": [],
+        "distinct_repeated": 0,
+        "repeated_top": {},
+        "pattern_a_blocks": 0,
+        "strings_ge6": 2608,
+        "position_chi2": {
+          "blocks": 97477,
+          "per_position": [
+            269.6,
+            282.7,
+            260.2,
+            253.8,
+            230.9,
+            263.0,
+            264.9,
+            216.6,
+            218.5,
+            265.3,
+            252.6,
+            246.8,
+            303.9,
+            274.3,
+            291.4,
+            273.1
+          ],
+          "mean": 260.5,
+          "max": 303.9,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1261,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x007EEC8 (start)",
+          "0x007EEC0-0x00FDD88 (middle)",
+          "0x00FDD90-0x017CC58 (end)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1261,
+          "mips_sample": 389910,
+          "accepted": false
+        },
+        "best": {
+          "transform": "identity",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1261,
+          "mips_sample": 389910,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "bulk-tail",
+      "offset": "0x01FE000",
+      "offset_int": 2088960,
+      "length": "0x0ABAE68",
+      "length_int": 11251304,
+      "kind": "payload",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "rationale": "entropy 8.0000 with 1 repeated blocks: statistically indistinguishable from uniform random, consistent with a chained/stream encoding (or compression-before-encryption) whose repeats are destroyed; no tested transform reveals content",
+      "facts": {
+        "entropy": 8.0,
+        "chi2": 295.4,
+        "visible_tags": [],
+        "distinct_repeated": 1,
+        "repeated_top": {
+          "9c5e685ff83531833273f54f1a712b8b": {
+            "count": 2,
+            "all_16_aligned": true
+          }
+        },
+        "pattern_a_blocks": 0,
+        "strings_ge6": 18500,
+        "position_chi2": {
+          "blocks": 703204,
+          "per_position": [
+            284.4,
+            228.5,
+            261.6,
+            306.8,
+            263.0,
+            265.6,
+            213.4,
+            241.5,
+            240.4,
+            256.1,
+            254.2,
+            227.3,
+            261.9,
+            235.3,
+            231.7,
+            215.8
+          ],
+          "mean": 249.2,
+          "max": 306.8,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1249,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0080000 (start)",
+          "0x051D730-0x059D730 (middle)",
+          "0x0A3AE68-0x0ABAE68 (end)"
+        ],
+        "candidates": 8,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1241,
+          "mips_sample": 393216,
+          "accepted": false
+        },
+        "best": {
+          "transform": "not",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.126,
+          "mips_sample": 393216,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "pre-header",
+      "offset": "0x0CB9000",
+      "offset_int": 13340672,
+      "length": "0x0000508",
+      "length_int": 1288,
+      "kind": "payload",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "rationale": "61 PATTERN_A blocks and 1 distinct repeated 16-byte blocks: ciphertext repeats are natural under ECB over repeated plaintext (or a literal fill constant); no keyless transform reveals the content",
+      "facts": {
+        "entropy": 5.4873,
+        "chi2": 11160.2,
+        "visible_tags": [],
+        "distinct_repeated": 1,
+        "repeated_top": {
+          "556db9bb92d37f2d9464a989b6ac7902": {
+            "count": 61,
+            "all_16_aligned": true
+          }
+        },
+        "pattern_a_blocks": 61,
+        "strings_ge6": 0,
+        "position_chi2": {
+          "blocks": 19,
+          "per_position": [
+            263.9,
+            263.9,
+            237.0,
+            263.9,
+            237.0,
+            263.9,
+            237.0,
+            263.9,
+            263.9,
+            263.9,
+            237.0,
+            290.9,
+            237.0,
+            237.0,
+            263.9,
+            263.9
+          ],
+          "mean": 255.5,
+          "max": 290.9,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.1538,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0000508 (full)"
+        ],
+        "candidates": 145,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1538,
+          "mips_sample": 78,
+          "accepted": false
+        },
+        "best": {
+          "transform": "mulsub-pattern-a-45",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.2179,
+          "mips_sample": 78,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "offset_int": 13344768,
+      "length": "0x0002000",
+      "length_int": 8192,
+      "kind": "payload",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "vendor plaintext visible in the stored bytes: SPHE15, tftp://, demo_1500, sunmedia",
+      "facts": {
+        "entropy": 0.3669,
+        "chi2": 1924251.1,
+        "visible_tags": [
+          "SPHE15",
+          "tftp://",
+          "demo_1500",
+          "sunmedia"
+        ],
+        "distinct_repeated": 2,
+        "repeated_top": {
+          "ffffffffffffffffffffffffffffffff": {
+            "count": 491,
+            "all_16_aligned": false
+          },
+          "00000000000000000000000000000000": {
+            "count": 8,
+            "all_16_aligned": false
+          }
+        },
+        "pattern_a_blocks": 0,
+        "strings_ge6": 4,
+        "position_chi2": {
+          "blocks": 10,
+          "per_position": [
+            399.6,
+            604.4,
+            450.8,
+            297.2,
+            246.0,
+            348.4,
+            297.2,
+            399.6,
+            450.8,
+            502.0,
+            502.0,
+            399.6,
+            297.2,
+            348.4,
+            297.2,
+            399.6
+          ],
+          "mean": 390.0,
+          "max": 604.4,
+          "controls": {
+            "seeded_random": {
+              "mean": 257.3,
+              "max": 295.5
+            },
+            "synthetic_mips": {
+              "mean": 12025.0,
+              "max": 27598.3
+            }
+          }
+        },
+        "mips_idiom_identity": 0.0192,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0002000 (full)"
+        ],
+        "candidates": 10,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0192,
+          "mips_sample": 52,
+          "accepted": false
+        },
+        "best": {
+          "transform": "delta8",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.1091,
+          "mips_sample": 55,
+          "accepted": false
+        },
+        "hits": []
+      }
+    },
+    {
+      "name": "container-trailer",
+      "offset": "0x0CBC000",
+      "offset_int": 13352960,
+      "length": "0x0000010",
+      "length_int": 16,
+      "kind": "structure",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "rationale": "vendor plaintext visible in the stored bytes: !BCV",
+      "facts": {
+        "entropy": 2.5,
+        "chi2": 1136.0,
+        "visible_tags": [
+          "!BCV"
+        ],
+        "distinct_repeated": 0,
+        "repeated_top": {},
+        "pattern_a_blocks": 0,
+        "strings_ge6": 0,
+        "mips_idiom_identity": 0.0,
+        "text_run_identity": 0
+      },
+      "compression_probes": {
+        "zlib": "rejected (error)",
+        "gzip": "rejected (error)",
+        "raw-deflate": "rejected (error)",
+        "bzip2": "rejected (OSError)",
+        "lzma-alone": "rejected (LZMAError)",
+        "xz": "rejected (LZMAError)"
+      },
+      "keyless_battery": {
+        "scored_on": [
+          "0x0000000-0x0000010 (full)"
+        ],
+        "candidates": 9,
+        "identity": {
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0,
+          "mips_sample": 4,
+          "accepted": false
+        },
+        "best": {
+          "transform": "identity",
+          "text_run": 0,
+          "text_start": null,
+          "mips_idiom": 0.0,
+          "mips_sample": 4,
+          "accepted": false
+        },
+        "hits": []
+      }
+    }
+  ],
+  "digest_battery": {
+    "algorithms": [
+      "add_rol1",
+      "add_rol3",
+      "adler32",
+      "crc16_arc",
+      "crc16_ccitt_false",
+      "crc16_ccitt_xor",
+      "crc16_dnp",
+      "crc16_en13757",
+      "crc16_ibm",
+      "crc16_kermit",
+      "crc16_maxim",
+      "crc16_modbus",
+      "crc16_usb",
+      "crc16_xmodem",
+      "crc32_autosar",
+      "crc32_bzip2",
+      "crc32_jones",
+      "crc32_mpeg2",
+      "crc32_mpeg2_init0",
+      "crc32_noinit",
+      "crc32_posix",
+      "crc32_posix_ref",
+      "crc32_q",
+      "crc32_zlib",
+      "crc32c",
+      "crc32c_init0",
+      "crc32c_noxor",
+      "djb2",
+      "djb2x",
+      "dsum_be",
+      "dsum_le",
+      "elf",
+      "fletcher32",
+      "fnv1_32",
+      "fnv1a_32",
+      "java",
+      "jenkins_oaat",
+      "md5_first4_be",
+      "md5_first4_le",
+      "md5_last4_be",
+      "md5_last4_le",
+      "murmur2_32",
+      "rol_sum1",
+      "rol_sum3",
+      "rol_sum7",
+      "sdbm",
+      "sha1_first4_be",
+      "sha1_first4_le",
+      "sha1_last4_be",
+      "sha1_last4_le",
+      "sha256_first4_be",
+      "sha256_first4_le",
+      "sha256_last4_be",
+      "sha256_last4_le",
+      "sha512_first4_be",
+      "sha512_first4_le",
+      "sha512_last4_be",
+      "sha512_last4_le",
+      "sum16",
+      "sum32",
+      "sum8",
+      "xor8",
+      "xxhash32"
+    ],
+    "algorithm_count": 63,
+    "targets": [
+      {
+        "label": "header@0x0010000+0x00",
+        "stored": "0x0297290C",
+        "payload": "0x0010400",
+        "length": "0x0015F90",
+        "note": "descriptor header digest over the declared payload"
+      },
+      {
+        "label": "header@0x0026400+0x00",
+        "stored": "0x6EC6DBD0",
+        "payload": "0x0026800",
+        "length": "0x0015058",
+        "note": "descriptor header digest over the declared payload"
+      },
+      {
+        "label": "sub0@0x0026420+0x08",
+        "stored": "0xFB91043A",
+        "payload": "0x003BC00",
+        "length": "0x0018E78",
+        "note": "sub-entry digest over the declared payload"
+      },
+      {
+        "label": "header@0x0080000+0x00",
+        "stored": "0x644738E5",
+        "payload": "0x0081000",
+        "length": "0x017CC58",
+        "note": "descriptor header digest over the declared payload"
+      },
+      {
+        "label": "sub0@0x0080020+0x08",
+        "stored": "0x969A46B2",
+        "payload": "0x01FE000",
+        "length": "0x0ABAE68",
+        "note": "sub-entry digest over the declared payload"
+      },
+      {
+        "label": "sub75@0x0080854+0x08",
+        "stored": "0x00000000",
+        "payload": "0x0CB9000",
+        "length": "0x0000508",
+        "note": "sub-entry digest over the declared payload"
+      },
+      {
+        "label": "sub76@0x0080870+0x08",
+        "stored": "0x00000000",
+        "payload": "0x0CBA000",
+        "length": "0x0002000",
+        "note": "sub-entry digest over the declared payload"
+      },
+      {
+        "label": "pre-header+0x1C",
+        "stored": "0x4500FBC9",
+        "payload": "0x0CB9000",
+        "length": "0x000001C",
+        "note": "inner header dword over the preceding48/0x1C/0x400-byte ranges"
+      },
+      {
+        "label": "pre-header+0x00",
+        "stored": "0x13E08928",
+        "payload": "0x0CB9000",
+        "length": "0x0000400",
+        "note": "first inner dword over the 0x400-byte loaded image"
+      },
+      {
+        "label": "sphe+0x04",
+        "stored": "0x00803531",
+        "payload": "0x0CBA000",
+        "length": "0x0000053",
+        "note": "platform-header dword over the header region"
+      }
+    ],
+    "combos": 7087,
+    "hits": [],
+    "control": {
+      "target": "container-trailer CRC-32 (zlib, big-endian)",
+      "stored": "0x53EF35DD",
+      "computed": "0x53EF35DD",
+      "validates": true
+    }
+  },
+  "cipher_battery": {
+    "oracle": "D_k(PATTERN_A) == 0^16 (also FF^16, identity, 00..0F); RC4 keystream equals PATTERN_A at pre-header +0x30 and +0x3F0",
+    "primitives": {
+      "aes128_fips197": true,
+      "aes256_fips197": true,
+      "tea_roundtrip": true,
+      "xtea_roundtrip": true,
+      "xxtea_roundtrip": true,
+      "rc4_known_answer": true,
+      "all_ok": true
+    },
+    "keys": {
+      "count": 1931,
+      "by_source": {
+        "LOADER record": 1,
+        "PATTERN_A block": 1,
+        "PATTERN_B block": 1,
+        "SPHE15 header": 3,
+        "constant": 4,
+        "descriptor record header": 6,
+        "head-block-1/pre-header 256-byte blob windows": 1868,
+        "md5 of vendor string": 11,
+        "metadata block": 1,
+        "pre-header inner header": 1,
+        "sha256 of vendor string": 11,
+        "shared build stamp": 1,
+        "vendor string": 22
+      }
+    },
+    "aes": {
+      "probes": 1927,
+      "hits": []
+    },
+    "tea_xtea": {
+      "probes": 2002,
+      "hits": []
+    },
+    "xxtea": {
+      "probes": 1001,
+      "hits": []
+    },
+    "rc4": {
+      "probes": 1001,
+      "hits": []
+    },
+    "known_key_structure": {
+      "keys": 7,
+      "regions": [
+        "head-block-1/blob0",
+        "head-block-1/blob1",
+        "head-block-1/blob2",
+        "pre-header/trailer-blob"
+      ],
+      "controls": {
+        "head-block-1/blob0": {
+          "zero_block_fraction": 0.0,
+          "text_run": 0,
+          "entropy": 7.2004,
+          "hit": false
+        },
+        "head-block-1/blob1": {
+          "zero_block_fraction": 0.0,
+          "text_run": 0,
+          "entropy": 7.1039,
+          "hit": false
+        },
+        "head-block-1/blob2": {
+          "zero_block_fraction": 0.0,
+          "text_run": 0,
+          "entropy": 7.1579,
+          "hit": false
+        },
+        "pre-header/trailer-blob": {
+          "zero_block_fraction": 0.0,
+          "text_run": 0,
+          "entropy": 7.1333,
+          "hit": false
+        }
+      },
+      "hits": []
+    }
+  },
+  "structure": {
+    "pattern_a_image": {
+      "occurrences": 1064,
+      "all_16_aligned": true,
+      "runs": 19,
+      "longest_run_blocks": 571
+    },
+    "pattern_affine_index": {
+      "first_differences": [
+        24,
+        76,
+        2,
+        215,
+        65,
+        172,
+        174,
+        103,
+        208,
+        69,
+        224,
+        45,
+        246,
+        205,
+        137,
+        83
+      ],
+      "constant_first_difference": false,
+      "affine_in_index": false,
+      "refuted": true
+    },
+    "positional_chi2": {
+      "head-block-2": {
+        "blocks": 1053,
+        "per_position": [
+          254.2,
+          222.6,
+          276.6,
+          246.4,
+          251.3,
+          264.0,
+          275.6,
+          262.0,
+          278.5,
+          282.9,
+          282.9,
+          244.0,
+          251.8,
+          271.2,
+          213.4,
+          301.9
+        ],
+        "mean": 261.2,
+        "max": 301.9,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "config-area": {
+        "blocks": 987,
+        "per_position": [
+          248.4,
+          252.0,
+          218.3,
+          232.3,
+          238.5,
+          226.1,
+          272.8,
+          226.6,
+          246.8,
+          246.8,
+          261.9,
+          262.4,
+          297.1,
+          310.6,
+          232.3,
+          288.9
+        ],
+        "mean": 253.9,
+        "max": 310.6,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "payload-1": {
+        "blocks": 4887,
+        "per_position": [
+          234.7,
+          279.0,
+          242.7,
+          249.9,
+          215.8,
+          254.5,
+          241.7,
+          263.5,
+          250.3,
+          248.7,
+          235.1,
+          259.0,
+          307.9,
+          252.4,
+          246.7,
+          258.4
+        ],
+        "mean": 252.5,
+        "max": 307.9,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "payload-2": {
+        "blocks": 5381,
+        "per_position": [
+          230.5,
+          223.1,
+          243.1,
+          317.7,
+          257.9,
+          263.8,
+          257.7,
+          262.1,
+          240.9,
+          255.3,
+          228.8,
+          234.2,
+          257.6,
+          310.5,
+          304.0,
+          251.0
+        ],
+        "mean": 258.6,
+        "max": 317.7,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "mid-payload": {
+        "blocks": 6375,
+        "per_position": [
+          221.4,
+          241.0,
+          239.4,
+          222.3,
+          288.3,
+          251.1,
+          244.5,
+          280.2,
+          238.5,
+          203.3,
+          260.1,
+          268.9,
+          222.2,
+          247.2,
+          253.7,
+          245.2
+        ],
+        "mean": 245.4,
+        "max": 288.3,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "payload-3": {
+        "blocks": 97477,
+        "per_position": [
+          269.6,
+          282.7,
+          260.2,
+          253.8,
+          230.9,
+          263.0,
+          264.9,
+          216.6,
+          218.5,
+          265.3,
+          252.6,
+          246.8,
+          303.9,
+          274.3,
+          291.4,
+          273.1
+        ],
+        "mean": 260.5,
+        "max": 303.9,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "bulk-tail": {
+        "blocks": 703204,
+        "per_position": [
+          284.4,
+          228.5,
+          261.6,
+          306.8,
+          263.0,
+          265.6,
+          213.4,
+          241.5,
+          240.4,
+          256.1,
+          254.2,
+          227.3,
+          261.9,
+          235.3,
+          231.7,
+          215.8
+        ],
+        "mean": 249.2,
+        "max": 306.8,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "pre-header": {
+        "blocks": 19,
+        "per_position": [
+          263.9,
+          263.9,
+          237.0,
+          263.9,
+          237.0,
+          263.9,
+          237.0,
+          263.9,
+          263.9,
+          263.9,
+          237.0,
+          290.9,
+          237.0,
+          237.0,
+          263.9,
+          263.9
+        ],
+        "mean": 255.5,
+        "max": 290.9,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      },
+      "sphe-header-area": {
+        "blocks": 10,
+        "per_position": [
+          399.6,
+          604.4,
+          450.8,
+          297.2,
+          246.0,
+          348.4,
+          297.2,
+          399.6,
+          450.8,
+          502.0,
+          502.0,
+          399.6,
+          297.2,
+          348.4,
+          297.2,
+          399.6
+        ],
+        "mean": 390.0,
+        "max": 604.4,
+        "controls": {
+          "seeded_random": {
+            "mean": 257.3,
+            "max": 295.5
+          },
+          "synthetic_mips": {
+            "mean": 12025.0,
+            "max": 27598.3
+          }
+        }
+      }
+    },
+    "ecb_cbc_ambiguity": "a constant ciphertext run is E(0^16) under ECB but implies literal PATTERN_A plaintext under CBC; both readings keep the content inaccessible without the key, so the run is reported as structure, not as a decryption",
+    "record_stride": "head-block-1 and the pre-header trailer share one layout: 8 zero bytes followed by a 256-byte statistically uniform blob (four records, stride0x108);256 bytes is also an RSA-2048 signature size, but no structure inside the blobs confirms that reading"
+  },
+  "blockers": [
+    {
+      "id": "unresolved-region",
+      "region": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "classification": "unresolved",
+      "requirement": "the purpose of the four (8-byte zero, 256-byte blob) records: no transform, decoder or known key reveals structure, and no descriptor declares them. Needs the loader source, a matching version, or the vendor tool that writes this area."
+    },
+    {
+      "id": "missing-key",
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "requirement": "the 16-byte block-cipher key (and cipher identification). The known-plaintext oracle D_k(PATTERN_A)==0^16 was exhausted against 1931 candidate keys derived from image plaintext with no hit; what remains is the key itself (from the vendor updater/service tool, a second firmware version, or a boot ROM that is not part of this image)."
+    },
+    {
+      "id": "missing-key",
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "requirement": "the 16-byte block-cipher key (and cipher identification). The known-plaintext oracle D_k(PATTERN_A)==0^16 was exhausted against 1931 candidate keys derived from image plaintext with no hit; what remains is the key itself (from the vendor updater/service tool, a second firmware version, or a boot ROM that is not part of this image)."
+    },
+    {
+      "id": "missing-key",
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "requirement": "the 16-byte block-cipher key (and cipher identification). The known-plaintext oracle D_k(PATTERN_A)==0^16 was exhausted against 1931 candidate keys derived from image plaintext with no hit; what remains is the key itself (from the vendor updater/service tool, a second firmware version, or a boot ROM that is not part of this image)."
+    },
+    {
+      "id": "unknown-encoding",
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "requirement": "the encoding chain: which mode/cipher produced uniform output with no repeated blocks (chained cipher, stream cipher, or compression-before-encryption). None of the standard framings or keyless transforms test positive; identification needs either the loader/updater code or a matching second version as a known-plaintext oracle."
+    },
+    {
+      "id": "unknown-encoding",
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "requirement": "the encoding chain: which mode/cipher produced uniform output with no repeated blocks (chained cipher, stream cipher, or compression-before-encryption). None of the standard framings or keyless transforms test positive; identification needs either the loader/updater code or a matching second version as a known-plaintext oracle."
+    },
+    {
+      "id": "unknown-encoding",
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "requirement": "the encoding chain: which mode/cipher produced uniform output with no repeated blocks (chained cipher, stream cipher, or compression-before-encryption). None of the standard framings or keyless transforms test positive; identification needs either the loader/updater code or a matching second version as a known-plaintext oracle."
+    },
+    {
+      "id": "unknown-encoding",
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "requirement": "the encoding chain: which mode/cipher produced uniform output with no repeated blocks (chained cipher, stream cipher, or compression-before-encryption). None of the standard framings or keyless transforms test positive; identification needs either the loader/updater code or a matching second version as a known-plaintext oracle."
+    },
+    {
+      "id": "missing-key",
+      "region": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "requirement": "the 16-byte block-cipher key (and cipher identification). The known-plaintext oracle D_k(PATTERN_A)==0^16 was exhausted against 1931 candidate keys derived from image plaintext with no hit; what remains is the key itself (from the vendor updater/service tool, a second firmware version, or a boot ROM that is not part of this image)."
+    },
+    {
+      "id": "digest-algorithm",
+      "region": "descriptor header +0x00 / sub-entry +0x08 / inner dwords",
+      "offset": "0x0010000 / 0x0026400 / 0x0080000 / 0x0CB9000 / 0x0CBA004",
+      "length": "n/a",
+      "classification": "unresolved",
+      "requirement": "the digest algorithm over stored bytes: 7087 combinations of 63 algorithms x 10 fields x input ranges all miss (the trailer CRC positive control validates). The digest is likely computed over *decoded* bytes -- which is blocked on the same key -- or uses a proprietary algorithm that a matching second version or the vendor tool would confirm."
+    },
+    {
+      "id": "differential-sample",
+      "region": "whole image (cross-version comparison)",
+      "offset": "n/a",
+      "length": "n/a",
+      "classification": "unresolved",
+      "requirement": "a matching older/newer release (v1.2.9 or another revision for the same board). Shared plaintext between versions is the classic ECB oracle; this environment's network access is restricted to package registries, so the sample could not be obtained here. Obtaining it and re-running the cipher battery against version-shared blocks is the highest-leverage next step."
+    },
+    {
+      "id": "vendor-updater-tool",
+      "region": "n/a (external tooling)",
+      "offset": "n/a",
+      "length": "n/a",
+      "classification": "unresolved",
+      "requirement": "the official updater/service tool (or a public Sunplus unpacker that accepts this frame). PLAN.md allows studying it offline; it is not present in this repository, and no public copy was reachable from this environment."
+    }
+  ],
+  "decoded_manifest": [
+    {
+      "segment": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "classification": "unresolved",
+      "confidence": "hypothesis",
+      "transform": "blocked",
+      "input_sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "unresolved-region"
+    },
+    {
+      "segment": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "missing-key"
+    },
+    {
+      "segment": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "missing-key"
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "length": "0x0000400",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "output": "segments/raw/descriptor-record@0x0010000.bin",
+      "output_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    },
+    {
+      "segment": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "missing-key"
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "length": "0x0000400",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "output": "segments/raw/descriptor-record@0x0026400.bin",
+      "output_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    },
+    {
+      "segment": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "unknown-encoding"
+    },
+    {
+      "segment": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "unknown-encoding"
+    },
+    {
+      "segment": "loader-record",
+      "offset": "0x0054A78",
+      "length": "0x0000080",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output": "segments/raw/loader-record.bin",
+      "output_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    },
+    {
+      "segment": "metadata-block-1",
+      "offset": "0x007F01C",
+      "length": "0x000004D",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "output": "segments/raw/metadata-block-1.bin",
+      "output_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "length": "0x0001000",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "output": "segments/raw/descriptor-record@0x0080000.bin",
+      "output_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    },
+    {
+      "segment": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "unknown-encoding"
+    },
+    {
+      "segment": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "classification": "blocked (uniform-class, chained/stream or unknown)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "unknown-encoding"
+    },
+    {
+      "segment": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "classification": "blocked (block-structured, ECB-consistent)",
+      "confidence": "probable",
+      "transform": "blocked",
+      "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "output": "",
+      "output_sha256": "",
+      "validation": "no transform passed the acceptance oracles",
+      "blocker": "missing-key"
+    },
+    {
+      "segment": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "length": "0x0002000",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "output": "segments/raw/sphe-header-area.bin",
+      "output_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    },
+    {
+      "segment": "container-trailer",
+      "offset": "0x0CBC000",
+      "length": "0x0000010",
+      "classification": "plaintext",
+      "confidence": "confirmed",
+      "transform": "none",
+      "input_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output": "segments/raw/container-trailer.bin",
+      "output_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "validation": "visible plaintext tags / parseable structure",
+      "blocker": ""
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E01",
+      "offsets": "all 16 segments",
+      "observation": "classification is rule-based from measured facts: 7 plaintext, 9 blocked or unresolved; tags/geometry decide plaintext, repeated blocks vs uniform entropy decide the blocked classes",
+      "reading": "every region has an explicit transform verdict with evidence",
+      "confidence": "confirmed",
+      "method": "classify_region + per-segment facts"
+    },
+    {
+      "id": "E02",
+      "offsets": "descriptor +0x00 / sub-entry +0x08 / inner dwords",
+      "observation": "7087 digest combinations across 63 algorithms and 10 stored fields produce 0 hits; the trailer CRC positive control validates=True",
+      "reading": "the digest fields are not any standard checksum over the stored bytes; likely over decoded bytes (blocked on the key) or proprietary",
+      "confidence": "confirmed (negative) / unresolved (algorithm)",
+      "method": "digest_battery with positive control"
+    },
+    {
+      "id": "E03",
+      "offsets": "PATTERN_A-bearing regions",
+      "observation": "known-plaintext oracle D_k(PATTERN_A)==0^16 over 1931 candidate keys x AES-128/256-ECB (0 hits), TEA/XTEA (0), XXTEA (0), RC4 (0)",
+      "reading": "no key derivable from image plaintext decrypts the known block; the cipher key is not stored in the clear anywhere this battery looks",
+      "confidence": "confirmed (negative over the documented key space)",
+      "method": "cipher_battery (primitives validated by FIPS-197 vectors)"
+    },
+    {
+      "id": "E04",
+      "offsets": "all 16 segments",
+      "observation": "keyless byte-bijection battery (NOT, nibble, bit-reverse, fixed XOR/add/sub, swaps, delta, PATTERN_A-keyed XOR/sub/reflect/add,127 mulsub affine forms) produces 0 accepted transforms at the text>=32 / MIPS>=0.25 bars",
+      "reading": "no keyless transform reveals text or instruction structure; the layer is keyed or the plaintext is not text/code-shaped",
+      "confidence": "confirmed (negative)",
+      "method": "keyless_battery with fill-run-excluded MIPS score"
+    },
+    {
+      "id": "E05",
+      "offsets": "head-block-2, config-area, payload-1, pre-header",
+      "observation": "PATTERN_A occurs 1064 times in the image, every occurrence 16-aligned; the block-structured regions carry dozens-to-hundreds of distinct repeated blocks while payload-2/mid/payload-3/bulk carry none",
+      "reading": "ECB-consistent structure in one group; the other group needs a chaining/stream encoding (or is compressed before encryption)",
+      "confidence": "confirmed (structure) / probable (regime)",
+      "method": "repeated_blocks + pattern_a_facts per segment"
+    },
+    {
+      "id": "E06",
+      "offsets": "0x0000000-0x0000318, 0x0CB9408-0x0CB9508",
+      "observation": "four records of the same layout (8 zero bytes + a 256-byte blob, stride0x108): three in head-block-1, one appended to the pre-header; blobs are statistically uniform, all 16 blocks distinct, no decoder, no known-key structure",
+      "reading": "candidate signature/key-material records; size matches an RSA-2048 signature but nothing inside confirms it",
+      "confidence": "unresolved",
+      "method": "zero-run mapping + entropy/chi2 + structure probe"
+    },
+    {
+      "id": "E07",
+      "offsets": "0x0054A86 (LOADER) and 0x0CBA00E (SPHE15)",
+      "observation": "the shared12-byte build stamp reads 2025-03-24 17:07:47 (LE year u16 + u8 fields), two days before the public v1.3.0 release date2025-03-26",
+      "reading": "plaintext corroborates the release timeline; no transform is applied to these headers",
+      "confidence": "probable",
+      "method": "platform.parse_build_stamp (PHASE 02)"
+    },
+    {
+      "id": "E08",
+      "offsets": "PATTERN_A vs block index",
+      "observation": "PATTERN_A's first differences are not constant, so no position-independent affine p=a*i+b maps an index ramp to the block",
+      "reading": "the position-independent affine family is refuted by construction; only position-dependent bijections remain, and the a*(c-PATTERN_A) sweep covers the natural ones",
+      "confidence": "confirmed (negative)",
+      "method": "pattern_affine_index_test"
+    },
+    {
+      "id": "E09",
+      "offsets": "payload-1, config-area, head-block-2, pre-header",
+      "observation": "per-byte-position chi-square means 252.5/253.9/261.2/255.5 against a synthetic-code control of 12025.0 and a seeded-random control of 257.3",
+      "reading": "no code-shaped byte distribution is visible in the stored bytes: either a block transform hides it (the ECB reading) or the plaintext is not code; either way PHASE 05 cannot start from these bytes",
+      "confidence": "confirmed (measurement) / probable (reading)",
+      "method": "positional_chi2_profile with two controls"
+    },
+    {
+      "id": "E10",
+      "offsets": "all 16 segments",
+      "observation": "six standard decompressors reject every segment start (full-consumption rule); framed-magic census is at chance level (PHASE 03 §7)",
+      "reading": "no region is stored as a standard compressed stream",
+      "confidence": "confirmed (negative)",
+      "method": "probe_decoders per segment (re-derived here)"
+    }
+  ],
+  "checks": [
+    {
+      "check": "trailer-crc-positive-control",
+      "passed": true,
+      "expected": "container CRC-32/zlib over file-minus-trailer matches the stored dword",
+      "observed": "stored=0x53EF35DD computed=0x53EF35DD"
+    },
+    {
+      "check": "digest-battery-coverage",
+      "passed": true,
+      "expected": ">=3000 (algorithm, input, target) combinations tested",
+      "observed": "combos=7087"
+    },
+    {
+      "check": "digest-battery-negative",
+      "passed": true,
+      "expected": "0 stored digest fields verified (algorithm unresolved, not guessed)",
+      "observed": "hits=0"
+    },
+    {
+      "check": "cipher-primitives-self-test",
+      "passed": true,
+      "expected": "AES FIPS-197 vectors + TEA/XTEA/XXTEA round-trips + RC4 prefix all pass",
+      "observed": "{'aes128_fips197': True, 'aes256_fips197': True, 'tea_roundtrip': True, 'xtea_roundtrip': True, 'xxtea_roundtrip': True, 'rc4_known_answer': True}"
+    },
+    {
+      "check": "cipher-key-battery-coverage",
+      "passed": true,
+      "expected": ">=1500 documented candidate keys enumerated",
+      "observed": "keys=1931"
+    },
+    {
+      "check": "cipher-key-battery-negative",
+      "passed": true,
+      "expected": "0 candidate keys decrypt PATTERN_A to known plaintext",
+      "observed": "hits=0"
+    },
+    {
+      "check": "known-key-structure-probe-negative",
+      "passed": true,
+      "expected": "0 constant documented keys turn the 256-byte blobs into structure",
+      "observed": "hits=0"
+    },
+    {
+      "check": "keyless-battery-coverage",
+      "passed": true,
+      "expected": ">=300 keyless transform instances scored across the 16 segments",
+      "observed": "candidates=695"
+    },
+    {
+      "check": "keyless-battery-negative",
+      "passed": true,
+      "expected": "0 transforms reach text>=32 or MIPS>=0.25",
+      "observed": "hits=0"
+    },
+    {
+      "check": "pattern-a-census",
+      "passed": true,
+      "expected": "1064 occurrences, every one 16-aligned (PHASE 02 E08)",
+      "observed": "occurrences=1064 aligned=True"
+    },
+    {
+      "check": "pattern-a-not-affine-in-index",
+      "passed": true,
+      "expected": "PATTERN_A first differences are not constant (affine family refuted)",
+      "observed": "differences=[24, 76, 2, 215, 65, 172, 174, 103, 208, 69, 224, 45, 246, 205, 137, 83]"
+    },
+    {
+      "check": "block-split-cross-phase",
+      "passed": true,
+      "expected": "PHASE 03 distinct repeated-block counts preserved: {'head-block-2': 53, 'config-area': 41, 'payload-1': 250, 'payload-2': 0, 'mid-payload': 0, 'payload-3': 0, 'bulk-tail': 1, 'pre-header': 1}",
+      "observed": "observed={'head-block-2': 53, 'config-area': 41, 'payload-1': 250, 'payload-2': 0, 'mid-payload': 0, 'payload-3': 0, 'bulk-tail': 1, 'pre-header': 1}"
+    },
+    {
+      "check": "compression-probes-negative",
+      "passed": true,
+      "expected": "no standard decompressor produces output on any segment",
+      "observed": "unexpected=[]"
+    },
+    {
+      "check": "regions-classified",
+      "passed": true,
+      "expected": "16 segments, each with an explicit classification",
+      "observed": "regions=16 unclassified=[]"
+    },
+    {
+      "check": "blocked-regions-have-blockers",
+      "passed": true,
+      "expected": "every blocked/unresolved region has a blocker with a precise requirement",
+      "observed": "blocked=['bulk-tail', 'config-area', 'head-block-1', 'head-block-2', 'mid-payload', 'payload-1', 'payload-2', 'payload-3', 'pre-header'] missing=[]"
+    },
+    {
+      "check": "plaintext-regions-show-content",
+      "passed": true,
+      "expected": "every plaintext payload region contains a visible vendor tag",
+      "observed": "violations=[]"
+    },
+    {
+      "check": "decoded-outputs-validated",
+      "passed": true,
+      "expected": "every decoded row carries input/output hashes and a validation result",
+      "observed": "decoded=0 unvalidated=[]"
+    },
+    {
+      "check": "no-transform-accepted",
+      "passed": true,
+      "expected": "0 decoded outputs: no transform passed an acceptance oracle",
+      "observed": "decoded=0 keyless=0 cipher=0"
+    }
+  ]
+}

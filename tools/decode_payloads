@@ -1,0 +1,508 @@
+#!/usr/bin/env python3
+"""PHASE 04 of PLAN.md: recover/verify transform & integrity layers, or record exact blockers.
+
+Usage
+-----
+    python3 tools/decode_payloads scan         # write reports/transform-pipeline.{json,md},
+                                               # decoded/manifest.{csv,json} + validated decoded/*
+    python3 tools/decode_payloads verify       # re-check every PHASE 04 invariant + committed products
+    python3 tools/decode_payloads manifest     # print the decoded-output manifest
+    python3 tools/decode_payloads regions      # print the per-region transform decision table
+    python3 tools/decode_payloads blockers     # print every inaccessible region and its exact blocker
+    python3 tools/decode_payloads summary      # short machine/human summary (JSON)
+
+The firmware image is opened read-only and checked against
+``evidence/artifact-expectations.json`` before any analysis runs. Only outputs
+that pass a structural / length / covering-CRC / round-trip check are written
+under ``decoded/``; inaccessible regions keep their raw evidence in
+``segments/raw/`` and receive an explicit blocker record instead of a guessed
+decode. ``--out-dir DIR`` writes both the reports and ``DIR/decoded/`` under
+``DIR`` (hermetic for tests); ``--no-log`` skips ``analysis-log.jsonl``.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 04 invariant or committed-product check failed
+    2  the firmware image is missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    REPO_ROOT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.container import hexs, write_json
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+from thdpl.transform import (
+    MANIFEST_FIELDS,
+    MANIFEST_SCHEMA,
+    TransformAnalysis,
+    manifest_rows,
+    materialise_artifacts,
+    render_markdown,
+)
+
+PHASE = "04"
+TOOL_NAME = "tools/decode_payloads"
+EVIDENCE_JSON = "transform-pipeline.json"
+REPORT_MD = "transform-pipeline.md"
+MANIFEST_CSV = "manifest.csv"
+MANIFEST_JSON = "manifest.json"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def rel(path: Path) -> str:
+    return display_path(path)
+
+
+def reports_dir() -> Path:
+    return REPO_ROOT / "reports"
+
+
+def decoded_dir() -> Path:
+    return REPO_ROOT / "decoded"
+
+
+# --------------------------------------------------------------------------- #
+# Loading
+# --------------------------------------------------------------------------- #
+
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    """Resolve, verify against the PHASE 00 baseline, and read the image read-only."""
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"record expects {expectations['sha256']}. PHASE 04 analyses the baselined "
+            "artifact only; re-baseline deliberately before decoding a different sample."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(
+            f"{rel(input_path)} is {len(data)} bytes, expected {expectations['size_bytes']}."
+        )
+    return input_path, data, measured
+
+
+def build_analysis(args: argparse.Namespace) -> TransformAnalysis:
+    input_path, data, measured = load_image(args)
+    return TransformAnalysis(data=data, path=rel(input_path), sha256=measured["sha256"]).analyze()
+
+
+def render_manifest_csv(rows: list[dict[str, object]]) -> str:
+    import io
+
+    buf = io.StringIO(newline="")
+    writer = csv.DictWriter(buf, fieldnames=MANIFEST_FIELDS, lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    return buf.getvalue()
+
+
+def manifest_document(analysis: TransformAnalysis) -> dict[str, object]:
+    rows = manifest_rows(analysis)
+    return {
+        "schema": MANIFEST_SCHEMA,
+        "phase": PHASE,
+        "generated_by": TOOL_NAME,
+        "artifact": {"path": analysis.path, "sha256": analysis.sha256, "size": analysis.size},
+        "policy": (
+            "Only validated outputs are listed/materialised. Inaccessible regions emit no "
+            "decoded file; see blockers in reports/transform-pipeline.{md,json}."
+        ),
+        "outputs": rows,
+        "inaccessible_regions": [
+            {
+                "region": b["region"],
+                "blocker_id": b["id"],
+                "offset": b["offset"],
+                "length": b["length"],
+                "input_sha256": next(
+                    r.input_sha256 for r in analysis.regions if r.definition.name == b["region"]
+                ),
+                "raw_evidence": b["raw_evidence"],
+                "stored_bytes_authenticated_by": b["stored_bytes_authenticated_by"],
+                "missing_requirements": b["missing_requirements"],
+                "validation_oracle": b["validation_oracle"],
+            }
+            for b in analysis.blockers
+        ],
+    }
+
+
+# --------------------------------------------------------------------------- #
+# On-disk product checks (part of `verify`, alongside the 19 core invariants)
+# --------------------------------------------------------------------------- #
+
+
+def product_checks(analysis: TransformAnalysis) -> list[dict[str, object]]:
+    rep_json = reports_dir() / EVIDENCE_JSON
+    rep_md = reports_dir() / REPORT_MD
+    man_csv = decoded_dir() / MANIFEST_CSV
+    man_json = decoded_dir() / MANIFEST_JSON
+    missing = [rel(p) for p in (rep_json, rep_md, man_csv, man_json) if not p.is_file()]
+    problems: list[str] = []
+    if missing:
+        problems.append("missing committed products: " + ", ".join(missing) + " (run make decode)")
+    else:
+        fresh_json = analysis.as_dict()
+        try:
+            committed = json.loads(rep_json.read_text(encoding="utf-8"))
+            for key in (
+                "schema",
+                "artifact",
+                "summary",
+                "integrity",
+                "regions",
+                "non_carve_gaps",
+                "whole_image_patterns",
+                "per_module_digest_audit",
+                "synthetic_fixture",
+                "blockers",
+                "checks",
+            ):
+                if committed.get(key) != fresh_json[key]:
+                    problems.append(f"{rel(rep_json)} field {key!r} differs from fresh analysis")
+        except (ValueError, KeyError) as exc:
+            problems.append(f"{rel(rep_json)} unparsable/incomplete: {exc}")
+        if rep_md.read_text(encoding="utf-8") != render_markdown(analysis):
+            problems.append(f"{rel(rep_md)} differs from render_markdown(analysis)")
+        fresh_doc = manifest_document(analysis)
+        try:
+            committed_man = json.loads(man_json.read_text(encoding="utf-8"))
+            if committed_man != fresh_doc:
+                problems.append(f"{rel(man_json)} differs from fresh manifest document")
+        except ValueError as exc:
+            problems.append(f"{rel(man_json)} unparsable: {exc}")
+        if man_csv.read_text(encoding="utf-8") != render_manifest_csv(fresh_doc["outputs"]):  # type: ignore[arg-type]
+            problems.append(f"{rel(man_csv)} differs from fresh manifest CSV")
+
+    checks: list[dict[str, object]] = [
+        {
+            "check": "committed-phase04-products-current",
+            "expected": "transform-pipeline.{json,md} and decoded/manifest.{json,csv} regenerate byte-for-byte",
+            "observed": "; ".join(problems) if problems else "all 4 committed products match fresh output",
+            "passed": not problems,
+            "note": "",
+        }
+    ]
+
+    # Materialised decoded files are git-ignored (like segments/raw/*.bin), so
+    # they may be absent on a clean tree; whenever present they MUST match the
+    # manifest, and no unlisted .bin/.lzma file may sit in decoded/.
+    file_problems: list[str] = []
+    checked = 0
+    if man_json.is_file():
+        try:
+            doc = json.loads(man_json.read_text(encoding="utf-8"))
+            dec = decoded_dir()
+            listed: set[Path] = set()
+            for row in doc.get("outputs", []):
+                relpath = str(row["output"])
+                target = dec / Path(relpath).relative_to("decoded")
+                listed.add(target.resolve())
+                if not target.is_file():
+                    continue
+                payload = target.read_bytes()
+                checked += 1
+                if len(payload) != int(row["output_size"]):
+                    file_problems.append(f"{relpath}: size {len(payload)} != {row['output_size']}")
+                if hashlib.sha256(payload).hexdigest() != row["sha256"]:
+                    file_problems.append(f"{relpath}: sha256 mismatch")
+                if hashlib.md5(payload).hexdigest() != row["md5"]:
+                    file_problems.append(f"{relpath}: md5 mismatch")
+            for pattern in ("*.bin", "fixtures/*.bin", "fixtures/*.lzma"):
+                for extra in dec.glob(pattern):
+                    if extra.is_file() and extra.resolve() not in listed:
+                        file_problems.append(
+                            f"unlisted generated file: decoded/{extra.relative_to(dec).as_posix()}"
+                        )
+        except (ValueError, KeyError, TypeError) as exc:
+            file_problems.append(f"cannot audit decoded files: {exc}")
+    else:
+        file_problems.append("decoded/manifest.json missing (run make decode)")
+    checks.append(
+        {
+            "check": "materialised-decoded-files-match-manifest",
+            "expected": "every present decoded/*.bin or fixtures/*.{bin,lzma} matches size+SHA-256+MD5; 0 unlisted files",
+            "observed": (
+                "; ".join(file_problems)
+                if file_problems
+                else f"{checked} materialised files present and hash-verified, 0 unlisted files"
+            ),
+            "passed": not file_problems,
+            "note": "Generated binaries are git-ignored and may be regenerated with make decode.",
+        }
+    )
+    return checks
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured = load_image(args)
+    analysis = TransformAnalysis(data=data, path=rel(input_path), sha256=measured["sha256"]).analyze()
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    dec_root = (target / "decoded") if args.out_dir else decoded_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    dec_root.mkdir(parents=True, exist_ok=True)
+
+    json_path = target / EVIDENCE_JSON
+    md_path = target / REPORT_MD
+    csv_path = dec_root / MANIFEST_CSV
+    manifest_json_path = dec_root / MANIFEST_JSON
+
+    # Validate + materialise decoded outputs first; abort before claiming success
+    # if any core invariant fails (reports are still written for diagnosis).
+    written = materialise_artifacts(analysis, dec_root)
+    doc = manifest_document(analysis)
+    write_json(json_path, analysis.as_dict())
+    md_path.write_text(render_markdown(analysis), encoding="utf-8")
+    csv_path.write_text(render_manifest_csv(doc["outputs"]), encoding="utf-8")  # type: ignore[arg-type]
+    write_json(manifest_json_path, doc)
+
+    summary = analysis.summary()
+    checks = analysis.checks()
+    failed = [c for c in checks if not c["passed"]]
+    echo(f"image        : {analysis.path} ({analysis.size:,} bytes, {hexs(analysis.size)})")
+    echo(f"sha256       : {analysis.sha256}")
+    echo(
+        f"integrity    : SPHE+0xFC={summary['solved_crc_checks']['sphe_header']}, "  # type: ignore[index]
+        f"SPHE+0x08={summary['solved_crc_checks']['sphe_main_span']}, "  # type: ignore[index]
+        f"LOADER+0x0E={summary['solved_crc_checks']['loader_span']} (MPEG-2 verified)"
+    )
+    echo(
+        f"regions      : {summary['regions']} classified -> {summary['decoded_verified_regions']} verified plaintext, "
+        f"{summary['inaccessible_regions']} inaccessible (explicit blockers)"
+    )
+    echo(
+        f"outputs      : {len(written)} validated files under decoded/ "
+        f"(7 verbatim structures + 2 synthetic LZMA/MIPS control)"
+    )
+    echo(
+        f"digests      : {summary['per_module_digests_verified']}/{summary['per_module_digests_audited']} "
+        "per-module descriptor/sub-entry digests verified (unresolved; documented)"
+    )
+    echo(f"checks       : {summary['checks_passed']}/{summary['checks_total']} core checks passed")
+    for check in failed:
+        echo(f"  FAIL {check['check']}: {check['observed']}")
+
+    outputs: list[dict[str, object]] = []
+    for path in (json_path, md_path, csv_path, manifest_json_path):
+        payload = path.read_bytes()
+        outputs.append(file_record(Path(rel(path)), hashlib.sha256(payload).hexdigest(), len(payload)))
+    for rec in written:
+        outputs.append(file_record(Path(str(rec["output"])), str(rec["sha256"]), int(rec["size"])))
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="decode-or-block-payloads",
+                command="python3 tools/decode_payloads scan",
+                tool_name=TOOL_NAME,
+                input_record={"path": rel(input_path), "sha256": measured["sha256"], "size": len(data)},
+                outputs=outputs,
+                status="ok" if not failed else "failed",
+                notes=(
+                    f"{summary['decoded_verified_regions']} plaintext regions validated verbatim, "
+                    f"{summary['inaccessible_regions']} inaccessible regions with explicit blockers, "
+                    f"2 synthetic LZMA/MIPS control files; {len(failed)} failed checks"
+                ),
+            ),
+        )
+    echo(
+        f"wrote        : {rel(json_path)}, {rel(md_path)}, {rel(csv_path)}, "
+        f"{rel(manifest_json_path)} + {len(written)} validated files"
+    )
+    return 0 if not failed else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    checks = analysis.checks() + product_checks(analysis)
+    passed = sum(1 for c in checks if c["passed"])
+    if args.json:
+        echo(
+            json.dumps(
+                {
+                    "schema": "thdpl/phase04-verify/v1",
+                    "artifact": analysis.path,
+                    "sha256": analysis.sha256,
+                    "checks": checks,
+                    "passed": passed,
+                    "total": len(checks),
+                },
+                indent=2,
+            )
+        )
+    else:
+        for check in checks:
+            state = "PASS" if check["passed"] else "FAIL"
+            echo(f"[{state}] {check['check']}")
+            if not check["passed"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_manifest(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    rows = manifest_rows(analysis)
+    if args.json:
+        echo(json.dumps(manifest_document(analysis), indent=2))
+        return 0
+    echo(f"{'output':<56}{'size':>9}  {'transform':<38}sha256")
+    for row in rows:
+        echo(
+            f"{str(row['output']):<56}{int(row['output_size']):>9,}  "
+            f"{str(row['transform']):<38}{str(row['sha256'])[:16]}…"
+        )
+    echo(f"{len(rows)} validated outputs (7 firmware structures + 2 synthetic control files)")
+    return 0
+
+
+def cmd_regions(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    if args.json:
+        echo(json.dumps({"regions": [r.as_dict() for r in analysis.regions]}, indent=2))
+        return 0
+    echo(f"{'region':<32}{'offset':<11}{'length':>11}  {'innerCRC':<12}{'status':<18}classification")
+    for r in analysis.regions:
+        d = r.definition
+        inner = "yes" if r.stored_range_authenticated else "!BCV only"
+        echo(
+            f"{d.name:<32}{hexs(d.offset):<11}{hexs(d.length):>11}  {inner:<12}{r.status:<18}{r.classification}"
+        )
+    return 0
+
+
+def cmd_blockers(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    if args.json:
+        echo(json.dumps({"blockers": analysis.blockers}, indent=2))
+        return 0
+    for b in analysis.blockers:
+        lma = f", LMA {b['load_addr']}, unpacked {b['unpacked']}" if b["load_addr"] else ""
+        echo(f"{b['id']}  {b['region']} [{b['offset']} + {b['length']}{lma}]")
+        echo(f"   subclass : {b['subclass']} (mod16==8 framing: {b['mod16_eq_8_framing']})")
+        echo(f"   coverage : {'; '.join(b['stored_bytes_authenticated_by'])}")
+        echo(f"   blocker  : {b['exact_blocker']}")
+        for req in b["missing_requirements"]:
+            echo(f"   missing  : {req}")
+        echo(f"   oracle   : {b['validation_oracle']}")
+        echo()
+    echo(f"{len(analysis.blockers)} inaccessible regions; none emitted to decoded/")
+    return 0
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    echo(json.dumps({"artifact": analysis.path, "sha256": analysis.sha256, **analysis.summary()}, indent=2))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Entry point
+# --------------------------------------------------------------------------- #
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="decode_payloads",
+        description="PLAN.md PHASE 04 -- verify integrity/transform layers and record exact blockers.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/decode_payloads scan\n"
+            "  python3 tools/decode_payloads scan --out-dir /tmp/ph04 --no-log\n"
+            "  python3 tools/decode_payloads verify --json\n"
+            "  python3 tools/decode_payloads blockers\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan_parser = subparsers.add_parser(
+        "scan", help="write reports, decoded manifest and validated decoded outputs"
+    )
+    add_common(scan_parser)
+    scan_parser.add_argument(
+        "--out-dir",
+        metavar="DIR",
+        help="write reports and DIR/decoded/ under DIR instead of reports/ + decoded/",
+    )
+    scan_parser.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    scan_parser.set_defaults(func=cmd_scan)
+
+    verify_parser = subparsers.add_parser("verify", help="re-check every PHASE 04 invariant and product")
+    add_common(verify_parser)
+    verify_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify_parser.set_defaults(func=cmd_verify)
+
+    manifest_parser = subparsers.add_parser("manifest", help="print the validated decoded-output manifest")
+    add_common(manifest_parser)
+    manifest_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    manifest_parser.set_defaults(func=cmd_manifest)
+
+    regions_parser = subparsers.add_parser("regions", help="print the per-region transform decision table")
+    add_common(regions_parser)
+    regions_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    regions_parser.set_defaults(func=cmd_regions)
+
+    blockers_parser = subparsers.add_parser("blockers", help="print every inaccessible region and blocker")
+    add_common(blockers_parser)
+    blockers_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    blockers_parser.set_defaults(func=cmd_blockers)
+
+    summary_parser = subparsers.add_parser("summary", help="print a short JSON summary")
+    add_common(summary_parser)
+    summary_parser.set_defaults(func=cmd_summary)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -226,6 +226,34 @@ class TrailerTests(_ArtifactBacked):
         self.assertEqual(trailer[0].confidence, "confirmed")
 
 
+class MetadataPrefixTests(_ArtifactBacked):
+    """Regression guard for the [dword @ start-6][u16le len @ start-2] layout."""
+
+    def test_string_block_prefixes_read_the_dword_before_the_u16_length(self) -> None:
+        rows = [c for c in self.image_map.checksums if c.name == "metadata-string-block"]
+        self.assertEqual(len(rows), 2)
+        by_start = {row.offset: row for row in rows}
+        copy1, copy2 = by_start[0x7F01E], by_start[0xCBA102]
+        self.assertEqual(copy1.stored_offset, 0x7F018)
+        self.assertEqual(copy1.stored, 0xFFFFFFFF)
+        self.assertEqual(copy2.stored_offset, 0xCBA0FC)
+        self.assertEqual(copy2.stored, 0xDB1E7B0A)
+        for row in (copy1, copy2):
+            self.assertFalse(row.verified)
+            self.assertIn("0x004B (75 bytes)", row.note)
+            self.assertNotIn("0x7074", row.note)
+            self.assertNotIn("28788", row.note)
+            self.assertNotIn("0x6674004B", row.note)
+        self.assertIn("transform-pipeline.md", copy2.note)
+
+    def test_sphe_plus_four_note_states_little_and_big_endian_accurately(self) -> None:
+        row = next(c for c in self.image_map.checksums if c.name == "header-magic-is-not-a-checksum")
+        self.assertEqual(self.data[row.stored_offset:row.stored_offset + 4], b"15\x80\x00")
+        self.assertEqual(row.stored, 0x00803531)
+        self.assertIn("0x00803531 little-endian", row.note)
+        self.assertIn("0x31358000 big-endian", row.note)
+
+
 class FieldTestClass(_ArtifactBacked):
     def test_region_length_field_places_the_end_on_the_header(self) -> None:
         test = next(

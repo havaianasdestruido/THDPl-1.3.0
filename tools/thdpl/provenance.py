@@ -204,6 +204,7 @@ def log_entry(
     outputs: Sequence[dict[str, object]],
     status: str = "ok",
     notes: str | None = None,
+    tool: str = "tools/baseline.py",
 ) -> dict[str, object]:
     entry: dict[str, object] = {
         "schema": "thdpl/analysis-log/v1",
@@ -211,7 +212,7 @@ def log_entry(
         "phase": phase,
         "action": action,
         "command": command,
-        "tool": {"name": "tools/baseline.py", "version": __version__},
+        "tool": {"name": tool, "version": __version__},
         "environment": {
             "python_version": environment_snapshot()["python_version"],
             "commit": git_snapshot()["commit"],

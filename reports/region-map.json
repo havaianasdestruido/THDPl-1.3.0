@@ -1668,7 +1668,7 @@
       "stored": "0x00803531",
       "stored_offset": "0x0CBA004",
       "verified": false,
-      "note": "the dword at SPHE15+0x04 (0x00803531 read big-endian) was tested against CRC-32, Adler-32, 8/16/32-bit sums and XOR-8 of every structurally meaningful range; no match, so it stays unexplained",
+      "note": "the overlapping dword at SPHE15+0x04 (raw 31 35 80 00 = trailing '15' of the 6-byte tag + 80 00 at +0x06; 0x00803531 little-endian / 0x31358000 big-endian) was tested against CRC-32, Adler-32, 8/16/32-bit sums and XOR-8 of every structurally meaningful range; no match, so +0x06 stays unexplained (and is covered by SPHE15+0xFC)",
       "confidence": "hypothesis"
     },
     {
@@ -1680,10 +1680,10 @@
       },
       "algorithm": "crc32_zlib",
       "computed": "0x7F6FCEDD",
-      "stored": "0x6674004B",
-      "stored_offset": "0x007F01C",
+      "stored": "0xFFFFFFFF",
+      "stored_offset": "0x007F018",
       "verified": false,
-      "note": "string block is preceded by a 2-byte length prefix 0x7074 (28788 bytes) that matches the block length exactly (75 bytes), preceded by a dword 0x6674004B; the length prefix is confirmed, the dword is not a CRC-32 of the block (tested) and stays unexplained",
+      "note": "string block is preceded by a 2-byte length prefix 0x004B (75 bytes) at 0x007F01C that matches the block length exactly (75 bytes); the length prefix is confirmed; the preceding dword 0xFFFFFFFF is fill, not a CRC-32 of the block (tested)",
       "confidence": "hypothesis"
     },
     {
@@ -1695,10 +1695,10 @@
       },
       "algorithm": "crc32_zlib",
       "computed": "0x7F6FCEDD",
-      "stored": "0x6674004B",
-      "stored_offset": "0x0CBA100",
+      "stored": "0xDB1E7B0A",
+      "stored_offset": "0x0CBA0FC",
       "verified": false,
-      "note": "string block is preceded by a 2-byte length prefix 0x7074 (28788 bytes) that matches the block length exactly (75 bytes), preceded by a dword 0x6674004B; the length prefix is confirmed, the dword is not a CRC-32 of the block (tested) and stays unexplained",
+      "note": "string block is preceded by a 2-byte length prefix 0x004B (75 bytes) at 0x0CBA100 that matches the block length exactly (75 bytes); the length prefix is confirmed; the preceding dword 0xDB1E7B0A at SPHE15+0xFC is not a CRC-32 of the string block; PHASE 04 confirms it is CRC-32/MPEG-2 over SPHE15[0x00:0xFC) (see reports/transform-pipeline.md)",
       "confidence": "hypothesis"
     }
   ],

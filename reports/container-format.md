@@ -204,6 +204,8 @@ and it lands exactly on the header. Two further observations explain why the ran
 
 It is therefore recorded as a length field with *probable* semantics rather than silently assumed.
 
+> **PHASE 04 update (supersedes the second bullet above):** PHASE 01 tested only zlib/ISO-HDLC CRC-32, Adler-32 and sums. `tools/decode_payloads` proves `u32le(SPHE15+0x08) = 0x29644D21 = crc32_mpeg2([0x80000, 0xCBA000))` (poly `0x04C11DB7`, non-reflected, `init=0xFFFFFFFF`, `xorout=0`), which authenticates exactly the `0x00C3A000`-byte span from the third descriptor record. Both `SPHE15+0x08` (region CRC) and `SPHE15+0x0C` (span length) are therefore upgraded to **confirmed** in [`reports/transform-pipeline.md`](transform-pipeline.md), cross-verified arithmetically on an independent Sunplus SDK image.
+
 ## 6. The two metadata copies, compared field by field
 
 | Property | Copy 1 | Copy 2 |
@@ -238,13 +240,13 @@ Both copies contain the same three strings in the same order. The upgrade URL ho
 |---|---|---|---|---|---|
 | container-trailer | `0x0000000`+13,352,960 | crc32_zlib | `0x53EF35DD` | 0x53EF35DD | **verified** |
 | header-magic-is-not-a-checksum | `0x0CBA000`+4 | crc32/adler32/sum/xor over candidate ranges | `0x00000000` | 0x00803531 | **not verified** |
-| metadata-string-block | `0x007F01E`+75 | crc32_zlib | `0x7F6FCEDD` | 0x6674004B | **not verified** |
-| metadata-string-block | `0x0CBA102`+75 | crc32_zlib | `0x7F6FCEDD` | 0x6674004B | **not verified** |
+| metadata-string-block | `0x007F01E`+75 | crc32_zlib | `0x7F6FCEDD` | 0xFFFFFFFF | **not verified** |
+| metadata-string-block | `0x0CBA102`+75 | crc32_zlib | `0x7F6FCEDD` | 0xDB1E7B0A | **not verified** |
 
 - **container-trailer:** CRC-32 (zlib/ISO-HDLC) of [0x0, file_size-16) equals the four bytes at 0x0CBC00C read big-endian; the trailer is therefore a zero pad + '!BCV' + big-endian CRC-32 over the whole preceding image
-- **header-magic-is-not-a-checksum:** the dword at SPHE15+0x04 (0x00803531 read big-endian) was tested against CRC-32, Adler-32, 8/16/32-bit sums and XOR-8 of every structurally meaningful range; no match, so it stays unexplained
-- **metadata-string-block:** string block is preceded by a 2-byte length prefix 0x7074 (28788 bytes) that matches the block length exactly (75 bytes), preceded by a dword 0x6674004B; the length prefix is confirmed, the dword is not a CRC-32 of the block (tested) and stays unexplained
-- **metadata-string-block:** string block is preceded by a 2-byte length prefix 0x7074 (28788 bytes) that matches the block length exactly (75 bytes), preceded by a dword 0x6674004B; the length prefix is confirmed, the dword is not a CRC-32 of the block (tested) and stays unexplained
+- **header-magic-is-not-a-checksum:** the overlapping dword at SPHE15+0x04 (raw 31 35 80 00 = trailing '15' of the 6-byte tag + 80 00 at +0x06; 0x00803531 little-endian / 0x31358000 big-endian) was tested against CRC-32, Adler-32, 8/16/32-bit sums and XOR-8 of every structurally meaningful range; no match, so +0x06 stays unexplained (and is covered by SPHE15+0xFC)
+- **metadata-string-block:** string block is preceded by a 2-byte length prefix 0x004B (75 bytes) at 0x007F01C that matches the block length exactly (75 bytes); the length prefix is confirmed; the preceding dword 0xFFFFFFFF is fill, not a CRC-32 of the block (tested)
+- **metadata-string-block:** string block is preceded by a 2-byte length prefix 0x004B (75 bytes) at 0x0CBA100 that matches the block length exactly (75 bytes); the length prefix is confirmed; the preceding dword 0xDB1E7B0A at SPHE15+0xFC is not a CRC-32 of the string block; PHASE 04 confirms it is CRC-32/MPEG-2 over SPHE15[0x00:0xFC) (see reports/transform-pipeline.md)
 
 The trailer is the strongest single result of this phase. A wrong interpretation of the byte order could not have matched:
 
@@ -258,11 +260,13 @@ byte order LE          0xDD35EF53 (no match)
 
 ### Structures checked and *not* accepted as checksums
 
-- the dword `0x0A7B1EDB` immediately before the `0xCBA0FC` metadata block is not a CRC-32, Adler-32, sum or XOR of that block;
-- the three descriptor `magic` dwords are not checksums of their records or payloads;
-- the `+0x18`/`+0x1C` fields are not checksums of any mapped range.
+- the dword at `0xCBA0FC` (`0xDB1E7B0A` little-endian; raw `0A 7B 1E DB`) immediately before the `0xCBA100` length-prefixed metadata block is not a zlib CRC-32, Adler-32, sum or XOR of that string block;
+- the three descriptor `magic` dwords (`+0x00`) are not zlib CRC-32s of their records or payloads under the PHASE 01 candidate set;
+- the `+0x18`/`+0x1C` fields are not checksums of any mapped range (PHASE 02/03 read them as load address / unpacked size).
 
-These are recorded as unexplained rather than reinterpreted until they fit.
+These are recorded as unexplained by the PHASE 01 candidate set rather than reinterpreted until they fit.
+
+> **PHASE 04 update (see [`reports/transform-pipeline.md`](transform-pipeline.md)):** three fields beyond the trailer are now solved with **CRC-32/MPEG-2** (stored little-endian): `SPHE15+0x08` over `[0x80000, 0xCBA000)` (`0x29644D21`), `SPHE15+0xFC` (`0xDB1E7B0A`) over `SPHE15[0x00:0xFC)`, and unaligned `LOADER+0x0E` (`0x358E66DF`) over `[0x26400, 0x54A78)` with unaligned length `0x0002E678` at `LOADER+0x12`. The `LOADER` span and `SPHE15` region span are disjoint and ordered, and both sit inside the `!BCV` span. Per-entry descriptor `+0x00` / sub-entry `+0x08` digests (5 non-zero + 2 zero declared slots) remain **unresolved**.
 
 ## 8. Entropy, padding and alignment
 

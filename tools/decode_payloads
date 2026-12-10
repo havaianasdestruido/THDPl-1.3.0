@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""PHASE 04 command-line entry point.
+
+Thin wrapper that adds ``tools/`` to ``sys.path`` and runs
+``thdpl.decode.main``. All behaviour lives in ``tools/thdpl/decode.py`` so the
+logic stays importable and unit-testable.
+
+Usage
+-----
+    python3 tools/decode_payloads scan      # write reports/transform-pipeline.md + decoded/
+    python3 tools/decode_payloads verify    # re-check every PHASE 04 invariant
+    python3 tools/decode_payloads regions   # print the derived region table
+    python3 tools/decode_payloads digests   # print the descriptor digest hunt
+"""
+
+from __future__ import annotations
+
+import os
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+from thdpl.decode import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main())

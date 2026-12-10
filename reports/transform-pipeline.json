@@ -1,0 +1,2177 @@
+{
+  "schema": "thdpl/transform-evidence/v1",
+  "phase": "04",
+  "generated_by": "tools/decode_payloads",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "verdict": "Outer stored-range integrity is solved (CRC-32/MPEG-2 at SPHE+0x08, SPHE+0xFC and LOADER+0x0E plus big-endian CRC-32/ISO-HDLC in !BCV). Seven structural/plaintext regions are validated verbatim; nine opaque regions remain inaccessible because the payload cipher / SPI-descramble key or proprietary m_config fileencrypt 000012 transform is absent. No unvalidated plaintext is emitted.",
+  "summary": {
+    "size": 13352976,
+    "regions": 16,
+    "decoded_verified_regions": 7,
+    "inaccessible_regions": 9,
+    "materialised_files": 9,
+    "non_carve_gaps": 10,
+    "solved_crc_checks": {
+      "bcv_trailer": {
+        "offset": "0x0CBC000",
+        "covered_range": "[0x0000000, 0x0CBC000)",
+        "algorithm": "CRC-32/ISO-HDLC (zlib.crc32), stored big-endian at size-4",
+        "magic_ok": true,
+        "stored_crc": "0x53EF35DD",
+        "computed_crc": "0x53EF35DD",
+        "verified": true
+      },
+      "sphe_header": "0xDB1E7B0A",
+      "sphe_main_span": "0x29644D21",
+      "loader_span": "0x358E66DF"
+    },
+    "opaque_with_inner_range_crc": 5,
+    "opaque_outer_bcv_only": 4,
+    "pattern_a_blocks": 1064,
+    "pattern_b_blocks": 37,
+    "per_module_digests_verified": 0,
+    "per_module_digests_audited": 7,
+    "blockers": 9,
+    "synthetic_fixture_roundtrip": true,
+    "checks_passed": 19,
+    "checks_total": 19
+  },
+  "integrity": {
+    "trailer": {
+      "offset": "0x0CBC000",
+      "covered_range": "[0x0000000, 0x0CBC000)",
+      "algorithm": "CRC-32/ISO-HDLC (zlib.crc32), stored big-endian at size-4",
+      "magic_ok": true,
+      "stored_crc": "0x53EF35DD",
+      "computed_crc": "0x53EF35DD",
+      "verified": true
+    },
+    "main_header": {
+      "offset": "0x0CBA000",
+      "area_size": "0x0002000",
+      "bootloader_pages": 128,
+      "span_start": "0x0080000",
+      "file_len": "0x0C3A000",
+      "file_len_dec": 12820480,
+      "span_end": "0x0CBA000",
+      "extent_self_consistent": true,
+      "span_crc_field": "SPHE+0x08 (u32le)",
+      "stored_span_crc": "0x29644D21",
+      "computed_span_crc": "0x29644D21",
+      "span_verified": true,
+      "header_crc_field": "SPHE+0xFC (u32le over SPHE[0:0xFC])",
+      "stored_header_crc": "0xDB1E7B0A",
+      "computed_header_crc": "0xDB1E7B0A",
+      "header_verified": true,
+      "main_rtc": {
+        "stamp": "2025-03-24T17:07:47",
+        "plausible": true
+      },
+      "oui_hex": "322310",
+      "sw_model": 98,
+      "sw_version": 1,
+      "hw_model": 98,
+      "hw_version": 19,
+      "demux_bytes_hex": "00ff04ff05",
+      "net_metadata": {
+        "offset": "0x0CBA100",
+        "declared_length": 75,
+        "declared_length_hex": "0x000004B",
+        "total_size": 77,
+        "tftp_url": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "login": "demo_1500",
+        "secret": "demo_1500@sunmedia",
+        "sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123"
+      },
+      "ff_tail_start_rel": "0x0002000"
+    },
+    "loader_header": {
+      "offset": "0x0054A78",
+      "record_size": "0x0000080",
+      "main_ver": 266,
+      "sub_ver": 0,
+      "app_ver": 1,
+      "bootloader_type": 2,
+      "span_start": "0x0026400",
+      "file_len": "0x002E678",
+      "file_len_dec": 190072,
+      "span_end": "0x0054A78",
+      "extent_self_consistent": true,
+      "span_crc_field": "LOADER+0x0E (u32le over [span_start : LOADER])",
+      "stored_span_crc": "0x358E66DF",
+      "computed_span_crc": "0x358E66DF",
+      "span_verified": true,
+      "loader_rtc": {
+        "stamp": "2025-03-24T17:07:47",
+        "plausible": true
+      },
+      "oui_hex": "322310",
+      "sw_model": 98,
+      "hw_model": 98,
+      "hw_version": 19,
+      "demux_bytes": [
+        0,
+        255,
+        4,
+        255,
+        5
+      ],
+      "hwinfo_marker_hex": "1122334455"
+    },
+    "secondary_net_metadata": {
+      "offset": "0x007F01C",
+      "declared_length": 75,
+      "declared_length_hex": "0x000004B",
+      "total_size": 77,
+      "tftp_url": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "login": "demo_1500",
+      "secret": "demo_1500@sunmedia",
+      "sha256": "774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123",
+      "boundary": "starts with u16le(0x004B); bounded before and after by erased 0xFF flash",
+      "identical_to_sphe_net_block": true
+    },
+    "repack_dependency_order": [
+      "1. (if module sizes move) update descriptor/sub-entry lma/off/len fields",
+      "2. LOADER+0x0E = CRC-32/MPEG-2([LOADER - file_len : LOADER])",
+      "3. SPHE+0x08   = CRC-32/MPEG-2([bsz*0x1000 : SPHE])",
+      "4. SPHE+0xFC   = CRC-32/MPEG-2(SPHE[0:0xFC])",
+      "5. size-4      = big-endian CRC-32/ISO-HDLC([0 : size-16])"
+    ],
+    "unresolved_for_repack": "Descriptor +0x00 and non-zero sub-entry +0x08 per-module digests are unresolved; record 1 / payload-1 also lacks an inner range CRC. No signature is forged."
+  },
+  "regions": [
+    {
+      "region": "head-block-1",
+      "offset": "0x0000000",
+      "offset_dec": 0,
+      "length": "0x0000318",
+      "length_dec": 792,
+      "end": "0x0000318",
+      "kind": "payload",
+      "parent": "pre-descriptor-area",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "opaque-nonrepeating (encrypted, descrambled, or compressed-then-encrypted)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 7.6593,
+      "input_sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "input_md5": "0d96067bde5fb9084071222360435ef0",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: unknown compression method)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid stored block lengths)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: declared size 4532604562866962432 exceeds cap 67108864"
+      },
+      "blocks16": {
+        "blocks": 49,
+        "distinct": 49,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 8,
+        "len_minus_8_mod_16_zero": true,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-head-block-1",
+      "note": "(len-8)%16==0: True; PATTERN_A=0, PATTERN_B=0, other repeated 16B=0"
+    },
+    {
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "offset_dec": 4096,
+      "length": "0x0004CD0",
+      "length_dec": 19664,
+      "end": "0x0005CD0",
+      "kind": "payload",
+      "parent": "pre-descriptor-area",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "opaque-block-structured (probable 128-bit ECB layer)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 7.9806,
+      "input_sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "input_md5": "c253478b9213a76174f405f14f1e0e1a",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid stored block lengths)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: declared size 1794058983610705426 exceeds cap 67108864"
+      },
+      "blocks16": {
+        "blocks": 1229,
+        "distinct": 1106,
+        "repeated_distinct": 53,
+        "other_repeated_distinct": 51,
+        "max_other_repeat": 7,
+        "pattern_a_blocks": 11,
+        "pattern_a_runs_ge2": [
+          {
+            "rel_offset": "0x0000010",
+            "file_offset": "0x0001010",
+            "blocks": 6
+          }
+        ],
+        "pattern_b_blocks": 37,
+        "pattern_b_first_rel": "0x0000340",
+        "pattern_b_last_rel": "0x0000BD0",
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": [
+          {
+            "block_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+            "count": 37
+          },
+          {
+            "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+            "count": 11
+          },
+          {
+            "block_hex": "52f4b2c626cf40c8f442a1d974b9d2fa",
+            "count": 7
+          },
+          {
+            "block_hex": "2f3c8eb619c0f42d6d7d5a17790719ed",
+            "count": 5
+          },
+          {
+            "block_hex": "ea293d2544176cef89d28edbd2710d49",
+            "count": 5
+          }
+        ]
+      },
+      "per_module_digest": null,
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-head-block-2",
+      "note": "(len-8)%16==0: False; PATTERN_A=11, PATTERN_B=37, other repeated 16B=51"
+    },
+    {
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "offset_dec": 32256,
+      "length": "0x0008000",
+      "length_dec": 32768,
+      "end": "0x000FE00",
+      "kind": "data",
+      "parent": "pre-descriptor-area",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "opaque-block-structured (probable 128-bit ECB layer)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 6.9523,
+      "input_sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "input_md5": "f603c0a0dcbb11c0a03c64581ae01286",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid code lengths set)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: first byte 0xE4 >= 225 is not a valid (pb*5+lp)*9+lc property"
+      },
+      "blocks16": {
+        "blocks": 2048,
+        "distinct": 1028,
+        "repeated_distinct": 41,
+        "other_repeated_distinct": 40,
+        "max_other_repeat": 15,
+        "pattern_a_blocks": 953,
+        "pattern_a_runs_ge2": [
+          {
+            "rel_offset": "0x0000860",
+            "file_offset": "0x0008660",
+            "blocks": 122
+          },
+          {
+            "rel_offset": "0x0001650",
+            "file_offset": "0x0009450",
+            "blocks": 155
+          },
+          {
+            "rel_offset": "0x0002150",
+            "file_offset": "0x0009F50",
+            "blocks": 105
+          },
+          {
+            "rel_offset": "0x0005C30",
+            "file_offset": "0x000DA30",
+            "blocks": 571
+          }
+        ],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": [
+          {
+            "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+            "count": 953
+          },
+          {
+            "block_hex": "e745314ad760123b85263224fd7eb21d",
+            "count": 15
+          },
+          {
+            "block_hex": "1c07daa8796e728f6a74c3f9c92bd18b",
+            "count": 8
+          },
+          {
+            "block_hex": "0c63d0f58967808924c959e8c4de72dd",
+            "count": 6
+          },
+          {
+            "block_hex": "1c29c336665f3296f8592987d9b5f5d1",
+            "count": 3
+          }
+        ]
+      },
+      "per_module_digest": null,
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-config-area",
+      "note": "(len-8)%16==0: False; PATTERN_A=953, PATTERN_B=0, other repeated 16B=40"
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "offset": "0x0010000",
+      "offset_dec": 65536,
+      "length": "0x0000400",
+      "length_dec": 1024,
+      "end": "0x0010400",
+      "kind": "structure",
+      "parent": "descriptor-record@0x0010000",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "plaintext-descriptor-structural",
+      "status": "decoded-verified",
+      "confidence": "probable",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 0.3573,
+      "input_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "input_md5": "778cf7e2e5a56d03c8c36ad6424b0fe7",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 64,
+        "distinct": 4,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "flags=1 / sentinel=0x40000000 / next=0x26400 / data bounds + outer !BCV; no inner MPEG-2 range covers [0x10000, 0x26400)",
+      "output": "decoded/descriptor-record-0x0010000.bin",
+      "output_size": 1024,
+      "output_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "output_md5": "778cf7e2e5a56d03c8c36ad6424b0fe7",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true
+      },
+      "blocker_id": null,
+      "note": "Loader span starts at 0x26400 and main span at 0x80000, so record 1 / payload-1 have outer !BCV integrity only."
+    },
+    {
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "offset_dec": 66560,
+      "length": "0x0015F90",
+      "length_dec": 90000,
+      "end": "0x0026390",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0010000",
+      "subentry": "header",
+      "load_addr": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "classification": "opaque-block-structured (probable 128-bit ECB layer)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 7.9969,
+      "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "input_md5": "af78986251fb5048eb2c47750a0d077b",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid code lengths set)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: LZMA1 lc+lp=2+3 > 4 (props 0xA4)"
+      },
+      "blocks16": {
+        "blocks": 5625,
+        "distinct": 5137,
+        "repeated_distinct": 250,
+        "other_repeated_distinct": 249,
+        "max_other_repeat": 15,
+        "pattern_a_blocks": 39,
+        "pattern_a_runs_ge2": [
+          {
+            "rel_offset": "0x0000030",
+            "file_offset": "0x0010430",
+            "blocks": 21
+          },
+          {
+            "rel_offset": "0x00002C0",
+            "file_offset": "0x00106C0",
+            "blocks": 2
+          },
+          {
+            "rel_offset": "0x0015DC0",
+            "file_offset": "0x00261C0",
+            "blocks": 2
+          },
+          {
+            "rel_offset": "0x0015E00",
+            "file_offset": "0x0026200",
+            "blocks": 3
+          },
+          {
+            "rel_offset": "0x0015E40",
+            "file_offset": "0x0026240",
+            "blocks": 4
+          },
+          {
+            "rel_offset": "0x0015E90",
+            "file_offset": "0x0026290",
+            "blocks": 3
+          },
+          {
+            "rel_offset": "0x0015ED0",
+            "file_offset": "0x00262D0",
+            "blocks": 3
+          }
+        ],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": [
+          {
+            "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+            "count": 39
+          },
+          {
+            "block_hex": "d3cf326fc991d5393a3dc06bfa5942ab",
+            "count": 15
+          },
+          {
+            "block_hex": "6bc208300093858477d909b932f9b691",
+            "count": 12
+          },
+          {
+            "block_hex": "f64630e2f2b46ea3d16819f4084602ec",
+            "count": 12
+          },
+          {
+            "block_hex": "8e7ef5aae2871abe0fd8a5910ef4fc75",
+            "count": 11
+          }
+        ]
+      },
+      "per_module_digest": {
+        "field": "descriptor@0x0010000+0x00",
+        "expected": "0x0297290C",
+        "verified": false,
+        "matched": [],
+        "observed": {
+          "crc32_mpeg2_le": "0xAD0804BA",
+          "crc32_mpeg2_be": "0xBA0408AD",
+          "crc32_iso_hdlc_le": "0x9DE830D2",
+          "crc32_iso_hdlc_be": "0xD230E89D",
+          "crc32_mpeg2_init0_le": "0xBBB3B273"
+        }
+      },
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-payload-1",
+      "note": "(len-8)%16==0: False; PATTERN_A=39, PATTERN_B=0, other repeated 16B=249"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x0026400",
+      "offset_dec": 156672,
+      "length": "0x0000400",
+      "length_dec": 1024,
+      "end": "0x0026800",
+      "kind": "structure",
+      "parent": "descriptor-record@0x0026400",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "plaintext-descriptor-range-crc-verified",
+      "status": "decoded-verified",
+      "confidence": "confirmed",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 0.955,
+      "input_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "input_md5": "8cbc2d32970ceae08913a5fefd59e38a",
+      "integrity_coverage": [
+        "LOADER+0x0E MPEG-2 [0x0026400, 0x0054A78) = 0x358E66DF",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 64,
+        "distinct": 10,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "flags=1 / sentinel=0x40000000 / chain & sub-entry geometry + stored bytes covered by LOADER+0x0E MPEG-2 [0x0026400, 0x0054A78) = 0x358E66DF",
+      "output": "decoded/descriptor-record-0x0026400.bin",
+      "output_size": 1024,
+      "output_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "output_md5": "8cbc2d32970ceae08913a5fefd59e38a",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true
+      },
+      "blocker_id": null,
+      "note": "Record +0x00 per-module digest itself remains unresolved, but the whole stored span is authenticated by the covering MPEG-2 range CRC."
+    },
+    {
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "offset_dec": 157696,
+      "length": "0x0015058",
+      "length_dec": 86104,
+      "end": "0x003B858",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0026400",
+      "subentry": "header",
+      "load_addr": "0x81600000",
+      "unpacked": "0x002F460",
+      "classification": "opaque-nonrepeating (encrypted, descrambled, or compressed-then-encrypted)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 7.9978,
+      "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "input_md5": "078a0058d091746492475f4374904745",
+      "integrity_coverage": [
+        "LOADER+0x0E MPEG-2 [0x0026400, 0x0054A78) = 0x358E66DF",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid stored block lengths)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: LZMA1 lc+lp=5+4 > 4 (props 0x29)"
+      },
+      "blocks16": {
+        "blocks": 5381,
+        "distinct": 5381,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 8,
+        "len_minus_8_mod_16_zero": true,
+        "top": []
+      },
+      "per_module_digest": {
+        "field": "descriptor@0x0026400+0x00",
+        "expected": "0x6EC6DBD0",
+        "verified": false,
+        "matched": [],
+        "observed": {
+          "crc32_mpeg2_le": "0xCB88C8A3",
+          "crc32_mpeg2_be": "0xA3C888CB",
+          "crc32_iso_hdlc_le": "0x8FE1E279",
+          "crc32_iso_hdlc_be": "0x79E2E18F",
+          "crc32_mpeg2_init0_le": "0x07E2157A"
+        }
+      },
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-payload-2",
+      "note": "(len-8)%16==0: True; PATTERN_A=0, PATTERN_B=0, other repeated 16B=0"
+    },
+    {
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "offset_dec": 244736,
+      "length": "0x0018E78",
+      "length_dec": 102008,
+      "end": "0x0054A78",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0026400",
+      "subentry": "sub0",
+      "load_addr": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "classification": "opaque-nonrepeating (encrypted, descrambled, or compressed-then-encrypted)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 7.9983,
+      "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "input_md5": "0e7bb2ff038b5e7f747b0a4a38fc8508",
+      "integrity_coverage": [
+        "LOADER+0x0E MPEG-2 [0x0026400, 0x0054A78) = 0x358E66DF",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid distance too far back)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: first byte 0xE3 >= 225 is not a valid (pb*5+lp)*9+lc property"
+      },
+      "blocks16": {
+        "blocks": 6375,
+        "distinct": 6375,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 8,
+        "len_minus_8_mod_16_zero": true,
+        "top": []
+      },
+      "per_module_digest": {
+        "field": "descriptor@0x0026400 sub0+0x08",
+        "expected": "0xFB91043A",
+        "verified": false,
+        "matched": [],
+        "observed": {
+          "crc32_mpeg2_le": "0x334375AE",
+          "crc32_mpeg2_be": "0xAE754333",
+          "crc32_iso_hdlc_le": "0x97BB8578",
+          "crc32_iso_hdlc_be": "0x7885BB97",
+          "crc32_mpeg2_init0_le": "0x35ED1547"
+        }
+      },
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-mid-payload",
+      "note": "(len-8)%16==0: True; PATTERN_A=0, PATTERN_B=0, other repeated 16B=0"
+    },
+    {
+      "region": "loader-record",
+      "offset": "0x0054A78",
+      "offset_dec": 346744,
+      "length": "0x0000080",
+      "length_dec": 128,
+      "end": "0x0054AF8",
+      "kind": "structure",
+      "parent": "descriptor-record@0x0026400",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "plaintext-header-crc-verified",
+      "status": "decoded-verified",
+      "confidence": "confirmed",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 2.8847,
+      "input_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "input_md5": "ee4b7609d387f4b3af09e4e7bdb46fc2",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 8,
+        "distinct": 6,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "LOADER tag + LOADER+0x0E unaligned u32le MPEG-2 over [0x0026400,0x0054A78) = 0x358E66DF + file_len reaches descriptor@0x0026400 + RTC/OUI/model match SPHE15",
+      "output": "decoded/loader-record.bin",
+      "output_size": 128,
+      "output_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output_md5": "ee4b7609d387f4b3af09e4e7bdb46fc2",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true
+      },
+      "blocker_id": null,
+      "note": "Bytes +0x26..+0x2A (00 ff 04 ff 05) match SPHE+0x52; +0x2B..+0x2F carry 11 22 33 44 55 (also in reference SPHE15 LOADER)."
+    },
+    {
+      "region": "metadata-block-1",
+      "offset": "0x007F01C",
+      "offset_dec": 520220,
+      "length": "0x000004D",
+      "length_dec": 77,
+      "end": "0x007F069",
+      "kind": "data",
+      "parent": "descriptor-record@0x0026400",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "plaintext-length-prefixed-data",
+      "status": "decoded-verified",
+      "confidence": "confirmed",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 4.5185,
+      "input_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "input_md5": "4014fa387381ff6913a28170e1458147",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 4,
+        "distinct": 4,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 13,
+        "len_minus_8_mod_16_zero": false,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "u16le(0x004B) + byte-identical copy of SPHE+0x100 (75-byte body: URL/user/secret, 3 NUL terminators), bounded by erased 0xFF flash + outer !BCV",
+      "output": "decoded/metadata-block-1.bin",
+      "output_size": 77,
+      "output_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "output_md5": "4014fa387381ff6913a28170e1458147",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true
+      },
+      "blocker_id": null,
+      "note": "Starts directly with the u16le(0x004B) length word at 0x7F01C; surrounding 0xFF bytes are the inter-section flash gap, not part of the record."
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080000",
+      "offset_dec": 524288,
+      "length": "0x0001000",
+      "length_dec": 4096,
+      "end": "0x0081000",
+      "kind": "structure",
+      "parent": "descriptor-record@0x0080000",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "plaintext-descriptor-range-crc-verified",
+      "status": "decoded-verified",
+      "confidence": "confirmed",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 1.3749,
+      "input_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "input_md5": "f1d656ccc463570b300b37a4d5d0f6e1",
+      "integrity_coverage": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 256,
+        "distinct": 15,
+        "repeated_distinct": 4,
+        "other_repeated_distinct": 4,
+        "max_other_repeat": 19,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": [
+          {
+            "block_hex": "00000000000000000200008000000000",
+            "count": 19
+          },
+          {
+            "block_hex": "00000000020000800000000000000000",
+            "count": 19
+          },
+          {
+            "block_hex": "00000000000000000000000002000080",
+            "count": 18
+          },
+          {
+            "block_hex": "02000080000000000000000000000000",
+            "count": 18
+          }
+        ]
+      },
+      "per_module_digest": null,
+      "validation": "flags=1 / sentinel=0x40000000 / chain & sub-entry geometry + stored bytes covered by SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+      "output": "decoded/descriptor-record-0x0080000.bin",
+      "output_size": 4096,
+      "output_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "output_md5": "f1d656ccc463570b300b37a4d5d0f6e1",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true
+      },
+      "blocker_id": null,
+      "note": "Record +0x00 per-module digest itself remains unresolved, but the whole stored span is authenticated by the covering MPEG-2 range CRC."
+    },
+    {
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "offset_dec": 528384,
+      "length": "0x017CC58",
+      "length_dec": 1559640,
+      "end": "0x01FDC58",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0080000",
+      "subentry": "header",
+      "load_addr": "0x80010000",
+      "unpacked": "0x03E5538",
+      "classification": "opaque-nonrepeating (encrypted, descrambled, or compressed-then-encrypted)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 7.9999,
+      "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "input_md5": "27d7c6412d6c8d0e9ed0e7ec9f64aa7e",
+      "integrity_coverage": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid code lengths set)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: LZMA1 lc+lp=7+3 > 4 (props 0x7C)"
+      },
+      "blocks16": {
+        "blocks": 97477,
+        "distinct": 97477,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 8,
+        "len_minus_8_mod_16_zero": true,
+        "top": []
+      },
+      "per_module_digest": {
+        "field": "descriptor@0x0080000+0x00",
+        "expected": "0x644738E5",
+        "verified": false,
+        "matched": [],
+        "observed": {
+          "crc32_mpeg2_le": "0xDB797379",
+          "crc32_mpeg2_be": "0x797379DB",
+          "crc32_iso_hdlc_le": "0x30FD1CCC",
+          "crc32_iso_hdlc_be": "0xCC1CFD30",
+          "crc32_mpeg2_init0_le": "0x11273572"
+        }
+      },
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-payload-3",
+      "note": "(len-8)%16==0: True; PATTERN_A=0, PATTERN_B=0, other repeated 16B=0"
+    },
+    {
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "offset_dec": 2088960,
+      "length": "0x0ABAE68",
+      "length_dec": 11251304,
+      "end": "0x0CB8E68",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0080000",
+      "subentry": "sub0",
+      "load_addr": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "classification": "opaque-nonrepeating (encrypted, descrambled, or compressed-then-encrypted)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 8.0,
+      "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "input_md5": "3d516ba358ae7a85a2c6e1dac179e823",
+      "integrity_coverage": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid distance too far back)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: declared size 4348192858572551235 exceeds cap 67108864"
+      },
+      "blocks16": {
+        "blocks": 703206,
+        "distinct": 703205,
+        "repeated_distinct": 1,
+        "other_repeated_distinct": 1,
+        "max_other_repeat": 2,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 8,
+        "len_minus_8_mod_16_zero": true,
+        "top": [
+          {
+            "block_hex": "9c5e685ff83531833273f54f1a712b8b",
+            "count": 2
+          }
+        ]
+      },
+      "per_module_digest": {
+        "field": "descriptor@0x0080000 sub0+0x08",
+        "expected": "0x969A46B2",
+        "verified": false,
+        "matched": [],
+        "observed": {
+          "crc32_mpeg2_le": "0xF8BC6D9E",
+          "crc32_mpeg2_be": "0x9E6DBCF8",
+          "crc32_iso_hdlc_le": "0xB2E7EC49",
+          "crc32_iso_hdlc_be": "0x49ECE7B2"
+        }
+      },
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-bulk-tail",
+      "note": "(len-8)%16==0: True; PATTERN_A=0, PATTERN_B=0, other repeated 16B=1"
+    },
+    {
+      "region": "pre-header",
+      "offset": "0x0CB9000",
+      "offset_dec": 13340672,
+      "length": "0x0000508",
+      "length_dec": 1288,
+      "end": "0x0CB9508",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0080000",
+      "subentry": "sub75",
+      "load_addr": "0x85D67400",
+      "unpacked": "0x0000400",
+      "classification": "opaque-block-structured (probable 128-bit ECB layer)",
+      "status": "inaccessible",
+      "confidence": "unresolved",
+      "transform": "unresolved (no validated decode)",
+      "entropy": 5.4873,
+      "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "input_md5": "d1027ad7b13f163a89e4726a026ec0fe",
+      "integrity_coverage": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": true,
+      "compressor_probes": {
+        "zlib": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "gzip": "rejected (Error -3 while decompressing data: incorrect header check)",
+        "raw-deflate": "rejected (Error -3 while decompressing data: invalid stored block lengths)",
+        "bzip2": "rejected (Invalid data stream)",
+        "xz": "rejected (Input format not supported by decoder)",
+        "lzma-alone-strict": "rejected: LZMA1 lc+lp=4+4 > 4 (props 0x28)"
+      },
+      "blocks16": {
+        "blocks": 80,
+        "distinct": 20,
+        "repeated_distinct": 1,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 61,
+        "pattern_a_runs_ge2": [
+          {
+            "rel_offset": "0x0000030",
+            "file_offset": "0x0CB9030",
+            "blocks": 61
+          }
+        ],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 8,
+        "len_minus_8_mod_16_zero": true,
+        "top": [
+          {
+            "block_hex": "556db9bb92d37f2d9464a989b6ac7902",
+            "count": 61
+          }
+        ]
+      },
+      "per_module_digest": null,
+      "validation": "none: no candidate output passed a structural/checksum oracle; raw slice stays in segments/raw/",
+      "output": "",
+      "output_size": null,
+      "output_sha256": null,
+      "output_md5": null,
+      "decoder_params": {},
+      "blocker_id": "B-pre-header",
+      "note": "(len-8)%16==0: True; PATTERN_A=61, PATTERN_B=0, other repeated 16B=0"
+    },
+    {
+      "region": "sphe-header-area",
+      "offset": "0x0CBA000",
+      "offset_dec": 13344768,
+      "length": "0x0002000",
+      "length_dec": 8192,
+      "end": "0x0CBC000",
+      "kind": "payload",
+      "parent": "descriptor-record@0x0080000",
+      "subentry": "sub76",
+      "load_addr": "0x9E000000",
+      "unpacked": "0x0002000",
+      "classification": "plaintext-header-crc-verified",
+      "status": "decoded-verified",
+      "confidence": "confirmed",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 0.3669,
+      "input_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "input_md5": "ae966fb541e580cbab379c899e03cc48",
+      "integrity_coverage": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 512,
+        "distinct": 15,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "SPHE15 tag + SPHE+0xFC MPEG-2 (0xDB1E7B0A) + SPHE+0x08 MPEG-2 over [0x0080000,0x0CBA000) (0x29644D21) + self-referential file_len + 0x4B-byte 3-string net block + 0xFF tail",
+      "output": "decoded/sphe-header-area.bin",
+      "output_size": 8192,
+      "output_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "output_md5": "ae966fb541e580cbab379c899e03cc48",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true,
+        "header_crc_range": "[+0x00, +0xfc)",
+        "span_range": "[0x0080000, 0x0CBA000)",
+        "rtc": "2025-03-24T17:07:47"
+      },
+      "blocker_id": null,
+      "note": "Net block at +0x100 lies after the 0xFC header CRC; validated by its u16 length, 3 NUL-terminated strings, duplicate at 0x7F01E and outer !BCV."
+    },
+    {
+      "region": "container-trailer",
+      "offset": "0x0CBC000",
+      "offset_dec": 13352960,
+      "length": "0x0000010",
+      "length_dec": 16,
+      "end": "0x0CBC010",
+      "kind": "structure",
+      "parent": "container-trailer",
+      "subentry": null,
+      "load_addr": null,
+      "unpacked": null,
+      "classification": "plaintext-trailer-crc-verified",
+      "status": "decoded-verified",
+      "confidence": "confirmed",
+      "transform": "none (verbatim verified slice)",
+      "entropy": 2.5,
+      "input_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "input_md5": "b0589405b5f57065b5a57b8be440781e",
+      "integrity_coverage": [
+        "!BCV trailer itself (magic + BE CRC-32 verified)"
+      ],
+      "stored_range_authenticated": false,
+      "compressor_probes": {
+        "not-applicable": "plaintext structure/data (verified below)"
+      },
+      "blocks16": {
+        "blocks": 1,
+        "distinct": 1,
+        "repeated_distinct": 0,
+        "other_repeated_distinct": 0,
+        "max_other_repeat": 0,
+        "pattern_a_blocks": 0,
+        "pattern_a_runs_ge2": [],
+        "pattern_b_blocks": 0,
+        "pattern_b_first_rel": null,
+        "pattern_b_last_rel": null,
+        "length_mod_16": 0,
+        "len_minus_8_mod_16_zero": false,
+        "top": []
+      },
+      "per_module_digest": null,
+      "validation": "8x00 + '!BCV' + BE CRC-32/ISO-HDLC 0x53EF35DD over [0,0x0CBC000)",
+      "output": "decoded/container-trailer.bin",
+      "output_size": 16,
+      "output_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output_md5": "b0589405b5f57065b5a57b8be440781e",
+      "decoder_params": {
+        "endianness": "little",
+        "raw_slice": true
+      },
+      "blocker_id": null,
+      "note": "final 16 bytes: 8 zero bytes + '!BCV' + big-endian CRC-32 verified over every preceding byte (PHASE 01)"
+    }
+  ],
+  "non_carve_gaps": [
+    {
+      "after": "head-block-1",
+      "before": "head-block-2",
+      "offset": "0x0000318",
+      "end": "0x0001000",
+      "length": "0x0000CE8",
+      "length_dec": 3304,
+      "fill": "0x00",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "head-block-2",
+      "before": "config-area",
+      "offset": "0x0005CD0",
+      "end": "0x0007E00",
+      "length": "0x0002130",
+      "length_dec": 8496,
+      "fill": "0x00",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "config-area",
+      "before": "descriptor-record@0x0010000",
+      "offset": "0x000FE00",
+      "end": "0x0010000",
+      "length": "0x0000200",
+      "length_dec": 512,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "payload-1",
+      "before": "descriptor-record@0x0026400",
+      "offset": "0x0026390",
+      "end": "0x0026400",
+      "length": "0x0000070",
+      "length_dec": 112,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "payload-2",
+      "before": "mid-payload",
+      "offset": "0x003B858",
+      "end": "0x003BC00",
+      "length": "0x00003A8",
+      "length_dec": 936,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "loader-record",
+      "before": "metadata-block-1",
+      "offset": "0x0054AF8",
+      "end": "0x007F01C",
+      "length": "0x002A524",
+      "length_dec": 173348,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "metadata-block-1",
+      "before": "descriptor-record@0x0080000",
+      "offset": "0x007F069",
+      "end": "0x0080000",
+      "length": "0x0000F97",
+      "length_dec": 3991,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "payload-3",
+      "before": "bulk-tail",
+      "offset": "0x01FDC58",
+      "end": "0x01FE000",
+      "length": "0x00003A8",
+      "length_dec": 936,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "bulk-tail",
+      "before": "pre-header",
+      "offset": "0x0CB8E68",
+      "end": "0x0CB9000",
+      "length": "0x0000198",
+      "length_dec": 408,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    },
+    {
+      "after": "pre-header",
+      "before": "sphe-header-area",
+      "offset": "0x0CB9508",
+      "end": "0x0CBA000",
+      "length": "0x0000AF8",
+      "length_dec": 2808,
+      "fill": "0xFF",
+      "transform": "none (constant fill, non-carve)"
+    }
+  ],
+  "whole_image_patterns": {
+    "pattern_a_hex": "556db9bb92d37f2d9464a989b6ac7902",
+    "pattern_a_total": 1064,
+    "pattern_a_alignment_phases": [
+      0
+    ],
+    "pattern_a_half0_8byte_aligned": 1064,
+    "pattern_a_half1_8byte_aligned": 1064,
+    "pattern_a_paired_halves": 1064,
+    "pattern_a_unaligned16_half0": 0,
+    "pattern_b_hex": "15cd6fdefe60ce92c0a58c2efabc9b3e",
+    "pattern_b": {
+      "count": 37,
+      "first_file_offset": "0x0001340",
+      "last_file_offset": "0x0001BD0",
+      "all_mod16_zero": true,
+      "record_base_file_offset": "0x0001330",
+      "record_stride": "0x30",
+      "lane_counts": {
+        "0x0000000": 16,
+        "0x0000010": 16,
+        "0x0000020": 5
+      },
+      "record_index_span": [
+        0,
+        46
+      ],
+      "records_in_span": 47
+    }
+  },
+  "per_module_digest_audit": [
+    {
+      "segment": "empty-slot@0x0026400#sub1",
+      "field": "sub1+0x08 (file_off=0, file_len=0)",
+      "expected": "0x80EFD916",
+      "verified": false,
+      "note": "stale non-zero digest on an empty slot; MPEG-2 of empty input is 0xFFFFFFFF"
+    },
+    {
+      "segment": "empty-slot@0x0080000#sub1",
+      "field": "sub1+0x08 (file_off=0, file_len=0)",
+      "expected": "0xA645B9CC",
+      "verified": false,
+      "note": "stale non-zero digest on an empty slot; MPEG-2 of empty input is 0xFFFFFFFF"
+    },
+    {
+      "segment": "bulk-tail",
+      "field": "descriptor@0x0080000 sub0+0x08",
+      "expected": "0x969A46B2",
+      "verified": false,
+      "matched": [],
+      "observed": {
+        "crc32_mpeg2_le": "0xF8BC6D9E",
+        "crc32_mpeg2_be": "0x9E6DBCF8",
+        "crc32_iso_hdlc_le": "0xB2E7EC49",
+        "crc32_iso_hdlc_be": "0x49ECE7B2"
+      }
+    },
+    {
+      "segment": "mid-payload",
+      "field": "descriptor@0x0026400 sub0+0x08",
+      "expected": "0xFB91043A",
+      "verified": false,
+      "matched": [],
+      "observed": {
+        "crc32_mpeg2_le": "0x334375AE",
+        "crc32_mpeg2_be": "0xAE754333",
+        "crc32_iso_hdlc_le": "0x97BB8578",
+        "crc32_iso_hdlc_be": "0x7885BB97",
+        "crc32_mpeg2_init0_le": "0x35ED1547"
+      }
+    },
+    {
+      "segment": "payload-1",
+      "field": "descriptor@0x0010000+0x00",
+      "expected": "0x0297290C",
+      "verified": false,
+      "matched": [],
+      "observed": {
+        "crc32_mpeg2_le": "0xAD0804BA",
+        "crc32_mpeg2_be": "0xBA0408AD",
+        "crc32_iso_hdlc_le": "0x9DE830D2",
+        "crc32_iso_hdlc_be": "0xD230E89D",
+        "crc32_mpeg2_init0_le": "0xBBB3B273"
+      }
+    },
+    {
+      "segment": "payload-2",
+      "field": "descriptor@0x0026400+0x00",
+      "expected": "0x6EC6DBD0",
+      "verified": false,
+      "matched": [],
+      "observed": {
+        "crc32_mpeg2_le": "0xCB88C8A3",
+        "crc32_mpeg2_be": "0xA3C888CB",
+        "crc32_iso_hdlc_le": "0x8FE1E279",
+        "crc32_iso_hdlc_be": "0x79E2E18F",
+        "crc32_mpeg2_init0_le": "0x07E2157A"
+      }
+    },
+    {
+      "segment": "payload-3",
+      "field": "descriptor@0x0080000+0x00",
+      "expected": "0x644738E5",
+      "verified": false,
+      "matched": [],
+      "observed": {
+        "crc32_mpeg2_le": "0xDB797379",
+        "crc32_mpeg2_be": "0x797379DB",
+        "crc32_iso_hdlc_le": "0x30FD1CCC",
+        "crc32_iso_hdlc_be": "0xCC1CFD30",
+        "crc32_mpeg2_init0_le": "0x11273572"
+      }
+    }
+  ],
+  "synthetic_fixture": {
+    "purpose": "Positive control for the SPHE15 LZMA-Alone decoder contract using only synthetic bytes (no third-party firmware is redistributed)",
+    "encoder": "lzma.compress FORMAT_ALONE, FILTER_LZMA1 lc=3 lp=0 pb=2 dict_size=0x800000 + u64le known size",
+    "packed_size": 414,
+    "packed_sha256": "2e6f4c2f3b602df3003b3b3334e750866c22378faadbee680f91f91671787b8c",
+    "packed_header_hex": "5d000080000008000000000000",
+    "unpacked_size": 2048,
+    "unpacked_sha256": "e30a31ac04beeea35b7e86324f88a694bd46068e4b7a481a9c44a2641124cad5",
+    "unpacked_md5": "452ed4cfbd7ccf5a1354232065309a65",
+    "decoder": {
+      "accepted": true,
+      "reason": "accepted: complete LZMA-Alone stream, declared size 2048 matched, 0 trailing bytes",
+      "parameters": {
+        "format": "lzma.FORMAT_ALONE (5-byte props + u32le dict + u64le size)",
+        "props_byte": "0x5D",
+        "lc": 3,
+        "lp": 0,
+        "pb": 2,
+        "dict_size": 8388608,
+        "dict_size_hex": "0x0800000",
+        "declared_size": 2048
+      },
+      "trailing_bytes": 0,
+      "output_size": 2048,
+      "output_size_hex": "0x0000800",
+      "sha256": "e30a31ac04beeea35b7e86324f88a694bd46068e4b7a481a9c44a2641124cad5",
+      "md5": "452ed4cfbd7ccf5a1354232065309a65"
+    },
+    "mips_checks_failed": [],
+    "roundtrip_verified": true,
+    "outputs": [
+      "decoded/fixtures/synthetic-lzma-mips-fixture.lzma",
+      "decoded/fixtures/synthetic-lzma-mips-fixture.bin"
+    ]
+  },
+  "blockers": [
+    {
+      "id": "B-head-block-1",
+      "region": "head-block-1",
+      "offset": "0x0000000",
+      "length": "0x0000318",
+      "length_dec": 792,
+      "load_addr": null,
+      "unpacked": null,
+      "subclass": "non-repeating high entropy",
+      "mod16_eq_8_framing": true,
+      "stored_bytes_authenticated_by": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": false,
+      "exact_blocker": "0x318-byte pre-descriptor prefix has 49 unique aligned 16-byte blocks (0 repeats), mod-16 == 8 framing, and no plaintext tag; role (zeroBoot/patch/secure-header) and key or hardware descramble step are unknown.",
+      "missing_requirements": [
+        "boot/security header format and cipher/SPI descramble key (ROM/zeroBoot/OTP)",
+        "matching unencrypted dump of the same board's pre-0x10000 area for comparison"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)"
+      ],
+      "validation_oracle": "Structurally valid MIPS32 LE boot/patch prologue at the SPHE boot vector or a self-checking header with verified internal length/CRC fields.",
+      "per_module_digest_unresolved": false,
+      "raw_evidence": "segments/raw/head-block-1.bin (sha256 53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45)"
+    },
+    {
+      "id": "B-head-block-2",
+      "region": "head-block-2",
+      "offset": "0x0001000",
+      "length": "0x0004CD0",
+      "length_dec": 19664,
+      "load_addr": null,
+      "unpacked": null,
+      "subclass": "block-structured (PATTERN_A/B repeats)",
+      "mod16_eq_8_framing": false,
+      "stored_bytes_authenticated_by": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": false,
+      "exact_blocker": "0x4CD0-byte pre-descriptor block carries 11 PATTERN_A blocks (6-run at +0x10), 37 PATTERN_B blocks inside 0x30-stride records (base +0x330; lanes +0x00 x16, +0x10 x16, +0x20 x5 across 47 record slots) and 51 other repeated blocks: structured 16-byte block cipher output, key and record semantics unresolved.",
+      "missing_requirements": [
+        "block-cipher key+mode for PATTERN_A / PATTERN_B (PATTERN_B probable constant record field)",
+        "same-board earlier firmware (v1.2.9) to separate constant vs changing 48-byte records"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)",
+        "14,177 candidate keys under AES/SM4/Camellia/ARIA/SEED-128 ECB against PATTERN_A as E_K(00*16) or E_K(FF*16) (0 hits; does not exclude derived/OTP keys, non-ECB modes, byte/word permutations, or hardware SPI scramble)"
+      ],
+      "validation_oracle": "One key/mode that decrypts PATTERN_A to fill and yields a consistent 48-byte record table (pointers/IDs/dates in range) across the 47 slots at +0x330..+0xC00.",
+      "per_module_digest_unresolved": false,
+      "raw_evidence": "segments/raw/head-block-2.bin (sha256 dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167)"
+    },
+    {
+      "id": "B-config-area",
+      "region": "config-area",
+      "offset": "0x0007E00",
+      "length": "0x0008000",
+      "length_dec": 32768,
+      "load_addr": null,
+      "unpacked": null,
+      "subclass": "block-structured (PATTERN_A/B repeats)",
+      "mod16_eq_8_framing": false,
+      "stored_bytes_authenticated_by": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": false,
+      "exact_blocker": "32 KiB pre-descriptor area holds 953 PATTERN_A blocks (longest run 571 at +0x5B30) plus 40 other repeated blocks: default NVRAM/settings image under a 16-byte block transform; key and record schema are unknown.",
+      "missing_requirements": [
+        "NVRAM/settings block-cipher key+mode (probable ECB zero-fill = PATTERN_A)",
+        "settings schema / checksum convention from decrypted main app or m_config"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)",
+        "14,177 candidate keys under AES/SM4/Camellia/ARIA/SEED-128 ECB against PATTERN_A as E_K(00*16) or E_K(FF*16) (0 hits; does not exclude derived/OTP keys, non-ECB modes, byte/word permutations, or hardware SPI scramble)"
+      ],
+      "validation_oracle": "Decrypting PATTERN_A runs to erased/zero defaults while exposing plausible setting records (bounded integers, flags, MAC/serial defaults, valid per-record or area CRC) without corrupting adjacent non-PATTERN_A blocks.",
+      "per_module_digest_unresolved": false,
+      "raw_evidence": "segments/raw/config-area.bin (sha256 c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352)"
+    },
+    {
+      "id": "B-payload-1",
+      "region": "payload-1",
+      "offset": "0x0010400",
+      "length": "0x0015F90",
+      "length_dec": 90000,
+      "load_addr": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "subclass": "block-structured (PATTERN_A/B repeats)",
+      "mod16_eq_8_framing": false,
+      "stored_bytes_authenticated_by": [
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": false,
+      "exact_blocker": "39 PATTERN_A blocks (21-run at +0x30) show a 16-byte block transform over zero/fill, but no tested key or SPI-descramble convention recovers it; rec1/payload-1 sits outside both inner MPEG-2 spans, so only outer !BCV authenticates it.",
+      "missing_requirements": [
+        "key/mode K with probable E_K(00*16) = PATTERN_A (or equivalent SPI_SCRAMBLE/CPS seed)",
+        "Sunmedia m_config fileencrypt 000012 algorithm/profile (proprietary tool not published)",
+        "same-board Troy v1.2.9 image for chosen/differential block comparison",
+        "resolved descriptor@0x10000 +0x00 digest (0x0297290C) for standalone rec1 verification"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)",
+        "14,177 candidate keys under AES/SM4/Camellia/ARIA/SEED-128 ECB against PATTERN_A as E_K(00*16) or E_K(FF*16) (0 hits; does not exclude derived/OTP keys, non-ECB modes, byte/word permutations, or hardware SPI scramble)"
+      ],
+      "validation_oracle": "One transform that maps PATTERN_A runs to constant fill AND turns the remaining blocks at LMA 0x8FF00000 into self-consistent MIPS32 LE boot/pre-loader code or structured tables, with descriptor@0x10000 +0x00 verifying under the recovered per-module digest.",
+      "per_module_digest_unresolved": true,
+      "raw_evidence": "segments/raw/payload-1.bin (sha256 fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2)"
+    },
+    {
+      "id": "B-payload-2",
+      "region": "payload-2",
+      "offset": "0x0026800",
+      "length": "0x0015058",
+      "length_dec": 86104,
+      "load_addr": "0x81600000",
+      "unpacked": "0x002F460",
+      "subclass": "non-repeating high entropy",
+      "mod16_eq_8_framing": true,
+      "stored_bytes_authenticated_by": [
+        "LOADER+0x0E MPEG-2 [0x0026400, 0x0054A78) = 0x358E66DF",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": true,
+      "exact_blocker": "Stored loader stage at LMA 0x81600000 (unpacked 0x2F460 vs stored 0x15058) has zero repeated aligned 16-byte blocks and rejects every stdlib compressor; reference SPHE15 loads either LZMA-Alone, HWGZIP, or raw code here, so a cipher/SPI-descramble layer precedes decompression (or masks raw MIPS).",
+      "missing_requirements": [
+        "payload cipher / hardware SPI descramble key+parameters (zeroBoot/secondBoot/OTP/CPS)",
+        "proprietary m_config fileencrypt 000012 en/de contract",
+        "sub-entry type/compression flag semantics once decrypted (raw vs LZMA vs HWGZIP)"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)"
+      ],
+      "validation_oracle": "MIPS32 LE code at VMA 0x81600000 with valid prologues/branches and string xrefs to the 'LZMA Unzip module' / 'HWGZIP Unzip module' / 'bootloader m_info.vma' loader messages, or a nested LZMA-Alone stream passing decode_lzma_alone plus MIPS xref checks.",
+      "per_module_digest_unresolved": true,
+      "raw_evidence": "segments/raw/payload-2.bin (sha256 ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c)"
+    },
+    {
+      "id": "B-mid-payload",
+      "region": "mid-payload",
+      "offset": "0x003BC00",
+      "length": "0x0018E78",
+      "length_dec": 102008,
+      "load_addr": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "subclass": "non-repeating high entropy",
+      "mod16_eq_8_framing": true,
+      "stored_bytes_authenticated_by": [
+        "LOADER+0x0E MPEG-2 [0x0026400, 0x0054A78) = 0x358E66DF",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": true,
+      "exact_blocker": "Sub0 of record 2 (type 0x80000001, LMA 0x816B8B40, stored 0x18E78 -> unpacked 0x3EE18) is non-repeating high entropy; no stdlib LZMA/deflate stream starts at +0 and its +0x08 digest (0xFB91043A) matches neither MPEG-2 nor ISO-HDLC over stored bytes.",
+      "missing_requirements": [
+        "same outer payload key/descramble transform as payload-2",
+        "inner compressor parameters (LZMA-Alone dict/size vs Sunplus HWGZIP) after outer decode",
+        "per-module digest algorithm for sub0 +0x08"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)"
+      ],
+      "validation_oracle": "Valid inner LZMA-Alone/HWGZIP stream expanding to 0x3EE18 bytes (or exact raw copy if type selects uncompressed), yielding MIPS32 LE code at 0x816B8B40 with valid string xrefs (e.g. system_others.c bootLambo86 in the reference) and a matching sub0 digest.",
+      "per_module_digest_unresolved": true,
+      "raw_evidence": "segments/raw/mid-payload.bin (sha256 8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986)"
+    },
+    {
+      "id": "B-payload-3",
+      "region": "payload-3",
+      "offset": "0x0081000",
+      "length": "0x017CC58",
+      "length_dec": 1559640,
+      "load_addr": "0x80010000",
+      "unpacked": "0x03E5538",
+      "subclass": "non-repeating high entropy",
+      "mod16_eq_8_framing": true,
+      "stored_bytes_authenticated_by": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": true,
+      "exact_blocker": "Main eCos/platform module at LMA 0x80010000 (stored 0x17CC58 -> unpacked 0x3E5538) has 0 repeated 16-byte blocks in 97,477 blocks and rejects all stdlib compressors; unlike the unencrypted SPHE15 reference, it is not an LZMA-Alone stream or raw MIPS.",
+      "missing_requirements": [
+        "main-code cipher / SPI descramble key+mode (likely board/customer bound: OUI 322310, model 0x0062)",
+        "m_config fileencrypt 000012 transform or official Troy updater/offline service tool",
+        "resolved descriptor@0x80000 +0x00 digest (0x644738E5) for standalone module edits"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)"
+      ],
+      "validation_oracle": "Complete LZMA-Alone (or HWGZIP) stream expanding to exactly 0x3E5538 bytes whose MIPS32 LE image at 0x80010000 contains valid xrefs to SPHE15/upgrade strings and the table-driven MPEG-2 routine, or raw MIPS32 LE at 0x80010000 passing the same xref/branch checks.",
+      "per_module_digest_unresolved": true,
+      "raw_evidence": "segments/raw/payload-3.bin (sha256 ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b)"
+    },
+    {
+      "id": "B-bulk-tail",
+      "region": "bulk-tail",
+      "offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "length_dec": 11251304,
+      "load_addr": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "subclass": "non-repeating high entropy",
+      "mod16_eq_8_framing": true,
+      "stored_bytes_authenticated_by": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": true,
+      "exact_blocker": "Largest module (sub0 type 0x80000002, 11,251,304 B stored -> 0x3EAB290 unpacked at 0x81EBC170) has 1 accidental repeat in 703,206 blocks (chance level) and no stdlib framing; outer SPHE+0x08 authenticates its stored bytes but does not reveal plaintext.",
+      "missing_requirements": [
+        "outer payload key/descramble transform",
+        "inner container/filesystem/resource or application compression format after outer decode",
+        "per-module digest algorithm for sub0 +0x08 (0x969A46B2)"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)"
+      ],
+      "validation_oracle": "Inner decompressor/unpacker producing exactly 0x3EAB290 bytes ending at 0x85D67400 (exactly pre-header's LMA), containing structurally valid MIPS32 LE modules, filesystem tables, or resource headers rather than chance-level strings.",
+      "per_module_digest_unresolved": true,
+      "raw_evidence": "segments/raw/bulk-tail.bin (sha256 3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9)"
+    },
+    {
+      "id": "B-pre-header",
+      "region": "pre-header",
+      "offset": "0x0CB9000",
+      "length": "0x0000508",
+      "length_dec": 1288,
+      "load_addr": "0x85D67400",
+      "unpacked": "0x0000400",
+      "subclass": "block-structured (PATTERN_A/B repeats)",
+      "mod16_eq_8_framing": true,
+      "stored_bytes_authenticated_by": [
+        "SPHE+0x08 MPEG-2 [0x0080000, 0x0CBA000) = 0x29644D21",
+        "!BCV big-endian CRC-32/ISO-HDLC = 0x53EF35DD"
+      ],
+      "inner_range_crc_covers_stored": true,
+      "exact_blocker": "0x508-byte sub75 slot (stored > unpacked 0x400) is 48 opaque bytes + 61 consecutive PATTERN_A blocks (+0x30..+0x3FF) + 8 zero bytes + 256 tail bytes: strongly structured 16-byte block output, but key/plaintext of the first 48 and last 256 bytes is unknown.",
+      "missing_requirements": [
+        "key/mode mapping PATTERN_A to zero/fill (or hardware descramble seed)",
+        "meaning of the 48-byte prefix and +0x400..+0x507 trailer (stored 0x508 vs declared 0x400)"
+      ],
+      "ruled_out": [
+        "stdlib zlib / gzip / raw-deflate / bzip2 / xz / strict LZMA-Alone at offset 0",
+        "raw ARM32 / MIPS32 LE/BE and swap16/swap32 (PHASE 02/03)",
+        "single-byte XOR (all 255 non-zero keys) and PATTERN_A/B repeating-XOR (PHASE 03)",
+        "standard container/filesystem magics >= 4 bytes (PHASE 03, whole image + recursive)",
+        "14,177 candidate keys under AES/SM4/Camellia/ARIA/SEED-128 ECB against PATTERN_A as E_K(00*16) or E_K(FF*16) (0 hits; does not exclude derived/OTP keys, non-ECB modes, byte/word permutations, or hardware SPI scramble)"
+      ],
+      "validation_oracle": "A single transform that decrypts all 61 PATTERN_A blocks to constant fill and turns +0x00..+0x2F / +0x400..+0x507 into coherent header words or MIPS32 LE setup code consistent with LMA 0x85D67400 and declared 0x400-byte size.",
+      "per_module_digest_unresolved": false,
+      "raw_evidence": "segments/raw/pre-header.bin (sha256 b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f)"
+    }
+  ],
+  "cross_cutting_unknowns": [
+    {
+      "id": "X01",
+      "item": "Descriptor +0x00 / sub-entry +0x08 digest algorithm",
+      "detail": "Fails MPEG-2/ISO-HDLC (LE/BE, init 0/FFFFFFFF) on stored bytes in THDPl and on both stored and unpacked bytes (with byte/word permutations) in the SPHE15 reference; multi-polynomial sweep and >=3-field GF(2) solves found no consistent linear CRC. Reference eCos checks MAIN_HEAD/LOADER_HEAD range CRCs and DB_SYS +0x1C MPEG-2 CRCs, not per-descriptor +0x00 via that bytewise routine.",
+      "needed": "boot/ROM/m_config digest code or word-oriented hardware CRC specification"
+    },
+    {
+      "id": "X02",
+      "item": "Stale digests on empty slots",
+      "detail": "sub1 of record 2 (0x80EFD916) and sub1 of record 3 (0xA645B9CC) have off=len=0 but non-zero digests; preserved, never treated as payloads.",
+      "needed": "per-module digest algorithm + earlier build layout to confirm retired-slot origin"
+    },
+    {
+      "id": "X03",
+      "item": "SPHE15 sub76 LMA 0x9E000000 vs reference 0x98000000",
+      "detail": "SPHE header area is plaintext and dual-CRC verified; its declared load address remains a vendor-loader mapping hypothesis.",
+      "needed": "decrypted secondBoot/loader memory map (PHASE 05/06 after key recovery)"
+    },
+    {
+      "id": "X04",
+      "item": "Same-board differential sample",
+      "detail": "No Troy v1.2.9 binary is present in the allowed source set; only external download listings exist.",
+      "needed": "user-supplied v1.2.9 image recorded with size/SHA-256 for block-level diffing"
+    }
+  ],
+  "reference_contracts": [
+    {
+      "id": "REF-ECHOLINK-SPHE15",
+      "source": "https://github.com/FrenchPythonLover/echolink_hacking (SPHE1506A/1507A reference image)",
+      "sample_sha256": "a99772d0b3c3b2d7287a7b3fd09576d30cc5ecd962cc28cb83306c0f11ef9424",
+      "size_bytes": 14999552,
+      "relevance": "Same SPHE15 / descriptor+subentry / LOADER / TFTP-metadata container family, but application modules are NOT outer-encrypted. Provides known-good MIPS32 LE targets and in-firmware CRC and decompression code; it is a different receiver, never mixed into THDPl outputs.",
+      "verified_ranges": [
+        {
+          "field": "SPHE+0xFC",
+          "range": "SPHE[0:0xFC] @ 0x770000",
+          "algorithm": "CRC-32/MPEG-2",
+          "value": "0x747FAE40"
+        },
+        {
+          "field": "SPHE+0x08",
+          "range": "[0x80000, 0x770000) (0x6F0000 B)",
+          "algorithm": "CRC-32/MPEG-2",
+          "value": "0x3E12D876"
+        },
+        {
+          "field": "LOADER+0x0E",
+          "range": "[0x10000, 0x59A9D) (0x49A9D B); LOADER aligned at 0x59AA0",
+          "algorithm": "CRC-32/MPEG-2",
+          "value": "0x8BAACCF6"
+        }
+      ],
+      "lzma_modules": [
+        {
+          "module": "rec1_sub0",
+          "stored": "[0x25800, +0x3429D)",
+          "header": "5d 00 00 80 00 + u64le(0x88570) (lc=3, lp=0, pb=2, dict=8 MiB)",
+          "unpacked_size": "0x88570",
+          "unpacked_sha256": "324b11ff2a6165583ebebf6e7d54bbe57187a0440c87644ea8bc2e30fc887cea",
+          "vma": "0x8174F458"
+        },
+        {
+          "module": "rec2_main",
+          "stored": "[0x81000, +0x7D041)",
+          "header": "5d 00 00 80 00 + u64le(0x13DFD8) (lc=3, lp=0, pb=2, dict=8 MiB)",
+          "unpacked_size": "0x13DFD8",
+          "unpacked_sha256": "bd36b291687c73d8add3560087b9a52221654bdc118d11c89669a7411c889456",
+          "vma": "0x80010000"
+        },
+        {
+          "module": "rec2_sub0",
+          "stored": "[0xFF000, +0x66FFDE)",
+          "header": "5d 00 00 00 01 + u64le(0x285C240) (lc=3, lp=0, pb=2, dict=16 MiB)",
+          "unpacked_size": "0x285C240",
+          "unpacked_sha256": "a3ad1712c7634fe3fc0a92034a3752e0a564f580e9267db506faf8b6eaea2f75",
+          "vma": "0x8249A5C0"
+        }
+      ],
+      "code_anchors": [
+        {
+          "image": "rec2_main",
+          "va": "0x80098620",
+          "file_off": "+0x88620",
+          "finding": "Table-driven bytewise CRC-32/MPEG-2 (init FFFFFFFF, no xorout); caller +0x6EB24 checks SPHE[0:0xFC] vs SPHE+0xFC."
+        },
+        {
+          "image": "rec1_sub0",
+          "va": "0x817B7FD0",
+          "file_off": "+0x68B78",
+          "finding": "Identical calc_crc(buf,len); CheckCRC(buf,len,exp) at 0x817B9E3C (+0x6A9E4) verifies MAIN_HEAD.crc32 (+0x6B20C) and LOADER_HEAD.crc32 (+0x6B300) over stored spans."
+        },
+        {
+          "image": "rec1_sub0",
+          "va": "0x817B7658..0x817B79A0",
+          "file_off": "+0x681F8..+0x68540 (system_others.c bootLambo86)",
+          "finding": "Loader copies 0x1C-byte m_info; attr/type low 2 bits select raw copy (0), LZMA unzip 0x81620244 from staging 0x83800000 (1), or HWGZIP unzip 0x81621938 (2); flushes cache and jumps to m_info.vma."
+        }
+      ],
+      "remaining_reference_unknown": "Reference rec1_boot [0x10400, +0x15244) @ 0x81600000 starts 'SP 00 C0' (H=7.9973) and rejects stdlib zlib/deflate/bzip2/LZMA; descriptor +0x00 / sub +0x08 match no tested stored or unpacked byte/word-permuted CRC in either reference or THDPl."
+    }
+  ],
+  "updater_and_tool_study": [
+    {
+      "tool": "takitr/mycode:rom_parse (rom_header.cpp, insert_file.cpp, lzma_op.py, g8.sh)",
+      "url": "https://github.com/takitr/mycode/tree/master/rom_parse",
+      "contract": "Defines MAIN_HEAD_t / LOADER_HEAD_t (rtc_head <H5B, OUI[3], model/version words), bytewise CRC-32/MPEG-2, stdlib-compatible FORMAT_ALONE lzma_op.py, and fix order module lma_size -> LOADER.crc32 & MAIN_HEAD.crc32 -> MAIN_HEAD.ui32HeaderCrc. Note: its module_header_t(0x10)/module_info_t(0x1C) table is a later layout variant; THDPl/reference descriptors use the 0x20-byte header + (type,rsvd,cksum,off,len,vma,unpacked) 0x1C-byte subentries parsed in PHASE 03, and firmware disassembly proves ui32HeaderCrc at +0xFC.",
+      "blocker": "g8.sh calls proprietary '../tools/m_config fileencrypt 000012 <in> <out> en|de'; neither m_config nor its cipher/key derivation is present in any public takitr repository."
+    },
+    {
+      "tool": "xlghost90-sudo/ashraf-studio-web (app.py)",
+      "url": "https://github.com/xlghost90-sudo/ashraf-studio-web",
+      "contract": "Patches 5 customer-ID bytes at SPHE+0x17 (OUI[3]+sw_model) and rewrites LE CRC-32/MPEG-2 at SPHE+0xFC; contains no payload decryptor.",
+      "blocker": "Confirms header CRC only; cannot open THDPl payloads."
+    },
+    {
+      "tool": "Team-Proton/linux-sunplus-15xx regfile.h + vicyap/sony-xav-ax100 regmap_1506.inc",
+      "url": "https://github.com/Team-Proton/linux-sunplus-15xx",
+      "contract": "Names SPI_SCRAMBLE1..3 at 0xBFFE0BAC/0xBB0/0xBB4, HB_OTP_DATA0..7 at 0xBFFE0380..0x39C, and CPS_* key/protection registers at 0xBFFE3B10..0x3CAC. Reference rec2_main contains no 0xBFFE accesses to these blocks.",
+      "blocker": "No public register-level descramble algorithm or THDPl OTP/key values; any SPI/CPS descramble happens in ROM/zeroBoot/secondBoot/hardware before eCos."
+    },
+    {
+      "tool": "PHASE 04 key/CRC research probes (scratch only, stdlib deliverables independent)",
+      "url": null,
+      "contract": "14,177-key AES/SM4/Camellia/ARIA/SEED ECB sweep vs PATTERN_A (00*16 / FF*16) -> 0 hits; multi-polynomial MSB/LSB CRC sweep and GF(2) linear solves over >=3 independent fields -> no fit for descriptor +0x00 / sub +0x08 (2-item linear fits rejected as underdetermined).",
+      "blocker": "Does not rule out OTP-derived keys, non-ECB modes, byte/word-permuted cipher conventions, or hardware scrambling."
+    },
+    {
+      "tool": "Matching-version search (Troy HD Platinum v1.2.9 / same-board samples)",
+      "url": "https://vitordasani.com/atualizacoes/duosat/duosat-troy-hd-platinum",
+      "contract": "Public listings reference v1.2.9 (2025-03) and v1.3.0 (2025-03-26); GitHub code/repository search finds only this repository (and archive URL indexes), not a v1.2.9 binary.",
+      "blocker": "Absent same-board v1.2.9 binary in the offline/allowed source set: differential block-diff analysis awaits a user-supplied, hash-recorded v1.2.9 image."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "T01",
+      "offsets": [
+        "0x0CBC000"
+      ],
+      "observation": "8x00 + !BCV + BE CRC-32/ISO-HDLC 0x53EF35DD over [0, 0x0CBC000)",
+      "method": "struct.unpack '>I' + zlib.crc32 over all preceding bytes",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "T02",
+      "offsets": [
+        "0x0CBA0FC"
+      ],
+      "observation": "SPHE+0xFC = 0xDB1E7B0A equals CRC-32/MPEG-2(SPHE[0:0xFC])",
+      "method": "MPEG-2 table CRC + target rec1_sub0 0x817B7FD0 / rec2_main 0x80098620 callers (+0x6AB98, +0x6EB24)",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "T03",
+      "offsets": [
+        "0x0080000",
+        "0x0CBA000",
+        "0x0CBA008"
+      ],
+      "observation": "SPHE+0x08 = 0x29644D21 over [0x0080000, 0x0CBA000) (12,820,480 B)",
+      "method": "MPEG-2 over stored main span + CheckCRC caller rec1_sub0 +0x6B20C + rom_header.cpp",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "T04",
+      "offsets": [
+        "0x0026400",
+        "0x0054A78",
+        "0x0054A86"
+      ],
+      "observation": "LOADER+0x0E (unaligned u32le) = 0x358E66DF over [0x0026400, 0x0054A78) (190,072 B)",
+      "method": "MPEG-2 over stored loader span + CheckCRC caller rec1_sub0 +0x6B300 (lwl/lwr unaligned +0x0E/+0x12) + rom_header.cpp",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "T05",
+      "offsets": [
+        "0x0026400"
+      ],
+      "observation": "LOADER span covers payload-2 + mid-payload; SPHE span covers payload-3 + bulk-tail + pre-header; [0x10000, 0x0026400) and pre-descriptor blocks have outer !BCV only",
+      "method": "interval containment of all 16 carved segments against verified CRC ranges",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "T06",
+      "offsets": [
+        "0x0CBA100",
+        "0x007F01C"
+      ],
+      "observation": "u16le(75) + URL/user/secret block at SPHE+0x100 duplicated byte-for-byte at 0x007F01C (bounded by 0xFF flash)",
+      "method": "length-prefix + 3 NUL-terminated ASCII strings + exact cross-copy comparison",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "T07",
+      "offsets": [
+        "0x0001340"
+      ],
+      "observation": "PATTERN_A x1064 all 16-aligned; 8-byte halves occur 1064x and are paired 100% of the time; PATTERN_B x37 in 0x30-stride records",
+      "method": "whole-image exact match + 8-byte half pairing + 48-byte lane census",
+      "confidence": "confirmed (structure) / probable (ECB zero/fill interpretation)"
+    },
+    {
+      "id": "T08",
+      "offsets": [
+        "head-block-1",
+        "payload-2",
+        "mid-payload",
+        "payload-3",
+        "bulk-tail",
+        "pre-header"
+      ],
+      "observation": "Six opaque regions satisfy (len - 8) % 16 == 0; four carry PATTERN_A/B repeats, five have <=1 other aligned repeat",
+      "method": "per-region 16-byte aligned census + length congruence",
+      "confidence": "confirmed (observed geometry; semantic cause unresolved)"
+    },
+    {
+      "id": "T09",
+      "offsets": [
+        "rec1_sub0+0x68B78",
+        "rec2_main+0x88620"
+      ],
+      "observation": "Unencrypted SPHE15 reference uses known-size LZMA-Alone (5d 00008000 / 5d 00000001) + HWGZIP/raw loader paths and bytewise MPEG-2",
+      "method": "offline stdlib FORMAT_ALONE unpack + Capstone MIPS32 LE disassembly + string xrefs",
+      "confidence": "confirmed (on reference sample; THDPl payloads reject the same stdlib probes)"
+    },
+    {
+      "id": "T10",
+      "offsets": [
+        "head-block-1",
+        "head-block-2",
+        "config-area",
+        "payload-1",
+        "payload-2",
+        "mid-payload",
+        "payload-3",
+        "bulk-tail",
+        "pre-header"
+      ],
+      "observation": "9 regions remain inaccessible; per-descriptor +0x00 / sub-entry +0x08 digests unresolved across 7 audited fields",
+      "method": "strict stdlib probes + stored digest audit + GF(2)/multi-poly and 14,177-key ECB negatives",
+      "confidence": "unresolved (explicit blockers recorded per region)"
+    },
+    {
+      "id": "T11",
+      "offsets": [
+        "decoded/fixtures/synthetic-lzma-mips-fixture.lzma"
+      ],
+      "observation": "Synthetic known-size LZMA-Alone (dict 8 MiB) -> 0x800-byte MIPS32 LE fixture round-trips with strict EOF/size/digest/opcode checks",
+      "method": "stdlib lzma encode + decode_lzma_alone + validate_synthetic_mips_payload",
+      "confidence": "confirmed (positive control; not firmware bytes)"
+    }
+  ],
+  "checks": [
+    {
+      "check": "mpeg2-standard-check-vector",
+      "expected": "crc32_mpeg2('123456789') == 0x0376E6E7 and empty == 0xFFFFFFFF",
+      "observed": "check=0x0376E6E7 empty=0xFFFFFFFF",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "outer-bcv-trailer-verified",
+      "expected": "8x00 + '!BCV' + BE CRC-32/ISO-HDLC over [0, size-16)",
+      "observed": "magic_ok=True stored=0x53EF35DD calc=0x53EF35DD over [0,0x0CBC000)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "sphe-header-crc-verified",
+      "expected": "SPHE15 found; crc32_mpeg2(SPHE[0:0xFC]) == u32le(SPHE+0xFC)",
+      "observed": "off=0x0CBA000 stored=0xDB1E7B0A calc=0xDB1E7B0A",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "sphe-main-span-crc-and-extent-verified",
+      "expected": "bsz*0x1000 + file_len == SPHE offset and crc32_mpeg2(main span) == u32le(SPHE+0x08)",
+      "observed": "[0x0080000, 0x0CBA000) stored=0x29644D21 calc=0x29644D21",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "loader-span-crc-and-extent-verified",
+      "expected": "LOADER offset - file_len is descriptor record 2 and crc32_mpeg2(loader span) == u32le(LOADER+0x0E)",
+      "observed": "[0x0026400, 0x0054A78) stored=0x358E66DF calc=0x358E66DF",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "main-loader-identity-fields-agree",
+      "expected": "RTC, OUI, sw_model, hw_model, hw_version and 5 demux bytes agree between SPHE15 and LOADER; RTC plausible",
+      "observed": "main=(2025-03-24T17:07:47, 322310, 98, 98, 19, 00ff04ff05) loader=(2025-03-24T17:07:47, 322310, 98, 98, 19, 00ff04ff05)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "tftp-metadata-copies-verified",
+      "expected": "SPHE+0x100 and secondary copy at 0x7F01C are length-consistent, 3-string NUL-terminated and byte-identical",
+      "observed": "sphe={'offset': '0x0CBA100', 'declared_length': 75, 'declared_length_hex': '0x000004B', 'total_size': 77, 'tftp_url': 'tftp://cdtftp01/user name/rom_net_upgrade.bin', 'login': 'demo_1500', 'secret': 'demo_1500@sunmedia', 'sha256': '774a92617baa73f319b11e74758b067530de0684d78922e32899a480ae18a123'} copy_off=0x007F01C",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "all-sixteen-regions-classified",
+      "expected": "16 carved regions: 7 validated plaintext + 9 explicitly inaccessible, 0 failed",
+      "observed": "total=16 decoded=7 inaccessible=9 failed=0",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "no-unvalidated-decoded-output",
+      "expected": "every materialised firmware output is a verified verbatim plaintext slice; opaque regions emit no output",
+      "observed": "artifacts=9 (7 firmware + 2 synthetic)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "opaque-regions-reject-stdlib-compressors",
+      "expected": "all 9 opaque regions reject zlib/gzip/raw-deflate/bzip2/xz/strict LZMA-Alone",
+      "observed": "{'head-block-1': [], 'head-block-2': [], 'config-area': [], 'payload-1': [], 'payload-2': [], 'mid-payload': [], 'payload-3': [], 'bulk-tail': [], 'pre-header': []}",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "opaque-stored-bytes-coverage-mapped",
+      "expected": "5 opaque regions inside verified MPEG-2 spans; 4 pre-descriptor/rec1 regions covered by !BCV only",
+      "observed": "inner=['bulk-tail', 'mid-payload', 'payload-2', 'payload-3', 'pre-header'] outer_only=['config-area', 'head-block-1', 'head-block-2', 'payload-1']",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "pattern-a-pairing-and-alignment",
+      "expected": "1,064 PATTERN_A blocks, all mod16==0, every 8-byte half paired (no independent 64-bit half blocks)",
+      "observed": "total=1064 phases=[0] h0=1064 h1=1064 paired=1064",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "pattern-b-stride-table-geometry",
+      "expected": "37 PATTERN_B blocks in head-block-2 +0x330-based 0x30-stride records, lanes +0x00:+0x10:+0x20 = 16:16:5",
+      "observed": "count=37 lanes={'0x0000000': 16, '0x0000010': 16, '0x0000020': 5} span=[0, 46]",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "mod16-eq-8-opaque-framing",
+      "expected": "exactly {head-block-1, payload-2, mid-payload, payload-3, bulk-tail, pre-header} have (len-8)%16==0",
+      "observed": "observed=['bulk-tail', 'head-block-1', 'mid-payload', 'payload-2', 'payload-3', 'pre-header']",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "block-structure-split-preserved",
+      "expected": "head-block-2/config-area/payload-1 >= 40 repeated distinct blocks; pre-header == 1; non-repeating five <= 1",
+      "observed": "structured={'head-block-2': 53, 'config-area': 41, 'payload-1': 250, 'pre-header': 1} nonrepeating={'head-block-1': 0, 'payload-2': 0, 'mid-payload': 0, 'payload-3': 0, 'bulk-tail': 1}",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "per-module-digests-honestly-unresolved",
+      "expected": "5 non-zero declared payload digests + 2 stale empty-slot digests audited; 0 falsely claimed verified",
+      "observed": "audited=7 verified=0",
+      "passed": true,
+      "note": "Stored rec2/rec3 spans are nevertheless authenticated by LOADER+0x0E / SPHE+0x08 MPEG-2 CRCs."
+    },
+    {
+      "check": "every-inaccessible-region-has-explicit-blocker",
+      "expected": "9 blockers, each with exact blocker, missing requirements, ruled-out transforms, coverage and oracle",
+      "observed": "blockers=9 complete=True",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "full-image-partition-preserved",
+      "expected": "sum(16 segments) + sum(non-carve gaps) == image size; every gap is pure 0x00 or 0xFF",
+      "observed": "carved=13158125 gaps=10 gap_bytes=194851 total=13352976 size=13352976",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "check": "synthetic-lzma-mips-positive-control",
+      "expected": "known-size 5d00008000 LZMA-Alone fixture decodes to 0x800 B with round-trip SHA-256 and MIPS checks",
+      "observed": "accepted=True header=5d000080000008000000000000 roundtrip=True problems=[]",
+      "passed": true,
+      "note": ""
+    }
+  ]
+}

@@ -32,3 +32,13 @@ Thumbs.db
 # and `tools/carve_segments scan` re-creates them byte for byte. Same reasoning
 # as evidence/*.bin above.
 segments/raw/*.bin
+
+# --- PHASE 04 decoded outputs ----------------------------------------------
+# decoded/*.bin and decoded/fixtures/*.{bin,lzma} are deterministic outputs of
+# `tools/decode_payloads scan`: verified plaintext structure slices plus a
+# synthetic (non-vendor) LZMA/MIPS positive-control fixture. Offsets, lengths,
+# transforms, decoder parameters, validation verdicts and SHA-256/MD5 digests
+# live in decoded/manifest.{csv,json}; `make decode` regenerates every file.
+decoded/*.bin
+decoded/fixtures/*.bin
+decoded/fixtures/*.lzma

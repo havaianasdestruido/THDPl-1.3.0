@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""PHASE 04 transform assessment. Conservative: never emits unvalidated plaintext."""
+from __future__ import annotations
+import argparse, hashlib, json, struct, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_IMAGE = ROOT / 'bin/TroyHDPlatinum_v1_3_0.bin'
+DEFAULT_MANIFEST = ROOT / 'reports/signature-scan.json'
+
+
+def assess(image: Path, manifest: Path) -> dict:
+    data = image.read_bytes()
+    phase3 = json.loads(manifest.read_text(encoding='utf-8'))
+    actual = hashlib.sha256(data).hexdigest()
+    expected = phase3['artifact']['sha256']
+    if actual != expected:
+        raise ValueError(f'image SHA-256 mismatch: expected {expected}, got {actual}')
+    results = []
+    for seg in phase3['segments']:
+        off, length = seg['offset_int'], seg['length_int']
+        raw = data[off:off+length]
+        if len(raw) != length or hashlib.sha256(raw).hexdigest() != seg['sha256']:
+            raise ValueError(f"segment mismatch: {seg['name']}")
+        repeated = seg['blocks']['16']['repeated_distinct']
+        decoder_rejections = sum('rejected' in v for v in seg['decoders'].values())
+        results.append({
+            'name': seg['name'], 'source_offset': off, 'source_length': length,
+            'input_sha256': seg['sha256'], 'output_sha256': None, 'output_length': None,
+            'transform': 'unresolved; identity retained (no decoded output claimed)',
+            'evidence': {
+                'entropy_bits_per_byte': seg['entropy'],
+                'repeated_16_byte_blocks': repeated,
+                'standard_decoders_rejected': decoder_rejections,
+                'xor_best_text_run': seg['xor_scan']['best_rich_run'],
+                'word_swap_entropy_unchanged': seg['swaps']['swap16']['entropy'] == seg['entropy'],
+            },
+            'verdict': 'structured-block candidate; cipher/format unresolved' if repeated >= 40 else 'no validated transform identified',
+            'validation': 'exact source slice verified against PHASE 03 SHA-256; no output accepted',
+        })
+    return {'schema':'thdpl/transform-assessment/v1','phase':'04','artifact':phase3['artifact'],
+            'decoded_outputs':[], 'regions':results,
+            'conclusion':'No region is decoded in this phase: the available evidence contains no validated transform or output oracle. PHASE 03 negative probes are retained as evidence, not treated as proof that regions are unencrypted.'}
+
+
+def markdown(report: dict) -> str:
+    lines=['# PHASE 04 — Transform recovery assessment','','**Status: blocked on a validated transform/key or comparison oracle; no plaintext decoded.**','',
+      f"Artifact SHA-256: `{report['artifact']['sha256']}`",'',
+      'This is an evidence-preserving assessment, not a decoder. Every listed input slice is re-hashed from the canonical image and compared with the PHASE 03 manifest. A decoder producing arbitrary bytes is insufficient validation; therefore `decoded/` remains untouched and no output hash is fabricated.','','| Region | Source range | Entropy | Repeated 16B blocks | Standard decoder probes rejected | Assessment |','|---|---:|---:|---:|---:|---|']
+    for r in report['regions']:
+        e=r['evidence']; lines.append(f"| {r['name']} | `0x{r['source_offset']:X}+0x{r['source_length']:X}` | {e['entropy_bits_per_byte']} | {e['repeated_16_byte_blocks']} | {e['standard_decoders_rejected']} | {r['verdict']} |")
+    lines += ['', '## Findings and limits','',
+      '- PHASE 03 rejected six standard framed decoders per segment and found no convincing single-byte XOR or word-swap decoding. These are scoped negative tests, not proof of encryption.',
+      '- Repeated aligned 16-byte blocks in selected regions are compatible with block-cipher ECB, but are not sufficient to identify AES, prove encryption, establish mode, or recover a key.',
+      '- The descriptor checksum fields remain unvalidated; no checksum is used as a decode oracle. The required checksum algorithm and whether it covers stored or unpacked bytes are unknown.',
+      '- No matching v1.2.9 image or trusted official decoder/key is present in this repository. No online artifact was fetched or treated as a match.',
+      '- Exact next evidence needed: a board-matched second firmware image or offline official updater/service utility, plus an independently verifiable plaintext structure/checksum.','','## Reproduce','',
+      '```sh','python3 tools/decode_payloads assess','python3 tools/decode_payloads verify','make phase04','```','',
+      'The JSON manifest records source offsets, lengths, hashes, evidence probes and explicit null output fields. A future successful decode must add parameters, output hash, and a meaningful validation oracle before claiming recovery.','']
+    return '\n'.join(lines)
+
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__); ap.add_argument('command', choices=['assess','verify'])
+    ap.add_argument('--input',type=Path,default=DEFAULT_IMAGE); ap.add_argument('--manifest',type=Path,default=DEFAULT_MANIFEST)
+    ap.add_argument('--out-dir',type=Path,default=ROOT/'reports'); ap.add_argument('--no-log',action='store_true')
+    a=ap.parse_args()
+    try: report=assess(a.input,a.manifest)
+    except (OSError,ValueError,KeyError) as e: print(f'ERROR: {e}',file=sys.stderr); return 2
+    if a.command=='verify':
+        jp=a.out_dir/'transform-pipeline.json'; mp=a.out_dir/'transform-pipeline.md'
+        if not jp.exists() or json.loads(jp.read_text()) != report or mp.read_text() != markdown(report): print('FAIL: PHASE 04 products stale or missing'); return 1
+        print(f"PASS: {len(report['regions'])} source slices verified; 0 decoded outputs"); return 0
+    a.out_dir.mkdir(parents=True,exist_ok=True)
+    (a.out_dir/'transform-pipeline.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+    (a.out_dir/'transform-pipeline.md').write_text(markdown(report),encoding='utf-8')
+    print(f"wrote {len(report['regions'])} region assessments; decoded outputs: 0"); return 0
+if __name__=='__main__': raise SystemExit(main())

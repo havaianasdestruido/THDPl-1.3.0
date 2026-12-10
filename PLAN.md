@@ -182,6 +182,8 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 04 — Recover any compression, encryption, or obfuscation layer
 
+**Status: assessment tooling complete; decoding blocked.** See [`reports/transform-pipeline.md`](reports/transform-pipeline.md) and the machine-readable [`reports/transform-pipeline.json`](reports/transform-pipeline.json). Reproduce with `make phase04`. No output is labelled decoded without a validated transform and independent validation oracle.
+
 **Objective:** convert protected payloads into their actual bytes before disassembly.
 
 **Tasks**

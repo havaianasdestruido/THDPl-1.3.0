@@ -10,6 +10,7 @@ PYTHON ?= python3
         phase01 scan verify01 markers regions summary phase01-all \
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
+        phase04 assess04 verify04 phase04-all \
         clean-work clean-reports clean-segments
 
 help:
@@ -124,6 +125,18 @@ ssummary:
 	$(PYTHON) tools/carve_segments summary
 
 phase03-all: verify scan verify01 identify verify02 carve verify03 test
+
+# --- PHASE 04 ---------------------------------------------------------------
+
+assess04:
+	$(PYTHON) tools/decode_payloads assess
+
+verify04:
+	$(PYTHON) tools/decode_payloads verify
+
+phase04: assess04 verify04 test
+
+phase04-all: verify scan verify01 identify verify02 carve verify03 assess04 verify04 test
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

@@ -1,0 +1,302 @@
+{
+  "schema": "thdpl/transform-assessment/v1",
+  "phase": "04",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "decoded_outputs": [],
+  "regions": [
+    {
+      "name": "head-block-1",
+      "source_offset": 0,
+      "source_length": 792,
+      "input_sha256": "53d52664b28e8ca79e80fc57c1414a7a5fe426e888a108f0c4fea5f47d09ad45",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 7.6593,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "head-block-2",
+      "source_offset": 4096,
+      "source_length": 19664,
+      "input_sha256": "dff64fb0ae5a34be1e16fb3b9b6cb9e7eb36c55f7653613a6eb7336d672cc167",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 7.9806,
+        "repeated_16_byte_blocks": 53,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "structured-block candidate; cipher/format unresolved",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "config-area",
+      "source_offset": 32256,
+      "source_length": 32768,
+      "input_sha256": "c3f8616fdef647bba786b555f38525469053e5ff156e6019df9b8bf72ae7a352",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 6.9523,
+        "repeated_16_byte_blocks": 41,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "structured-block candidate; cipher/format unresolved",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "descriptor-record@0x0010000",
+      "source_offset": 65536,
+      "source_length": 1024,
+      "input_sha256": "80e06a5c3172de9dcfc3769592413f251794f9e18ff7e8f6dc11b807cda6d0c5",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 0.3573,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "payload-1",
+      "source_offset": 66560,
+      "source_length": 90000,
+      "input_sha256": "fe1356fe88e9754bd6fc17c99d89558149adb16bce524c444c8e9689d56d54a2",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 7.9969,
+        "repeated_16_byte_blocks": 250,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "structured-block candidate; cipher/format unresolved",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "descriptor-record@0x0026400",
+      "source_offset": 156672,
+      "source_length": 1024,
+      "input_sha256": "39d5d212811408003922f67c26cecbaa94173758253525808bfe9b5f71b3cb72",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 0.955,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "payload-2",
+      "source_offset": 157696,
+      "source_length": 86104,
+      "input_sha256": "ac68e9d005c9f8fcda74cb6a6dfb4c28c3d8e909e6c4338ceb52bdc4619a888c",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 7.9978,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "mid-payload",
+      "source_offset": 244736,
+      "source_length": 102008,
+      "input_sha256": "8f369affaf64d4a2b13605b22bf99674939b75557f2f02cbc51ee262d6d25986",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 7.9983,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "loader-record",
+      "source_offset": 346744,
+      "source_length": 128,
+      "input_sha256": "c2162124aeb8855dc5894af60d514012f10c660afce4f807c5f5e36db843abf7",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 2.8847,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 16,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "metadata-block-1",
+      "source_offset": 520220,
+      "source_length": 77,
+      "input_sha256": "f458a3268bc68ba6c69b3124c9550fcdd9d10717eadb85d28f71aa27fb5980e9",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 4.5185,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "descriptor-record@0x0080000",
+      "source_offset": 524288,
+      "source_length": 4096,
+      "input_sha256": "2459afb3acb8b6eef651548a9999fb48d03abea4c6c3ff8bed4087d1cb8caac3",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 1.3749,
+        "repeated_16_byte_blocks": 4,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "payload-3",
+      "source_offset": 528384,
+      "source_length": 1559640,
+      "input_sha256": "ee9b2333be2be1b6b729dbc6b05633bdb4391c765922a310e9568ba77246cf5b",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 7.9999,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 15,
+        "word_swap_entropy_unchanged": false
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "bulk-tail",
+      "source_offset": 2088960,
+      "source_length": 11251304,
+      "input_sha256": "3217d8f46b68fe39928dfa0b951c0d309ee6a00184b80f94fe58229c5fa09eb9",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 8.0,
+        "repeated_16_byte_blocks": 1,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": false
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "pre-header",
+      "source_offset": 13340672,
+      "source_length": 1288,
+      "input_sha256": "b4f82839756a55739ca5dcf0b6682a6f3ef1cde30b4a5483576fcca0ffb0b95f",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 5.4873,
+        "repeated_16_byte_blocks": 1,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "sphe-header-area",
+      "source_offset": 13344768,
+      "source_length": 8192,
+      "input_sha256": "5ef8472832198efda42779894bf03274e3fa9bfa82cbdd76cc4d42bbbd9793c7",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 0.3669,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 19,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    },
+    {
+      "name": "container-trailer",
+      "source_offset": 13352960,
+      "source_length": 16,
+      "input_sha256": "fdfef831b1fa4cd38ab454d8b244d537f5bbe1ab71dc95c0b69ba570ab7781f9",
+      "output_sha256": null,
+      "output_length": null,
+      "transform": "unresolved; identity retained (no decoded output claimed)",
+      "evidence": {
+        "entropy_bits_per_byte": 2.5,
+        "repeated_16_byte_blocks": 0,
+        "standard_decoders_rejected": 6,
+        "xor_best_text_run": 0,
+        "word_swap_entropy_unchanged": true
+      },
+      "verdict": "no validated transform identified",
+      "validation": "exact source slice verified against PHASE 03 SHA-256; no output accepted"
+    }
+  ],
+  "conclusion": "No region is decoded in this phase: the available evidence contains no validated transform or output oracle. PHASE 03 negative probes are retained as evidence, not treated as proof that regions are unencrypted."
+}

@@ -1,0 +1,671 @@
+#!/usr/bin/env python3
+"""PHASE 04 of PLAN.md: recover transforms, verify integrity, record blockers.
+
+Usage
+-----
+    python3 tools/decode_payloads scan        # write reports/transform-pipeline.{json,md},
+                                              # decoded/manifest.{json,csv} + decoded/verified/*.bin
+    python3 tools/decode_payloads verify      # re-check every PHASE 04 invariant
+    python3 tools/decode_payloads checksums   # container CRC contracts (MPEG-2 + !BCV)
+    python3 tools/decode_payloads regions     # per-region transform classification & status
+    python3 tools/decode_payloads blocks      # cross-region 16-byte block census & runs
+    python3 tools/decode_payloads diff --reference PATH [--reference-kind same-board]
+    python3 tools/decode_payloads summary     # short JSON summary
+
+Reference images (e.g. an official Troy v1.2.9 ``.bin`` or its ``.zip``) are
+optional, read-only and hashed before comparison. ``--reference-out DIR``
+writes only reference payloads that pass the stock LZMA-Alone oracle (clean
+end-of-stream plus exact declared unpacked size, or exact stream consumption
+where the stock header mirrors stored length).
+
+Safety & evidence rules
+-----------------------
+* The primary image is opened read-only and hard-checked against
+  ``evidence/artifact-expectations.json``; a missing or mismatched image stops
+  with exit code 2 instead of substituting another file.
+* No protected Troy payload is written as decoded unless a real validation
+  oracle passes. On the baselined v1.3.0 image zero protected payloads pass,
+  so ``scan`` writes only four small CRC-authenticated container slices to
+  ``decoded/verified/`` and lists every protected region as ``blocked`` with
+  its exact remaining requirement.
+* There is deliberately **no** image writer, patcher or checksum re-sealer.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 04 invariant failed (or a reference container failed integrity)
+    2  the firmware image or an explicitly requested reference is missing,
+       unreadable, or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+import sys
+import zipfile
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    REPO_ROOT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.container import hexs, write_json
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+from thdpl.transform import (
+    REFERENCE_KINDS,
+    TransformAnalysis,
+    compare_with_reference,
+    manifest_rows,
+    render_markdown,
+    write_verified_slices,
+)
+
+PHASE = "04"
+EVIDENCE_JSON = "transform-pipeline.json"
+REPORT_MD = "transform-pipeline.md"
+MANIFEST_CSV = "manifest.csv"
+MANIFEST_JSON = "manifest.json"
+MANIFEST_FIELDS = [
+    "name",
+    "category",
+    "input_offset",
+    "input_length",
+    "input_sha256",
+    "transform",
+    "parameters",
+    "output",
+    "output_size",
+    "output_sha256",
+    "output_md5",
+    "validation",
+    "status",
+]
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def rel(path: Path) -> str:
+    return display_path(path)
+
+
+def reports_dir() -> Path:
+    return REPO_ROOT / "reports"
+
+
+def decoded_dir() -> Path:
+    return REPO_ROOT / "decoded"
+
+
+def safe_label(path: Path) -> str:
+    """Report-safe reference label (no host-specific absolute directories)."""
+    shown = display_path(path)
+    if Path(shown).is_absolute():
+        return path.name
+    return shown
+
+
+# --------------------------------------------------------------------------- #
+# Loading (primary baseline + optional reference .bin/.zip)
+# --------------------------------------------------------------------------- #
+
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"record expects {expectations['sha256']}. PHASE 04 analyses the baselined "
+            "artifact only; re-baseline deliberately before analysing a different primary image."
+        )
+    if measured["md5"] != str(expectations["md5"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has md5 {measured['md5']}, expected {expectations['md5']}."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(
+            f"{rel(input_path)} is {len(data)} bytes, expected {expectations['size_bytes']}."
+        )
+    return input_path, data, measured
+
+
+def _resolve_reference(raw: str) -> Path:
+    candidate = Path(raw).expanduser()
+    candidates = [candidate] if candidate.is_absolute() else [Path.cwd() / candidate, REPO_ROOT / candidate]
+    for path in candidates:
+        if path.is_file():
+            return path
+    tried = ", ".join(str(p) for p in candidates)
+    raise ArtifactError(f"reference image not found (tried: {tried}); refusing to substitute another file")
+
+
+def load_reference(args: argparse.Namespace) -> tuple[bytes, str, dict[str, object]] | None:
+    raw = getattr(args, "reference", None)
+    if not raw:
+        return None
+    path = _resolve_reference(raw)
+    archive_digests = digests(path, algorithms=("sha256", "md5"))
+    member = getattr(args, "reference_member", None)
+    if zipfile.is_zipfile(path):
+        try:
+            with zipfile.ZipFile(path, "r") as zf:
+                bins = [i for i in zf.infolist() if not i.is_dir() and i.filename.lower().endswith(".bin")]
+                if member:
+                    chosen = next((i for i in zf.infolist() if i.filename == member), None)
+                    if chosen is None:
+                        raise ArtifactError(f"member {member!r} not found in reference archive {path.name}")
+                else:
+                    if len(bins) != 1:
+                        names = [i.filename for i in bins]
+                        raise ArtifactError(
+                            f"reference archive {path.name} contains {len(bins)} .bin members {names}; "
+                            "pass --reference-member NAME"
+                        )
+                    chosen = bins[0]
+                data = zf.read(chosen)
+            member_name = chosen.filename
+        except ArtifactError:
+            raise
+        except (OSError, zipfile.BadZipFile, RuntimeError) as exc:
+            raise ArtifactError(f"cannot read reference archive {path.name}: {exc}") from exc
+        provenance = {
+            "container": "zip",
+            "archive_name": path.name,
+            "archive_size": path.stat().st_size,
+            "archive_sha256": archive_digests["sha256"],
+            "archive_md5": archive_digests["md5"],
+            "member": member_name,
+        }
+        label = f"{safe_label(path)}::{member_name}"
+    else:
+        with open(path, "rb") as handle:
+            data = handle.read()
+        if not data:
+            raise ArtifactError(f"reference image {path} is empty")
+        provenance = {
+            "container": "raw",
+            "file_size": len(data),
+            "file_sha256": archive_digests["sha256"],
+            "file_md5": archive_digests["md5"],
+        }
+        label = safe_label(path)
+    provenance["reference_provenance"] = True
+    return data, label, provenance
+
+
+def build_reference_comparison(
+    analysis: TransformAnalysis,
+    args: argparse.Namespace,
+    keep_outputs: bool = False,
+) -> dict[str, object] | None:
+    loaded = load_reference(args)
+    if loaded is None:
+        return None
+    ref_data, label, prov = loaded
+    assert analysis.integrity is not None
+    kind = getattr(args, "reference_kind", "unclassified")
+    result = compare_with_reference(
+        primary_data=analysis.data,
+        primary_defs=analysis.defs,
+        primary_payloads=analysis.payloads,
+        primary_integrity=analysis.integrity,
+        ref_data=ref_data,
+        ref_label=label,
+        kind=kind,
+        keep_outputs=keep_outputs,
+    )
+    result["source"] = prov
+    return result
+
+
+def write_reference_outputs(ref: dict[str, object], out_dir: Path) -> list[dict[str, object]]:
+    """Write only reference decodes that passed the strict LZMA-Alone oracle."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    records: list[dict[str, object]] = []
+    outputs = ref.get("_decoded_outputs", [])
+    for idx, att in enumerate(outputs):  # type: ignore[union-attr]
+        if not att.accepted or att._output is None:
+            continue
+        stem = re.sub(r"[^A-Za-z0-9_.-]+", "_", att.name).strip("_") or f"payload_{idx}"
+        filename = f"{att.offset:07x}_{stem}.unpacked.bin"
+        path = out_dir / filename
+        path.write_bytes(att._output)
+        reread = path.read_bytes()
+        digest = hashlib.sha256(reread).hexdigest()
+        if digest != att.output_sha256 or len(reread) != att.output_size:
+            raise RuntimeError(f"round-trip failed for reference decode {att.name}")
+        records.append(
+            {
+                "name": att.name,
+                "input_reference_sha256": ref["sha256"],
+                "input_offset": hexs(att.offset),
+                "stored_length": hexs(att.stored_length),
+                "consumed": hexs(att.consumed or 0),
+                "output": filename,
+                "output_size": len(reread),
+                "output_sha256": digest,
+                "parameters": att.as_dict()["header"],
+                "validation": att.reason,
+                "oracle": att.as_dict()["oracle"],
+                "round_trip_ok": True,
+            }
+        )
+    manifest_path = out_dir / "reference-decodes.json"
+    write_json(
+        manifest_path,
+        {
+            "schema": "thdpl/reference-decodes/v1",
+            "phase": "04",
+            "reference": {"label": ref["label"], "kind": ref["kind"], "sha256": ref["sha256"]},
+            "note": (
+                "oracle-validated stock LZMA-Alone reference modules; output paths are sibling "
+                "filenames in this directory; per-entry container digests remain unresolved, "
+                "and cross-vendor decodes are NOT Troy code"
+            ),
+            "count": len(records),
+            "outputs": records,
+        },
+    )
+    return records
+
+
+# --------------------------------------------------------------------------- #
+# Analysis helper
+# --------------------------------------------------------------------------- #
+
+
+def build_analysis(args: argparse.Namespace, with_reference: bool = False) -> TransformAnalysis:
+    input_path, data, measured = load_image(args)
+    analysis = TransformAnalysis(data=data, path=rel(input_path), sha256=measured["sha256"]).analyze()
+    if with_reference:
+        ref = build_reference_comparison(analysis, args)
+        if ref is not None:
+            analysis.reference = ref
+    return analysis
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured = load_image(args)
+    want_ref_out = bool(getattr(args, "reference_out", None))
+    analysis = TransformAnalysis(data=data, path=rel(input_path), sha256=measured["sha256"]).analyze()
+    ref: dict[str, object] | None = None
+    if getattr(args, "reference", None):
+        ref = build_reference_comparison(analysis, args, keep_outputs=want_ref_out)
+        if ref is not None:
+            analysis.reference = ref
+
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    dec_root = (
+        Path(args.decoded_dir)
+        if args.decoded_dir
+        else (target / "decoded" if args.out_dir else decoded_dir())
+    )
+    dec_root.mkdir(parents=True, exist_ok=True)
+
+    json_path = target / EVIDENCE_JSON
+    md_path = target / REPORT_MD
+    csv_path = dec_root / MANIFEST_CSV
+    manifest_json_path = dec_root / MANIFEST_JSON
+
+    written_slices = write_verified_slices(analysis, dec_root)
+    rows = manifest_rows(analysis)
+    with open(csv_path, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS)
+        writer.writeheader()
+        writer.writerows(rows)
+
+    ref_written: list[dict[str, object]] = []
+    if ref is not None and want_ref_out:
+        ref_written = write_reference_outputs(ref, Path(args.reference_out))
+
+    manifest_payload = {
+        "schema": "thdpl/decode-manifest/v1",
+        "phase": "04",
+        "artifact": {"path": rel(input_path), "sha256": measured["sha256"], "size": len(data)},
+        "policy": (
+            "only oracle-validated decodes or CRC-authenticated container slices are emitted; "
+            "protected Troy regions without a passing decode oracle stay blocked with no output"
+        ),
+        "counts": {
+            "verified_slices": len(written_slices),
+            "decoded_primary_payloads": 0,
+            "blocked_regions": sum(1 for r in rows if r["status"] == "blocked"),
+            "reference_decodes_written": len(ref_written),
+        },
+        "entries": [
+            {**s, "validation": s["validation"]["method"]}  # type: ignore[index]
+            for s in analysis.verified_slices()
+        ],
+        "blocked_regions": [
+            {
+                "segment": r["segment"],
+                "offset": r["offset"],
+                "length": r["length"],
+                "input_sha256": r["input_sha256"],
+                "classification": r["classification"],
+                "status": "blocked",
+                "output": None,
+            }
+            for r in analysis.regions
+            if r["classification"] != "plaintext-container-structure"
+        ],
+        "written_round_trips": written_slices,
+        "reference": (
+            {
+                "label": ref["label"],
+                "kind": ref["kind"],
+                "sha256": ref["sha256"],
+                "source": ref.get("source"),
+                "lzma_accepted": ref["reference_lzma_accepted"],
+                "written": [
+                    {**r, "output": Path(r["output"]).name}  # type: ignore[index]
+                    for r in ref_written
+                ],
+            }
+            if ref is not None
+            else {"status": "not-supplied"}
+        ),
+    }
+    write_json(manifest_json_path, manifest_payload)
+    # Write reports after manifest so JSON summary and checks stay central.
+    write_json(json_path, analysis.as_dict())
+    md_path.write_text(render_markdown(analysis), encoding="utf-8")
+
+    summary = analysis.summary()
+    echo(f"image          : {analysis.path} ({analysis.size:,} bytes, {hexs(analysis.size)})")
+    echo(f"sha256         : {analysis.sha256}")
+    echo(f"container CRCs : {summary['container_crcs_verified']}/{summary['container_crcs_present']} verified")
+    echo(f"regions        : {summary['regions_classified']} classified; {summary['protected_regions_blocked']} protected -> blocked")
+    echo(f"shared blocks  : {summary['shared_16b_blocks']} cross-region ({summary['shared_16b_blocks_non_pattern_a']} non-PATTERN_A)")
+    echo(f"decoded output : {summary['decoded_payloads']} protected payloads; {summary['verified_slices']} verified container slices")
+    if ref is not None:
+        echo(f"reference      : {ref['kind']} {ref['label']} ({ref['reference_lzma_accepted']} stock LZMA payloads validated, {len(ref_written)} written)")
+    checks = analysis.checks()
+    failed = [c for c in checks if not c["passed"]]
+    echo(f"checks         : {len(checks) - len(failed)}/{len(checks)} passed")
+    for check in failed:
+        echo(f"  FAIL {check['check']}: {check['observed']}")
+
+    outputs: list[dict[str, object]] = []
+    for path in (json_path, md_path, csv_path, manifest_json_path):
+        payload = path.read_bytes()
+        outputs.append(
+            file_record(
+                Path(rel(path)) if not Path(rel(path)).is_absolute() else Path(path.name),
+                hashlib.sha256(payload).hexdigest(),
+                len(payload),
+            )
+        )
+    for record in written_slices:
+        outputs.append(
+            file_record(
+                Path(str(record["output"])) if not args.out_dir and not args.decoded_dir
+                else Path(rel(dec_root / "verified" / f"{record['name']}.bin")),
+                str(record["sha256"]),
+                int(record["size"]),
+            )
+        )
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="transform-analysis",
+                command="python3 tools/decode_payloads scan",
+                input_record={"path": rel(input_path), "sha256": measured["sha256"], "size": len(data)},
+                outputs=outputs,
+                status="ok" if not failed else "failed",
+                notes=(
+                    f"{summary['container_crcs_verified']} container CRCs verified; "
+                    f"{summary['protected_regions_blocked']} protected regions blocked; "
+                    f"0 Troy payloads claimed decoded; {len(written_slices)} verified slices; "
+                    f"{len(failed)} failed checks"
+                ),
+                tool="tools/decode_payloads",
+            ),
+        )
+    echo(f"wrote          : {rel(json_path)}, {rel(md_path)}, {rel(csv_path)}, {rel(manifest_json_path)} + {len(written_slices)} verified slices")
+    return 0 if not failed else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    checks = analysis.checks()
+    passed = sum(1 for c in checks if c["passed"])
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase04-verify/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+        ))
+    else:
+        for check in checks:
+            state = "PASS" if check["passed"] else "FAIL"
+            echo(f"[{state}] {check['check']}")
+            if not check["passed"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_checksums(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    assert analysis.integrity is not None
+    checks = analysis.integrity.checks
+    if args.json:
+        echo(json.dumps({"integrity": [c.as_dict() for c in checks]}, indent=2))
+        return 0 if all(c.verified or not c.present for c in checks) else 1
+    echo(f"{'contract':<22}{'span':<26}{'stored @':<13}{'stored':<12}{'computed':<12}result")
+    for c in checks:
+        if not c.present:
+            continue
+        span = f"[{hexs(c.span_start)},{hexs(c.span_end)})"
+        echo(
+            f"{c.name:<22}{span:<26}{hexs(c.stored_offset or 0):<13}"
+            f"0x{c.stored:08X}  0x{c.computed:08X}  {'PASS' if c.verified else 'FAIL'}"
+        )
+    echo()
+    echo("MPEG-2: poly=0x04C11DB7 init=0xFFFFFFFF refin=false refout=false xorout=0 (stored LE)")
+    echo("!BCV  : CRC-32/zlib over [0, size-16), stored BE")
+    return 0 if all(c.verified or not c.present for c in checks) else 1
+
+
+def cmd_regions(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    if args.json:
+        echo(json.dumps({"regions": analysis.regions, "blockers": analysis.blockers}, indent=2))
+        return 0
+    echo(f"{'segment':<28}{'offset':<11}{'length':>10}  {'status':<22}classification")
+    for r in analysis.regions:
+        echo(f"{r['segment']:<28}{r['offset']:<11}{r['length']:>10}  {r['decode_status']:<22}{r['classification']}")
+    echo()
+    echo(f"{len(analysis.blockers)} explicit blockers recorded (use --json for requirement + oracle).")
+    return 0
+
+
+def cmd_blocks(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    ba = analysis.blocks
+    if args.json:
+        echo(json.dumps(ba, indent=2))
+        return 0
+    echo(f"cross-region shared non-pad 16B blocks : {ba['shared_blocks_total']} ({ba['shared_blocks_non_pattern_a']} non-PATTERN_A)")
+    echo(f"random collision estimate              : {ba['random_collision_estimate']}")
+    echo(f"PATTERN_A total across structured set  : {ba['pattern_a_total']}")
+    pre = ba["pre_header_detail"]  # type: ignore[index]
+    runs = ", ".join(
+        f"[{r['offset']}, {r['end']}) = {r['blocks']} blocks"
+        for r in pre["pattern_a_runs"]  # type: ignore[union-attr]
+    )
+    echo(f"pre-header PATTERN_A runs              : {runs or 'none'}")
+    echo()
+    echo(f"{'region':<16}{'rep16':>7}{'A-count':>9}{'B-count':>9}  8B multi-partner (L/R)")
+    for name, info in ba["structured_regions"].items():  # type: ignore[union-attr]
+        hb = info["half_block_test"]
+        echo(
+            f"{name:<16}{info['repeated_distinct_16b']:>7}{info['pattern_a_count']:>9}"
+            f"{info['pattern_b_count']:>9}  {hb['left_halves_multi_partner']}/{hb['right_halves_multi_partner']}"
+        )
+    return 0
+
+
+def cmd_diff(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    assert analysis.integrity is not None
+    ref = build_reference_comparison(analysis, args, keep_outputs=bool(args.reference_out))
+    if ref is None:
+        raise ArtifactError("diff requires --reference PATH (.bin or .zip)")
+    written = write_reference_outputs(ref, Path(args.reference_out)) if args.reference_out else []
+    public = {k: v for k, v in ref.items() if not k.startswith("_")}
+    public["written_decodes"] = [
+        {**r, "output": Path(r["output"]).name} for r in written  # type: ignore[index]
+    ]
+    if args.out_json:
+        out_path = Path(args.out_json)
+        write_json(out_path, {"schema": "thdpl/reference-diff/v1", "phase": "04", "primary_sha256": analysis.sha256, "reference": public})
+    if args.json:
+        echo(json.dumps(public, indent=2))
+    else:
+        echo(f"reference      : {ref['label']} ({ref['kind']})")
+        echo(f"size / sha256  : {ref['size']:,} bytes / {ref['sha256']}")
+        for c in ref["reference_integrity"]:  # type: ignore[union-attr]
+            if c["present"]:
+                echo(f"  ref {c['name']:<20}: {'PASS' if c['verified'] else 'FAIL'} ({c['computed']})")
+        echo(f"stock LZMA-Alone reference payloads validated : {ref['reference_lzma_accepted']} ({len(written)} written)")
+        diff = ref["aligned_16b_diff"]  # type: ignore[index]
+        echo(
+            f"aligned 16B blocks: identical={diff['identical_nonpad_blocks']} "
+            f"changed={diff['changed_nonpad_blocks']} pad-involved={diff['pad_involved_blocks']} "
+            f"size-delta={diff['tail_size_delta']:+d}"
+        )
+        shared = ref["structured_cross_image_shared_blocks"]  # type: ignore[index]
+        echo(f"structured cross-image shared blocks: {shared['count']} ({shared['non_pattern_a_count']} non-PATTERN_A)")
+        if args.out_json:
+            echo(f"wrote: {rel(Path(args.out_json))}")
+    present = [c for c in ref["reference_integrity"] if c["present"]]  # type: ignore[union-attr]
+    ok = bool(present) and all(c["verified"] for c in present)  # type: ignore[union-attr]
+    return 0 if ok else 1
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    echo(json.dumps({"artifact": analysis.path, "sha256": analysis.sha256, **analysis.summary()}, indent=2))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Entry point
+# --------------------------------------------------------------------------- #
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="decode_payloads",
+        description="PLAN.md PHASE 04 -- verify container integrity, probe transforms, diff references and record exact blockers.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/decode_payloads scan\n"
+            "  python3 tools/decode_payloads verify --json\n"
+            "  python3 tools/decode_payloads diff --reference work/TroyHDPlatinum_v1_2_9.bin --reference-kind same-board\n"
+            "  python3 tools/decode_payloads diff --reference Duosat-Troy-HD-Platinum_v1.2.9_2025-03-10.zip --reference-kind same-board\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    def add_reference(sub: argparse.ArgumentParser, required: bool = False) -> None:
+        sub.add_argument("--reference", metavar="PATH", required=required, help="reference .bin or .zip (read-only)")
+        sub.add_argument("--reference-kind", choices=REFERENCE_KINDS, default="unclassified", help="how the reference relates to this board (default: unclassified)")
+        sub.add_argument("--reference-member", metavar="NAME", help=".bin member name inside a reference .zip")
+        sub.add_argument("--reference-out", metavar="DIR", help="write oracle-validated stock LZMA-Alone reference decodes + manifest here")
+
+    scan_p = subparsers.add_parser("scan", help="write the PHASE 04 evidence JSON, report and decoded/ manifest + verified slices")
+    add_common(scan_p)
+    add_reference(scan_p)
+    scan_p.add_argument("--out-dir", metavar="DIR", help="report output directory (default: reports/)")
+    scan_p.add_argument("--decoded-dir", metavar="DIR", help="manifest/verified-slice directory (default: decoded/, or <out-dir>/decoded)")
+    scan_p.add_argument("--no-log", action="store_true", help="do not append to reports/analysis-log.jsonl")
+    scan_p.set_defaults(func=cmd_scan)
+
+    verify_p = subparsers.add_parser("verify", help="re-check every PHASE 04 invariant")
+    add_common(verify_p)
+    verify_p.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify_p.set_defaults(func=cmd_verify)
+
+    cks_p = subparsers.add_parser("checksums", help="print the verified container CRC contracts")
+    add_common(cks_p)
+    cks_p.add_argument("--json", action="store_true", help="emit machine-readable results")
+    cks_p.set_defaults(func=cmd_checksums)
+
+    reg_p = subparsers.add_parser("regions", help="print per-region transform classification and blockers")
+    add_common(reg_p)
+    reg_p.add_argument("--json", action="store_true", help="emit machine-readable results")
+    reg_p.set_defaults(func=cmd_regions)
+
+    blk_p = subparsers.add_parser("blocks", help="print the cross-region 16-byte block census")
+    add_common(blk_p)
+    blk_p.add_argument("--json", action="store_true", help="emit machine-readable results")
+    blk_p.set_defaults(func=cmd_blocks)
+
+    diff_p = subparsers.add_parser("diff", help="compare against a reference .bin/.zip and verify its container integrity")
+    add_common(diff_p)
+    add_reference(diff_p, required=True)
+    diff_p.add_argument("--out-json", metavar="PATH", help="also write the full diff JSON to PATH")
+    diff_p.add_argument("--json", action="store_true", help="emit machine-readable results")
+    diff_p.set_defaults(func=cmd_diff)
+
+    sum_p = subparsers.add_parser("summary", help="print a short JSON summary")
+    add_common(sum_p)
+    sum_p.set_defaults(func=cmd_summary)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

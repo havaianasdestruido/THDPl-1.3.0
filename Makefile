@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–04 work.
+# Reproducible commands for the PHASE 00–05 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -11,7 +11,10 @@ PYTHON ?= python3
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
-        clean-work clean-reports clean-segments clean-decoded
+        phase05 disassemble verify05 profile05 controls05 mnemonic05 listing05 \
+        ghidra05 esummary phase05-all \
+        clean-work clean-reports clean-segments clean-decoded clean-analysis \
+        clean-disassembly
 
 help:
 	@echo "PHASE 00"
@@ -59,6 +62,18 @@ help:
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
+	@echo ""
+	@echo "PHASE 05"
+	@echo "  make disassemble- write reports/executable-map.{json,csv,md}, reports/address-map.csv,"
+	@echo "                    analysis/firmware-project.json + analysis/firmware.gpr, disassembly/"
+	@echo "  make verify05  - re-check every PHASE 05 invariant (non-zero exit on mismatch)"
+	@echo "  make phase05   - disassemble + verify05 + tests"
+	@echo "  make profile05 - per-region structural profile table"
+	@echo "  make controls05- decoder self-test + classifier positive/negative controls"
+	@echo "  make mnemonic05- the MIPS32 decoder self-test in isolation"
+	@echo "  make listing05 - linear-sweep listing (SEGMENT=payload-3)"
+	@echo "  make ghidra05  - print the Ghidra import recipe"
+	@echo "  make esummary  - one-screen summary of the executable inventory"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -161,16 +176,50 @@ dsummary:
 
 phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
 
+# --- PHASE 05 ---------------------------------------------------------------
+
+disassemble:
+	$(PYTHON) tools/disassemble scan
+
+verify05:
+	$(PYTHON) tools/disassemble verify
+
+phase05: disassemble verify05 test
+
+profile05:
+	$(PYTHON) tools/disassemble profile
+
+controls05:
+	$(PYTHON) tools/disassemble controls
+
+mnemonic05:
+	$(PYTHON) tools/disassemble mnemonic-test
+
+SEGMENT ?= payload-3
+MAX_LINES ?= 40
+listing05:
+	$(PYTHON) tools/disassemble listing --segment $(SEGMENT) --max-lines $(MAX_LINES)
+
+ghidra05:
+	$(PYTHON) tools/disassemble import
+
+esummary:
+	$(PYTHON) tools/disassemble summary
+
+phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 disassemble verify05 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01–04 products (they are reproducible from the image).
+# Remove the *generated* PHASE 01–05 products (they are reproducible from the image).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
 	      reports/platform-evidence.json reports/platform-identification.md \
 	      reports/signature-scan.json reports/signature-scan.md \
-	      reports/transform-pipeline.json reports/transform-pipeline.md
+	      reports/transform-pipeline.json reports/transform-pipeline.md \
+	      reports/executable-map.json reports/executable-map.csv reports/executable-map.md \
+	      reports/address-map.csv
 
 # Remove the carved segments (regenerate with `make carve`).
 clean-segments:
@@ -181,3 +230,12 @@ clean-segments:
 # passes its oracle; the manifest is kept as the tracked record).
 clean-decoded:
 	find decoded -maxdepth 1 -name '*.bin' -delete
+
+# Remove the PHASE 05 project description and stub (regenerate with `make disassemble`).
+clean-analysis:
+	rm -f analysis/firmware-project.json analysis/firmware.gpr
+
+# Remove the PHASE 05 listings (regenerate with `make disassemble`).
+clean-disassembly:
+	find disassembly -maxdepth 1 -name '*.lst' -delete
+	rm -f disassembly/index.json

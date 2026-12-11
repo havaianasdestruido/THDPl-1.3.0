@@ -16,8 +16,13 @@ __pycache__/
 venv/
 
 # --- analysis tooling scratch (PHASE 05+) -----------------------------------
+# A real Ghidra project (*.gpr + *.rep/) is a large binary/lock-file directory,
+# so it is ignored. What PHASE 05 tracks instead is the declarative project
+# stub (analysis/firmware.gpr, same name, text form) plus the JSON project
+# description -- both reproducible from `python3 tools/disassemble scan`.
 *.gpr
-*.rep
+!analysis/firmware.gpr
+*.rep/
 *.lock
 
 # --- OS noise ---------------------------------------------------------------

@@ -16,7 +16,9 @@ __pycache__/
 venv/
 
 # --- analysis tooling scratch (PHASE 05+) -----------------------------------
-*.gpr
+# A *binary* Ghidra project is scratch: it cannot be regenerated without Ghidra,
+# so the tracked project is the deterministic JSON form produced by
+# `make project05` (analysis/firmware.gpr). The binary forms stay ignored.
 *.rep
 *.lock
 

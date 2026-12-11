@@ -1,0 +1,589 @@
+#!/usr/bin/env python3
+"""PLAN.md PHASE 05: inventory executable code and build the disassembly project.
+
+Usage
+-----
+    python3 tools/build_disassembly scan      # write reports/executable-map.{csv,json},
+                                              #   reports/disassembly-report.md,
+                                              #   analysis/firmware.gpr,
+                                              #   analysis/memory-map.json and disassembly/
+    python3 tools/build_disassembly verify    # re-check every PHASE 05 invariant
+    python3 tools/build_disassembly regions   # per-region code/data table
+    python3 tools/build_disassembly census    # anchor census over the firmware
+    python3 tools/build_disassembly blocks    # memory blocks of the project
+    python3 tools/build_disassembly listing NAME  # one listing (control modules only)
+    python3 tools/build_disassembly summary   # short machine-readable summary
+
+The scanner is read-only with respect to the image. It re-derives PHASE 04's
+per-region verdicts in memory (no files are written outside ``reports/``,
+``analysis/`` and ``disassembly/``), then censuses every 32-bit word of every
+carved region against exact-mask instruction anchors in four byte orders.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 05 invariant failed
+    2  the firmware image is missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    REPO_ROOT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.container import hexs, write_json
+from thdpl.disassembly import (
+    PHASE,
+    TOOLCHAIN_RECORD,
+    DisassemblyAnalysis,
+    deep_verification,
+    executable_map_rows,
+    probe_disassemblers,
+    render_markdown,
+)
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+TOOL_NAME = "tools/build_disassembly"
+EVIDENCE_JSON = "executable-map.json"
+REPORT_MD = "disassembly-report.md"
+CSV_NAME = "executable-map.csv"
+PROJECT_NAME = "firmware.gpr"
+MEMORY_MAP_NAME = "memory-map.json"
+LISTINGS_DIR = "disassembly"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def rel(path: Path) -> str:
+    return display_path(path)
+
+
+def reports_dir() -> Path:
+    return REPO_ROOT / "reports"
+
+
+def analysis_dir() -> Path:
+    return REPO_ROOT / "analysis"
+
+
+def disassembly_dir() -> Path:
+    return REPO_ROOT / LISTINGS_DIR
+
+
+# --------------------------------------------------------------------------- #
+# Loading
+# --------------------------------------------------------------------------- #
+
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    """Resolve, verify against the baseline, and read the image (read-only)."""
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"record expects {expectations['sha256']}. PHASE 05 analyses the baselined "
+            "artifact only; re-baseline deliberately before analysing a different sample."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(
+            f"{rel(input_path)} is {len(data)} bytes, expected {expectations['size_bytes']}."
+        )
+    return input_path, data, measured
+
+
+def build_scan(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str], DisassemblyAnalysis]:
+    """The fast layer: consume the committed PHASE 04 verdicts."""
+    input_path, data, measured = load_image(args)
+    analysis = DisassemblyAnalysis(
+        data=data, path=rel(input_path), sha256=measured["sha256"]
+    ).analyze()
+    return input_path, data, measured, analysis
+
+
+def build_analysis(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str], DisassemblyAnalysis]:
+    """The deep layer: re-run PHASE 04 from the bytes, then PHASE 05 on top."""
+    input_path, data, measured = load_image(args)
+    analysis = deep_verification(
+        data, rel(input_path), measured["sha256"]
+    )
+    return input_path, data, measured, analysis
+
+
+# --------------------------------------------------------------------------- #
+# Product audit (used by verify)
+# --------------------------------------------------------------------------- #
+
+
+def _product_audit(analysis: DisassemblyAnalysis) -> list[dict[str, object]]:
+    """Committed products must equal a fresh render of the analysis."""
+    from thdpl.container import write_json
+    import io
+    import tempfile
+
+    out: list[dict[str, object]] = []
+
+    def add(name: str, ok: bool, observed: object) -> None:
+        out.append(
+            {
+                "check": name,
+                "expected": "committed product equals a fresh render",
+                "observed": observed,
+                "passed": bool(ok),
+            }
+        )
+
+    md_path = reports_dir() / REPORT_MD
+    fresh_md = render_markdown(analysis)
+    if md_path.is_file():
+        add("product-report-current",
+            md_path.read_text(encoding="utf-8") == fresh_md,
+            "disassembly-report.md")
+    else:
+        add("product-report-current", False, "missing")
+
+    json_path = reports_dir() / EVIDENCE_JSON
+    if json_path.is_file():
+        committed = json.loads(json_path.read_text(encoding="utf-8"))
+        fresh = analysis.as_dict()
+        same = all(committed.get(key) == fresh.get(key) for key in
+                   ("artifact", "summary", "regions", "anchor_census", "checks",
+                    "isa_decoders", "controls", "listings"))
+        add("product-map-current", same, "executable-map.json")
+    else:
+        add("product-map-current", False, "missing")
+
+    project_path = analysis_dir() / PROJECT_NAME
+    if project_path.is_file():
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / PROJECT_NAME
+            write_json(path, analysis.project())
+            add("product-project-current",
+                path.read_bytes() == project_path.read_bytes(),
+                "analysis/firmware.gpr")
+    else:
+        add("product-project-current", False, "missing")
+
+    map_path = analysis_dir() / MEMORY_MAP_NAME
+    if map_path.is_file():
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / MEMORY_MAP_NAME
+            write_json(path, analysis.as_dict()["memory_map"])
+            add("product-memory-map-current",
+                path.read_bytes() == map_path.read_bytes(),
+                "analysis/memory-map.json")
+    else:
+        add("product-memory-map-current", False, "missing")
+
+    index_path = disassembly_dir() / "index.json"
+    if index_path.is_file():
+        committed = json.loads(index_path.read_text(encoding="utf-8"))
+        add("product-listing-index-current",
+            committed.get("entries") == analysis.listings,
+            "disassembly/index.json")
+    else:
+        add("product-listing-index-current", False, "missing")
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured, analysis = build_scan(args)
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    project_root = analysis_dir()
+    project_root.mkdir(parents=True, exist_ok=True)
+    listing_root = disassembly_dir()
+    listing_root.mkdir(parents=True, exist_ok=True)
+
+    # --- report products --------------------------------------------------- #
+    json_path = target / EVIDENCE_JSON
+    write_json(json_path, analysis.as_dict())
+
+    md_path = target / REPORT_MD
+    md_path.write_text(render_markdown(analysis), encoding="utf-8")
+
+    csv_path = target / CSV_NAME
+    fieldnames = [
+        "region", "file_offset", "length", "address", "address_source",
+        "address_confidence", "carve_confidence", "transform_verdict",
+        "code_class", "executable", "permissions", "words",
+        "exact_anchor_hits", "strong_prologue_windows", "entropy",
+    ]
+    with open(csv_path, "w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, extrasaction="ignore")
+        writer.writeheader()
+        writer.writerows(executable_map_rows(analysis))
+
+    # --- project products -------------------------------------------------- #
+    project_path = project_root / PROJECT_NAME
+    write_json(project_path, analysis.project())
+    map_path = project_root / MEMORY_MAP_NAME
+    write_json(map_path, analysis.as_dict()["memory_map"])
+
+    # --- listings ---------------------------------------------------------- #
+    listing_outputs: list[dict[str, object]] = []
+    stale = [
+        path for path in listing_root.glob("*.jsonl")
+        if path.stem not in {item["region"] for item in analysis.listings}
+    ]
+    for path in stale:
+        path.unlink()
+    for item in analysis.listings:
+        if not item["listing"]:
+            continue
+        name = str(item["region"])
+        rows = None
+        for module in analysis.controls:
+            if module["module"] == name:
+                rows = module["rows"]
+                break
+        if rows is None:
+            # A firmware region that became listable (never in this image).
+            record = analysis._record_for(name)
+            from thdpl.disassembly import disassemble_region
+
+            rows = disassemble_region(data, record)
+        path = listing_root / f"{name}.jsonl"
+        with open(path, "w", encoding="utf-8") as handle:
+            for row in rows:
+                handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        listing_outputs.append(
+            file_record(
+                Path(rel(path)),
+                hashlib.sha256(path.read_bytes()).hexdigest(),
+                path.stat().st_size,
+            )
+        )
+    index_path = listing_root / "index.json"
+    write_json(
+        index_path,
+        {
+            "schema": "thdpl/disassembly-index/v1",
+            "phase": PHASE,
+            "artifact": {
+                "path": rel(input_path),
+                "sha256": measured["sha256"],
+                "size": len(data),
+            },
+            "processor": analysis.summary()["processor"],
+            "entries": analysis.listings,
+            "note": (
+                "one entry per carved region and per control module; only regions with "
+                "a listing file contain decoded instructions, and every firmware region "
+                "is blocked until its PHASE 04 transform clears"
+            ),
+        },
+    )
+
+    summary = analysis.summary()
+    echo(f"image        : {analysis.path} ({analysis.size:,} bytes, {hexs(analysis.size)})")
+    echo(f"sha256       : {analysis.sha256}")
+    echo(f"regions      : {summary['regions']} catalogued, "
+         f"{summary['executable_regions']} code, {summary['encoded_regions']} encoded")
+    echo(f"blocks       : {summary['blocks']} (MIPS:LE:32:default project)")
+    echo(f"anchor census: {summary['words_censused']:,} words, "
+         f"{summary['exact_anchor_hits']} exact-anchor hits")
+    echo(f"controls     : {', '.join(c['module'] for c in analysis.controls)} listed")
+    checks = analysis.checks()
+    failed = [check for check in checks if not check["passed"]]
+    echo(f"checks       : {len(checks) - len(failed)}/{len(checks)} passed")
+    for check in failed:
+        echo(f"  FAIL {check['check']}: {check['observed']}")
+
+    outputs = []
+    for path in (json_path, md_path, csv_path, project_path, map_path, index_path):
+        payload = path.read_bytes()
+        outputs.append(file_record(Path(rel(path)), hashlib.sha256(payload).hexdigest(), len(payload)))
+    outputs.extend(listing_outputs)
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="disassembly-inventory",
+                command="python3 tools/build_disassembly scan",
+                input_record={
+                    "path": rel(input_path),
+                    "sha256": measured["sha256"],
+                    "size": len(data),
+                },
+                outputs=outputs,
+                status="ok" if not failed else "failed",
+                notes=(
+                    f"{summary['regions']} regions catalogued, "
+                    f"{summary['executable_regions']} executable, "
+                    f"{summary['words_censused']} words censused, "
+                    f"{len(failed)} failed checks"
+                ),
+            ),
+        )
+    echo(f"wrote        : {rel(json_path)}, {rel(md_path)}, {rel(csv_path)},")
+    echo(f"               {rel(project_path)}, {rel(map_path)},")
+    echo(f"               {rel(index_path)} + {len(listing_outputs)} listing files")
+    return 0 if not failed else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    """Deep verification: PHASE 04 re-run + PHASE 05 checks + product audit."""
+    input_path, data, measured, analysis = build_analysis(args)
+    checks = list(analysis.checks())
+    # The scan layer consumes the committed PHASE 04 verdicts; verify proves
+    # they are the verdicts PHASE 04 produces from these bytes *now*.
+    deep_decode = analysis.decode
+    assert deep_decode is not None
+    phase04 = deep_decode.checks()
+    phase04_failed = [check for check in phase04 if not check["passed"]]
+    checks.append(
+        {
+            "check": "phase04-verdicts-current",
+            "expected": f"{len(phase04)} PHASE 04 checks",
+            "observed": f"{len(phase04) - len(phase04_failed)}/{len(phase04)} PHASE 04 checks passed",
+            "passed": not phase04_failed,
+            "note": "PHASE 05 scan consumes the committed PHASE 04 verdicts; verify "
+                    "re-derives them from the image",
+        }
+    )
+    checks.extend(_product_audit(analysis))
+    passed = sum(1 for check in checks if check["passed"])
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase05-verify/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+        ))
+    else:
+        for check in checks:
+            state = "PASS" if check["passed"] else "FAIL"
+            echo(f"[{state}] {check['check']}")
+            if not check["passed"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+        # The live probe is printed, never written into a product: the
+        # products must stay host-independent (see TOOLCHAIN_RECORD).
+        probe = probe_disassemblers()
+        echo()
+        echo("toolchain on this host (informational; not part of any product)")
+        echo(f"  python {probe['host']['python']} on {probe['host']['platform']}")
+        for name, info in sorted(probe["tools"].items()):
+            if info["available"]:
+                extra = ""
+                if name == "objdump":
+                    extra = (f" (can_disassemble_mips="
+                             f"{info.get('can_disassemble_mips')})")
+                elif info.get("version"):
+                    extra = f" ({info['version']})"
+                echo(f"  {name}: {info['path']}{extra}")
+        echo(f"  MIPS-capable external disassembler: "
+             f"{'yes' if probe['can_disassemble_mips'] else 'no'}")
+        echo(f"  reproduction needs: {TOOLCHAIN_RECORD['reproduces_this_phase']['python']}, "
+             f"packages {TOOLCHAIN_RECORD['reproduces_this_phase']['packages']}")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_regions(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    rows = executable_map_rows(analysis)
+    if args.json:
+        echo(json.dumps(rows, indent=2))
+        return 0
+    echo(f"{'region':<34} {'offset':>10} {'length':>10} {'address':>10} {'class':<34} perms")
+    for row in rows:
+        echo(f"{row['region']:<34} {row['file_offset']:>10} {row['length']:>10} "
+             f"{row['address']:>10} {row['code_class']:<34} {row['permissions']}")
+    return 0
+
+
+def cmd_census(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/anchor-census/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "rows": analysis.census,
+                "summary": analysis.census_summary(),
+            },
+            indent=2,
+        ))
+        return 0
+    totals = analysis.census_summary()
+    from thdpl import isa
+
+    echo(f"{'anchor':<14} {'bits':>4} {'observed':>10} {'expected':>12} {'p(over)':>10}")
+    for anchor in isa.MIPS_ANCHORS + isa.ARM_ANCHORS:
+        entry = totals.get(anchor.name, {"observed": 0})
+        observed = int(entry["observed"])
+        if anchor.name == "nop":
+            echo(f"{anchor.name:<14} {anchor.fixed_bits:>4} {observed:>10,} "
+                 f"{'(scoped)':>12} {'n/a':>10}   outside zero-fill runs")
+            continue
+        expected = analysis.summary()["words_censused"] * anchor.chance_rate()
+        p = isa.poisson_tail(observed, expected)
+        echo(f"{anchor.name:<14} {anchor.fixed_bits:>4} {observed:>10,} "
+             f"{expected:>12.3f} {p:>10.3g}")
+    return 0
+
+
+def cmd_blocks(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    blocks = analysis.blocks
+    if args.json:
+        echo(json.dumps({"blocks": blocks}, indent=2))
+        return 0
+    echo(f"{'name':<34} {'address':>10} {'length':>10} {'perm':>5} {'raw':>4}  verdict")
+    for block in blocks:
+        echo(f"{block['name']:<34} {block['address']:>10} {block['length']:>10} "
+             f"{block['permissions']:>5} {str(block['raw_only']):>4}  {block['transform_verdict']}")
+    return 0
+
+
+def cmd_listing(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    wanted = args.name
+    for module in analysis.controls:
+        if module["module"] == wanted or (wanted == "mips" and module["isa"] == "mips32") \
+                or (wanted == "arm" and module["isa"] == "arm32"):
+            for row in module["rows"]:
+                echo(f"{row['address']}  {row['word']}  {row['mnemonic']} {row['operands']}")
+            return 0
+    for item in analysis.listings:
+        if item["region"] == wanted:
+            if not item["listing"]:
+                echo(f"ERROR: region {wanted!r} has no listing: {item['status']}")
+                echo("Refusing to disassemble encoded bytes; see reports/disassembly-report.md §7.")
+                return 1
+            path = REPO_ROOT / str(item["listing"])
+            for line in path.read_text(encoding="utf-8").splitlines():
+                row = json.loads(line)
+                echo(f"{row['address']}  {row['word']}  {row['mnemonic']} {row['operands']}")
+            return 0
+    echo(f"ERROR: unknown region {wanted!r}")
+    echo("Known: " + ", ".join(sorted(item["region"] for item in analysis.listings)))
+    return 1
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    echo(json.dumps(
+        {
+            "artifact": analysis.path,
+            "sha256": analysis.sha256,
+            **analysis.summary(),
+        },
+        indent=2,
+    ))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Entry point
+# --------------------------------------------------------------------------- #
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="build_disassembly",
+        description="PLAN.md PHASE 05 -- executable-code inventory and disassembly project.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/build_disassembly scan\n"
+            "  python3 tools/build_disassembly verify --json\n"
+            "  python3 tools/build_disassembly census\n"
+            "  python3 tools/build_disassembly listing mips\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan_parser = subparsers.add_parser(
+        "scan", help="write the executable map, report and disassembly project"
+    )
+    add_common(scan_parser)
+    scan_parser.add_argument("--out-dir", metavar="DIR", help="output directory (default: reports/)")
+    scan_parser.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    scan_parser.set_defaults(func=cmd_scan)
+
+    verify_parser = subparsers.add_parser("verify", help="re-check every PHASE 05 invariant")
+    add_common(verify_parser)
+    verify_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify_parser.set_defaults(func=cmd_verify)
+
+    regions_parser = subparsers.add_parser("regions", help="per-region code/data table")
+    add_common(regions_parser)
+    regions_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    regions_parser.set_defaults(func=cmd_regions)
+
+    census_parser = subparsers.add_parser("census", help="anchor census over the firmware")
+    add_common(census_parser)
+    census_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    census_parser.set_defaults(func=cmd_census)
+
+    blocks_parser = subparsers.add_parser("blocks", help="memory blocks of the project")
+    add_common(blocks_parser)
+    blocks_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    blocks_parser.set_defaults(func=cmd_blocks)
+
+    listing_parser = subparsers.add_parser("listing", help="print one listing (control modules)")
+    add_common(listing_parser)
+    listing_parser.add_argument("name", help="region or control module name ('mips' / 'arm')")
+    listing_parser.set_defaults(func=cmd_listing)
+
+    summary_parser = subparsers.add_parser("summary", help="print a short summary")
+    add_common(summary_parser)
+    summary_parser.set_defaults(func=cmd_summary)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

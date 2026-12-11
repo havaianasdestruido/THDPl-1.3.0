@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–04 work.
+# Reproducible commands for the PHASE 00–05 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -11,7 +11,8 @@ PYTHON ?= python3
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
-        clean-work clean-reports clean-segments clean-decoded
+        phase05 project05 verify05 regions05 census05 blocks05 listing05 summary05 phase05-all \
+        clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
 
 help:
 	@echo "PHASE 00"
@@ -55,10 +56,23 @@ help:
 	@echo "  make keys04    - print the key-hunt candidates, oracles and hits"
 	@echo "  make dsummary  - one-screen summary of the decode analysis"
 	@echo ""
+	@echo ""
+	@echo "PHASE 05"
+	@echo "  make project05 - write reports/executable-map.{json,csv}, the report, analysis/firmware.gpr,"
+	@echo "                   analysis/memory-map.json and disassembly/"
+	@echo "  make verify05  - re-check every PHASE 05 invariant (re-runs PHASE 04 and audits the products)"
+	@echo "  make phase05   - decode + project05 + verify05 + tests"
+	@echo "  make regions05 - per-region code/data table"
+	@echo "  make census05  - exact-mask instruction-anchor census"
+	@echo "  make blocks05  - memory blocks of the disassembly project"
+	@echo "  make listing05 - list a control module (make listing05 NAME=arm)"
+	@echo "  make summary05 - one-screen summary of the PHASE 05 analysis"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
+	@echo "  make phase05-all - phase05 together with the PHASE 00–04 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -161,6 +175,36 @@ dsummary:
 
 phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
 
+# --- PHASE 05 ---------------------------------------------------------------
+
+project05:
+	$(PYTHON) tools/build_disassembly scan
+
+verify05:
+	$(PYTHON) tools/build_disassembly verify
+
+# `verify` is mandatory in this target: the scan layer consumes PHASE 04's
+# committed verdicts, and verify is what re-derives them from the image.
+phase05: decode project05 verify05 test
+
+regions05:
+	$(PYTHON) tools/build_disassembly regions
+
+census05:
+	$(PYTHON) tools/build_disassembly census
+
+blocks05:
+	$(PYTHON) tools/build_disassembly blocks
+
+NAME ?= mips
+listing05:
+	$(PYTHON) tools/build_disassembly listing $(NAME)
+
+summary05:
+	$(PYTHON) tools/build_disassembly summary
+
+phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -181,3 +225,11 @@ clean-segments:
 # passes its oracle; the manifest is kept as the tracked record).
 clean-decoded:
 	find decoded -maxdepth 1 -name '*.bin' -delete
+
+# Remove the PHASE 05 project and listings (regenerate with `make project05`).
+clean-analysis:
+	rm -f analysis/firmware.gpr analysis/memory-map.json
+
+clean-disassembly:
+	rm -f disassembly/index.json
+	find disassembly -maxdepth 1 -name '*.jsonl' -delete

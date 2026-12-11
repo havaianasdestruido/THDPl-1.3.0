@@ -208,6 +208,34 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 05 — Inventory executable code and establish a correct disassembly project
 
+**Status: complete.** See [`reports/disassembly-report.md`](reports/disassembly-report.md)
+for the result, `reports/executable-map.{json,csv}` for the machine-readable map,
+`analysis/firmware.gpr` + `analysis/memory-map.json` for the disassembly project,
+`disassembly/` for the listings/index, and `tools/build_disassembly` for the
+scanner. Reproduce with `make phase05`.
+
+Findings from this phase (all re-derived from the bytes and the PHASE 04 verdicts):
+
+- **no stored region is executable code**: 3,289,531 words censused against
+  exact-mask MIPS32 and ARM32 instruction anchors in four byte orders (LE, BE,
+  16-bit swap ×2) yield zero `jr $ra` / `eret` / `syscall` / `jalr $ra`, zero
+  `bx lr` / `mov pc, lr`, and zero function-prologue windows — at a chance
+  expectation of ~0.002 exact hits, this is a decisive negative;
+- **both ISA candidates have a self-tested decoder** (20 MIPS32 + 11 ARM32
+  hand-assembled vectors) plus synthetic MIPS/ARM control modules that prove
+  the anchors fire on real code, so the negative is not a decoder artefact;
+- **the disassembly project is complete and importable** (`MIPS:LE:32:default`,
+  16 blocks with file offsets, addresses, permissions and PHASE 04 verdicts);
+  encoded regions are marked `raw_only` and non-executable, so ciphertext can
+  never be disassembled as code;
+- **Ghidra is not installed in the analysis environment**: the project is the
+  deterministic JSON form (`docs/disassembly-project.md`) carrying the exact
+  Ghidra import settings, and the limitation is stated in the report;
+- `make verify05` re-runs PHASE 04 and audits every committed product
+  (28/28 checks), including a host-independence check that no product carries
+  a raw libm-derived float (those differ between glibc versions and would
+  break the CI staleness audit on a different machine).
+
 **Objective:** find all machine-code regions and decode them with the correct processor model.
 
 **Tasks**

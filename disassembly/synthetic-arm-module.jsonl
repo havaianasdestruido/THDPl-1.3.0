@@ -1,0 +1,5 @@
+{"address": "0x80010000", "file_offset": "0x0000000", "word": "0xE92D4008", "mnemonic": "push", "operands": "sp!, {r3, lr}", "kind": "store", "target": null, "link": false, "delay_slot": false, "valid": true, "note": ""}
+{"address": "0x80010004", "file_offset": "0x0000004", "word": "0xE1A00000", "mnemonic": "mov", "operands": "r0, r0", "kind": "arith", "target": null, "link": false, "delay_slot": false, "valid": true, "note": ""}
+{"address": "0x80010008", "file_offset": "0x0000008", "word": "0xEB000000", "mnemonic": "bl", "operands": "0x80010010", "kind": "call", "target": "0x80010010", "link": true, "delay_slot": false, "valid": true, "note": ""}
+{"address": "0x8001000C", "file_offset": "0x000000C", "word": "0xE8BD8008", "mnemonic": "pop", "operands": "sp!, {r3, pc}", "kind": "return", "target": null, "link": false, "delay_slot": true, "valid": true, "note": ""}
+{"address": "0x80010010", "file_offset": "0x0000010", "word": "0xE12FFF1E", "mnemonic": "bx", "operands": "lr", "kind": "return", "target": null, "link": false, "delay_slot": true, "valid": true, "note": ""}

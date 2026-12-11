@@ -12,7 +12,7 @@ PYTHON ?= python3
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
         phase05 project05 verify05 regions05 census05 blocks05 listing05 summary05 phase05-all \
-        clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
+        phase06 verify06 phase06-all clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
 
 help:
 	@echo "PHASE 00"
@@ -204,6 +204,17 @@ summary05:
 	$(PYTHON) tools/build_disassembly summary
 
 phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 test
+
+# --- PHASE 06 ---------------------------------------------------------------
+
+# PHASE 06 reports are evidence-led static reconstructions; this target checks
+# the documented artifact identity and consistency with the PHASE 05 index.
+phase06:
+	$(PYTHON) -m unittest discover -s tests -p 'test_phase06.py' -v
+
+verify06: phase06
+
+phase06-all: phase05-all verify06
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

@@ -1,0 +1,1843 @@
+{
+  "schema": "thdpl/xrefs/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "string_xrefs": [
+    {
+      "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "length": 45,
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F01E",
+          "block": "0x007F01C"
+        },
+        {
+          "offset": "0x0CBA102",
+          "block": "0x0CBA100"
+        }
+      ],
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "verdict": "download-parameter",
+      "credential_reading": "rejected -- the user component 'user name' is a literal placeholder (embedded space), matching the documented Sunplus/Sunmedia reference template (PHASE 02 E03/E04)",
+      "url": {
+        "scheme": "tftp",
+        "host": "cdtftp01",
+        "path": "user name/rom_net_upgrade.bin",
+        "user_component": "user name",
+        "file_name": "rom_net_upgrade.bin"
+      },
+      "plan_answer": "download parameter (TFTP endpoint + image name), not a credential: the user component is a placeholder default",
+      "confidence": "probable"
+    },
+    {
+      "text": "demo_1500",
+      "length": 9,
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F04C",
+          "block": "0x007F04A"
+        },
+        {
+          "offset": "0x0CBA130",
+          "block": "0x0CBA12E"
+        }
+      ],
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "verdict": "boot-parameter",
+      "credential_reading": "not applicable",
+      "url": null,
+      "plan_answer": "boot/platform parameter: model/demo identifier token",
+      "confidence": "probable"
+    },
+    {
+      "text": "demo_1500@sunmedia",
+      "length": 18,
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F056",
+          "block": "0x007F054"
+        },
+        {
+          "offset": "0x0CBA13A",
+          "block": "0x0CBA138"
+        }
+      ],
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "verdict": "boot-parameter",
+      "credential_reading": "not applicable",
+      "url": null,
+      "plan_answer": "boot/platform parameter: `model@vendor` platform identity tag (model 'demo_1500', vendor 'sunmedia')",
+      "confidence": "probable"
+    }
+  ],
+  "field_xrefs": [
+    {
+      "source": "descriptor-record@0x0010000",
+      "field": "+0x0C",
+      "kind": "walks-to",
+      "target": "descriptor-record@0x0026400",
+      "value": "0x0026400",
+      "confidence": "probable"
+    },
+    {
+      "source": "descriptor-record@0x0010000",
+      "field": "+0x10",
+      "kind": "declares",
+      "target": "0x0010400",
+      "value": "0x0010400",
+      "confidence": "probable"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "field": "+0x0C",
+      "kind": "walks-to",
+      "target": "descriptor-record@0x0080000",
+      "value": "0x0080000",
+      "confidence": "probable"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "field": "+0x10",
+      "kind": "declares",
+      "target": "0x0026800",
+      "value": "0x0026800",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0026420",
+      "field": "+0x0C",
+      "kind": "declares",
+      "target": "0x003BC00",
+      "value": "0x003BC00",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0026420",
+      "field": "+0x14",
+      "kind": "loads-to",
+      "target": "0x816B8B40",
+      "value": "0x816B8B40",
+      "confidence": "probable"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "field": "+0x0C",
+      "kind": "walks-to",
+      "target": null,
+      "value": "0x0000000",
+      "confidence": "probable"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "field": "+0x10",
+      "kind": "declares",
+      "target": "0x0081000",
+      "value": "0x0081000",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0080020",
+      "field": "+0x0C",
+      "kind": "declares",
+      "target": "0x01FE000",
+      "value": "0x01FE000",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0080020",
+      "field": "+0x14",
+      "kind": "loads-to",
+      "target": "0x81EBC170",
+      "value": "0x81EBC170",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0080854",
+      "field": "+0x0C",
+      "kind": "declares",
+      "target": "0x0CB9000",
+      "value": "0x0CB9000",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0080854",
+      "field": "+0x14",
+      "kind": "loads-to",
+      "target": "0x85D67400",
+      "value": "0x85D67400",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0080870",
+      "field": "+0x0C",
+      "kind": "declares",
+      "target": "0x0CBA000",
+      "value": "0x0CBA000",
+      "confidence": "probable"
+    },
+    {
+      "source": "sub-entry 0x0080870",
+      "field": "+0x14",
+      "kind": "loads-to",
+      "target": "0x9E000000",
+      "value": "0x9E000000",
+      "confidence": "probable"
+    },
+    {
+      "source": "sphe-header-area",
+      "field": "+0x0C",
+      "kind": "declares-region-length",
+      "target": "0x0C3A000",
+      "value": "0x0C3A000",
+      "confidence": "probable (PHASE 01 reading)"
+    }
+  ],
+  "dword_xrefs": [
+    {
+      "region": "descriptor-record@0x0010000",
+      "field_offset": "0x001000C",
+      "relative": "+0x0C",
+      "value": "0x00026400",
+      "references": "descriptor-record-2",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "field_offset": "0x0010010",
+      "relative": "+0x10",
+      "value": "0x00010400",
+      "references": "payload-1",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "field_offset": "0x0010018",
+      "relative": "+0x18",
+      "value": "0x8FF00000",
+      "references": "lma-payload-1",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "field_offset": "0x002640C",
+      "relative": "+0x0C",
+      "value": "0x00080000",
+      "references": "descriptor-record-3",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "field_offset": "0x0026410",
+      "relative": "+0x10",
+      "value": "0x00026800",
+      "references": "payload-2",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "field_offset": "0x0026418",
+      "relative": "+0x18",
+      "value": "0x81600000",
+      "references": "lma-payload-2",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "field_offset": "0x002642C",
+      "relative": "+0x2C",
+      "value": "0x0003BC00",
+      "references": "mid-payload",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "field_offset": "0x0026434",
+      "relative": "+0x34",
+      "value": "0x816B8B40",
+      "references": "lma-mid-payload",
+      "confidence": "probable"
+    },
+    {
+      "region": "loader-record",
+      "field_offset": "0x0054A80",
+      "relative": "+0x08",
+      "value": "0x00010000",
+      "references": "descriptor-record-1",
+      "confidence": "probable"
+    },
+    {
+      "region": "loader-record",
+      "field_offset": "0x0054AB0",
+      "relative": "+0x38",
+      "value": "0x00080000",
+      "references": "descriptor-record-3",
+      "confidence": "probable"
+    },
+    {
+      "region": "loader-record",
+      "field_offset": "0x0054AC4",
+      "relative": "+0x4C",
+      "value": "0x00080000",
+      "references": "descriptor-record-3",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x0080010",
+      "relative": "+0x10",
+      "value": "0x00081000",
+      "references": "payload-3",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x0080018",
+      "relative": "+0x18",
+      "value": "0x80010000",
+      "references": "lma-payload-3",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x0080034",
+      "relative": "+0x34",
+      "value": "0x81EBC170",
+      "references": "lma-bulk-tail",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x0080860",
+      "relative": "+0x860",
+      "value": "0x00CB9000",
+      "references": "pre-header",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x0080868",
+      "relative": "+0x868",
+      "value": "0x85D67400",
+      "references": "lma-pre-header",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x008087C",
+      "relative": "+0x87C",
+      "value": "0x00CBA000",
+      "references": "sphe-header-area",
+      "confidence": "probable"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "field_offset": "0x0080884",
+      "relative": "+0x884",
+      "value": "0x9E000000",
+      "references": "lma-sphe-header-area",
+      "confidence": "probable"
+    },
+    {
+      "region": "sphe-header-area",
+      "field_offset": "0x0CBA00C",
+      "relative": "+0x0C",
+      "value": "0x00C3A000",
+      "references": "sphe-region-length",
+      "confidence": "probable"
+    }
+  ],
+  "shared_fragments": [
+    {
+      "length": 77,
+      "maximal_length": 77,
+      "hex": "4b00746674703a2f2f63647466747030312f75736572206e616d652f726f6d5f6e65745f757067726164652e62696e0064656d6f5f313530300064656d6f5f313530304073756e6d6564696100",
+      "text": "K.tftp://cdtftp01/user name/rom_net_upgrade.bin.demo_1500.demo_1500@sunmedia.",
+      "occurrences": [
+        {
+          "region": "metadata-block-1",
+          "offset": "0x007F01C"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA100"
+        }
+      ],
+      "regions": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.052,
+      "expected_random": "2.31e-178",
+      "reading": "meaningful by construction (chance expectation ~0)"
+    },
+    {
+      "length": 57,
+      "maximal_length": 75,
+      "hex": "020000800000000000000000000000000000000000000000000000000200008000000000000000000000000000000000000000000000000002",
+      "text": ".........................................................",
+      "occurrences": [
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026458"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080058"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080074"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080090"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080100"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008011C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080138"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080154"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080170"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008018C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801A8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801C4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801E0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801FC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080218"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080234"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080250"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008026C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080288"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802A4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802C0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802DC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802F8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080314"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080330"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008034C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080368"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080384"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803A0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803BC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803D8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803F4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080410"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008042C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080448"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080464"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080480"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008049C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804B8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804D4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804F0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008050C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080528"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080544"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080560"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008057C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080598"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805B4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805D0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805EC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080608"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080624"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080640"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008065C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080678"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080694"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806B0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806CC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806E8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080704"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080720"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008073C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080758"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080774"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080790"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080800"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008081C"
+        }
+      ],
+      "regions": [
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "fill_fraction": 0.912,
+      "expected_random": "3.38e-130",
+      "reading": "fill-dominated (shared zero fields / empty sub-entry slots)"
+    },
+    {
+      "length": 32,
+      "maximal_length": 57,
+      "hex": "0200008000000000000000000000000000000000000000000000000002000080",
+      "text": "................................",
+      "occurrences": [
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026458"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080058"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080074"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080090"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080100"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008011C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080138"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080154"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080170"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008018C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801A8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801C4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801E0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801FC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080218"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080234"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080250"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008026C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080288"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802A4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802C0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802DC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802F8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080314"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080330"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008034C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080368"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080384"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803A0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803BC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803D8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803F4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080410"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008042C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080448"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080464"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080480"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008049C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804B8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804D4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804F0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008050C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080528"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080544"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080560"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008057C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080598"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805B4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805D0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805EC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080608"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080624"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080640"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008065C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080678"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080694"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806B0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806CC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806E8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080704"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080720"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008073C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080758"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080774"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080790"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080800"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008081C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080838"
+        }
+      ],
+      "regions": [
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "fill_fraction": 0.875,
+      "expected_random": "5.44e-70",
+      "reading": "fill-dominated (shared zero fields / empty sub-entry slots)"
+    },
+    {
+      "length": 29,
+      "maximal_length": 47,
+      "hex": "0200008000000000000000000000000000000000000000000000000002",
+      "text": ".............................",
+      "occurrences": [
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026458"
+        },
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026474"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080058"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080074"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080090"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080100"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008011C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080138"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080154"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080170"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008018C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801A8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801C4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801E0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801FC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080218"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080234"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080250"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008026C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080288"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802A4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802C0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802DC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802F8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080314"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080330"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008034C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080368"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080384"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803A0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803BC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803D8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803F4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080410"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008042C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080448"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080464"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080480"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008049C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804B8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804D4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804F0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008050C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080528"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080544"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080560"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008057C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080598"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805B4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805D0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805EC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080608"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080624"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080640"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008065C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080678"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080694"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806B0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806CC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806E8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080704"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080720"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008073C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080758"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080774"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080790"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080800"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008081C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080838"
+        }
+      ],
+      "regions": [
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "fill_fraction": 0.897,
+      "expected_random": "9.12e-63",
+      "reading": "fill-dominated (shared zero fields / empty sub-entry slots)"
+    },
+    {
+      "length": 13,
+      "maximal_length": 13,
+      "hex": "00e907031811072f3223106200",
+      "text": "......./2#.b.",
+      "occurrences": [
+        {
+          "region": "loader-record",
+          "offset": "0x0054A8D"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA00F"
+        }
+      ],
+      "regions": [
+        "loader-record",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.154,
+      "expected_random": "3.1e-24",
+      "reading": "meaningful by construction (chance expectation ~0)"
+    },
+    {
+      "length": 10,
+      "maximal_length": 10,
+      "hex": "0064656d6f5f31353030",
+      "text": ".demo_1500",
+      "occurrences": [
+        {
+          "region": "metadata-block-1",
+          "offset": "0x007F04B"
+        },
+        {
+          "region": "metadata-block-1",
+          "offset": "0x007F055"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA12F"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA139"
+        }
+      ],
+      "regions": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.1,
+      "expected_random": "5.21e-17",
+      "reading": "meaningful by construction (chance expectation ~0)"
+    },
+    {
+      "length": 8,
+      "maximal_length": 10,
+      "hex": "0100000000000040",
+      "text": ".......@",
+      "occurrences": [
+        {
+          "region": "descriptor-record@0x0010000",
+          "offset": "0x0010004"
+        },
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026404"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080004"
+        }
+      ],
+      "regions": [
+        "descriptor-record@0x0010000",
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "fill_fraction": 0.75,
+      "expected_random": "3.41e-12",
+      "reading": "fill-dominated (shared zero fields / empty sub-entry slots)"
+    },
+    {
+      "length": 4,
+      "maximal_length": 6,
+      "hex": "00620013",
+      "text": ".b..",
+      "occurrences": [
+        {
+          "region": "loader-record",
+          "offset": "0x0054A99"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA01D"
+        }
+      ],
+      "regions": [
+        "loader-record",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.5,
+      "expected_random": "0.0147",
+      "reading": "corroborated by parsed structures (short fragment)"
+    },
+    {
+      "length": 4,
+      "maximal_length": 4,
+      "hex": "00680200",
+      "text": ".h..",
+      "occurrences": [
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026410"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA05B"
+        }
+      ],
+      "regions": [
+        "descriptor-record@0x0026400",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.5,
+      "expected_random": "0.0147",
+      "reading": "corroborated by parsed structures (short fragment)"
+    },
+    {
+      "length": 4,
+      "maximal_length": 29,
+      "hex": "02000080",
+      "text": "....",
+      "occurrences": [
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x002643C"
+        },
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026458"
+        },
+        {
+          "region": "descriptor-record@0x0026400",
+          "offset": "0x0026474"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080020"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008003C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080058"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080074"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080090"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00800E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080100"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008011C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080138"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080154"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080170"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008018C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801A8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801C4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801E0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00801FC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080218"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080234"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080250"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008026C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080288"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802A4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802C0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802DC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00802F8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080314"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080330"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008034C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080368"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080384"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803A0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803BC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803D8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00803F4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080410"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008042C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080448"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080464"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080480"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008049C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804B8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804D4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00804F0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008050C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080528"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080544"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080560"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008057C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080598"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805B4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805D0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00805EC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080608"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080624"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080640"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008065C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080678"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080694"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806B0"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806CC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00806E8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080704"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080720"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008073C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080758"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080774"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080790"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807AC"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807C8"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x00807E4"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080800"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x008081C"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080838"
+        },
+        {
+          "region": "descriptor-record@0x0080000",
+          "offset": "0x0080854"
+        }
+      ],
+      "regions": [
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "fill_fraction": 0.5,
+      "expected_random": "0.0147",
+      "reading": "corroborated by parsed structures (short fragment)"
+    },
+    {
+      "length": 4,
+      "maximal_length": 4,
+      "hex": "74667470",
+      "text": "tftp",
+      "occurrences": [
+        {
+          "region": "metadata-block-1",
+          "offset": "0x007F01E"
+        },
+        {
+          "region": "metadata-block-1",
+          "offset": "0x007F027"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA102"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA10B"
+        }
+      ],
+      "regions": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.0,
+      "expected_random": "0.0147",
+      "reading": "corroborated by parsed structures (short fragment)"
+    },
+    {
+      "length": 4,
+      "maximal_length": 6,
+      "hex": "ff04ff05",
+      "text": "....",
+      "occurrences": [
+        {
+          "region": "loader-record",
+          "offset": "0x0054A9F"
+        },
+        {
+          "region": "sphe-header-area",
+          "offset": "0x0CBA053"
+        }
+      ],
+      "regions": [
+        "loader-record",
+        "sphe-header-area"
+      ],
+      "fill_fraction": 0.5,
+      "expected_random": "0.0147",
+      "reading": "corroborated by parsed structures (short fragment)"
+    }
+  ],
+  "call_graph": {
+    "status": "blocked",
+    "nodes": [],
+    "edges": [],
+    "reason": "PHASE 05 proved zero decoded instructions in every stored region and PHASE 04 leaves nine regions blocked; no call site, function start or vtable can exist in the evidence available to this phase",
+    "requirement": "a decoded executable region (PHASE 04 key or unpacker); the day one decodes, `tools/build_disassembly scan` lists it and this export can grow real edges"
+  }
+}

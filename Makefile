@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–05 work.
+# Reproducible commands for the PHASE 00–06 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -12,6 +12,7 @@ PYTHON ?= python3
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
         phase05 project05 verify05 regions05 census05 blocks05 listing05 summary05 phase05-all \
+        phase06 map06 verify06 boot06 modules06 xrefs06 strings06 summary06 phase06-all \
         clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
 
 help:
@@ -68,11 +69,24 @@ help:
 	@echo "  make listing05 - list a control module (make listing05 NAME=arm)"
 	@echo "  make summary05 - one-screen summary of the PHASE 05 analysis"
 	@echo ""
+	@echo ""
+	@echo "PHASE 06"
+	@echo "  make map06     - write reports/boot-flow.md, reports/module-map.md, reports/boot-model.json,"
+	@echo "                   reports/module-map.csv and analysis/{xrefs,module-graph}.json"
+	@echo "  make verify06  - re-check every PHASE 06 invariant (re-runs PHASE 04 and audits the products)"
+	@echo "  make phase06   - decode + map06 + verify06 + tests"
+	@echo "  make boot06    - the boot-stage table"
+	@echo "  make modules06 - module inventory with roles and load windows"
+	@echo "  make xrefs06   - cross-references (fields, dwords, shared fragments)"
+	@echo "  make strings06 - the traced upgrade strings and their classification"
+	@echo "  make summary06 - one-screen summary of the boot-flow analysis"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
 	@echo "  make phase05-all - phase05 together with the PHASE 00–04 checks"
+	@echo "  make phase06-all - phase06 together with the PHASE 00–05 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -205,16 +219,47 @@ summary05:
 
 phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 test
 
+# --- PHASE 06 ---------------------------------------------------------------
+
+map06:
+	$(PYTHON) tools/map_bootflow scan
+
+verify06:
+	$(PYTHON) tools/map_bootflow verify
+
+# `verify` is mandatory in this target: the scan layer consumes PHASE 04's
+# committed verdicts, and verify is what re-derives them from the image.
+phase06: decode map06 verify06 test
+
+boot06:
+	$(PYTHON) tools/map_bootflow boot
+
+modules06:
+	$(PYTHON) tools/map_bootflow modules
+
+xrefs06:
+	$(PYTHON) tools/map_bootflow xrefs
+
+strings06:
+	$(PYTHON) tools/map_bootflow strings
+
+summary06:
+	$(PYTHON) tools/map_bootflow summary
+
+phase06-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 map06 verify06 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01–04 products (they are reproducible from the image).
+# Remove the *generated* PHASE 01–06 products (they are reproducible from the image).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
 	      reports/platform-evidence.json reports/platform-identification.md \
 	      reports/signature-scan.json reports/signature-scan.md \
-	      reports/transform-pipeline.json reports/transform-pipeline.md
+	      reports/transform-pipeline.json reports/transform-pipeline.md \
+	      reports/boot-flow.md reports/module-map.md reports/boot-model.json \
+	      reports/module-map.csv
 
 # Remove the carved segments (regenerate with `make carve`).
 clean-segments:
@@ -226,9 +271,10 @@ clean-segments:
 clean-decoded:
 	find decoded -maxdepth 1 -name '*.bin' -delete
 
-# Remove the PHASE 05 project and listings (regenerate with `make project05`).
+# Remove the PHASE 05/06 analysis exports (regenerate with `make project05` / `make map06`).
 clean-analysis:
-	rm -f analysis/firmware.gpr analysis/memory-map.json
+	rm -f analysis/firmware.gpr analysis/memory-map.json \
+	      analysis/xrefs.json analysis/module-graph.json
 
 clean-disassembly:
 	rm -f disassembly/index.json

@@ -1,0 +1,221 @@
+{
+  "schema": "thdpl/module-graph/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "nodes": [
+    {
+      "id": "boot-rom",
+      "kind": "external",
+      "label": "SPHE15xx boot ROM (not in image)"
+    },
+    {
+      "id": "upgrade-host",
+      "kind": "external",
+      "label": "TFTP upgrade host (cdtftp01)"
+    },
+    {
+      "id": "head-block-1",
+      "kind": "unclassified pre-descriptor data",
+      "label": "head-block-1 @ 0x0000000",
+      "lma": null
+    },
+    {
+      "id": "head-block-2",
+      "kind": "unclassified pre-descriptor data",
+      "label": "head-block-2 @ 0x0001000",
+      "lma": null
+    },
+    {
+      "id": "config-area",
+      "kind": "unclassified pre-descriptor data",
+      "label": "config-area @ 0x0007E00",
+      "lma": null
+    },
+    {
+      "id": "descriptor-record@0x0010000",
+      "kind": "module directory record",
+      "label": "descriptor-record@0x0010000 @ 0x0010000",
+      "lma": null
+    },
+    {
+      "id": "payload-1",
+      "kind": "declared module payload",
+      "label": "payload-1 @ 0x0010400",
+      "lma": "0x8FF00000"
+    },
+    {
+      "id": "descriptor-record@0x0026400",
+      "kind": "module directory record",
+      "label": "descriptor-record@0x0026400 @ 0x0026400",
+      "lma": null
+    },
+    {
+      "id": "payload-2",
+      "kind": "declared module payload",
+      "label": "payload-2 @ 0x0026800",
+      "lma": "0x81600000"
+    },
+    {
+      "id": "mid-payload",
+      "kind": "declared module payload",
+      "label": "mid-payload @ 0x003BC00",
+      "lma": "0x816B8B40"
+    },
+    {
+      "id": "loader-record",
+      "kind": "first-stage loader parameter block",
+      "label": "loader-record @ 0x0054A78",
+      "lma": null
+    },
+    {
+      "id": "metadata-block-1",
+      "kind": "upgrade metadata copy",
+      "label": "metadata-block-1 @ 0x007F01C",
+      "lma": null
+    },
+    {
+      "id": "descriptor-record@0x0080000",
+      "kind": "module directory record",
+      "label": "descriptor-record@0x0080000 @ 0x0080000",
+      "lma": null
+    },
+    {
+      "id": "payload-3",
+      "kind": "declared module payload",
+      "label": "payload-3 @ 0x0081000",
+      "lma": "0x80010000"
+    },
+    {
+      "id": "bulk-tail",
+      "kind": "declared module payload",
+      "label": "bulk-tail @ 0x01FE000",
+      "lma": "0x81EBC170"
+    },
+    {
+      "id": "pre-header",
+      "kind": "declared module payload",
+      "label": "pre-header @ 0x0CB9000",
+      "lma": "0x85D67400"
+    },
+    {
+      "id": "sphe-header-area",
+      "kind": "declared module payload",
+      "label": "sphe-header-area @ 0x0CBA000",
+      "lma": "0x9E000000"
+    },
+    {
+      "id": "container-trailer",
+      "kind": "integrity trailer",
+      "label": "container-trailer @ 0x0CBC000",
+      "lma": null
+    }
+  ],
+  "edges": [
+    {
+      "from": "boot-rom",
+      "to": "loader-record",
+      "kind": "reads-parameters"
+    },
+    {
+      "from": "descriptor-record@0x0010000",
+      "to": "descriptor-record@0x0026400",
+      "kind": "walks-to",
+      "confidence": "probable"
+    },
+    {
+      "from": "descriptor-record@0x0010000",
+      "to": "payload-1",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "descriptor-record@0x0026400",
+      "to": "descriptor-record@0x0080000",
+      "kind": "walks-to",
+      "confidence": "probable"
+    },
+    {
+      "from": "descriptor-record@0x0026400",
+      "to": "payload-2",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "sub-entry 0x0026420",
+      "to": "mid-payload",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "descriptor-record@0x0080000",
+      "to": "payload-3",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "sub-entry 0x0080020",
+      "to": "bulk-tail",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "sub-entry 0x0080854",
+      "to": "pre-header",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "sub-entry 0x0080870",
+      "to": "sphe-header-area",
+      "kind": "declares",
+      "confidence": "probable"
+    },
+    {
+      "from": "loader-record",
+      "to": "descriptor-record@0x0010000",
+      "kind": "points-at",
+      "confidence": "probable"
+    },
+    {
+      "from": "loader-record",
+      "to": "descriptor-record@0x0080000",
+      "kind": "points-at",
+      "confidence": "probable"
+    },
+    {
+      "from": "loader-record",
+      "to": "sphe-header-area",
+      "kind": "same-build (build stamp + parameter marker)",
+      "confidence": "confirmed"
+    },
+    {
+      "from": "metadata-block-1",
+      "to": "sphe-header-area",
+      "kind": "metadata-copy (byte-identical block)",
+      "confidence": "confirmed"
+    },
+    {
+      "from": "bulk-tail",
+      "to": "pre-header",
+      "kind": "adjacent-in-dram (0x85D67400)",
+      "confidence": "confirmed"
+    },
+    {
+      "from": "sphe-header-area",
+      "to": "upgrade-host",
+      "kind": "upgrade-target",
+      "confidence": "probable"
+    },
+    {
+      "from": "container-trailer",
+      "to": "boot-rom",
+      "kind": "integrity-cover (CRC-32 whole image)",
+      "confidence": "confirmed"
+    }
+  ],
+  "note": "relationships are structural (directory, load windows, metadata sharing); code-level call edges do not exist yet -- see call_graph"
+}

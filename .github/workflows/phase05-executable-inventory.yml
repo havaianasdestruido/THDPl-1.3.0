@@ -1,0 +1,38 @@
+name: PHASE 05 executable inventory
+
+# Rebuilds the Phase 05 map/project from the immutable input and the committed
+# Phase 02–04 evidence. The current encoded payloads are intentionally not fed
+# to an instruction decoder; staleness checks keep the blocked result explicit.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  executable-inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Rebuild the executable inventory and project spec
+        run: python3 tools/inventory_executables scan --no-log
+
+      - name: Fail if committed PHASE 05 products are stale
+        run: git diff --exit-code -- reports/executable-map.json reports/executable-map.csv reports/executable-inventory.md analysis/firmware-project.json disassembly/manifest.json
+
+      - name: Verify PHASE 05 invariants
+        run: make verify05
+
+      - name: Run tests
+        run: make test

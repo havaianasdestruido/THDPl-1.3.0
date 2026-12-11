@@ -208,6 +208,8 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 05 — Inventory executable code and establish a correct disassembly project
 
+**Current status: inventory/project scaffolding complete; executable disassembly is blocked.** The reproducible findings and exact requirements are in [`reports/executable-inventory.md`](reports/executable-inventory.md). PHASE 04 produced zero decoded regions; PHASE 05 therefore emits no instruction listings and does not treat encoded payload bytes as code. This phase is **not complete** until a decoded instruction stream can be validated.
+
 **Objective:** find all machine-code regions and decode them with the correct processor model.
 
 **Tasks**
@@ -221,9 +223,9 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 **Deliverables**
 
-- `analysis/firmware.gpr` (or an equivalent project)
-- `reports/executable-map.csv`
-- `disassembly/` output with file-offset/address mappings
+- `analysis/firmware.gpr` (or an equivalent project; current declarative spec: `analysis/firmware-project.json`)
+- `reports/executable-map.csv` (plus the machine-readable JSON and report)
+- `disassembly/` output with file-offset/address mappings, or an explicit empty manifest and blockers when no decoded code is available
 
 **Exit criteria**
 

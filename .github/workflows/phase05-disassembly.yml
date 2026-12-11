@@ -1,0 +1,52 @@
+name: PHASE 05 disassembly project
+
+# Enforces the PHASE 05 invariants on every change: the decoder self-test and
+# the code-detection positive control must pass, the whole-image ISA census must
+# stay negative (zero returns, chance-rate branch targets, no byte-order
+# winner), the address map must stay byte-complete, and the committed reports,
+# analysis project and disassembly output must regenerate byte for byte.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  disassembly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Build the executable map and disassembly project
+        run: python3 tools/disassemble scan --no-log
+
+      - name: Fail if the committed PHASE 05 products are stale
+        run: |
+          git diff --exit-code -- \
+            reports/executable-map.json \
+            reports/executable-map.md \
+            reports/executable-map.csv \
+            analysis/ghidra-project.json \
+            analysis/memory-map.json \
+            analysis/import.py \
+            analysis/README.md \
+            disassembly/address-map.csv \
+            disassembly/address-map.json \
+            disassembly/README.md \
+            disassembly/prototype
+
+      - name: Verify PHASE 05 invariants
+        run: make verify05
+
+      - name: Run tests
+        run: make test

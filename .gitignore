@@ -16,9 +16,13 @@ __pycache__/
 venv/
 
 # --- analysis tooling scratch (PHASE 05+) -----------------------------------
+# A binary Ghidra project cannot be produced on the analysis host (no Ghidra);
+# the deterministic import recipe under analysis/ stands in for it and IS
+# tracked. Materialised projects and block slices live in work/ (ignored above).
 *.gpr
 *.rep
 *.lock
+work/ghidra/
 
 # --- OS noise ---------------------------------------------------------------
 .DS_Store

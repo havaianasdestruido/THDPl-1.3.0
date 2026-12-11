@@ -22,6 +22,8 @@ CASE_DIRECTORIES: tuple[str, ...] = (
     "decoded",
     "analysis",
     "disassembly",
+    "disassembly/listings",
+    "disassembly/prototype",
     "decompilation/auto",
     "decompilation/reviewed",
     "resources",

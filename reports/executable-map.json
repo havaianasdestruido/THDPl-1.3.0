@@ -1,0 +1,3476 @@
+{
+  "schema": "thdpl/executable-map/v1",
+  "phase": "05",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "summary": {
+    "segments": 16,
+    "code_confirmed": 0,
+    "code_provisional": 0,
+    "opaque_cipher": 3,
+    "opaque_encoded": 6,
+    "plaintext_meta": 3,
+    "data_tables": 0,
+    "data": 0,
+    "constant_fill": 0,
+    "container": 4,
+    "words_censused": 9868577,
+    "islands": 0,
+    "islands_that_are_code": 0,
+    "literal_pools": 4,
+    "pointer_tables": 4,
+    "blocks": 26,
+    "mapped_windows": 16,
+    "unmapped_bytes": 0,
+    "listings": 0,
+    "prototypes": 3,
+    "decoder_selftest_ok": true,
+    "control_passed": true,
+    "checks_passed": 20,
+    "checks_total": 20
+  },
+  "decoder_selftest": {
+    "ok": true,
+    "vectors": 23,
+    "vectors_passed": 23,
+    "cross_check_words": 4096,
+    "cross_check_mismatches": 0
+  },
+  "control": {
+    "passed": true,
+    "words": 41,
+    "bytes": 164,
+    "base": "0x80010000",
+    "observed": "code-confirmed under le (score 5/5)",
+    "anchors": {
+      "opcode_anchor": true,
+      "return_anchor": true,
+      "branch_anchor": true,
+      "boundary_anchor": true,
+      "variant_anchor": true
+    },
+    "notes": [],
+    "random_fill_score": 0,
+    "random_fill_verdict": "not-code",
+    "note": "The same four anchors are applied to a hand-assembled routine and to a deterministic random fill of identical length. The routine must be detected and the noise must not be, or the negative results in the report would carry no weight."
+  },
+  "alignment_experiment": {
+    "rows": [
+      {
+        "misalignment_bytes": 0,
+        "best_variant": "le",
+        "score": 5,
+        "verdict": "code"
+      },
+      {
+        "misalignment_bytes": 1,
+        "best_variant": "le",
+        "score": 0,
+        "verdict": "not-code"
+      },
+      {
+        "misalignment_bytes": 2,
+        "best_variant": "le",
+        "score": 0,
+        "verdict": "not-code"
+      },
+      {
+        "misalignment_bytes": 3,
+        "best_variant": "le",
+        "score": 0,
+        "verdict": "not-code"
+      }
+    ],
+    "passed": true,
+    "note": "Only the correctly framed offset scores as code; every byte-shifted reading collapses to not-code, so the detector is alignment-sensitive rather than trigger-happy."
+  },
+  "image_census": {
+    "le": {
+      "variant": "le",
+      "words": 3289531,
+      "known_frac": 0.67673,
+      "invalid_frac": 0.11898,
+      "mips64_frac": 0.20429,
+      "legal_frac": 0.88102,
+      "branches": 527639,
+      "jumps": 102471,
+      "local_targets": 785,
+      "local_target_frac": 0.0015,
+      "jumps_in_windows": 26882,
+      "prologues": 5,
+      "prologue_per_kib": 0.0004,
+      "returns": 0,
+      "nop_frac": 0.00017,
+      "load_store_frac": 0.2189,
+      "expected_prologues_by_chance": 1.56,
+      "expected_returns_by_chance": 0.000766,
+      "expected_local_by_chance": 733.4,
+      "chance_illegal_frac_pct": 11.84,
+      "chance_prologue_frac_pct": 5e-05,
+      "chance_return_frac_pct": 2e-08
+    },
+    "be": {
+      "variant": "be",
+      "words": 3289531,
+      "known_frac": 0.67642,
+      "invalid_frac": 0.11884,
+      "mips64_frac": 0.20474,
+      "legal_frac": 0.88116,
+      "branches": 528526,
+      "jumps": 102553,
+      "local_targets": 874,
+      "local_target_frac": 0.0017,
+      "jumps_in_windows": 26762,
+      "prologues": 2,
+      "prologue_per_kib": 0.0002,
+      "returns": 0,
+      "nop_frac": 0.00017,
+      "load_store_frac": 0.219,
+      "expected_prologues_by_chance": 1.56,
+      "expected_returns_by_chance": 0.000766,
+      "expected_local_by_chance": 734.7,
+      "chance_illegal_frac_pct": 11.84,
+      "chance_prologue_frac_pct": 5e-05,
+      "chance_return_frac_pct": 2e-08
+    },
+    "sw16": {
+      "variant": "sw16",
+      "words": 3289515,
+      "known_frac": 0.67604,
+      "invalid_frac": 0.11865,
+      "mips64_frac": 0.20532,
+      "legal_frac": 0.88135,
+      "branches": 526610,
+      "jumps": 103218,
+      "local_targets": 844,
+      "local_target_frac": 0.0016,
+      "jumps_in_windows": 26788,
+      "prologues": 0,
+      "prologue_per_kib": 0.0,
+      "returns": 0,
+      "nop_frac": 0.00014,
+      "load_store_frac": 0.2186,
+      "expected_prologues_by_chance": 1.56,
+      "expected_returns_by_chance": 0.000766,
+      "expected_local_by_chance": 732.0,
+      "chance_illegal_frac_pct": 11.84,
+      "chance_prologue_frac_pct": 5e-05,
+      "chance_return_frac_pct": 2e-08
+    }
+  },
+  "regions": [
+    {
+      "segment": "head-block-1",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "file_end": "0x0000318",
+      "kind": "payload",
+      "label": "head block 1 (pre-descriptor, unresolved)",
+      "verdict": "opaque-encoded",
+      "verdict_text": "encoding unidentified -- no inspectable code",
+      "confidence": "unresolved",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00000000",
+      "runtime_end": "0x00000318",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "undetermined-encoded",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 198,
+          "known_frac": 0.67172,
+          "invalid_frac": 0.15657,
+          "mips64_frac": 0.17172,
+          "legal_frac": 0.84343,
+          "branches": 37,
+          "jumps": 10,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0303,
+          "load_store_frac": 0.1818
+        },
+        {
+          "variant": "be",
+          "words": 198,
+          "known_frac": 0.68182,
+          "invalid_frac": 0.11616,
+          "mips64_frac": 0.20202,
+          "legal_frac": 0.88384,
+          "branches": 37,
+          "jumps": 4,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0303,
+          "load_store_frac": 0.2222
+        },
+        {
+          "variant": "sw16",
+          "words": 197,
+          "known_frac": 0.6802,
+          "invalid_frac": 0.11675,
+          "mips64_frac": 0.20305,
+          "legal_frac": 0.88325,
+          "branches": 34,
+          "jumps": 9,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01523,
+          "load_store_frac": 0.2183
+        }
+      ],
+      "best_variant": "le",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "15.66% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 198 words (random rate 2.33e-10/word)",
+              "0/37 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.62% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 198 words (random rate 2.33e-10/word)",
+              "0/37 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.68% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 197 words (random rate 2.33e-10/word)",
+              "0/34 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "PHASE 04: encoding unidentified -- no standard decoder, no affine transform; no inspectable instruction stream",
+        "ISA census (le): 15.66% invalid words, 0/37 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/10 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "head-block-2",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "file_end": "0x0005CD0",
+      "kind": "payload",
+      "label": "head block 2 (pre-descriptor, ECB-structured)",
+      "verdict": "opaque-cipher",
+      "verdict_text": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code",
+      "confidence": "probable",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00001000",
+      "runtime_end": "0x00005CD0",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "ecb-block-cipher",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 4916,
+          "known_frac": 0.68287,
+          "invalid_frac": 0.10862,
+          "mips64_frac": 0.2085,
+          "legal_frac": 0.89138,
+          "branches": 732,
+          "jumps": 133,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2262
+        },
+        {
+          "variant": "be",
+          "words": 4916,
+          "known_frac": 0.67413,
+          "invalid_frac": 0.11839,
+          "mips64_frac": 0.20749,
+          "legal_frac": 0.88161,
+          "branches": 831,
+          "jumps": 155,
+          "local_targets": 2,
+          "local_target_frac": 0.0024,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2191
+        },
+        {
+          "variant": "sw16",
+          "words": 4915,
+          "known_frac": 0.67487,
+          "invalid_frac": 0.1178,
+          "mips64_frac": 0.20732,
+          "legal_frac": 0.8822,
+          "branches": 765,
+          "jumps": 149,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2167
+        }
+      ],
+      "best_variant": "be",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "10.86% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 4916 words (random rate 2.33e-10/word)",
+              "0/732 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.84% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 4916 words (random rate 2.33e-10/word)",
+              "2/831 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.002 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.78% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 4915 words (random rate 2.33e-10/word)",
+              "0/765 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "PHASE 04: 16-byte block cipher in ECB mode, key unknown -- the stored bytes are not an instruction stream until decoded",
+        "ISA census (be): 11.84% invalid words, 2/831 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/155 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "config-area",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "file_end": "0x000FE00",
+      "kind": "data",
+      "label": "configuration area (ECB-structured, PATTERN_A runs)",
+      "verdict": "opaque-cipher",
+      "verdict_text": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code",
+      "confidence": "probable",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00007E00",
+      "runtime_end": "0x0000FE00",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "ecb-block-cipher",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 8192,
+          "known_frac": 0.82837,
+          "invalid_frac": 0.05908,
+          "mips64_frac": 0.11255,
+          "legal_frac": 0.94092,
+          "branches": 675,
+          "jumps": 138,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.3505
+        },
+        {
+          "variant": "be",
+          "words": 8192,
+          "known_frac": 0.70642,
+          "invalid_frac": 0.06458,
+          "mips64_frac": 0.229,
+          "legal_frac": 0.93542,
+          "branches": 1638,
+          "jumps": 143,
+          "local_targets": 4,
+          "local_target_frac": 0.0024,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.3447
+        },
+        {
+          "variant": "sw16",
+          "words": 8191,
+          "known_frac": 0.471,
+          "invalid_frac": 0.06544,
+          "mips64_frac": 0.46356,
+          "legal_frac": 0.93456,
+          "branches": 715,
+          "jumps": 143,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.224
+        }
+      ],
+      "best_variant": "be",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "5.91% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 8192 words (random rate 2.33e-10/word)",
+              "0/675 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "6.46% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 8192 words (random rate 2.33e-10/word)",
+              "4/1638 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.002 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "6.54% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 8191 words (random rate 2.33e-10/word)",
+              "0/715 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "PHASE 04: 16-byte block cipher in ECB mode, key unknown -- the stored bytes are not an instruction stream until decoded",
+        "ISA census (be): 6.46% invalid words, 4/1638 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/143 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "file_end": "0x0010400",
+      "kind": "structure",
+      "label": "descriptor record 1 header + payload",
+      "verdict": "container",
+      "verdict_text": "container structure (record/table/trailer)",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00010000",
+      "runtime_end": "0x00010400",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 256,
+          "known_frac": 0.03906,
+          "invalid_frac": 0.00391,
+          "mips64_frac": 0.95703,
+          "legal_frac": 0.99609,
+          "branches": 0,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01172,
+          "load_store_frac": 0.0039
+        },
+        {
+          "variant": "be",
+          "words": 256,
+          "known_frac": 0.04297,
+          "invalid_frac": 0.0,
+          "mips64_frac": 0.95703,
+          "legal_frac": 1.0,
+          "branches": 1,
+          "jumps": 1,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01172,
+          "load_store_frac": 0.0078
+        },
+        {
+          "variant": "sw16",
+          "words": 255,
+          "known_frac": 0.02353,
+          "invalid_frac": 0.01176,
+          "mips64_frac": 0.96471,
+          "legal_frac": 0.98824,
+          "branches": 3,
+          "jumps": 0,
+          "local_targets": 2,
+          "local_target_frac": 0.6667,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01176,
+          "load_store_frac": 0.0
+        }
+      ],
+      "best_variant": "sw16",
+      "anchors": {
+        "score": 1,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 256 words (random rate 2.33e-10/word)",
+              "0/0 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 256 words (random rate 2.33e-10/word)",
+              "0/1 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": true
+            },
+            "notes": [
+              "1.18% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 255 words (random rate 2.33e-10/word)",
+              "2/3 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "container record/trailer structure parsed by PHASE 01/03",
+        "ISA census (sw16): 1.18% invalid words, 2/3 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/0 absolute jumps land in a load window",
+        "1 literal-pool candidate(s) (runs of pointer-like words)"
+      ],
+      "literal_pools": [
+        {
+          "file_offset": "0x001000C",
+          "runtime": "0x0001000C",
+          "words": 5,
+          "unique_values": 4,
+          "sample": [
+            "0x00026400",
+            "0x00010400",
+            "0x00015F90",
+            "0x8FF00000",
+            "0x00015F90"
+          ],
+          "kseg0_values": 1,
+          "note": "pointer-like run (KSEG0 address or in-image file offset)"
+        }
+      ],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "payload-1",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "file_end": "0x0026390",
+      "kind": "payload",
+      "label": "payload 1 (LMA 0x8FF00000, top-of-DRAM window)",
+      "verdict": "opaque-cipher",
+      "verdict_text": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code",
+      "confidence": "probable",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x8FF00000",
+      "runtime_end": "0x8FF15F90",
+      "runtime_declared": true,
+      "declared_unpacked": "0x0015F90",
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "ecb-block-cipher",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 22500,
+          "known_frac": 0.67618,
+          "invalid_frac": 0.12187,
+          "mips64_frac": 0.20196,
+          "legal_frac": 0.87813,
+          "branches": 3522,
+          "jumps": 697,
+          "local_targets": 9,
+          "local_target_frac": 0.0026,
+          "jumps_in_windows": 190,
+          "prologues": 1,
+          "prologue_per_kib": 0.0114,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2246
+        },
+        {
+          "variant": "be",
+          "words": 22500,
+          "known_frac": 0.67404,
+          "invalid_frac": 0.11916,
+          "mips64_frac": 0.2068,
+          "legal_frac": 0.88084,
+          "branches": 3719,
+          "jumps": 739,
+          "local_targets": 3,
+          "local_target_frac": 0.0008,
+          "jumps_in_windows": 185,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2169
+        },
+        {
+          "variant": "sw16",
+          "words": 22499,
+          "known_frac": 0.67105,
+          "invalid_frac": 0.11974,
+          "mips64_frac": 0.20921,
+          "legal_frac": 0.88026,
+          "branches": 3572,
+          "jumps": 712,
+          "local_targets": 2,
+          "local_target_frac": 0.0006,
+          "jumps_in_windows": 181,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2143
+        }
+      ],
+      "best_variant": "le",
+      "anchors": {
+        "score": 1,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": true,
+              "variant_anchor": false
+            },
+            "notes": [
+              "12.19% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 22500 words (random rate 2.33e-10/word)",
+              "9/3522 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "le local-target fraction 0.003 does not decisively beat the other orders (0.001)"
+            ],
+            "jumps_in_windows": 190
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.92% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 22500 words (random rate 2.33e-10/word)",
+              "3/3719 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.001 does not decisively beat the other orders (0.003)"
+            ],
+            "jumps_in_windows": 185
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.97% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 22499 words (random rate 2.33e-10/word)",
+              "2/3572 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.001 does not decisively beat the other orders (0.003)"
+            ],
+            "jumps_in_windows": 181
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "PHASE 04: 16-byte block cipher in ECB mode, key unknown -- the stored bytes are not an instruction stream until decoded",
+        "ISA census (le): 12.19% invalid words, 9/3522 branches stay inside +-16 KiB, 1 prologues, 0 returns, 190/697 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "file_end": "0x0026800",
+      "kind": "structure",
+      "label": "descriptor record 2 header + table",
+      "verdict": "container",
+      "verdict_text": "container structure (record/table/trailer)",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00026400",
+      "runtime_end": "0x00026800",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 256,
+          "known_frac": 0.13672,
+          "invalid_frac": 0.00781,
+          "mips64_frac": 0.85547,
+          "legal_frac": 0.99219,
+          "branches": 0,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.07812,
+          "load_store_frac": 0.0273
+        },
+        {
+          "variant": "be",
+          "words": 256,
+          "known_frac": 0.13281,
+          "invalid_frac": 0.01172,
+          "mips64_frac": 0.85547,
+          "legal_frac": 0.98828,
+          "branches": 3,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.07812,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "sw16",
+          "words": 255,
+          "known_frac": 0.12941,
+          "invalid_frac": 0.00784,
+          "mips64_frac": 0.86275,
+          "legal_frac": 0.99216,
+          "branches": 1,
+          "jumps": 0,
+          "local_targets": 1,
+          "local_target_frac": 1.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.06275,
+          "load_store_frac": 0.0078
+        }
+      ],
+      "best_variant": "sw16",
+      "anchors": {
+        "score": 1,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "0.78% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 256 words (random rate 2.33e-10/word)",
+              "0/0 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "1.17% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 256 words (random rate 2.33e-10/word)",
+              "0/3 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": true
+            },
+            "notes": [
+              "0.78% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 255 words (random rate 2.33e-10/word)",
+              "1/1 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "container record/trailer structure parsed by PHASE 01/03",
+        "ISA census (sw16): 0.78% invalid words, 1/1 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/0 absolute jumps land in a load window",
+        "2 literal-pool candidate(s) (runs of pointer-like words)"
+      ],
+      "literal_pools": [
+        {
+          "file_offset": "0x002640C",
+          "runtime": "0x0002640C",
+          "words": 6,
+          "unique_values": 6,
+          "sample": [
+            "0x00080000",
+            "0x00026800",
+            "0x00015058",
+            "0x81600000",
+            "0x0002F460",
+            "0x80000001"
+          ],
+          "kseg0_values": 2,
+          "note": "pointer-like run (KSEG0 address or in-image file offset)"
+        },
+        {
+          "file_offset": "0x002642C",
+          "runtime": "0x0002642C",
+          "words": 5,
+          "unique_values": 5,
+          "sample": [
+            "0x0003BC00",
+            "0x00018E78",
+            "0x816B8B40",
+            "0x0003EE18",
+            "0x80000002"
+          ],
+          "kseg0_values": 2,
+          "note": "pointer-like run (KSEG0 address or in-image file offset)"
+        }
+      ],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "payload-2",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "file_end": "0x003B858",
+      "kind": "payload",
+      "label": "payload 2 (LMA 0x81600000)",
+      "verdict": "opaque-encoded",
+      "verdict_text": "encoding unidentified -- no inspectable code",
+      "confidence": "unresolved",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x81600000",
+      "runtime_end": "0x8162F460",
+      "runtime_declared": true,
+      "declared_unpacked": "0x002F460",
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "undetermined-encoded",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 21526,
+          "known_frac": 0.67128,
+          "invalid_frac": 0.12339,
+          "mips64_frac": 0.20533,
+          "legal_frac": 0.87661,
+          "branches": 3488,
+          "jumps": 680,
+          "local_targets": 1,
+          "local_target_frac": 0.0003,
+          "jumps_in_windows": 194,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 9e-05,
+          "load_store_frac": 0.2145
+        },
+        {
+          "variant": "be",
+          "words": 21526,
+          "known_frac": 0.67788,
+          "invalid_frac": 0.11665,
+          "mips64_frac": 0.20547,
+          "legal_frac": 0.88335,
+          "branches": 3595,
+          "jumps": 706,
+          "local_targets": 3,
+          "local_target_frac": 0.0008,
+          "jumps_in_windows": 182,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 9e-05,
+          "load_store_frac": 0.2169
+        },
+        {
+          "variant": "sw16",
+          "words": 21525,
+          "known_frac": 0.68107,
+          "invalid_frac": 0.11772,
+          "mips64_frac": 0.20121,
+          "legal_frac": 0.88228,
+          "branches": 3522,
+          "jumps": 695,
+          "local_targets": 9,
+          "local_target_frac": 0.0026,
+          "jumps_in_windows": 183,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 5e-05,
+          "load_store_frac": 0.219
+        }
+      ],
+      "best_variant": "sw16",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "12.34% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 21526 words (random rate 2.33e-10/word)",
+              "1/3488 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.003)"
+            ],
+            "jumps_in_windows": 194
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.66% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 21526 words (random rate 2.33e-10/word)",
+              "3/3595 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.001 does not decisively beat the other orders (0.003)"
+            ],
+            "jumps_in_windows": 182
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.77% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 21525 words (random rate 2.33e-10/word)",
+              "9/3522 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.003 does not decisively beat the other orders (0.001)"
+            ],
+            "jumps_in_windows": 183
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "PHASE 04: encoding unidentified -- no standard decoder, no affine transform; no inspectable instruction stream",
+        "ISA census (sw16): 11.77% invalid words, 9/3522 branches stay inside +-16 KiB, 0 prologues, 0 returns, 183/695 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "mid-payload",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "file_end": "0x0054A78",
+      "kind": "payload",
+      "label": "mid payload (LMA 0x816B8B40)",
+      "verdict": "opaque-encoded",
+      "verdict_text": "encoding unidentified -- no inspectable code",
+      "confidence": "unresolved",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x816B8B40",
+      "runtime_end": "0x816F7958",
+      "runtime_declared": true,
+      "declared_unpacked": "0x003EE18",
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "undetermined-encoded",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 25502,
+          "known_frac": 0.67654,
+          "invalid_frac": 0.1165,
+          "mips64_frac": 0.20696,
+          "legal_frac": 0.8835,
+          "branches": 4120,
+          "jumps": 764,
+          "local_targets": 7,
+          "local_target_frac": 0.0017,
+          "jumps_in_windows": 179,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 4e-05,
+          "load_store_frac": 0.2186
+        },
+        {
+          "variant": "be",
+          "words": 25502,
+          "known_frac": 0.67952,
+          "invalid_frac": 0.11764,
+          "mips64_frac": 0.20285,
+          "legal_frac": 0.88236,
+          "branches": 4114,
+          "jumps": 797,
+          "local_targets": 8,
+          "local_target_frac": 0.0019,
+          "jumps_in_windows": 226,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 4e-05,
+          "load_store_frac": 0.2188
+        },
+        {
+          "variant": "sw16",
+          "words": 25501,
+          "known_frac": 0.67848,
+          "invalid_frac": 0.11839,
+          "mips64_frac": 0.20313,
+          "legal_frac": 0.88161,
+          "branches": 4075,
+          "jumps": 796,
+          "local_targets": 7,
+          "local_target_frac": 0.0017,
+          "jumps_in_windows": 208,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 4e-05,
+          "load_store_frac": 0.2187
+        }
+      ],
+      "best_variant": "be",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.65% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 25502 words (random rate 2.33e-10/word)",
+              "7/4120 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.002 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 179
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.76% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 25502 words (random rate 2.33e-10/word)",
+              "8/4114 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.002 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 226
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.84% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 25501 words (random rate 2.33e-10/word)",
+              "7/4075 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.002 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 208
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "PHASE 04: encoding unidentified -- no standard decoder, no affine transform; no inspectable instruction stream",
+        "ISA census (be): 11.76% invalid words, 8/4114 branches stay inside +-16 KiB, 0 prologues, 0 returns, 226/797 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "loader-record",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "file_end": "0x0054AF8",
+      "kind": "structure",
+      "label": "LOADER record (plaintext boot parameters)",
+      "verdict": "plaintext-meta",
+      "verdict_text": "vendor metadata, no code anchors",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00054A78",
+      "runtime_end": "0x00054AF8",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 32,
+          "known_frac": 0.875,
+          "invalid_frac": 0.0625,
+          "mips64_frac": 0.0625,
+          "legal_frac": 0.9375,
+          "branches": 6,
+          "jumps": 1,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.4375,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "be",
+          "words": 32,
+          "known_frac": 0.84375,
+          "invalid_frac": 0.0625,
+          "mips64_frac": 0.09375,
+          "legal_frac": 0.9375,
+          "branches": 1,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.4375,
+          "load_store_frac": 0.0312
+        },
+        {
+          "variant": "sw16",
+          "words": 31,
+          "known_frac": 0.87097,
+          "invalid_frac": 0.09677,
+          "mips64_frac": 0.03226,
+          "legal_frac": 0.90323,
+          "branches": 4,
+          "jumps": 1,
+          "local_targets": 1,
+          "local_target_frac": 0.25,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.41935,
+          "load_store_frac": 0.0
+        }
+      ],
+      "best_variant": "sw16",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "6.25% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 32 words (random rate 2.33e-10/word)",
+              "0/6 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "6.25% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 32 words (random rate 2.33e-10/word)",
+              "0/1 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "9.68% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 31 words (random rate 2.33e-10/word)",
+              "1/4 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.250 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "vendor tag present and no code anchor agrees",
+        "ISA census (sw16): 9.68% invalid words, 1/4 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/1 absolute jumps land in a load window"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "metadata-block-1",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "file_end": "0x007F069",
+      "kind": "data",
+      "label": "upgrade metadata block (TFTP URL + identity strings)",
+      "verdict": "plaintext-meta",
+      "verdict_text": "vendor metadata, no code anchors",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x0007F01C",
+      "runtime_end": "0x0007F069",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 19,
+          "known_frac": 0.47368,
+          "invalid_frac": 0.21053,
+          "mips64_frac": 0.31579,
+          "legal_frac": 0.78947,
+          "branches": 2,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "be",
+          "words": 19,
+          "known_frac": 0.31579,
+          "invalid_frac": 0.21053,
+          "mips64_frac": 0.47368,
+          "legal_frac": 0.78947,
+          "branches": 1,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "sw16",
+          "words": 18,
+          "known_frac": 0.16667,
+          "invalid_frac": 0.33333,
+          "mips64_frac": 0.5,
+          "legal_frac": 0.66667,
+          "branches": 0,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.0
+        }
+      ],
+      "best_variant": "le",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "21.05% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 19 words (random rate 2.33e-10/word)",
+              "0/2 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "21.05% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 19 words (random rate 2.33e-10/word)",
+              "0/1 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "33.33% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 18 words (random rate 2.33e-10/word)",
+              "0/0 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "vendor tag present and no code anchor agrees",
+        "ISA census (le): 21.05% invalid words, 0/2 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/0 absolute jumps land in a load window"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "file_end": "0x0081000",
+      "kind": "structure",
+      "label": "descriptor record 3 header + table",
+      "verdict": "container",
+      "verdict_text": "container structure (record/table/trailer)",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00080000",
+      "runtime_end": "0x00081000",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 1024,
+          "known_frac": 0.53223,
+          "invalid_frac": 0.00293,
+          "mips64_frac": 0.46484,
+          "legal_frac": 0.99707,
+          "branches": 0,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.44141,
+          "load_store_frac": 0.0801
+        },
+        {
+          "variant": "be",
+          "words": 1024,
+          "known_frac": 0.5332,
+          "invalid_frac": 0.00195,
+          "mips64_frac": 0.46484,
+          "legal_frac": 0.99805,
+          "branches": 2,
+          "jumps": 1,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.44141,
+          "load_store_frac": 0.001
+        },
+        {
+          "variant": "sw16",
+          "words": 1023,
+          "known_frac": 0.53177,
+          "invalid_frac": 0.00391,
+          "mips64_frac": 0.46432,
+          "legal_frac": 0.99609,
+          "branches": 3,
+          "jumps": 0,
+          "local_targets": 1,
+          "local_target_frac": 0.3333,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.36755,
+          "load_store_frac": 0.0059
+        }
+      ],
+      "best_variant": "sw16",
+      "anchors": {
+        "score": 1,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 1024 words (random rate 2.33e-10/word)",
+              "0/0 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 1024 words (random rate 2.33e-10/word)",
+              "0/2 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 1023 words (random rate 2.33e-10/word)",
+              "1/3 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.333 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "container record/trailer structure parsed by PHASE 01/03",
+        "ISA census (sw16): 0.39% invalid words, 1/3 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/0 absolute jumps land in a load window",
+        "1 literal-pool candidate(s) (runs of pointer-like words)"
+      ],
+      "literal_pools": [
+        {
+          "file_offset": "0x0080010",
+          "runtime": "0x00080010",
+          "words": 5,
+          "unique_values": 5,
+          "sample": [
+            "0x00081000",
+            "0x0017CC58",
+            "0x80010000",
+            "0x003E5538",
+            "0x80000002"
+          ],
+          "kseg0_values": 2,
+          "note": "pointer-like run (KSEG0 address or in-image file offset)"
+        }
+      ],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "payload-3",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "file_end": "0x01FDC58",
+      "kind": "payload",
+      "label": "payload 3 (LMA 0x80010000, main body)",
+      "verdict": "opaque-encoded",
+      "verdict_text": "encoding unidentified -- no inspectable code",
+      "confidence": "unresolved",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x80010000",
+      "runtime_end": "0x803F5538",
+      "runtime_declared": true,
+      "declared_unpacked": "0x03E5538",
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "undetermined-encoded",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 389910,
+          "known_frac": 0.6787,
+          "invalid_frac": 0.11918,
+          "mips64_frac": 0.20211,
+          "legal_frac": 0.88082,
+          "branches": 62845,
+          "jumps": 12218,
+          "local_targets": 88,
+          "local_target_frac": 0.0014,
+          "jumps_in_windows": 3161,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2182
+        },
+        {
+          "variant": "be",
+          "words": 389910,
+          "known_frac": 0.6772,
+          "invalid_frac": 0.1185,
+          "mips64_frac": 0.20429,
+          "legal_frac": 0.8815,
+          "branches": 62788,
+          "jumps": 12366,
+          "local_targets": 121,
+          "local_target_frac": 0.0019,
+          "jumps_in_windows": 3155,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2185
+        },
+        {
+          "variant": "sw16",
+          "words": 389909,
+          "known_frac": 0.67648,
+          "invalid_frac": 0.11943,
+          "mips64_frac": 0.20409,
+          "legal_frac": 0.88057,
+          "branches": 62461,
+          "jumps": 12400,
+          "local_targets": 92,
+          "local_target_frac": 0.0015,
+          "jumps_in_windows": 3292,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2195
+        }
+      ],
+      "best_variant": "be",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.92% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 389910 words (random rate 2.33e-10/word)",
+              "88/62845 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.001 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 3161
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.85% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 389910 words (random rate 2.33e-10/word)",
+              "121/62788 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.002 does not decisively beat the other orders (0.001)"
+            ],
+            "jumps_in_windows": 3155
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.94% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 389909 words (random rate 2.33e-10/word)",
+              "92/62461 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.001 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 3292
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "PHASE 04: encoding unidentified -- no standard decoder, no affine transform; no inspectable instruction stream",
+        "ISA census (be): 11.85% invalid words, 121/62788 branches stay inside +-16 KiB, 0 prologues, 0 returns, 3155/12366 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "file_end": "0x0CB8E68",
+      "kind": "payload",
+      "label": "bulk tail (LMA 0x81EBC170, 65 MiB declared)",
+      "verdict": "opaque-encoded",
+      "verdict_text": "encoding unidentified -- no inspectable code",
+      "confidence": "unresolved",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x81EBC170",
+      "runtime_end": "0x85D67400",
+      "runtime_declared": true,
+      "declared_unpacked": "0x3EAB290",
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "undetermined-encoded",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 2812826,
+          "known_frac": 0.67665,
+          "invalid_frac": 0.11926,
+          "mips64_frac": 0.20408,
+          "legal_frac": 0.88074,
+          "branches": 452190,
+          "jumps": 87824,
+          "local_targets": 679,
+          "local_target_frac": 0.0015,
+          "jumps_in_windows": 23158,
+          "prologues": 4,
+          "prologue_per_kib": 0.0004,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2188
+        },
+        {
+          "variant": "be",
+          "words": 2812826,
+          "known_frac": 0.67682,
+          "invalid_frac": 0.11923,
+          "mips64_frac": 0.20394,
+          "legal_frac": 0.88077,
+          "branches": 451720,
+          "jumps": 87637,
+          "local_targets": 730,
+          "local_target_frac": 0.0016,
+          "jumps_in_windows": 23014,
+          "prologues": 2,
+          "prologue_per_kib": 0.0002,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.219
+        },
+        {
+          "variant": "sw16",
+          "words": 2812825,
+          "known_frac": 0.67722,
+          "invalid_frac": 0.11885,
+          "mips64_frac": 0.20393,
+          "legal_frac": 0.88115,
+          "branches": 451446,
+          "jumps": 88312,
+          "local_targets": 729,
+          "local_target_frac": 0.0016,
+          "jumps_in_windows": 22923,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.0,
+          "load_store_frac": 0.2188
+        }
+      ],
+      "best_variant": "be",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.93% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 2812826 words (random rate 2.33e-10/word)",
+              "679/452190 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "4 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.002 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 23158
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.92% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 2812826 words (random rate 2.33e-10/word)",
+              "730/451720 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "2 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.002 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 23014
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "11.88% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 2812825 words (random rate 2.33e-10/word)",
+              "729/451446 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.002 does not decisively beat the other orders (0.002)"
+            ],
+            "jumps_in_windows": 22923
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "PHASE 04: encoding unidentified -- no standard decoder, no affine transform; no inspectable instruction stream",
+        "ISA census (be): 11.92% invalid words, 730/451720 branches stay inside +-16 KiB, 2 prologues, 0 returns, 23014/87637 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "pre-header",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "file_end": "0x0CB9508",
+      "kind": "payload",
+      "label": "pre-header page (ECB-structured)",
+      "verdict": "opaque-encoded",
+      "verdict_text": "encoding unidentified -- no inspectable code",
+      "confidence": "unresolved",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x85D67400",
+      "runtime_end": "0x85D67800",
+      "runtime_declared": true,
+      "declared_unpacked": "0x0000400",
+      "permissions": "r-x (probable: executes after decode)",
+      "phase04_regime": "undetermined-encoded",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 322,
+          "known_frac": 0.9441,
+          "invalid_frac": 0.02484,
+          "mips64_frac": 0.03106,
+          "legal_frac": 0.97516,
+          "branches": 17,
+          "jumps": 6,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.00621,
+          "load_store_frac": 0.4317
+        },
+        {
+          "variant": "be",
+          "words": 322,
+          "known_frac": 0.73602,
+          "invalid_frac": 0.02795,
+          "mips64_frac": 0.23602,
+          "legal_frac": 0.97205,
+          "branches": 68,
+          "jumps": 3,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.00621,
+          "load_store_frac": 0.4441
+        },
+        {
+          "variant": "sw16",
+          "words": 321,
+          "known_frac": 0.33956,
+          "invalid_frac": 0.04984,
+          "mips64_frac": 0.61059,
+          "legal_frac": 0.95016,
+          "branches": 6,
+          "jumps": 1,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 1,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.00312,
+          "load_store_frac": 0.2523
+        }
+      ],
+      "best_variant": "le",
+      "anchors": {
+        "score": 0,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "2.48% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 322 words (random rate 2.33e-10/word)",
+              "0/17 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "2.80% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 322 words (random rate 2.33e-10/word)",
+              "0/68 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 0,
+            "anchors": {
+              "opcode_anchor": false,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "4.98% of words have no MIPS32 encoding (band <= 0.5%, random 11.84%)",
+              "no jr $ra return in 321 words (random rate 2.33e-10/word)",
+              "0/6 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 1
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "PHASE 04: encoding unidentified -- no standard decoder, no affine transform; no inspectable instruction stream",
+        "ISA census (le): 2.48% invalid words, 0/17 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/6 absolute jumps land in a load window",
+        "random-data control: the census scores the same way in all three byte orders and no order reaches the branch band -- what encoded data looks like and what code never does"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "file_end": "0x0CBC000",
+      "kind": "payload",
+      "label": "SPHE15 platform header + vectors",
+      "verdict": "plaintext-meta",
+      "verdict_text": "vendor metadata, no code anchors",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x9E000000",
+      "runtime_end": "0x9E002000",
+      "runtime_declared": true,
+      "declared_unpacked": "0x0002000",
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 2048,
+          "known_frac": 0.03223,
+          "invalid_frac": 0.00342,
+          "mips64_frac": 0.96436,
+          "legal_frac": 0.99658,
+          "branches": 4,
+          "jumps": 0,
+          "local_targets": 1,
+          "local_target_frac": 0.25,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01953,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "be",
+          "words": 2048,
+          "known_frac": 0.0332,
+          "invalid_frac": 0.00293,
+          "mips64_frac": 0.96387,
+          "legal_frac": 0.99707,
+          "branches": 7,
+          "jumps": 1,
+          "local_targets": 3,
+          "local_target_frac": 0.4286,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01953,
+          "load_store_frac": 0.002
+        },
+        {
+          "variant": "sw16",
+          "words": 2047,
+          "known_frac": 0.03078,
+          "invalid_frac": 0.0044,
+          "mips64_frac": 0.96483,
+          "legal_frac": 0.9956,
+          "branches": 3,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.01954,
+          "load_store_frac": 0.0005
+        }
+      ],
+      "best_variant": "be",
+      "anchors": {
+        "score": 1,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 2048 words (random rate 2.33e-10/word)",
+              "1/4 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.250 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 2048 words (random rate 2.33e-10/word)",
+              "3/7 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.429 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 2047 words (random rate 2.33e-10/word)",
+              "0/3 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": true,
+        "runtime_basis": "declared LMA"
+      },
+      "why": [
+        "vendor tag present and no code anchor agrees",
+        "ISA census (be): 0.29% invalid words, 3/7 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/1 absolute jumps land in a load window"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    },
+    {
+      "segment": "container-trailer",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "file_end": "0x0CBC010",
+      "kind": "structure",
+      "label": "container trailer (CRC-32)",
+      "verdict": "container",
+      "verdict_text": "container structure (record/table/trailer)",
+      "confidence": "confirmed",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "runtime_base": "0x00CBC000",
+      "runtime_end": "0x00CBC010",
+      "runtime_declared": false,
+      "declared_unpacked": null,
+      "permissions": "r--",
+      "phase04_regime": "none-plaintext",
+      "metrics": [
+        {
+          "variant": "le",
+          "words": 4,
+          "known_frac": 0.75,
+          "invalid_frac": 0.0,
+          "mips64_frac": 0.25,
+          "legal_frac": 1.0,
+          "branches": 1,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.5,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "be",
+          "words": 4,
+          "known_frac": 1.0,
+          "invalid_frac": 0.0,
+          "mips64_frac": 0.0,
+          "legal_frac": 1.0,
+          "branches": 1,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.5,
+          "load_store_frac": 0.0
+        },
+        {
+          "variant": "sw16",
+          "words": 3,
+          "known_frac": 1.0,
+          "invalid_frac": 0.0,
+          "mips64_frac": 0.0,
+          "legal_frac": 1.0,
+          "branches": 0,
+          "jumps": 0,
+          "local_targets": 0,
+          "local_target_frac": 0.0,
+          "jumps_in_windows": 0,
+          "prologues": 0,
+          "prologue_per_kib": 0.0,
+          "returns": 0,
+          "nop_frac": 0.33333,
+          "load_store_frac": 0.0
+        }
+      ],
+      "best_variant": "le",
+      "anchors": {
+        "score": 1,
+        "per_variant": [
+          {
+            "variant": "le",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 4 words (random rate 2.33e-10/word)",
+              "0/1 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "le local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "be",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 4 words (random rate 2.33e-10/word)",
+              "0/1 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "be local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          },
+          {
+            "variant": "sw16",
+            "score": 1,
+            "anchors": {
+              "opcode_anchor": true,
+              "return_anchor": false,
+              "branch_anchor": false,
+              "boundary_anchor": false,
+              "variant_anchor": false
+            },
+            "notes": [
+              "no jr $ra return in 3 words (random rate 2.33e-10/word)",
+              "0/0 branches target their own +-256 B window (need >= 8 branches and >= 50%; random 0.139%)",
+              "0 addiu-frame prologues (0.000/KiB, band >= 0.0005; random 4.75e-07/word)",
+              "sw16 local-target fraction 0.000 does not decisively beat the other orders (0.000)"
+            ],
+            "jumps_in_windows": 0
+          }
+        ],
+        "runtime_declared": false,
+        "runtime_basis": "file offset"
+      },
+      "why": [
+        "container record/trailer structure parsed by PHASE 01/03",
+        "ISA census (le): 0.00% invalid words, 0/1 branches stay inside +-16 KiB, 0 prologues, 0 returns, 0/0 absolute jumps land in a load window"
+      ],
+      "literal_pools": [],
+      "islands": [],
+      "machine_code": []
+    }
+  ],
+  "blocks": [
+    {
+      "segment": "head-block-1",
+      "file_offset": "0x0000000",
+      "file_end": "0x0000318",
+      "file_length": "0x0000318",
+      "length": "0x0000318",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00000000",
+      "runtime_end": "0x00000318",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-encoded",
+      "confidence": "unresolved",
+      "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x0000318",
+      "file_offset": "0x0000318",
+      "file_end": "0x0001000",
+      "file_length": "0x0000CE8",
+      "length": "0x0000CE8",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "head-block-2",
+      "file_offset": "0x0001000",
+      "file_end": "0x0005CD0",
+      "file_length": "0x0004CD0",
+      "length": "0x0004CD0",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00001000",
+      "runtime_end": "0x00005CD0",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-cipher",
+      "confidence": "probable",
+      "comment": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x0005CD0",
+      "file_offset": "0x0005CD0",
+      "file_end": "0x0007E00",
+      "file_length": "0x0002130",
+      "length": "0x0002130",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "config-area",
+      "file_offset": "0x0007E00",
+      "file_end": "0x000FE00",
+      "file_length": "0x0008000",
+      "length": "0x0008000",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00007E00",
+      "runtime_end": "0x0000FE00",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-cipher",
+      "confidence": "probable",
+      "comment": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x000FE00",
+      "file_offset": "0x000FE00",
+      "file_end": "0x0010000",
+      "file_length": "0x0000200",
+      "length": "0x0000200",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "file_offset": "0x0010000",
+      "file_end": "0x0010400",
+      "file_length": "0x0000400",
+      "length": "0x0000400",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00010000",
+      "runtime_end": "0x00010400",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "container",
+      "confidence": "confirmed",
+      "comment": "container structure (record/table/trailer)"
+    },
+    {
+      "segment": "payload-1",
+      "file_offset": "0x0010400",
+      "file_end": "0x0026390",
+      "file_length": "0x0015F90",
+      "length": "0x0015F90",
+      "spans_image": true,
+      "runtime_declared": true,
+      "runtime_base": "0x8FF00000",
+      "runtime_end": "0x8FF15F90",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-cipher",
+      "confidence": "probable",
+      "comment": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x0026390",
+      "file_offset": "0x0026390",
+      "file_end": "0x0026400",
+      "file_length": "0x0000070",
+      "length": "0x0000070",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "file_offset": "0x0026400",
+      "file_end": "0x0026800",
+      "file_length": "0x0000400",
+      "length": "0x0000400",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00026400",
+      "runtime_end": "0x00026800",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "container",
+      "confidence": "confirmed",
+      "comment": "container structure (record/table/trailer)"
+    },
+    {
+      "segment": "payload-2",
+      "file_offset": "0x0026800",
+      "file_end": "0x003B858",
+      "file_length": "0x0015058",
+      "length": "0x002F460",
+      "spans_image": false,
+      "runtime_declared": true,
+      "runtime_base": "0x81600000",
+      "runtime_end": "0x8162F460",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-encoded",
+      "confidence": "unresolved",
+      "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x003B858",
+      "file_offset": "0x003B858",
+      "file_end": "0x003BC00",
+      "file_length": "0x00003A8",
+      "length": "0x00003A8",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "mid-payload",
+      "file_offset": "0x003BC00",
+      "file_end": "0x0054A78",
+      "file_length": "0x0018E78",
+      "length": "0x003EE18",
+      "spans_image": false,
+      "runtime_declared": true,
+      "runtime_base": "0x816B8B40",
+      "runtime_end": "0x816F7958",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-encoded",
+      "confidence": "unresolved",
+      "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "loader-record",
+      "file_offset": "0x0054A78",
+      "file_end": "0x0054AF8",
+      "file_length": "0x0000080",
+      "length": "0x0000080",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00054A78",
+      "runtime_end": "0x00054AF8",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "plaintext-meta",
+      "confidence": "confirmed",
+      "comment": "vendor metadata, no code anchors"
+    },
+    {
+      "segment": "padding@0x0054AF8",
+      "file_offset": "0x0054AF8",
+      "file_end": "0x007F01C",
+      "file_length": "0x002A524",
+      "length": "0x002A524",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "metadata-block-1",
+      "file_offset": "0x007F01C",
+      "file_end": "0x007F069",
+      "file_length": "0x000004D",
+      "length": "0x000004D",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x0007F01C",
+      "runtime_end": "0x0007F069",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "plaintext-meta",
+      "confidence": "confirmed",
+      "comment": "vendor metadata, no code anchors"
+    },
+    {
+      "segment": "padding@0x007F069",
+      "file_offset": "0x007F069",
+      "file_end": "0x0080000",
+      "file_length": "0x0000F97",
+      "length": "0x0000F97",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "file_offset": "0x0080000",
+      "file_end": "0x0081000",
+      "file_length": "0x0001000",
+      "length": "0x0001000",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00080000",
+      "runtime_end": "0x00081000",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "container",
+      "confidence": "confirmed",
+      "comment": "container structure (record/table/trailer)"
+    },
+    {
+      "segment": "payload-3",
+      "file_offset": "0x0081000",
+      "file_end": "0x01FDC58",
+      "file_length": "0x017CC58",
+      "length": "0x03E5538",
+      "spans_image": false,
+      "runtime_declared": true,
+      "runtime_base": "0x80010000",
+      "runtime_end": "0x803F5538",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-encoded",
+      "confidence": "unresolved",
+      "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x01FDC58",
+      "file_offset": "0x01FDC58",
+      "file_end": "0x01FE000",
+      "file_length": "0x00003A8",
+      "length": "0x00003A8",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "file_end": "0x0CB8E68",
+      "file_length": "0x0ABAE68",
+      "length": "0x3EAB290",
+      "spans_image": false,
+      "runtime_declared": true,
+      "runtime_base": "0x81EBC170",
+      "runtime_end": "0x85D67400",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-encoded",
+      "confidence": "unresolved",
+      "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x0CB8E68",
+      "file_offset": "0x0CB8E68",
+      "file_end": "0x0CB9000",
+      "file_length": "0x0000198",
+      "length": "0x0000198",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "pre-header",
+      "file_offset": "0x0CB9000",
+      "file_end": "0x0CB9508",
+      "file_length": "0x0000508",
+      "length": "0x0000400",
+      "spans_image": true,
+      "runtime_declared": true,
+      "runtime_base": "0x85D67400",
+      "runtime_end": "0x85D67800",
+      "permissions": "r-x (probable: executes after decode)",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "opaque-encoded",
+      "confidence": "unresolved",
+      "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+    },
+    {
+      "segment": "padding@0x0CB9508",
+      "file_offset": "0x0CB9508",
+      "file_end": "0x0CBA000",
+      "file_length": "0x0000AF8",
+      "length": "0x0000AF8",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "",
+      "runtime_end": "",
+      "permissions": "---",
+      "isa": "not applicable -- erased flash",
+      "endianness": "n/a",
+      "verdict": "constant-fill",
+      "confidence": "confirmed",
+      "comment": "erased-flash constant fill"
+    },
+    {
+      "segment": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "file_end": "0x0CBC000",
+      "file_length": "0x0002000",
+      "length": "0x0002000",
+      "spans_image": true,
+      "runtime_declared": true,
+      "runtime_base": "0x9E000000",
+      "runtime_end": "0x9E002000",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "plaintext-meta",
+      "confidence": "confirmed",
+      "comment": "vendor metadata, no code anchors"
+    },
+    {
+      "segment": "container-trailer",
+      "file_offset": "0x0CBC000",
+      "file_end": "0x0CBC010",
+      "file_length": "0x0000010",
+      "length": "0x0000010",
+      "spans_image": true,
+      "runtime_declared": false,
+      "runtime_base": "0x00CBC000",
+      "runtime_end": "0x00CBC010",
+      "permissions": "r--",
+      "isa": "not applicable -- no instruction stream",
+      "endianness": "n/a (no instruction stream)",
+      "verdict": "container",
+      "confidence": "confirmed",
+      "comment": "container structure (record/table/trailer)"
+    }
+  ],
+  "coverage_gaps": [],
+  "load_windows": [
+    {
+      "segment": "head-block-1",
+      "runtime_base": "0x00000000",
+      "runtime_end": "0x00000318",
+      "length": "0x0000318",
+      "file_length": "0x0000318",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "opaque-encoded"
+    },
+    {
+      "segment": "head-block-2",
+      "runtime_base": "0x00001000",
+      "runtime_end": "0x00005CD0",
+      "length": "0x0004CD0",
+      "file_length": "0x0004CD0",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "opaque-cipher"
+    },
+    {
+      "segment": "config-area",
+      "runtime_base": "0x00007E00",
+      "runtime_end": "0x0000FE00",
+      "length": "0x0008000",
+      "file_length": "0x0008000",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "opaque-cipher"
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "runtime_base": "0x00010000",
+      "runtime_end": "0x00010400",
+      "length": "0x0000400",
+      "file_length": "0x0000400",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "container"
+    },
+    {
+      "segment": "payload-1",
+      "runtime_base": "0x8FF00000",
+      "runtime_end": "0x8FF15F90",
+      "length": "0x0015F90",
+      "file_length": "0x0015F90",
+      "runtime_declared": true,
+      "in_kseg0_256mib": true,
+      "verdict": "opaque-cipher"
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "runtime_base": "0x00026400",
+      "runtime_end": "0x00026800",
+      "length": "0x0000400",
+      "file_length": "0x0000400",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "container"
+    },
+    {
+      "segment": "payload-2",
+      "runtime_base": "0x81600000",
+      "runtime_end": "0x8162F460",
+      "length": "0x002F460",
+      "file_length": "0x0015058",
+      "runtime_declared": true,
+      "in_kseg0_256mib": true,
+      "verdict": "opaque-encoded"
+    },
+    {
+      "segment": "mid-payload",
+      "runtime_base": "0x816B8B40",
+      "runtime_end": "0x816F7958",
+      "length": "0x003EE18",
+      "file_length": "0x0018E78",
+      "runtime_declared": true,
+      "in_kseg0_256mib": true,
+      "verdict": "opaque-encoded"
+    },
+    {
+      "segment": "loader-record",
+      "runtime_base": "0x00054A78",
+      "runtime_end": "0x00054AF8",
+      "length": "0x0000080",
+      "file_length": "0x0000080",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "plaintext-meta"
+    },
+    {
+      "segment": "metadata-block-1",
+      "runtime_base": "0x0007F01C",
+      "runtime_end": "0x0007F069",
+      "length": "0x000004D",
+      "file_length": "0x000004D",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "plaintext-meta"
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "runtime_base": "0x00080000",
+      "runtime_end": "0x00081000",
+      "length": "0x0001000",
+      "file_length": "0x0001000",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "container"
+    },
+    {
+      "segment": "payload-3",
+      "runtime_base": "0x80010000",
+      "runtime_end": "0x803F5538",
+      "length": "0x03E5538",
+      "file_length": "0x017CC58",
+      "runtime_declared": true,
+      "in_kseg0_256mib": true,
+      "verdict": "opaque-encoded"
+    },
+    {
+      "segment": "bulk-tail",
+      "runtime_base": "0x81EBC170",
+      "runtime_end": "0x85D67400",
+      "length": "0x3EAB290",
+      "file_length": "0x0ABAE68",
+      "runtime_declared": true,
+      "in_kseg0_256mib": true,
+      "verdict": "opaque-encoded"
+    },
+    {
+      "segment": "pre-header",
+      "runtime_base": "0x85D67400",
+      "runtime_end": "0x85D67800",
+      "length": "0x0000400",
+      "file_length": "0x0000508",
+      "runtime_declared": true,
+      "in_kseg0_256mib": true,
+      "verdict": "opaque-encoded"
+    },
+    {
+      "segment": "sphe-header-area",
+      "runtime_base": "0x9E000000",
+      "runtime_end": "0x9E002000",
+      "length": "0x0002000",
+      "file_length": "0x0002000",
+      "runtime_declared": true,
+      "in_kseg0_256mib": false,
+      "verdict": "plaintext-meta"
+    },
+    {
+      "segment": "container-trailer",
+      "runtime_base": "0x00CBC000",
+      "runtime_end": "0x00CBC010",
+      "length": "0x0000010",
+      "file_length": "0x0000010",
+      "runtime_declared": false,
+      "in_kseg0_256mib": false,
+      "verdict": "container"
+    }
+  ],
+  "window_overlaps": [],
+  "islands": [],
+  "pointer_tables": [
+    {
+      "record_offset": "0x0010000",
+      "payload_offset": "0x0010400",
+      "payload_length": "0x0015F90",
+      "payload_runtime": "0x8FF00000",
+      "slots": 0,
+      "populated": []
+    },
+    {
+      "record_offset": "0x0026400",
+      "payload_offset": "0x0026800",
+      "payload_length": "0x0015058",
+      "payload_runtime": "0x81600000",
+      "slots": 5,
+      "populated": [
+        {
+          "index": 0,
+          "table_offset": "0x0026420",
+          "file_offset": "0x003BC00",
+          "file_length": "0x0018E78",
+          "runtime": "0x816B8B40",
+          "runtime_end": "0x816F7958",
+          "declared_unpacked": "0x003EE18",
+          "digest": "0xFB91043A"
+        }
+      ]
+    },
+    {
+      "record_offset": "0x0080000",
+      "payload_offset": "0x0081000",
+      "payload_length": "0x017CC58",
+      "payload_runtime": "0x80010000",
+      "slots": 77,
+      "populated": [
+        {
+          "index": 0,
+          "table_offset": "0x0080020",
+          "file_offset": "0x01FE000",
+          "file_length": "0x0ABAE68",
+          "runtime": "0x81EBC170",
+          "runtime_end": "0x85D67400",
+          "declared_unpacked": "0x3EAB290",
+          "digest": "0x969A46B2"
+        },
+        {
+          "index": 75,
+          "table_offset": "0x0080854",
+          "file_offset": "0x0CB9000",
+          "file_length": "0x0000508",
+          "runtime": "0x85D67400",
+          "runtime_end": "0x85D67800",
+          "declared_unpacked": "0x0000400",
+          "digest": "0x00000000"
+        },
+        {
+          "index": 76,
+          "table_offset": "0x0080870",
+          "file_offset": "0x0CBA000",
+          "file_length": "0x0002000",
+          "runtime": "0x9E000000",
+          "runtime_end": "0x9E002000",
+          "declared_unpacked": "0x0002000",
+          "digest": "0x00000000"
+        }
+      ]
+    }
+  ],
+  "vector_table": {
+    "vectors": [
+      {
+        "vector": "reset / boot entry",
+        "runtime": "0x80000000",
+        "resident_block": null,
+        "inspectable": false,
+        "status": "no block maps this address"
+      },
+      {
+        "vector": "general exception",
+        "runtime": "0x80000080",
+        "resident_block": null,
+        "inspectable": false,
+        "status": "no block maps this address"
+      },
+      {
+        "vector": "TLB refill / cache error",
+        "runtime": "0x80000180",
+        "resident_block": null,
+        "inspectable": false,
+        "status": "no block maps this address"
+      }
+    ],
+    "note": "MIPS32 fixes the reset/exception entry addresses. Whether they hold code cannot be decided for an encoded payload, so each vector is reported with the block that would contain it and an explicit status.",
+    "decoded_payload_available": false
+  },
+  "ghidra": {
+    "program_name": "TroyHDPlatinum_v1_3_0",
+    "language_id": "MIPS:LE:32:default",
+    "compiler_spec": "default",
+    "format": "Raw Binary",
+    "base_address": "0x80000000",
+    "endianness": "little",
+    "processor": "MIPS32 (Sunplus SPHE15xx family, 24KE-class)",
+    "imports": [
+      {
+        "name": "head-block-1",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0000000",
+        "length": "0x0000318",
+        "address": "0x00000000",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "head-block-2",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0001000",
+        "length": "0x0004CD0",
+        "address": "0x00001000",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "config-area",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0007E00",
+        "length": "0x0008000",
+        "address": "0x00007E00",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "descriptor-record@0x0010000",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0010000",
+        "length": "0x0000400",
+        "address": "0x00010000",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "container structure (record/table/trailer)"
+      },
+      {
+        "name": "payload-1",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0010400",
+        "length": "0x0015F90",
+        "address": "0x8FF00000",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encrypted (16-byte ECB block cipher, key unknown) -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "descriptor-record@0x0026400",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0026400",
+        "length": "0x0000400",
+        "address": "0x00026400",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "container structure (record/table/trailer)"
+      },
+      {
+        "name": "payload-2",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0026800",
+        "length": "0x002F460",
+        "address": "0x81600000",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "mid-payload",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x003BC00",
+        "length": "0x003EE18",
+        "address": "0x816B8B40",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "loader-record",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0054A78",
+        "length": "0x0000080",
+        "address": "0x00054A78",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "vendor metadata, no code anchors"
+      },
+      {
+        "name": "metadata-block-1",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x007F01C",
+        "length": "0x000004D",
+        "address": "0x0007F01C",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "vendor metadata, no code anchors"
+      },
+      {
+        "name": "descriptor-record@0x0080000",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0080000",
+        "length": "0x0001000",
+        "address": "0x00080000",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "container structure (record/table/trailer)"
+      },
+      {
+        "name": "payload-3",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0081000",
+        "length": "0x03E5538",
+        "address": "0x80010000",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "bulk-tail",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x01FE000",
+        "length": "0x3EAB290",
+        "address": "0x81EBC170",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "pre-header",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0CB9000",
+        "length": "0x0000400",
+        "address": "0x85D67400",
+        "permissions": "r-x (probable: executes after decode)",
+        "overlay": "",
+        "comment": "encoding unidentified -- no inspectable code -- import as raw bytes only; decode before disassembly"
+      },
+      {
+        "name": "sphe-header-area",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0CBA000",
+        "length": "0x0002000",
+        "address": "0x9E000000",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "vendor metadata, no code anchors"
+      },
+      {
+        "name": "container-trailer",
+        "source": "bin/TroyHDPlatinum_v1_3_0.bin",
+        "file_offset": "0x0CBC000",
+        "length": "0x0000010",
+        "address": "0x00CBC000",
+        "permissions": "r--",
+        "overlay": "",
+        "comment": "container structure (record/table/trailer)"
+      }
+    ],
+    "note": "Import with the Raw Binary loader per block (or the generated postScript), because the image has no container the loader could honour: sections carry declared LMAs, not an ELF/S-record map."
+  },
+  "listings": [
+    {
+      "kind": "prototype",
+      "segment": "head-block-1",
+      "bytes": 792,
+      "sha256": "304406250609cb02fdfbfed1c4bd624caf70ac9410b52650e901799e46966556"
+    },
+    {
+      "kind": "prototype",
+      "segment": "payload-1",
+      "bytes": 1024,
+      "sha256": "63ced25c27e2ca01dff5dbd5fcc6749ed01e053a4b73b8f5b9891822f22aa0bf"
+    },
+    {
+      "kind": "prototype",
+      "segment": "sphe-header-area",
+      "bytes": 100,
+      "sha256": "c2e41dd87ed79f4b7b346806a7cd171ef78fd534f1088c169440935930c6ae27"
+    }
+  ]
+}

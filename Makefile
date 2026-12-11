@@ -11,7 +11,8 @@ PYTHON ?= python3
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
-        clean-work clean-reports clean-segments clean-decoded
+        phase05 disassemble verify05 regions05 census05 vectors05 addr05 dsummary05 phase05-all ghidra \
+        ghidra clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
 
 help:
 	@echo "PHASE 00"
@@ -59,6 +60,16 @@ help:
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
+	@echo ""
+	@echo "PHASE 05"
+	@echo "  make disassemble- write reports/executable-map.{json,md,csv}, analysis/ project, disassembly/ output"
+	@echo "  make verify05  - re-check every PHASE 05 invariant (non-zero exit on mismatch)"
+	@echo "  make phase05   - disassemble + verify05 + tests"
+	@echo "  make regions05 - print the per-section ISA/address/verdict table"
+	@echo "  make census05  - print the whole-image ISA census per byte order"
+	@echo "  make vectors05 - print the MIPS vector table and its residency"
+	@echo "  make dsummary05- one-screen summary of the disassembly analysis"
+	@echo "  make phase05-all - phase05 together with the PHASE 00/01/02/03/04 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -161,6 +172,37 @@ dsummary:
 
 phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
 
+# --- PHASE 05 ---------------------------------------------------------------
+
+disassemble:
+	$(PYTHON) tools/disassemble scan
+
+verify05:
+	$(PYTHON) tools/disassemble verify
+
+phase05: disassemble verify05 test
+
+regions05:
+	$(PYTHON) tools/disassemble regions
+
+census05:
+	$(PYTHON) tools/disassemble census
+
+vectors05:
+	$(PYTHON) tools/disassemble vectors
+
+addr05:
+	$(PYTHON) tools/disassemble addr 0x10400 0x26800 0x81000 0xCBA010
+
+dsummary05:
+	$(PYTHON) tools/disassemble summary
+
+phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 disassemble verify05 test
+
+# Materialise the Ghidra project into work/ghidra (needs Ghidra to open).
+ghidra:
+	$(PYTHON) tools/disassemble ghidra
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -181,3 +223,12 @@ clean-segments:
 # passes its oracle; the manifest is kept as the tracked record).
 clean-decoded:
 	find decoded -maxdepth 1 -name '*.bin' -delete
+
+# Remove the generated PHASE 05 products (regenerate with `make disassemble`).
+clean-analysis:
+	rm -f reports/executable-map.json reports/executable-map.md reports/executable-map.csv \
+	      analysis/ghidra-project.json analysis/memory-map.json analysis/import.py analysis/README.md
+
+clean-disassembly:
+	rm -rf disassembly/listings/*.txt disassembly/prototype/*.txt \
+	      disassembly/address-map.csv disassembly/address-map.json disassembly/README.md

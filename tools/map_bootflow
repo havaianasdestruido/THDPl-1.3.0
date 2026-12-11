@@ -1,0 +1,584 @@
+#!/usr/bin/env python3
+"""PLAN.md PHASE 06: reconstruct boot flow, runtime boundaries and modules.
+
+Usage
+-----
+    python3 tools/map_bootflow scan      # write reports/boot-flow.{json,md},
+                                         #   reports/module-map.{json,csv,md} and
+                                         #   analysis/{call-graph,xrefs,boot-memory-map}.json
+    python3 tools/map_bootflow verify    # re-check every PHASE 06 invariant
+                                         #   (deep: re-runs PHASE 04 + PHASE 05 first)
+    python3 tools/map_bootflow flow      # the boot-flow stage table
+    python3 tools/map_bootflow modules   # the per-region module table
+    python3 tools/map_bootflow xrefs     # anchors + structural pointer references
+    python3 tools/map_bootflow windows   # the seven load windows
+    python3 tools/map_bootflow summary   # short machine-readable summary
+
+The scanner is read-only with respect to the image.  ``scan`` consumes the
+committed PHASE 04 verdicts (``reports/transform-pipeline.json``) and the
+committed PHASE 05 executable map (``reports/executable-map.json``) -- both
+must exist, and neither is ever invented -- then re-derives every structural
+fact (descriptor chain, sub-entry tables, LOADER/SPHE15 pointers, metadata
+copies, load windows, string anchors, pointer scan) from the bytes.
+``verify`` is the deep layer: it re-runs PHASE 04 and PHASE 05 from the
+image, proves the consumed products are current, re-checks every PHASE 06
+invariant and audits every committed PHASE 06 product byte-for-byte.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 06 invariant failed
+    2  the firmware image is missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    REPO_ROOT,
+    ArtifactError,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.bootflow import (
+    MODULE_CSV_FIELDS,
+    PHASE,
+    BootFlowAnalysis,
+    boot_memory_map_dict,
+    call_graph_dict,
+    module_map_csv_rows,
+    render_bootflow_md,
+    render_module_map_md,
+    xrefs_dict,
+)
+from thdpl.container import hexs, write_json
+from thdpl.disassembly import (
+    DisassemblyAnalysis,
+    deep_verification,
+    load_phase04_verdicts,
+    verdicts_from_analysis,
+)
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+TOOL_NAME = "tools/map_bootflow"
+BOOT_FLOW_JSON = "boot-flow.json"
+BOOT_FLOW_MD = "boot-flow.md"
+MODULE_JSON = "module-map.json"
+MODULE_MD = "module-map.md"
+MODULE_CSV = "module-map.csv"
+CALL_GRAPH_JSON = "call-graph.json"
+XREFS_JSON = "xrefs.json"
+BOOT_MEM_JSON = "boot-memory-map.json"
+
+REPORTS_PRODUCTS = (BOOT_FLOW_JSON, BOOT_FLOW_MD, MODULE_JSON, MODULE_MD, MODULE_CSV)
+ANALYSIS_PRODUCTS = (CALL_GRAPH_JSON, XREFS_JSON, BOOT_MEM_JSON)
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def rel(path: Path) -> str:
+    return display_path(path)
+
+
+def reports_dir() -> Path:
+    return REPO_ROOT / "reports"
+
+
+def analysis_dir() -> Path:
+    return REPO_ROOT / "analysis"
+
+
+# --------------------------------------------------------------------------- #
+# Loading
+# --------------------------------------------------------------------------- #
+
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    """Resolve, verify against the baseline, and read the image (read-only)."""
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed "
+            f"baseline record expects {expectations['sha256']}. PHASE 06 analyses "
+            "the baselined artifact only; re-baseline deliberately before "
+            "analysing a different sample."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(
+            f"{rel(input_path)} is {len(data)} bytes, expected "
+            f"{expectations['size_bytes']}."
+        )
+    return input_path, data, measured
+
+
+def build_scan(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str], BootFlowAnalysis]:
+    """The fast layer: consume the committed PHASE 04/05 products."""
+    input_path, data, measured = load_image(args)
+    phase05 = DisassemblyAnalysis(
+        data=data, path=rel(input_path), sha256=measured["sha256"]
+    ).analyze()
+    analysis = BootFlowAnalysis(
+        data=data, path=rel(input_path), sha256=measured["sha256"], phase05=phase05
+    ).analyze()
+    return input_path, data, measured, analysis
+
+
+def build_deep(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str], BootFlowAnalysis, DisassemblyAnalysis]:
+    """The deep layer: re-run PHASE 04 + PHASE 05 from the bytes, then PHASE 06."""
+    input_path, data, measured = load_image(args)
+    fresh = deep_verification(data, rel(input_path), measured["sha256"])
+    analysis = BootFlowAnalysis(
+        data=data, path=rel(input_path), sha256=measured["sha256"], phase05=fresh
+    ).analyze()
+    return input_path, data, measured, analysis, fresh
+
+
+# --------------------------------------------------------------------------- #
+# Product rendering (single source of truth for scan + verify)
+# --------------------------------------------------------------------------- #
+
+
+def render_products(analysis: BootFlowAnalysis) -> dict[str, bytes]:
+    """Every committed PHASE 06 product as bytes, freshly rendered."""
+    products: dict[str, bytes] = {}
+    products[BOOT_FLOW_JSON] = (
+        json.dumps(analysis.as_dict(), indent=2, ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+    products[BOOT_FLOW_MD] = render_bootflow_md(analysis).encode("utf-8")
+    products[MODULE_JSON] = (
+        json.dumps(analysis.module_map_dict(), indent=2, ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+    products[MODULE_MD] = render_module_map_md(analysis).encode("utf-8")
+    import io
+
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(MODULE_CSV_FIELDS), extrasaction="ignore")
+    writer.writeheader()
+    writer.writerows(module_map_csv_rows(analysis))
+    products[MODULE_CSV] = buffer.getvalue().encode("utf-8")
+    products[CALL_GRAPH_JSON] = (
+        json.dumps(call_graph_dict(analysis), indent=2, ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+    products[XREFS_JSON] = (
+        json.dumps(xrefs_dict(analysis), indent=2, ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+    products[BOOT_MEM_JSON] = (
+        json.dumps(boot_memory_map_dict(analysis), indent=2, ensure_ascii=False) + "\n"
+    ).encode("utf-8")
+    return products
+
+
+def product_paths() -> dict[str, Path]:
+    paths = {name: reports_dir() / name for name in REPORTS_PRODUCTS}
+    paths.update({name: analysis_dir() / name for name in ANALYSIS_PRODUCTS})
+    return paths
+
+
+def product_audit(analysis: BootFlowAnalysis) -> list[dict[str, object]]:
+    """Committed products must equal a fresh render of the analysis."""
+    fresh = render_products(analysis)
+    out: list[dict[str, object]] = []
+    for name, payload in fresh.items():
+        path = product_paths()[name]
+        if not path.is_file():
+            out.append(
+                {
+                    "check": f"product-{name}-current",
+                    "expected": "committed product equals a fresh render",
+                    "observed": "missing",
+                    "passed": False,
+                }
+            )
+            continue
+        committed = path.read_bytes()
+        out.append(
+            {
+                "check": f"product-{name}-current",
+                "expected": "committed product equals a fresh render",
+                "observed": (
+                    f"{name} ({len(payload)} bytes)" if committed == payload
+                    else f"{name} differs"
+                ),
+                "passed": committed == payload,
+            }
+        )
+    # Host independence: no float in any JSON product may carry more
+    # precision than libm builds agree on.
+    offenders: list[str] = []
+    for name in (BOOT_FLOW_JSON, MODULE_JSON, CALL_GRAPH_JSON, XREFS_JSON, BOOT_MEM_JSON):
+        path = product_paths()[name]
+        if path.is_file():
+            from thdpl.disassembly import unquantised_floats
+
+            offenders.extend(
+                f"{name}:{item}"
+                for item in unquantised_floats(
+                    json.loads(path.read_text(encoding="utf-8"))
+                )
+            )
+    out.append(
+        {
+            "check": "products-have-no-unquantised-floats",
+            "expected": "0 floats with >12 significant digits",
+            "observed": f"{len(offenders)} offenders" + (f": {offenders[:3]}" if offenders else ""),
+            "passed": not offenders,
+        }
+    )
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured, analysis = build_scan(args)
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    analysis_root = analysis_dir()
+    analysis_root.mkdir(parents=True, exist_ok=True)
+
+    products = render_products(analysis)
+    outputs = []
+    for name, payload in products.items():
+        # Report products honour --out-dir; the analysis exports always land
+        # in analysis/ (the audit knows them by that fixed path).
+        path = (analysis_root / name) if name in ANALYSIS_PRODUCTS else (target / name)
+        path.write_bytes(payload)
+        outputs.append(
+            file_record(
+                Path(rel(path)),
+                hashlib.sha256(payload).hexdigest(),
+                len(payload),
+            )
+        )
+
+    summary = analysis.summary()
+    checks = analysis.checks()
+    failed = [check for check in checks if not check["passed"]]
+    echo(f"image        : {analysis.path} ({analysis.size:,} bytes, {hexs(analysis.size)})")
+    echo(f"sha256       : {analysis.sha256}")
+    echo(f"stages       : {summary['stages']} "
+         f"({summary['stages_established']} established, "
+         f"{summary['stages_partial']} partial, "
+         f"{summary['stages_unresolved']} unresolved)")
+    echo(f"index        : {summary['descriptor_records']} descriptor records, "
+         f"{summary['subentry_slots']} sub-entry slots "
+         f"({summary['subentries_populated']} populated), "
+         f"{summary['descriptor_addressed_payloads']} addressed payloads")
+    echo(f"references   : {summary['structural_edges']} graph edges, "
+         f"{summary['pointer_xrefs']} pointer xrefs, {summary['code_xrefs']} code xrefs")
+    echo(f"modules      : {summary['module_rows']} region rows, "
+         f"{summary['categories']} categories")
+    echo(f"entry point  : {summary['entry_point']} · OS/runtime: {summary['os_runtime']}")
+    echo(f"checks       : {len(checks) - len(failed)}/{len(checks)} passed")
+    for check in failed:
+        echo(f"  FAIL {check['check']}: {check['observed']}")
+
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="boot-flow-analysis",
+                command="python3 tools/map_bootflow scan",
+                input_record={
+                    "path": rel(input_path),
+                    "sha256": measured["sha256"],
+                    "size": len(data),
+                },
+                outputs=outputs,
+                status="ok" if not failed else "failed",
+                notes=(
+                    f"{summary['stages']} stages, {summary['structural_edges']} edges, "
+                    f"{summary['module_rows']} module rows, {len(failed)} failed checks"
+                ),
+            ),
+        )
+    echo("wrote        : " + ", ".join(rel(product_paths()[name]) for name in products))
+    return 0 if not failed else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    input_path, data, measured, analysis, fresh = build_deep(args)
+    checks: list[dict[str, object]] = []
+
+    # 1. The products `scan` consumed must be the ones PHASE 04/05 produce
+    #    from these bytes *now*.
+    committed04 = load_phase04_verdicts()
+    fresh04 = verdicts_from_analysis(fresh.decode)  # type: ignore[arg-type]
+    verdict_drift = [
+        name for name in committed04
+        if name not in fresh04
+        or committed04[name].verdict != fresh04[name].verdict
+        or committed04[name].blocker != fresh04[name].blocker
+    ]
+    checks.append(
+        {
+            "check": "phase04-product-current",
+            "expected": f"{len(committed04)} committed verdicts equal a fresh PHASE 04 run",
+            "observed": (
+                f"{len(committed04) - len(verdict_drift)}/{len(committed04)} equal"
+                + (f"; drifted: {verdict_drift}" if verdict_drift else "")
+            ),
+            "passed": not verdict_drift and len(committed04) == 16,
+            "note": "verify re-runs PHASE 04 from the image (scan consumes the committed verdicts)",
+        }
+    )
+    executable_map = reports_dir() / "executable-map.json"
+    if executable_map.is_file():
+        committed05 = json.loads(executable_map.read_text(encoding="utf-8"))
+        fresh05 = fresh.as_dict()
+        same = all(
+            committed05.get(key) == fresh05.get(key)
+            for key in ("artifact", "summary", "regions", "anchor_census", "checks")
+        )
+        checks.append(
+            {
+                "check": "phase05-product-current",
+                "expected": "committed executable-map.json equals a fresh PHASE 05 run",
+                "observed": "equal" if same else "differs",
+                "passed": same,
+                "note": "verify re-runs PHASE 05 (census included) from the image",
+            }
+        )
+    else:
+        checks.append(
+            {
+                "check": "phase05-product-current",
+                "expected": "committed executable-map.json equals a fresh PHASE 05 run",
+                "observed": "missing",
+                "passed": False,
+            }
+        )
+
+    # 2. Every PHASE 06 invariant, re-derived from the bytes on top of the
+    #    fresh PHASE 04/05 results.
+    checks.extend(analysis.checks())
+
+    # 3. Product audit.
+    checks.extend(product_audit(analysis))
+
+    passed = sum(1 for check in checks if check["passed"])
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase06-verify/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+        ))
+    else:
+        for check in checks:
+            state = "PASS" if check["passed"] else "FAIL"
+            echo(f"[{state}] {check['check']}")
+            if not check["passed"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_flow(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/boot-flow-stages/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "stages": analysis.as_dict()["stages"],  # type: ignore[index]
+                "entry_points": analysis.as_dict()["entry_points"],  # type: ignore[index]
+                "os_runtime": analysis.as_dict()["os_runtime"],  # type: ignore[index]
+            },
+            indent=2,
+        ))
+        return 0
+    from thdpl.bootflow import STAGES
+
+    echo(f"{'#':<3} {'stage':<26} {'status':<13} {'confidence':<16} checks")
+    for index, stage in enumerate(STAGES, start=1):
+        echo(f"{index:<3} {str(stage['id']):<26} {str(stage['status']):<13} "
+             f"{str(stage['confidence']):<16} {', '.join(stage['evidence'])}")  # type: ignore[arg-type]
+    return 0
+
+
+def cmd_modules(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    rows = analysis.module_map_rows()
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/module-map-rows/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "regions": rows,
+                "categories": analysis.module_map_dict()["categories"],  # type: ignore[index]
+            },
+            indent=2,
+        ))
+        return 0
+    echo(f"{'region':<30} {'offset':>10} {'verdict':<22} {'confidence':<12} category")
+    for row in rows:
+        echo(f"{row['region']:<30} {row['file_offset']:>10} "
+             f"{row['transform_verdict']:<22} {row['confidence']:<12} {row['category']}")
+    return 0
+
+
+def cmd_xrefs(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    if args.json:
+        echo(json.dumps(xrefs_dict(analysis), indent=2))
+        return 0
+    echo("anchors:")
+    for anchor in analysis.anchors:
+        offsets = ", ".join(occ["offset"] for occ in anchor["occurrences"])  # type: ignore[union-attr]
+        needle = str(anchor["needle"]).replace("\n", "\\n")
+        echo(f"  {anchor['name']:<18} x{anchor['count']}  {offsets}  {needle}")
+    echo()
+    echo(f"pointer xrefs ({len(analysis.pointer_xrefs)}, all attributed):")
+    for hit in analysis.pointer_xrefs:
+        echo(f"  {hexs(hit.offset)}  {hit.region:<28} -> {hit.target:<36} {hit.field}")
+    echo()
+    code = analysis.code_reference_summary()
+    echo(f"code references: {len(code['hits'])} "
+         f"(regions scanned: {code['scanned_regions']})")
+    return 0
+
+
+def cmd_windows(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    if args.json:
+        echo(json.dumps(
+            {"load_windows": [window.as_dict() for window in analysis.load_windows]},
+            indent=2,
+        ))
+        return 0
+    echo(f"{'region':<30} {'lma':>12} {'unpacked':>10} {'ratio':>7} "
+         f"{'window':>26} {'physical':>12} dram")
+    for window in analysis.load_windows:
+        echo(f"{window.region:<30} {'0x%08X' % window.lma:>12} "
+             f"{hexs(window.unpacked):>10} {window.ratio:>7.4f} "
+             f"{('[0x%08X, 0x%08X)' % (window.lma, window.end)):>26} "
+             f"{('0x%08X' % window.physical) if window.physical is not None else '—':>12} "
+             f"{'yes' if window.fits_dram else 'no'}")
+    return 0
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    _input_path, _data, _measured, analysis = build_scan(args)
+    checks = analysis.checks()
+    echo(json.dumps(
+        {
+            "artifact": analysis.path,
+            "sha256": analysis.sha256,
+            **analysis.summary(),
+            "checks_passed": sum(1 for check in checks if check["passed"]),
+            "checks_total": len(checks),
+        },
+        indent=2,
+    ))
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Entry point
+# --------------------------------------------------------------------------- #
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="map_bootflow",
+        description="PLAN.md PHASE 06 -- boot flow, runtime boundaries, module map.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/map_bootflow scan\n"
+            "  python3 tools/map_bootflow verify --json\n"
+            "  python3 tools/map_bootflow flow\n"
+            "  python3 tools/map_bootflow windows\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan_parser = subparsers.add_parser(
+        "scan", help="write the boot-flow report, module map and analysis exports"
+    )
+    add_common(scan_parser)
+    scan_parser.add_argument("--out-dir", metavar="DIR", help="output directory (default: reports/)")
+    scan_parser.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    scan_parser.set_defaults(func=cmd_scan)
+
+    verify_parser = subparsers.add_parser("verify", help="re-check every PHASE 06 invariant")
+    add_common(verify_parser)
+    verify_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify_parser.set_defaults(func=cmd_verify)
+
+    flow_parser = subparsers.add_parser("flow", help="the boot-flow stage table")
+    add_common(flow_parser)
+    flow_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    flow_parser.set_defaults(func=cmd_flow)
+
+    modules_parser = subparsers.add_parser("modules", help="the per-region module table")
+    add_common(modules_parser)
+    modules_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    modules_parser.set_defaults(func=cmd_modules)
+
+    xrefs_parser = subparsers.add_parser("xrefs", help="anchors + structural pointer references")
+    add_common(xrefs_parser)
+    xrefs_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    xrefs_parser.set_defaults(func=cmd_xrefs)
+
+    windows_parser = subparsers.add_parser("windows", help="the seven load windows")
+    add_common(windows_parser)
+    windows_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    windows_parser.set_defaults(func=cmd_windows)
+
+    summary_parser = subparsers.add_parser("summary", help="print a short summary")
+    add_common(summary_parser)
+    summary_parser.set_defaults(func=cmd_summary)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

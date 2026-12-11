@@ -320,6 +320,47 @@ def anchor_census(words: Sequence[int]) -> dict[str, int]:
     return counts
 
 
+def _q(value: float) -> float:
+    """Quantise a libm-derived float to a stable, reproducible value.
+
+    ``math.exp``/``math.erfc`` are platform libm calls: correctly rounded on
+    most builds, but the last bits can move between glibc versions, so a raw
+    p-value would make every product host-dependent and turn the CI staleness
+    audit into a false alarm.  Formatting to 11 significant digits and parsing
+    back is deterministic for a given value (CPython's dtoa/strtod are exactly
+    specified) and deliberately drops the 5-6 trailing digits where libm
+    builds disagree, while preserving every distinction this phase supports.
+    """
+    if value != value or value in (0.0, 1.0):  # NaN / exact endpoints
+        return float(value)
+    if value < 0.0 or value > 1.0:  # not a probability; leave it alone
+        return value
+    return float(f"{value:.11g}")
+
+
+def unquantised_floats(payload: object, path: str = "") -> list[str]:
+    """Floats in a product that carry more precision than libm can agree on.
+
+    ``repr`` of a double exposes 17 significant digits; correctly-rounded libm
+    implementations agree on the first ~11-12 and may differ after that, so
+    anything beyond 12 digits would make the product host-dependent.
+    """
+    import re as _re
+
+    offenders: list[str] = []
+    if isinstance(payload, float):
+        digits = _re.sub(r"[^0-9]", "", repr(payload).split("e")[0]).lstrip("0")
+        if len(digits) > 12:
+            offenders.append(f"{path}={payload!r}")
+    elif isinstance(payload, dict):
+        for key, value in payload.items():
+            offenders.extend(unquantised_floats(value, f"{path}.{key}"))
+    elif isinstance(payload, (list, tuple)):
+        for index, value in enumerate(payload):
+            offenders.extend(unquantised_floats(value, f"{path}[{index}]"))
+    return offenders
+
+
 def census_rows(words: Sequence[int], label: str) -> list[dict[str, object]]:
     """Anchor hits with analytic expectation and Poisson p-value."""
     total = len(words)
@@ -337,7 +378,7 @@ def census_rows(words: Sequence[int], label: str) -> list[dict[str, object]]:
                 "fixed_bits": anchor.fixed_bits,
                 "observed": observed,
                 "expected": round(expected, 4),
-                "p_over": p_value,
+                "p_over": _q(p_value),
                 "description": anchor.description,
             }
         )
@@ -1293,6 +1334,22 @@ class DisassemblyAnalysis:
         add("control-listings-present", 2,
             sum(1 for c in self.controls if c["rows"]),
             len([c for c in self.controls if c["rows"]]) == 2)
+
+        # Host independence: every float in the product must survive a libm
+        # version change bit for bit, or the CI staleness audit would fire on
+        # a machine that is merely newer than this one.
+        offenders = unquantised_floats(
+            {
+                "regions": self.regions,
+                "anchor_census": self.census,
+                "controls": self.control_census,
+                "memory_map": memory_map_dict(self.blocks),
+            }
+        )
+        add("products-hold-no-raw-libm-floats", "0 floats beyond 12 digits",
+            f"{len(offenders)} unquantised floats",
+            not offenders,
+            "p-values and any other libm-derived float are quantised by _q()")
         return out
 
     def _uncovered_bytes(self) -> tuple[int, int]:

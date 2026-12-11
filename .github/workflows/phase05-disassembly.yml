@@ -38,15 +38,30 @@ jobs:
       - name: Build the PHASE 05 map and disassembly project
         run: python3 tools/build_disassembly scan --no-log
 
+      # If this step fails, the products are not host-independent.  The diff
+      # summary is echoed as an annotation so the failure is diagnosable from
+      # the PR page even when the raw job log is not reachable.
       - name: Fail if the committed PHASE 05 products are stale
+        shell: bash
         run: |
-          git diff --exit-code -- \
-            reports/executable-map.json reports/executable-map.csv \
-            reports/disassembly-report.md \
-            analysis/firmware.gpr analysis/memory-map.json \
-            disassembly/index.json \
-            disassembly/synthetic-mips-module.jsonl \
+          products=(
+            reports/executable-map.json
+            reports/executable-map.csv
+            reports/disassembly-report.md
+            analysis/firmware.gpr
+            analysis/memory-map.json
+            disassembly/index.json
+            disassembly/synthetic-mips-module.jsonl
             disassembly/synthetic-arm-module.jsonl
+          )
+          if git diff --quiet -- "${products[@]}"; then
+            echo "PHASE 05 products are identical on this host."
+            exit 0
+          fi
+          echo "::error::PHASE 05 products are not reproducible on this host; a product embeds a host-dependent value (tool path, libm float, interpreter version)."
+          git diff --stat -- "${products[@]}"
+          git diff -- "${products[@]}" | head -300
+          exit 1
 
       - name: "Verify PHASE 05 invariants (deep - re-runs PHASE 04)"
         run: make verify05

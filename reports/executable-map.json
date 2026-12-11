@@ -17,8 +17,8 @@
     "data_regions": 16,
     "exact_anchor_hits": 0,
     "words_censused": 3289531,
-    "checks_passed": 21,
-    "checks_total": 21,
+    "checks_passed": 22,
+    "checks_total": 22,
     "processor": "MIPS:LE:32:default"
   },
   "isa_decoders": {
@@ -679,7 +679,7 @@
           "fixed_bits": 32,
           "observed": 1,
           "expected": 0.0,
-          "p_over": 3.4924596548080444e-09,
+          "p_over": 3.4924596548e-09,
           "description": "jr $ra -- the standard MIPS function return"
         },
         {
@@ -719,7 +719,7 @@
           "fixed_bits": 16,
           "observed": 2,
           "expected": 0.0002,
-          "p_over": 2.618945094123859e-08,
+          "p_over": 2.6189450941e-08,
           "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
         },
         {
@@ -729,7 +729,7 @@
           "fixed_bits": 16,
           "observed": 1,
           "expected": 0.0002,
-          "p_over": 0.00022885564448837936,
+          "p_over": 0.00022885564449,
           "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
         },
         {
@@ -739,7 +739,7 @@
           "fixed_bits": 16,
           "observed": 1,
           "expected": 0.0002,
-          "p_over": 0.00022885564448837936,
+          "p_over": 0.00022885564449,
           "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
         },
         {
@@ -759,7 +759,7 @@
           "fixed_bits": 6,
           "observed": 1,
           "expected": 0.2344,
-          "p_over": 0.20893488914970404,
+          "p_over": 0.20893488915,
           "description": "jal target -- direct call"
         },
         {
@@ -769,7 +769,7 @@
           "fixed_bits": 6,
           "observed": 2,
           "expected": 0.2344,
-          "p_over": 0.023529003794165892,
+          "p_over": 0.023529003794,
           "description": "beq -- conditional branch"
         },
         {
@@ -789,7 +789,7 @@
           "fixed_bits": 6,
           "observed": 3,
           "expected": 0.2344,
-          "p_over": 0.001801751604063817,
+          "p_over": 0.0018017516041,
           "description": "lw -- word load"
         },
         {
@@ -799,7 +799,7 @@
           "fixed_bits": 6,
           "observed": 2,
           "expected": 0.2344,
-          "p_over": 0.023529003794165892,
+          "p_over": 0.023529003794,
           "description": "sw -- word store"
         },
         {
@@ -1079,7 +1079,7 @@
           "fixed_bits": 32,
           "observed": 1,
           "expected": 0.0,
-          "p_over": 1.1641532182693481e-09,
+          "p_over": 1.1641532183e-09,
           "description": "bx lr -- the standard ARM function return"
         },
         {
@@ -1099,7 +1099,7 @@
           "fixed_bits": 17,
           "observed": 1,
           "expected": 0.0,
-          "p_over": 3.814624506970343e-05,
+          "p_over": 3.814624507e-05,
           "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
         },
         {
@@ -1109,7 +1109,7 @@
           "fixed_bits": 17,
           "observed": 1,
           "expected": 0.0,
-          "p_over": 3.814624506970343e-05,
+          "p_over": 3.814624507e-05,
           "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
         },
         {
@@ -1129,7 +1129,7 @@
           "fixed_bits": 8,
           "observed": 1,
           "expected": 0.0195,
-          "p_over": 0.019341750860461415,
+          "p_over": 0.01934175086,
           "description": "bl target -- direct call"
         },
         {
@@ -3741,7 +3741,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 3.0938,
-      "p_over": 0.9546683583883238,
+      "p_over": 0.95466835839,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -3751,7 +3751,7 @@
       "fixed_bits": 6,
       "observed": 6,
       "expected": 3.0938,
-      "p_over": 0.09366339243006083,
+      "p_over": 0.09366339243,
       "description": "jal target -- direct call"
     },
     {
@@ -3761,7 +3761,7 @@
       "fixed_bits": 6,
       "observed": 5,
       "expected": 3.0938,
-      "p_over": 0.20072808689013721,
+      "p_over": 0.20072808689,
       "description": "beq -- conditional branch"
     },
     {
@@ -3771,7 +3771,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "bne -- conditional branch"
     },
     {
@@ -3781,7 +3781,7 @@
       "fixed_bits": 6,
       "observed": 5,
       "expected": 3.0938,
-      "p_over": 0.20072808689013721,
+      "p_over": 0.20072808689,
       "description": "lw -- word load"
     },
     {
@@ -3791,7 +3791,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "sw -- word store"
     },
     {
@@ -3801,7 +3801,7 @@
       "fixed_bits": 7,
       "observed": 2,
       "expected": 1.5469,
-      "p_over": 0.45773902110372044,
+      "p_over": 0.4577390211,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -3811,7 +3811,7 @@
       "fixed_bits": 6,
       "observed": 5,
       "expected": 3.0938,
-      "p_over": 0.20072808689013721,
+      "p_over": 0.20072808689,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -3861,7 +3861,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.7734,
-      "p_over": 0.538575806667656,
+      "p_over": 0.53857580667,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -3871,7 +3871,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.7734,
-      "p_over": 0.538575806667656,
+      "p_over": 0.53857580667,
       "description": "bl target -- direct call"
     },
     {
@@ -3881,7 +3881,7 @@
       "fixed_bits": 8,
       "observed": 2,
       "expected": 0.7734,
-      "p_over": 0.18169303213717136,
+      "p_over": 0.18169303214,
       "description": "b target -- direct branch"
     },
     {
@@ -3981,7 +3981,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -3991,7 +3991,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 3.0938,
-      "p_over": 0.8144235921522003,
+      "p_over": 0.81442359215,
       "description": "jal target -- direct call"
     },
     {
@@ -4001,7 +4001,7 @@
       "fixed_bits": 6,
       "observed": 6,
       "expected": 3.0938,
-      "p_over": 0.09366339243006083,
+      "p_over": 0.09366339243,
       "description": "beq -- conditional branch"
     },
     {
@@ -4011,7 +4011,7 @@
       "fixed_bits": 6,
       "observed": 5,
       "expected": 3.0938,
-      "p_over": 0.20072808689013721,
+      "p_over": 0.20072808689,
       "description": "bne -- conditional branch"
     },
     {
@@ -4021,7 +4021,7 @@
       "fixed_bits": 6,
       "observed": 8,
       "expected": 3.0938,
-      "p_over": 0.014059417942759334,
+      "p_over": 0.014059417943,
       "description": "lw -- word load"
     },
     {
@@ -4031,7 +4031,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "sw -- word store"
     },
     {
@@ -4041,7 +4041,7 @@
       "fixed_bits": 7,
       "observed": 3,
       "expected": 1.5469,
-      "p_over": 0.20300839159056694,
+      "p_over": 0.20300839159,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -4051,7 +4051,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -4121,7 +4121,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.7734,
-      "p_over": 0.538575806667656,
+      "p_over": 0.53857580667,
       "description": "b target -- direct branch"
     },
     {
@@ -4221,7 +4221,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -4231,7 +4231,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "jal target -- direct call"
     },
     {
@@ -4241,7 +4241,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "beq -- conditional branch"
     },
     {
@@ -4251,7 +4251,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "bne -- conditional branch"
     },
     {
@@ -4261,7 +4261,7 @@
       "fixed_bits": 6,
       "observed": 5,
       "expected": 3.0938,
-      "p_over": 0.20072808689013721,
+      "p_over": 0.20072808689,
       "description": "lw -- word load"
     },
     {
@@ -4271,7 +4271,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 3.0938,
-      "p_over": 0.8144235921522003,
+      "p_over": 0.81442359215,
       "description": "sw -- word store"
     },
     {
@@ -4281,7 +4281,7 @@
       "fixed_bits": 7,
       "observed": 4,
       "expected": 1.5469,
-      "p_over": 0.07166291074784714,
+      "p_over": 0.071662910748,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -4291,7 +4291,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -4341,7 +4341,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.7734,
-      "p_over": 0.538575806667656,
+      "p_over": 0.53857580667,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -4461,7 +4461,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -4471,7 +4471,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "jal target -- direct call"
     },
     {
@@ -4481,7 +4481,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "beq -- conditional branch"
     },
     {
@@ -4491,7 +4491,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "bne -- conditional branch"
     },
     {
@@ -4501,7 +4501,7 @@
       "fixed_bits": 6,
       "observed": 4,
       "expected": 3.0938,
-      "p_over": 0.37376193652258394,
+      "p_over": 0.37376193652,
       "description": "lw -- word load"
     },
     {
@@ -4511,7 +4511,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 3.0938,
-      "p_over": 0.5974824693806968,
+      "p_over": 0.59748246938,
       "description": "sw -- word store"
     },
     {
@@ -4521,7 +4521,7 @@
       "fixed_bits": 7,
       "observed": 2,
       "expected": 1.5469,
-      "p_over": 0.45773902110372044,
+      "p_over": 0.4577390211,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -4531,7 +4531,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 3.0938,
-      "p_over": 0.8144235921522003,
+      "p_over": 0.81442359215,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -4581,7 +4581,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.7734,
-      "p_over": 0.538575806667656,
+      "p_over": 0.53857580667,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -4601,7 +4601,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.7734,
-      "p_over": 0.538575806667656,
+      "p_over": 0.53857580667,
       "description": "b target -- direct branch"
     },
     {
@@ -4701,7 +4701,7 @@
       "fixed_bits": 6,
       "observed": 116,
       "expected": 76.8125,
-      "p_over": 1.8725771002148228e-05,
+      "p_over": 1.8725771002e-05,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -4711,7 +4711,7 @@
       "fixed_bits": 6,
       "observed": 64,
       "expected": 76.8125,
-      "p_over": 0.9390306191898103,
+      "p_over": 0.93903061919,
       "description": "jal target -- direct call"
     },
     {
@@ -4721,7 +4721,7 @@
       "fixed_bits": 6,
       "observed": 63,
       "expected": 76.8125,
-      "p_over": 0.9523882027599988,
+      "p_over": 0.95238820276,
       "description": "beq -- conditional branch"
     },
     {
@@ -4731,7 +4731,7 @@
       "fixed_bits": 6,
       "observed": 80,
       "expected": 76.8125,
-      "p_over": 0.37303886285663057,
+      "p_over": 0.37303886286,
       "description": "bne -- conditional branch"
     },
     {
@@ -4741,7 +4741,7 @@
       "fixed_bits": 6,
       "observed": 71,
       "expected": 76.8125,
-      "p_over": 0.7615053610330619,
+      "p_over": 0.76150536103,
       "description": "lw -- word load"
     },
     {
@@ -4751,7 +4751,7 @@
       "fixed_bits": 6,
       "observed": 60,
       "expected": 76.8125,
-      "p_over": 0.979209286308376,
+      "p_over": 0.97920928631,
       "description": "sw -- word store"
     },
     {
@@ -4761,7 +4761,7 @@
       "fixed_bits": 7,
       "observed": 33,
       "expected": 38.4062,
-      "p_over": 0.8293104104038855,
+      "p_over": 0.8293104104,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -4771,7 +4771,7 @@
       "fixed_bits": 6,
       "observed": 79,
       "expected": 76.8125,
-      "p_over": 0.4165136527205521,
+      "p_over": 0.41651365272,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -4821,7 +4821,7 @@
       "fixed_bits": 8,
       "observed": 23,
       "expected": 19.2031,
-      "p_over": 0.22081762996131393,
+      "p_over": 0.22081762996,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -4831,7 +4831,7 @@
       "fixed_bits": 8,
       "observed": 17,
       "expected": 19.2031,
-      "p_over": 0.7234018783968014,
+      "p_over": 0.7234018784,
       "description": "bl target -- direct call"
     },
     {
@@ -4841,7 +4841,7 @@
       "fixed_bits": 8,
       "observed": 20,
       "expected": 19.2031,
-      "p_over": 0.4578953355672133,
+      "p_over": 0.45789533557,
       "description": "b target -- direct branch"
     },
     {
@@ -4851,7 +4851,7 @@
       "fixed_bits": 12,
       "observed": 3,
       "expected": 1.2002,
-      "p_over": 0.12055525940968104,
+      "p_over": 0.12055525941,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -4941,7 +4941,7 @@
       "fixed_bits": 6,
       "observed": 70,
       "expected": 76.8125,
-      "p_over": 0.7963858921549408,
+      "p_over": 0.79638589215,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -4951,7 +4951,7 @@
       "fixed_bits": 6,
       "observed": 69,
       "expected": 76.8125,
-      "p_over": 0.8281728692554327,
+      "p_over": 0.82817286926,
       "description": "jal target -- direct call"
     },
     {
@@ -4961,7 +4961,7 @@
       "fixed_bits": 6,
       "observed": 78,
       "expected": 76.8125,
-      "p_over": 0.4612265366814934,
+      "p_over": 0.46122653668,
       "description": "beq -- conditional branch"
     },
     {
@@ -4971,7 +4971,7 @@
       "fixed_bits": 6,
       "observed": 121,
       "expected": 76.8125,
-      "p_over": 1.9585877696348675e-06,
+      "p_over": 1.9585877696e-06,
       "description": "bne -- conditional branch"
     },
     {
@@ -4981,7 +4981,7 @@
       "fixed_bits": 6,
       "observed": 69,
       "expected": 76.8125,
-      "p_over": 0.8281728692554327,
+      "p_over": 0.82817286926,
       "description": "lw -- word load"
     },
     {
@@ -4991,7 +4991,7 @@
       "fixed_bits": 6,
       "observed": 77,
       "expected": 76.8125,
-      "p_over": 0.5066306694587552,
+      "p_over": 0.50663066946,
       "description": "sw -- word store"
     },
     {
@@ -5001,7 +5001,7 @@
       "fixed_bits": 7,
       "observed": 32,
       "expected": 38.4062,
-      "p_over": 0.8692190343439121,
+      "p_over": 0.86921903434,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -5011,7 +5011,7 @@
       "fixed_bits": 6,
       "observed": 56,
       "expected": 76.8125,
-      "p_over": 0.9944505221266333,
+      "p_over": 0.99445052213,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -5061,7 +5061,7 @@
       "fixed_bits": 8,
       "observed": 20,
       "expected": 19.2031,
-      "p_over": 0.4578953355672133,
+      "p_over": 0.45789533557,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -5071,7 +5071,7 @@
       "fixed_bits": 8,
       "observed": 22,
       "expected": 19.2031,
-      "p_over": 0.29057726191453637,
+      "p_over": 0.29057726191,
       "description": "bl target -- direct call"
     },
     {
@@ -5081,7 +5081,7 @@
       "fixed_bits": 8,
       "observed": 17,
       "expected": 19.2031,
-      "p_over": 0.7234018783968014,
+      "p_over": 0.7234018784,
       "description": "b target -- direct branch"
     },
     {
@@ -5091,7 +5091,7 @@
       "fixed_bits": 12,
       "observed": 1,
       "expected": 1.2002,
-      "p_over": 0.6988646093378623,
+      "p_over": 0.69886460934,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -5181,7 +5181,7 @@
       "fixed_bits": 6,
       "observed": 89,
       "expected": 76.8125,
-      "p_over": 0.09336928321838778,
+      "p_over": 0.093369283218,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -5191,7 +5191,7 @@
       "fixed_bits": 6,
       "observed": 75,
       "expected": 76.8125,
-      "p_over": 0.5971791549123273,
+      "p_over": 0.59717915491,
       "description": "jal target -- direct call"
     },
     {
@@ -5201,7 +5201,7 @@
       "fixed_bits": 6,
       "observed": 80,
       "expected": 76.8125,
-      "p_over": 0.37303886285663057,
+      "p_over": 0.37303886286,
       "description": "beq -- conditional branch"
     },
     {
@@ -5211,7 +5211,7 @@
       "fixed_bits": 6,
       "observed": 79,
       "expected": 76.8125,
-      "p_over": 0.4165136527205521,
+      "p_over": 0.41651365272,
       "description": "bne -- conditional branch"
     },
     {
@@ -5221,7 +5221,7 @@
       "fixed_bits": 6,
       "observed": 74,
       "expected": 76.8125,
-      "p_over": 0.641150045830294,
+      "p_over": 0.64115004583,
       "description": "lw -- word load"
     },
     {
@@ -5231,7 +5231,7 @@
       "fixed_bits": 6,
       "observed": 98,
       "expected": 76.8125,
-      "p_over": 0.011211407874813784,
+      "p_over": 0.011211407875,
       "description": "sw -- word store"
     },
     {
@@ -5241,7 +5241,7 @@
       "fixed_bits": 7,
       "observed": 48,
       "expected": 38.4062,
-      "p_over": 0.07485941544234642,
+      "p_over": 0.074859415442,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -5251,7 +5251,7 @@
       "fixed_bits": 6,
       "observed": 110,
       "expected": 76.8125,
-      "p_over": 0.00021481827308389434,
+      "p_over": 0.00021481827308,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -5301,7 +5301,7 @@
       "fixed_bits": 8,
       "observed": 16,
       "expected": 19.2031,
-      "p_over": 0.798136136204623,
+      "p_over": 0.7981361362,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -5311,7 +5311,7 @@
       "fixed_bits": 8,
       "observed": 20,
       "expected": 19.2031,
-      "p_over": 0.4578953355672133,
+      "p_over": 0.45789533557,
       "description": "bl target -- direct call"
     },
     {
@@ -5321,7 +5321,7 @@
       "fixed_bits": 8,
       "observed": 14,
       "expected": 19.2031,
-      "p_over": 0.9090438309173017,
+      "p_over": 0.90904383092,
       "description": "b target -- direct branch"
     },
     {
@@ -5331,7 +5331,7 @@
       "fixed_bits": 12,
       "observed": 1,
       "expected": 1.2002,
-      "p_over": 0.6988646093378623,
+      "p_over": 0.69886460934,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -5421,7 +5421,7 @@
       "fixed_bits": 6,
       "observed": 68,
       "expected": 76.8125,
-      "p_over": 0.8567268340389501,
+      "p_over": 0.85672683404,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -5431,7 +5431,7 @@
       "fixed_bits": 6,
       "observed": 69,
       "expected": 76.8125,
-      "p_over": 0.8281728692554327,
+      "p_over": 0.82817286926,
       "description": "jal target -- direct call"
     },
     {
@@ -5441,7 +5441,7 @@
       "fixed_bits": 6,
       "observed": 68,
       "expected": 76.8125,
-      "p_over": 0.8567268340389501,
+      "p_over": 0.85672683404,
       "description": "beq -- conditional branch"
     },
     {
@@ -5451,7 +5451,7 @@
       "fixed_bits": 6,
       "observed": 71,
       "expected": 76.8125,
-      "p_over": 0.7615053610330619,
+      "p_over": 0.76150536103,
       "description": "bne -- conditional branch"
     },
     {
@@ -5461,7 +5461,7 @@
       "fixed_bits": 6,
       "observed": 122,
       "expected": 76.8125,
-      "p_over": 1.2175577205342236e-06,
+      "p_over": 1.2175577205e-06,
       "description": "lw -- word load"
     },
     {
@@ -5471,7 +5471,7 @@
       "fixed_bits": 6,
       "observed": 70,
       "expected": 76.8125,
-      "p_over": 0.7963858921549408,
+      "p_over": 0.79638589215,
       "description": "sw -- word store"
     },
     {
@@ -5481,7 +5481,7 @@
       "fixed_bits": 7,
       "observed": 42,
       "expected": 38.4062,
-      "p_over": 0.30176043198633296,
+      "p_over": 0.30176043199,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -5491,7 +5491,7 @@
       "fixed_bits": 6,
       "observed": 83,
       "expected": 76.8125,
-      "p_over": 0.2546312758702005,
+      "p_over": 0.25463127587,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -5541,7 +5541,7 @@
       "fixed_bits": 8,
       "observed": 19,
       "expected": 19.2031,
-      "p_over": 0.5489202805555469,
+      "p_over": 0.54892028056,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -5551,7 +5551,7 @@
       "fixed_bits": 8,
       "observed": 16,
       "expected": 19.2031,
-      "p_over": 0.798136136204623,
+      "p_over": 0.7981361362,
       "description": "bl target -- direct call"
     },
     {
@@ -5561,7 +5561,7 @@
       "fixed_bits": 8,
       "observed": 25,
       "expected": 19.2031,
-      "p_over": 0.11597155580052032,
+      "p_over": 0.1159715558,
       "description": "b target -- direct branch"
     },
     {
@@ -5661,7 +5661,7 @@
       "fixed_bits": 6,
       "observed": 63,
       "expected": 128.0,
-      "p_over": 0.999999999930613,
+      "p_over": 0.99999999993,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -5671,7 +5671,7 @@
       "fixed_bits": 6,
       "observed": 80,
       "expected": 128.0,
-      "p_over": 0.9999978500253464,
+      "p_over": 0.99999785003,
       "description": "jal target -- direct call"
     },
     {
@@ -5681,7 +5681,7 @@
       "fixed_bits": 6,
       "observed": 61,
       "expected": 128.0,
-      "p_over": 0.9999999999844363,
+      "p_over": 0.99999999998,
       "description": "beq -- conditional branch"
     },
     {
@@ -5691,7 +5691,7 @@
       "fixed_bits": 6,
       "observed": 78,
       "expected": 128.0,
-      "p_over": 0.9999992209593828,
+      "p_over": 0.99999922096,
       "description": "bne -- conditional branch"
     },
     {
@@ -5701,7 +5701,7 @@
       "fixed_bits": 6,
       "observed": 71,
       "expected": 128.0,
-      "p_over": 0.9999999851397969,
+      "p_over": 0.99999998514,
       "description": "lw -- word load"
     },
     {
@@ -5711,7 +5711,7 @@
       "fixed_bits": 6,
       "observed": 59,
       "expected": 128.0,
-      "p_over": 0.99999999999673,
+      "p_over": 1.0,
       "description": "sw -- word store"
     },
     {
@@ -5721,7 +5721,7 @@
       "fixed_bits": 7,
       "observed": 27,
       "expected": 64.0,
-      "p_over": 0.9999999398206235,
+      "p_over": 0.99999993982,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -5731,7 +5731,7 @@
       "fixed_bits": 6,
       "observed": 78,
       "expected": 128.0,
-      "p_over": 0.9999992209593828,
+      "p_over": 0.99999922096,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -5781,7 +5781,7 @@
       "fixed_bits": 8,
       "observed": 13,
       "expected": 32.0,
-      "p_over": 0.9999524757212344,
+      "p_over": 0.99995247572,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -5791,7 +5791,7 @@
       "fixed_bits": 8,
       "observed": 17,
       "expected": 32.0,
-      "p_over": 0.9986083327129703,
+      "p_over": 0.99860833271,
       "description": "bl target -- direct call"
     },
     {
@@ -5801,7 +5801,7 @@
       "fixed_bits": 8,
       "observed": 15,
       "expected": 32.0,
-      "p_over": 0.999705942314615,
+      "p_over": 0.99970594231,
       "description": "b target -- direct branch"
     },
     {
@@ -5901,7 +5901,7 @@
       "fixed_bits": 6,
       "observed": 51,
       "expected": 128.0,
-      "p_over": 0.9999999999999969,
+      "p_over": 1.0,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -5911,7 +5911,7 @@
       "fixed_bits": 6,
       "observed": 87,
       "expected": 128.0,
-      "p_over": 0.9999485199864679,
+      "p_over": 0.99994851999,
       "description": "jal target -- direct call"
     },
     {
@@ -5921,7 +5921,7 @@
       "fixed_bits": 6,
       "observed": 66,
       "expected": 128.0,
-      "p_over": 0.9999999994194484,
+      "p_over": 0.99999999942,
       "description": "beq -- conditional branch"
     },
     {
@@ -5931,7 +5931,7 @@
       "fixed_bits": 6,
       "observed": 60,
       "expected": 128.0,
-      "p_over": 0.9999999999928064,
+      "p_over": 0.99999999999,
       "description": "bne -- conditional branch"
     },
     {
@@ -5941,7 +5941,7 @@
       "fixed_bits": 6,
       "observed": 68,
       "expected": 128.0,
-      "p_over": 0.9999999977816897,
+      "p_over": 0.99999999778,
       "description": "lw -- word load"
     },
     {
@@ -5951,7 +5951,7 @@
       "fixed_bits": 6,
       "observed": 63,
       "expected": 128.0,
-      "p_over": 0.999999999930613,
+      "p_over": 0.99999999993,
       "description": "sw -- word store"
     },
     {
@@ -5961,7 +5961,7 @@
       "fixed_bits": 7,
       "observed": 33,
       "expected": 64.0,
-      "p_over": 0.9999925570175536,
+      "p_over": 0.99999255702,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -5971,7 +5971,7 @@
       "fixed_bits": 6,
       "observed": 70,
       "expected": 128.0,
-      "p_over": 0.9999999920041427,
+      "p_over": 0.999999992,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -6021,7 +6021,7 @@
       "fixed_bits": 8,
       "observed": 15,
       "expected": 32.0,
-      "p_over": 0.999705942314615,
+      "p_over": 0.99970594231,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -6031,7 +6031,7 @@
       "fixed_bits": 8,
       "observed": 16,
       "expected": 32.0,
-      "p_over": 0.9993400724474001,
+      "p_over": 0.99934007245,
       "description": "bl target -- direct call"
     },
     {
@@ -6041,7 +6041,7 @@
       "fixed_bits": 8,
       "observed": 17,
       "expected": 32.0,
-      "p_over": 0.9986083327129703,
+      "p_over": 0.99860833271,
       "description": "b target -- direct branch"
     },
     {
@@ -6141,7 +6141,7 @@
       "fixed_bits": 6,
       "observed": 66,
       "expected": 128.0,
-      "p_over": 0.9999999994194484,
+      "p_over": 0.99999999942,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -6151,7 +6151,7 @@
       "fixed_bits": 6,
       "observed": 68,
       "expected": 128.0,
-      "p_over": 0.9999999977816897,
+      "p_over": 0.99999999778,
       "description": "jal target -- direct call"
     },
     {
@@ -6161,7 +6161,7 @@
       "fixed_bits": 6,
       "observed": 73,
       "expected": 128.0,
-      "p_over": 0.9999999507643561,
+      "p_over": 0.99999995076,
       "description": "beq -- conditional branch"
     },
     {
@@ -6171,7 +6171,7 @@
       "fixed_bits": 6,
       "observed": 77,
       "expected": 128.0,
-      "p_over": 0.9999995397884713,
+      "p_over": 0.99999953979,
       "description": "bne -- conditional branch"
     },
     {
@@ -6181,7 +6181,7 @@
       "fixed_bits": 6,
       "observed": 63,
       "expected": 128.0,
-      "p_over": 0.999999999930613,
+      "p_over": 0.99999999993,
       "description": "lw -- word load"
     },
     {
@@ -6191,7 +6191,7 @@
       "fixed_bits": 6,
       "observed": 1014,
       "expected": 128.0,
-      "p_over": 1.6653345369377348e-15,
+      "p_over": 1.6653345369e-15,
       "description": "sw -- word store"
     },
     {
@@ -6201,7 +6201,7 @@
       "fixed_bits": 7,
       "observed": 39,
       "expected": 64.0,
-      "p_over": 0.9996894152576897,
+      "p_over": 0.99968941526,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -6211,7 +6211,7 @@
       "fixed_bits": 6,
       "observed": 71,
       "expected": 128.0,
-      "p_over": 0.9999999851397969,
+      "p_over": 0.99999998514,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -6261,7 +6261,7 @@
       "fixed_bits": 8,
       "observed": 26,
       "expected": 32.0,
-      "p_over": 0.8771712637032156,
+      "p_over": 0.8771712637,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -6271,7 +6271,7 @@
       "fixed_bits": 8,
       "observed": 14,
       "expected": 32.0,
-      "p_over": 0.9998774438148719,
+      "p_over": 0.99987744381,
       "description": "bl target -- direct call"
     },
     {
@@ -6281,7 +6281,7 @@
       "fixed_bits": 8,
       "observed": 19,
       "expected": 32.0,
-      "p_over": 0.9947822425983052,
+      "p_over": 0.9947822426,
       "description": "b target -- direct branch"
     },
     {
@@ -6291,7 +6291,7 @@
       "fixed_bits": 12,
       "observed": 3,
       "expected": 2.0,
-      "p_over": 0.3233235838169365,
+      "p_over": 0.32332358382,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -6381,7 +6381,7 @@
       "fixed_bits": 6,
       "observed": 66,
       "expected": 128.0,
-      "p_over": 0.9999999994194484,
+      "p_over": 0.99999999942,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -6391,7 +6391,7 @@
       "fixed_bits": 6,
       "observed": 74,
       "expected": 128.0,
-      "p_over": 0.9999999121885189,
+      "p_over": 0.99999991219,
       "description": "jal target -- direct call"
     },
     {
@@ -6401,7 +6401,7 @@
       "fixed_bits": 6,
       "observed": 71,
       "expected": 128.0,
-      "p_over": 0.9999999851397969,
+      "p_over": 0.99999998514,
       "description": "beq -- conditional branch"
     },
     {
@@ -6411,7 +6411,7 @@
       "fixed_bits": 6,
       "observed": 56,
       "expected": 128.0,
-      "p_over": 0.9999999999997228,
+      "p_over": 1.0,
       "description": "bne -- conditional branch"
     },
     {
@@ -6421,7 +6421,7 @@
       "fixed_bits": 6,
       "observed": 55,
       "expected": 128.0,
-      "p_over": 0.9999999999998824,
+      "p_over": 1.0,
       "description": "lw -- word load"
     },
     {
@@ -6431,7 +6431,7 @@
       "fixed_bits": 6,
       "observed": 73,
       "expected": 128.0,
-      "p_over": 0.9999999507643561,
+      "p_over": 0.99999995076,
       "description": "sw -- word store"
     },
     {
@@ -6441,7 +6441,7 @@
       "fixed_bits": 7,
       "observed": 46,
       "expected": 64.0,
-      "p_over": 0.9921952880871044,
+      "p_over": 0.99219528809,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -6451,7 +6451,7 @@
       "fixed_bits": 6,
       "observed": 64,
       "expected": 128.0,
-      "p_over": 0.9999999998569418,
+      "p_over": 0.99999999986,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -6501,7 +6501,7 @@
       "fixed_bits": 8,
       "observed": 15,
       "expected": 32.0,
-      "p_over": 0.999705942314615,
+      "p_over": 0.99970594231,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -6511,7 +6511,7 @@
       "fixed_bits": 8,
       "observed": 25,
       "expected": 32.0,
-      "p_over": 0.911899310516504,
+      "p_over": 0.91189931052,
       "description": "bl target -- direct call"
     },
     {
@@ -6521,7 +6521,7 @@
       "fixed_bits": 8,
       "observed": 22,
       "expected": 32.0,
-      "p_over": 0.9740045211872406,
+      "p_over": 0.97400452119,
       "description": "b target -- direct branch"
     },
     {
@@ -6661,7 +6661,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "lw -- word load"
     },
     {
@@ -6681,7 +6681,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 2.0,
-      "p_over": 0.8646647167633873,
+      "p_over": 0.86466471676,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -6871,7 +6871,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "jal target -- direct call"
     },
     {
@@ -7551,7 +7551,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3433,
-      "p_over": 0.2905907899870368,
+      "p_over": 0.29059078999,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -7581,7 +7581,7 @@
       "fixed_bits": 6,
       "observed": 356,
       "expected": 351.5625,
-      "p_over": 0.40645769825182726,
+      "p_over": 0.40645769825,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -7591,7 +7591,7 @@
       "fixed_bits": 6,
       "observed": 369,
       "expected": 351.5625,
-      "p_over": 0.17618554224525795,
+      "p_over": 0.17618554225,
       "description": "jal target -- direct call"
     },
     {
@@ -7601,7 +7601,7 @@
       "fixed_bits": 6,
       "observed": 369,
       "expected": 351.5625,
-      "p_over": 0.17618554224525795,
+      "p_over": 0.17618554225,
       "description": "beq -- conditional branch"
     },
     {
@@ -7611,7 +7611,7 @@
       "fixed_bits": 6,
       "observed": 346,
       "expected": 351.5625,
-      "p_over": 0.6166394959684649,
+      "p_over": 0.61663949597,
       "description": "bne -- conditional branch"
     },
     {
@@ -7621,7 +7621,7 @@
       "fixed_bits": 6,
       "observed": 320,
       "expected": 351.5625,
-      "p_over": 0.9538447094940505,
+      "p_over": 0.95384470949,
       "description": "lw -- word load"
     },
     {
@@ -7631,7 +7631,7 @@
       "fixed_bits": 6,
       "observed": 374,
       "expected": 351.5625,
-      "p_over": 0.11571825217089879,
+      "p_over": 0.11571825217,
       "description": "sw -- word store"
     },
     {
@@ -7641,7 +7641,7 @@
       "fixed_bits": 7,
       "observed": 194,
       "expected": 175.7812,
-      "p_over": 0.09221312348590993,
+      "p_over": 0.092213123486,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -7651,7 +7651,7 @@
       "fixed_bits": 6,
       "observed": 360,
       "expected": 351.5625,
-      "p_over": 0.32635522028792,
+      "p_over": 0.32635522029,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -7701,7 +7701,7 @@
       "fixed_bits": 8,
       "observed": 102,
       "expected": 87.8906,
-      "p_over": 0.0758148190375798,
+      "p_over": 0.075814819038,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -7711,7 +7711,7 @@
       "fixed_bits": 8,
       "observed": 91,
       "expected": 87.8906,
-      "p_over": 0.384116548431939,
+      "p_over": 0.38411654843,
       "description": "bl target -- direct call"
     },
     {
@@ -7721,7 +7721,7 @@
       "fixed_bits": 8,
       "observed": 88,
       "expected": 87.8906,
-      "p_over": 0.5095268534028871,
+      "p_over": 0.5095268534,
       "description": "b target -- direct branch"
     },
     {
@@ -7731,7 +7731,7 @@
       "fixed_bits": 12,
       "observed": 10,
       "expected": 5.4932,
-      "p_over": 0.05342368866664704,
+      "p_over": 0.053423688667,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -7821,7 +7821,7 @@
       "fixed_bits": 6,
       "observed": 348,
       "expected": 351.5625,
-      "p_over": 0.5753454347347955,
+      "p_over": 0.57534543473,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -7831,7 +7831,7 @@
       "fixed_bits": 6,
       "observed": 364,
       "expected": 351.5625,
-      "p_over": 0.2535585462744589,
+      "p_over": 0.25355854627,
       "description": "jal target -- direct call"
     },
     {
@@ -7841,7 +7841,7 @@
       "fixed_bits": 6,
       "observed": 370,
       "expected": 351.5625,
-      "p_over": 0.1627217048241571,
+      "p_over": 0.16272170482,
       "description": "beq -- conditional branch"
     },
     {
@@ -7851,7 +7851,7 @@
       "fixed_bits": 6,
       "observed": 339,
       "expected": 351.5625,
-      "p_over": 0.7485711049046899,
+      "p_over": 0.7485711049,
       "description": "bne -- conditional branch"
     },
     {
@@ -7861,7 +7861,7 @@
       "fixed_bits": 6,
       "observed": 357,
       "expected": 351.5625,
-      "p_over": 0.3859081188011227,
+      "p_over": 0.3859081188,
       "description": "lw -- word load"
     },
     {
@@ -7871,7 +7871,7 @@
       "fixed_bits": 6,
       "observed": 355,
       "expected": 351.5625,
-      "p_over": 0.4272682406969595,
+      "p_over": 0.4272682407,
       "description": "sw -- word store"
     },
     {
@@ -7881,7 +7881,7 @@
       "fixed_bits": 7,
       "observed": 147,
       "expected": 175.7812,
-      "p_over": 0.9881383801535123,
+      "p_over": 0.98813838015,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -7891,7 +7891,7 @@
       "fixed_bits": 6,
       "observed": 330,
       "expected": 351.5625,
-      "p_over": 0.8749280643628496,
+      "p_over": 0.87492806436,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -7941,7 +7941,7 @@
       "fixed_bits": 8,
       "observed": 91,
       "expected": 87.8906,
-      "p_over": 0.384116548431939,
+      "p_over": 0.38411654843,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -7951,7 +7951,7 @@
       "fixed_bits": 8,
       "observed": 87,
       "expected": 87.8906,
-      "p_over": 0.5520639695680389,
+      "p_over": 0.55206396957,
       "description": "bl target -- direct call"
     },
     {
@@ -7961,7 +7961,7 @@
       "fixed_bits": 8,
       "observed": 93,
       "expected": 87.8906,
-      "p_over": 0.30674124284693505,
+      "p_over": 0.30674124285,
       "description": "b target -- direct branch"
     },
     {
@@ -7971,7 +7971,7 @@
       "fixed_bits": 12,
       "observed": 3,
       "expected": 5.4932,
-      "p_over": 0.9112001016341015,
+      "p_over": 0.91120010163,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -8051,7 +8051,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3433,
-      "p_over": 0.2905907899870368,
+      "p_over": 0.29059078999,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -8061,7 +8061,7 @@
       "fixed_bits": 6,
       "observed": 371,
       "expected": 351.5625,
-      "p_over": 0.1499456159552208,
+      "p_over": 0.14994561596,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -8071,7 +8071,7 @@
       "fixed_bits": 6,
       "observed": 347,
       "expected": 351.5625,
-      "p_over": 0.5961264080059281,
+      "p_over": 0.59612640801,
       "description": "jal target -- direct call"
     },
     {
@@ -8081,7 +8081,7 @@
       "fixed_bits": 6,
       "observed": 346,
       "expected": 351.5625,
-      "p_over": 0.6166394959684649,
+      "p_over": 0.61663949597,
       "description": "beq -- conditional branch"
     },
     {
@@ -8091,7 +8091,7 @@
       "fixed_bits": 6,
       "observed": 337,
       "expected": 351.5625,
-      "p_over": 0.7813222710407532,
+      "p_over": 0.78132227104,
       "description": "bne -- conditional branch"
     },
     {
@@ -8101,7 +8101,7 @@
       "fixed_bits": 6,
       "observed": 348,
       "expected": 351.5625,
-      "p_over": 0.5753454347347955,
+      "p_over": 0.57534543473,
       "description": "lw -- word load"
     },
     {
@@ -8111,7 +8111,7 @@
       "fixed_bits": 6,
       "observed": 411,
       "expected": 351.5625,
-      "p_over": 0.0007621946880672362,
+      "p_over": 0.00076219468807,
       "description": "sw -- word store"
     },
     {
@@ -8121,7 +8121,7 @@
       "fixed_bits": 7,
       "observed": 171,
       "expected": 175.7812,
-      "p_over": 0.6508859569460139,
+      "p_over": 0.65088595695,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -8131,7 +8131,7 @@
       "fixed_bits": 6,
       "observed": 338,
       "expected": 351.5625,
-      "p_over": 0.7652624407715771,
+      "p_over": 0.76526244077,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -8181,7 +8181,7 @@
       "fixed_bits": 8,
       "observed": 82,
       "expected": 87.8906,
-      "p_over": 0.7492595851096977,
+      "p_over": 0.74925958511,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -8191,7 +8191,7 @@
       "fixed_bits": 8,
       "observed": 69,
       "expected": 87.8906,
-      "p_over": 0.9835719280698051,
+      "p_over": 0.98357192807,
       "description": "bl target -- direct call"
     },
     {
@@ -8201,7 +8201,7 @@
       "fixed_bits": 8,
       "observed": 88,
       "expected": 87.8906,
-      "p_over": 0.5095268534028871,
+      "p_over": 0.5095268534,
       "description": "b target -- direct branch"
     },
     {
@@ -8211,7 +8211,7 @@
       "fixed_bits": 12,
       "observed": 5,
       "expected": 5.4932,
-      "p_over": 0.6414158375295446,
+      "p_over": 0.64141583753,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -8271,7 +8271,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3433,
-      "p_over": 0.2905907899870368,
+      "p_over": 0.29059078999,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -8301,7 +8301,7 @@
       "fixed_bits": 6,
       "observed": 364,
       "expected": 351.5625,
-      "p_over": 0.2535585462744589,
+      "p_over": 0.25355854627,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -8311,7 +8311,7 @@
       "fixed_bits": 6,
       "observed": 342,
       "expected": 351.5625,
-      "p_over": 0.6949742691024806,
+      "p_over": 0.6949742691,
       "description": "jal target -- direct call"
     },
     {
@@ -8321,7 +8321,7 @@
       "fixed_bits": 6,
       "observed": 324,
       "expected": 351.5625,
-      "p_over": 0.9292191230083144,
+      "p_over": 0.92921912301,
       "description": "beq -- conditional branch"
     },
     {
@@ -8331,7 +8331,7 @@
       "fixed_bits": 6,
       "observed": 311,
       "expected": 351.5625,
-      "p_over": 0.9847422244627351,
+      "p_over": 0.98474222446,
       "description": "bne -- conditional branch"
     },
     {
@@ -8341,7 +8341,7 @@
       "fixed_bits": 6,
       "observed": 334,
       "expected": 351.5625,
-      "p_over": 0.8255349761834356,
+      "p_over": 0.82553497618,
       "description": "lw -- word load"
     },
     {
@@ -8351,7 +8351,7 @@
       "fixed_bits": 6,
       "observed": 361,
       "expected": 351.5625,
-      "p_over": 0.30736496722345363,
+      "p_over": 0.30736496722,
       "description": "sw -- word store"
     },
     {
@@ -8361,7 +8361,7 @@
       "fixed_bits": 7,
       "observed": 183,
       "expected": 175.7812,
-      "p_over": 0.30289854771813685,
+      "p_over": 0.30289854772,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -8371,7 +8371,7 @@
       "fixed_bits": 6,
       "observed": 342,
       "expected": 351.5625,
-      "p_over": 0.6949742691024806,
+      "p_over": 0.6949742691,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -8421,7 +8421,7 @@
       "fixed_bits": 8,
       "observed": 71,
       "expected": 87.8906,
-      "p_over": 0.971505631292531,
+      "p_over": 0.97150563129,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -8431,7 +8431,7 @@
       "fixed_bits": 8,
       "observed": 98,
       "expected": 87.8906,
-      "p_over": 0.152772581038908,
+      "p_over": 0.15277258104,
       "description": "bl target -- direct call"
     },
     {
@@ -8441,7 +8441,7 @@
       "fixed_bits": 8,
       "observed": 84,
       "expected": 87.8906,
-      "p_over": 0.6752156599759127,
+      "p_over": 0.67521565998,
       "description": "b target -- direct branch"
     },
     {
@@ -8451,7 +8451,7 @@
       "fixed_bits": 12,
       "observed": 1,
       "expected": 5.4932,
-      "p_over": 0.9958851959419518,
+      "p_over": 0.99588519594,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -8601,7 +8601,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 2.0,
-      "p_over": 0.8646647167633873,
+      "p_over": 0.86466471676,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -8811,7 +8811,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "bne -- conditional branch"
     },
     {
@@ -8841,7 +8841,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 2.0,
-      "p_over": 0.8646647167633873,
+      "p_over": 0.86466471676,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -9061,7 +9061,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "lw -- word load"
     },
     {
@@ -9091,7 +9091,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -9381,7 +9381,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 1.0,
-      "p_over": 0.6321205588285577,
+      "p_over": 0.63212055883,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -9421,7 +9421,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 1.2559620010677008e-11,
+      "p_over": 1.2559620011e-11,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -9471,7 +9471,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3285,
-      "p_over": 0.27996877032161693,
+      "p_over": 0.27996877032,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -9481,7 +9481,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3285,
-      "p_over": 0.27996877032161693,
+      "p_over": 0.27996877032,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -9491,7 +9491,7 @@
       "fixed_bits": 16,
       "observed": 2,
       "expected": 0.3285,
-      "p_over": 0.04346681338105185,
+      "p_over": 0.043466813381,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -9501,7 +9501,7 @@
       "fixed_bits": 6,
       "observed": 350,
       "expected": 336.3438,
-      "p_over": 0.2282481030582529,
+      "p_over": 0.22824810306,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -9511,7 +9511,7 @@
       "fixed_bits": 6,
       "observed": 327,
       "expected": 336.3438,
-      "p_over": 0.6947930751180065,
+      "p_over": 0.69479307512,
       "description": "jal target -- direct call"
     },
     {
@@ -9521,7 +9521,7 @@
       "fixed_bits": 6,
       "observed": 369,
       "expected": 336.3438,
-      "p_over": 0.037486141035001794,
+      "p_over": 0.037486141035,
       "description": "beq -- conditional branch"
     },
     {
@@ -9531,7 +9531,7 @@
       "fixed_bits": 6,
       "observed": 306,
       "expected": 336.3438,
-      "p_over": 0.9509911943241836,
+      "p_over": 0.95099119432,
       "description": "bne -- conditional branch"
     },
     {
@@ -9541,7 +9541,7 @@
       "fixed_bits": 6,
       "observed": 317,
       "expected": 336.3438,
-      "p_over": 0.8542298588101864,
+      "p_over": 0.85422985881,
       "description": "lw -- word load"
     },
     {
@@ -9551,7 +9551,7 @@
       "fixed_bits": 6,
       "observed": 349,
       "expected": 336.3438,
-      "p_over": 0.24506498386959974,
+      "p_over": 0.24506498387,
       "description": "sw -- word store"
     },
     {
@@ -9561,7 +9561,7 @@
       "fixed_bits": 7,
       "observed": 165,
       "expected": 168.1719,
-      "p_over": 0.6069113105449925,
+      "p_over": 0.60691131054,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -9571,7 +9571,7 @@
       "fixed_bits": 6,
       "observed": 303,
       "expected": 336.3438,
-      "p_over": 0.9654771721565806,
+      "p_over": 0.96547717216,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -9611,7 +9611,7 @@
       "fixed_bits": 17,
       "observed": 1,
       "expected": 0.1642,
-      "p_over": 0.15145346051122033,
+      "p_over": 0.15145346051,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -9621,7 +9621,7 @@
       "fixed_bits": 8,
       "observed": 78,
       "expected": 84.0859,
-      "p_over": 0.7609814815462945,
+      "p_over": 0.76098148155,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -9631,7 +9631,7 @@
       "fixed_bits": 8,
       "observed": 82,
       "expected": 84.0859,
-      "p_over": 0.6045616779459588,
+      "p_over": 0.60456167795,
       "description": "bl target -- direct call"
     },
     {
@@ -9641,7 +9641,7 @@
       "fixed_bits": 8,
       "observed": 81,
       "expected": 84.0859,
-      "p_over": 0.646375668573382,
+      "p_over": 0.64637566857,
       "description": "b target -- direct branch"
     },
     {
@@ -9651,7 +9651,7 @@
       "fixed_bits": 12,
       "observed": 8,
       "expected": 5.2554,
-      "p_over": 0.16136848671020798,
+      "p_over": 0.16136848671,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -9661,7 +9661,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 1.2559620010677008e-11,
+      "p_over": 1.2559620011e-11,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -9741,7 +9741,7 @@
       "fixed_bits": 6,
       "observed": 337,
       "expected": 336.3438,
-      "p_over": 0.48572766507323023,
+      "p_over": 0.48572766507,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -9751,7 +9751,7 @@
       "fixed_bits": 6,
       "observed": 337,
       "expected": 336.3438,
-      "p_over": 0.48572766507323023,
+      "p_over": 0.48572766507,
       "description": "jal target -- direct call"
     },
     {
@@ -9761,7 +9761,7 @@
       "fixed_bits": 6,
       "observed": 388,
       "expected": 336.3438,
-      "p_over": 0.0024264516344677358,
+      "p_over": 0.0024264516345,
       "description": "beq -- conditional branch"
     },
     {
@@ -9771,7 +9771,7 @@
       "fixed_bits": 6,
       "observed": 357,
       "expected": 336.3438,
-      "p_over": 0.13001614261454494,
+      "p_over": 0.13001614261,
       "description": "bne -- conditional branch"
     },
     {
@@ -9781,7 +9781,7 @@
       "fixed_bits": 6,
       "observed": 344,
       "expected": 336.3438,
-      "p_over": 0.3381676292312329,
+      "p_over": 0.33816762923,
       "description": "lw -- word load"
     },
     {
@@ -9791,7 +9791,7 @@
       "fixed_bits": 6,
       "observed": 306,
       "expected": 336.3438,
-      "p_over": 0.9509911943241836,
+      "p_over": 0.95099119432,
       "description": "sw -- word store"
     },
     {
@@ -9801,7 +9801,7 @@
       "fixed_bits": 7,
       "observed": 155,
       "expected": 168.1719,
-      "p_over": 0.8545199599824355,
+      "p_over": 0.85451995998,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -9811,7 +9811,7 @@
       "fixed_bits": 6,
       "observed": 369,
       "expected": 336.3438,
-      "p_over": 0.037486141035001794,
+      "p_over": 0.037486141035,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -9861,7 +9861,7 @@
       "fixed_bits": 8,
       "observed": 80,
       "expected": 84.0859,
-      "p_over": 0.6866550939032272,
+      "p_over": 0.6866550939,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -9871,7 +9871,7 @@
       "fixed_bits": 8,
       "observed": 81,
       "expected": 84.0859,
-      "p_over": 0.646375668573382,
+      "p_over": 0.64637566857,
       "description": "bl target -- direct call"
     },
     {
@@ -9881,7 +9881,7 @@
       "fixed_bits": 8,
       "observed": 73,
       "expected": 84.0859,
-      "p_over": 0.8989608100326477,
+      "p_over": 0.89896081003,
       "description": "b target -- direct branch"
     },
     {
@@ -9891,7 +9891,7 @@
       "fixed_bits": 12,
       "observed": 3,
       "expected": 5.2554,
-      "p_over": 0.8952734252359138,
+      "p_over": 0.89527342524,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -9901,7 +9901,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 1.2559620010677008e-11,
+      "p_over": 1.2559620011e-11,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -9951,7 +9951,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3285,
-      "p_over": 0.27996877032161693,
+      "p_over": 0.27996877032,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -9961,7 +9961,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3285,
-      "p_over": 0.27996877032161693,
+      "p_over": 0.27996877032,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -9981,7 +9981,7 @@
       "fixed_bits": 6,
       "observed": 318,
       "expected": 336.3438,
-      "p_over": 0.841398479489229,
+      "p_over": 0.84139847949,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -9991,7 +9991,7 @@
       "fixed_bits": 6,
       "observed": 383,
       "expected": 336.3438,
-      "p_over": 0.0054794585288821685,
+      "p_over": 0.0054794585289,
       "description": "jal target -- direct call"
     },
     {
@@ -10001,7 +10001,7 @@
       "fixed_bits": 6,
       "observed": 359,
       "expected": 336.3438,
-      "p_over": 0.10834678843640907,
+      "p_over": 0.10834678844,
       "description": "beq -- conditional branch"
     },
     {
@@ -10011,7 +10011,7 @@
       "fixed_bits": 6,
       "observed": 339,
       "expected": 336.3438,
-      "p_over": 0.4424200810235943,
+      "p_over": 0.44242008102,
       "description": "bne -- conditional branch"
     },
     {
@@ -10021,7 +10021,7 @@
       "fixed_bits": 6,
       "observed": 320,
       "expected": 336.3438,
-      "p_over": 0.8135807210601104,
+      "p_over": 0.81358072106,
       "description": "lw -- word load"
     },
     {
@@ -10031,7 +10031,7 @@
       "fixed_bits": 6,
       "observed": 291,
       "expected": 336.3438,
-      "p_over": 0.9932902872591606,
+      "p_over": 0.99329028726,
       "description": "sw -- word store"
     },
     {
@@ -10041,7 +10041,7 @@
       "fixed_bits": 7,
       "observed": 183,
       "expected": 168.1719,
-      "p_over": 0.1351436907017982,
+      "p_over": 0.1351436907,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -10051,7 +10051,7 @@
       "fixed_bits": 6,
       "observed": 347,
       "expected": 336.3438,
-      "p_over": 0.28060373209098777,
+      "p_over": 0.28060373209,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -10101,7 +10101,7 @@
       "fixed_bits": 8,
       "observed": 73,
       "expected": 84.0859,
-      "p_over": 0.8989608100326477,
+      "p_over": 0.89896081003,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -10111,7 +10111,7 @@
       "fixed_bits": 8,
       "observed": 73,
       "expected": 84.0859,
-      "p_over": 0.8989608100326477,
+      "p_over": 0.89896081003,
       "description": "bl target -- direct call"
     },
     {
@@ -10121,7 +10121,7 @@
       "fixed_bits": 8,
       "observed": 93,
       "expected": 84.0859,
-      "p_over": 0.17858009818455667,
+      "p_over": 0.17858009818,
       "description": "b target -- direct branch"
     },
     {
@@ -10131,7 +10131,7 @@
       "fixed_bits": 12,
       "observed": 2,
       "expected": 5.2554,
-      "p_over": 0.9673506595492385,
+      "p_over": 0.96735065955,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -10141,7 +10141,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 1.2559620010677008e-11,
+      "p_over": 1.2559620011e-11,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -10221,7 +10221,7 @@
       "fixed_bits": 6,
       "observed": 343,
       "expected": 336.3438,
-      "p_over": 0.35832388218675615,
+      "p_over": 0.35832388219,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -10231,7 +10231,7 @@
       "fixed_bits": 6,
       "observed": 338,
       "expected": 336.3438,
-      "p_over": 0.46402057172241,
+      "p_over": 0.46402057172,
       "description": "jal target -- direct call"
     },
     {
@@ -10241,7 +10241,7 @@
       "fixed_bits": 6,
       "observed": 300,
       "expected": 336.3438,
-      "p_over": 0.9762436237050914,
+      "p_over": 0.97624362371,
       "description": "beq -- conditional branch"
     },
     {
@@ -10251,7 +10251,7 @@
       "fixed_bits": 6,
       "observed": 367,
       "expected": 336.3438,
-      "p_over": 0.04730351661474804,
+      "p_over": 0.047303516615,
       "description": "bne -- conditional branch"
     },
     {
@@ -10261,7 +10261,7 @@
       "fixed_bits": 6,
       "observed": 338,
       "expected": 336.3438,
-      "p_over": 0.46402057172241,
+      "p_over": 0.46402057172,
       "description": "lw -- word load"
     },
     {
@@ -10271,7 +10271,7 @@
       "fixed_bits": 6,
       "observed": 333,
       "expected": 336.3438,
-      "p_over": 0.5723354838409945,
+      "p_over": 0.57233548384,
       "description": "sw -- word store"
     },
     {
@@ -10281,7 +10281,7 @@
       "fixed_bits": 7,
       "observed": 173,
       "expected": 168.1719,
-      "p_over": 0.3649940914357026,
+      "p_over": 0.36499409144,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -10291,7 +10291,7 @@
       "fixed_bits": 6,
       "observed": 336,
       "expected": 336.3438,
-      "p_over": 0.5074771425927963,
+      "p_over": 0.50747714259,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -10341,7 +10341,7 @@
       "fixed_bits": 8,
       "observed": 74,
       "expected": 84.0859,
-      "p_over": 0.8772623629676386,
+      "p_over": 0.87726236297,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -10351,7 +10351,7 @@
       "fixed_bits": 8,
       "observed": 84,
       "expected": 84.0859,
-      "p_over": 0.5182453526193153,
+      "p_over": 0.51824535262,
       "description": "bl target -- direct call"
     },
     {
@@ -10361,7 +10361,7 @@
       "fixed_bits": 8,
       "observed": 69,
       "expected": 84.0859,
-      "p_over": 0.9588867500266952,
+      "p_over": 0.95888675003,
       "description": "b target -- direct branch"
     },
     {
@@ -10371,7 +10371,7 @@
       "fixed_bits": 12,
       "observed": 6,
       "expected": 5.2554,
-      "p_over": 0.4287538260133771,
+      "p_over": 0.42875382601,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -10381,7 +10381,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0,
-      "p_over": 5.937629446672865e-06,
+      "p_over": 5.9376294467e-06,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -10441,7 +10441,7 @@
       "fixed_bits": 16,
       "observed": 1,
       "expected": 0.3891,
-      "p_over": 0.32235358486185994,
+      "p_over": 0.32235358486,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -10461,7 +10461,7 @@
       "fixed_bits": 6,
       "observed": 363,
       "expected": 398.4688,
-      "p_over": 0.9622028595068524,
+      "p_over": 0.96220285951,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -10471,7 +10471,7 @@
       "fixed_bits": 6,
       "observed": 392,
       "expected": 398.4688,
-      "p_over": 0.6270530754522687,
+      "p_over": 0.62705307545,
       "description": "jal target -- direct call"
     },
     {
@@ -10481,7 +10481,7 @@
       "fixed_bits": 6,
       "observed": 407,
       "expected": 398.4688,
-      "p_over": 0.33455080586790287,
+      "p_over": 0.33455080587,
       "description": "beq -- conditional branch"
     },
     {
@@ -10491,7 +10491,7 @@
       "fixed_bits": 6,
       "observed": 426,
       "expected": 398.4688,
-      "p_over": 0.08391579144188446,
+      "p_over": 0.083915791442,
       "description": "bne -- conditional branch"
     },
     {
@@ -10501,7 +10501,7 @@
       "fixed_bits": 6,
       "observed": 379,
       "expected": 398.4688,
-      "p_over": 0.8352957739538595,
+      "p_over": 0.83529577395,
       "description": "lw -- word load"
     },
     {
@@ -10511,7 +10511,7 @@
       "fixed_bits": 6,
       "observed": 406,
       "expected": 398.4688,
-      "p_over": 0.35298078272779493,
+      "p_over": 0.35298078273,
       "description": "sw -- word store"
     },
     {
@@ -10521,7 +10521,7 @@
       "fixed_bits": 7,
       "observed": 214,
       "expected": 199.2344,
-      "p_over": 0.15609652582651157,
+      "p_over": 0.15609652583,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -10531,7 +10531,7 @@
       "fixed_bits": 6,
       "observed": 403,
       "expected": 398.4688,
-      "p_over": 0.4102128804609687,
+      "p_over": 0.41021288046,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -10581,7 +10581,7 @@
       "fixed_bits": 8,
       "observed": 97,
       "expected": 99.6172,
-      "p_over": 0.6168277983122024,
+      "p_over": 0.61682779831,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -10591,7 +10591,7 @@
       "fixed_bits": 8,
       "observed": 104,
       "expected": 99.6172,
-      "p_over": 0.34341876935421956,
+      "p_over": 0.34341876935,
       "description": "bl target -- direct call"
     },
     {
@@ -10601,7 +10601,7 @@
       "fixed_bits": 8,
       "observed": 83,
       "expected": 99.6172,
-      "p_over": 0.9600071999069444,
+      "p_over": 0.96000719991,
       "description": "b target -- direct branch"
     },
     {
@@ -10611,7 +10611,7 @@
       "fixed_bits": 12,
       "observed": 7,
       "expected": 6.2261,
-      "p_over": 0.42995942811399945,
+      "p_over": 0.42995942811,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -10621,7 +10621,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0,
-      "p_over": 5.937629446672865e-06,
+      "p_over": 5.9376294467e-06,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -10641,7 +10641,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0,
-      "p_over": 5.937629446672865e-06,
+      "p_over": 5.9376294467e-06,
       "description": "syscall -- OS/RTOS service entry"
     },
     {
@@ -10701,7 +10701,7 @@
       "fixed_bits": 6,
       "observed": 385,
       "expected": 398.4688,
-      "p_over": 0.7500764076154114,
+      "p_over": 0.75007640762,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -10711,7 +10711,7 @@
       "fixed_bits": 6,
       "observed": 373,
       "expected": 398.4688,
-      "p_over": 0.8990013753771124,
+      "p_over": 0.89900137538,
       "description": "jal target -- direct call"
     },
     {
@@ -10721,7 +10721,7 @@
       "fixed_bits": 6,
       "observed": 388,
       "expected": 398.4688,
-      "p_over": 0.7000145212630554,
+      "p_over": 0.70001452126,
       "description": "beq -- conditional branch"
     },
     {
@@ -10731,7 +10731,7 @@
       "fixed_bits": 6,
       "observed": 397,
       "expected": 398.4688,
-      "p_over": 0.529327097961932,
+      "p_over": 0.52932709796,
       "description": "bne -- conditional branch"
     },
     {
@@ -10741,7 +10741,7 @@
       "fixed_bits": 6,
       "observed": 369,
       "expected": 398.4688,
-      "p_over": 0.9300637343005062,
+      "p_over": 0.9300637343,
       "description": "lw -- word load"
     },
     {
@@ -10751,7 +10751,7 @@
       "fixed_bits": 6,
       "observed": 371,
       "expected": 398.4688,
-      "p_over": 0.9156006250816118,
+      "p_over": 0.91560062508,
       "description": "sw -- word store"
     },
     {
@@ -10761,7 +10761,7 @@
       "fixed_bits": 7,
       "observed": 204,
       "expected": 199.2344,
-      "p_over": 0.3771752062407149,
+      "p_over": 0.37717520624,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -10771,7 +10771,7 @@
       "fixed_bits": 6,
       "observed": 388,
       "expected": 398.4688,
-      "p_over": 0.7000145212630554,
+      "p_over": 0.70001452126,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -10821,7 +10821,7 @@
       "fixed_bits": 8,
       "observed": 104,
       "expected": 99.6172,
-      "p_over": 0.34341876935421956,
+      "p_over": 0.34341876935,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -10831,7 +10831,7 @@
       "fixed_bits": 8,
       "observed": 87,
       "expected": 99.6172,
-      "p_over": 0.9078573478068598,
+      "p_over": 0.90785734781,
       "description": "bl target -- direct call"
     },
     {
@@ -10841,7 +10841,7 @@
       "fixed_bits": 8,
       "observed": 107,
       "expected": 99.6172,
-      "p_over": 0.24245983813465688,
+      "p_over": 0.24245983813,
       "description": "b target -- direct branch"
     },
     {
@@ -10851,7 +10851,7 @@
       "fixed_bits": 12,
       "observed": 7,
       "expected": 6.2261,
-      "p_over": 0.42995942811399945,
+      "p_over": 0.42995942811,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -10861,7 +10861,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0,
-      "p_over": 5.937629446672865e-06,
+      "p_over": 5.9376294467e-06,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -10921,7 +10921,7 @@
       "fixed_bits": 16,
       "observed": 2,
       "expected": 0.3891,
-      "p_over": 0.05866128019186412,
+      "p_over": 0.058661280192,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -10941,7 +10941,7 @@
       "fixed_bits": 6,
       "observed": 393,
       "expected": 398.4688,
-      "p_over": 0.6079432353362418,
+      "p_over": 0.60794323534,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -10951,7 +10951,7 @@
       "fixed_bits": 6,
       "observed": 399,
       "expected": 398.4688,
-      "p_over": 0.48938400731188464,
+      "p_over": 0.48938400731,
       "description": "jal target -- direct call"
     },
     {
@@ -10961,7 +10961,7 @@
       "fixed_bits": 6,
       "observed": 426,
       "expected": 398.4688,
-      "p_over": 0.08391579144188446,
+      "p_over": 0.083915791442,
       "description": "beq -- conditional branch"
     },
     {
@@ -10971,7 +10971,7 @@
       "fixed_bits": 6,
       "observed": 387,
       "expected": 398.4688,
-      "p_over": 0.7171981899587607,
+      "p_over": 0.71719818996,
       "description": "bne -- conditional branch"
     },
     {
@@ -10981,7 +10981,7 @@
       "fixed_bits": 6,
       "observed": 418,
       "expected": 398.4688,
-      "p_over": 0.1639290968672644,
+      "p_over": 0.16392909687,
       "description": "lw -- word load"
     },
     {
@@ -10991,7 +10991,7 @@
       "fixed_bits": 6,
       "observed": 389,
       "expected": 398.4688,
-      "p_over": 0.6823735097029705,
+      "p_over": 0.6823735097,
       "description": "sw -- word store"
     },
     {
@@ -11001,7 +11001,7 @@
       "fixed_bits": 7,
       "observed": 206,
       "expected": 199.2344,
-      "p_over": 0.32514699674196423,
+      "p_over": 0.32514699674,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -11011,7 +11011,7 @@
       "fixed_bits": 6,
       "observed": 409,
       "expected": 398.4688,
-      "p_over": 0.2988977725108094,
+      "p_over": 0.29889777251,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -11061,7 +11061,7 @@
       "fixed_bits": 8,
       "observed": 89,
       "expected": 99.6172,
-      "p_over": 0.8683337442881673,
+      "p_over": 0.86833374429,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -11071,7 +11071,7 @@
       "fixed_bits": 8,
       "observed": 90,
       "expected": 99.6172,
-      "p_over": 0.8448448562262644,
+      "p_over": 0.84484485623,
       "description": "bl target -- direct call"
     },
     {
@@ -11081,7 +11081,7 @@
       "fixed_bits": 8,
       "observed": 91,
       "expected": 99.6172,
-      "p_over": 0.8188460010459411,
+      "p_over": 0.81884600105,
       "description": "b target -- direct branch"
     },
     {
@@ -11091,7 +11091,7 @@
       "fixed_bits": 12,
       "observed": 4,
       "expected": 6.2261,
-      "p_over": 0.8678585402964278,
+      "p_over": 0.8678585403,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -11101,7 +11101,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0,
-      "p_over": 5.937629446672865e-06,
+      "p_over": 5.9376294467e-06,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -11181,7 +11181,7 @@
       "fixed_bits": 6,
       "observed": 405,
       "expected": 398.4688,
-      "p_over": 0.371762333425432,
+      "p_over": 0.37176233343,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -11191,7 +11191,7 @@
       "fixed_bits": 6,
       "observed": 397,
       "expected": 398.4688,
-      "p_over": 0.529327097961932,
+      "p_over": 0.52932709796,
       "description": "jal target -- direct call"
     },
     {
@@ -11201,7 +11201,7 @@
       "fixed_bits": 6,
       "observed": 436,
       "expected": 398.4688,
-      "p_over": 0.030042817216250815,
+      "p_over": 0.030042817216,
       "description": "beq -- conditional branch"
     },
     {
@@ -11211,7 +11211,7 @@
       "fixed_bits": 6,
       "observed": 366,
       "expected": 398.4688,
-      "p_over": 0.9480840520286193,
+      "p_over": 0.94808405203,
       "description": "bne -- conditional branch"
     },
     {
@@ -11221,7 +11221,7 @@
       "fixed_bits": 6,
       "observed": 405,
       "expected": 398.4688,
-      "p_over": 0.371762333425432,
+      "p_over": 0.37176233343,
       "description": "lw -- word load"
     },
     {
@@ -11231,7 +11231,7 @@
       "fixed_bits": 6,
       "observed": 401,
       "expected": 398.4688,
-      "p_over": 0.44954719251570474,
+      "p_over": 0.44954719252,
       "description": "sw -- word store"
     },
     {
@@ -11241,7 +11241,7 @@
       "fixed_bits": 7,
       "observed": 177,
       "expected": 199.2344,
-      "p_over": 0.9485319972607239,
+      "p_over": 0.94853199726,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -11251,7 +11251,7 @@
       "fixed_bits": 6,
       "observed": 410,
       "expected": 398.4688,
-      "p_over": 0.2817437199906461,
+      "p_over": 0.28174371999,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -11291,7 +11291,7 @@
       "fixed_bits": 17,
       "observed": 1,
       "expected": 0.1946,
-      "p_over": 0.17680718228464842,
+      "p_over": 0.17680718228,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -11301,7 +11301,7 @@
       "fixed_bits": 8,
       "observed": 105,
       "expected": 99.6172,
-      "p_over": 0.30787412967956396,
+      "p_over": 0.30787412968,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -11311,7 +11311,7 @@
       "fixed_bits": 8,
       "observed": 106,
       "expected": 99.6172,
-      "p_over": 0.27415168172632487,
+      "p_over": 0.27415168173,
       "description": "bl target -- direct call"
     },
     {
@@ -11321,7 +11321,7 @@
       "fixed_bits": 8,
       "observed": 106,
       "expected": 99.6172,
-      "p_over": 0.27415168172632487,
+      "p_over": 0.27415168173,
       "description": "b target -- direct branch"
     },
     {
@@ -11331,7 +11331,7 @@
       "fixed_bits": 12,
       "observed": 5,
       "expected": 6.2261,
-      "p_over": 0.7440654926435586,
+      "p_over": 0.74406549264,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -11441,7 +11441,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 0.5,
-      "p_over": 0.09020401043104986,
+      "p_over": 0.090204010431,
       "description": "beq -- conditional branch"
     },
     {
@@ -11681,7 +11681,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 0.5,
-      "p_over": 0.3934693402873666,
+      "p_over": 0.39346934029,
       "description": "beq -- conditional branch"
     },
     {
@@ -11701,7 +11701,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 0.5,
-      "p_over": 0.3934693402873666,
+      "p_over": 0.39346934029,
       "description": "lw -- word load"
     },
     {
@@ -12161,7 +12161,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 0.5,
-      "p_over": 0.3934693402873666,
+      "p_over": 0.39346934029,
       "description": "beq -- conditional branch"
     },
     {
@@ -12201,7 +12201,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 0.25,
-      "p_over": 0.22119921692859512,
+      "p_over": 0.22119921693,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -12441,7 +12441,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 0.1484,
-      "p_over": 0.1379461161454243,
+      "p_over": 0.13794611615,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -13401,7 +13401,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 8.0,
-      "p_over": 0.9996645373720975,
+      "p_over": 0.99966453737,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -13841,7 +13841,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 16.0,
-      "p_over": 0.9999998874648253,
+      "p_over": 0.99999988746,
       "description": "beq -- conditional branch"
     },
     {
@@ -13871,7 +13871,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 16.0,
-      "p_over": 0.9999998874648253,
+      "p_over": 0.99999988746,
       "description": "sw -- word store"
     },
     {
@@ -14061,7 +14061,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 16.0,
-      "p_over": 0.9999998874648253,
+      "p_over": 0.99999988746,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -14091,7 +14091,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 16.0,
-      "p_over": 0.9999998874648253,
+      "p_over": 0.99999988746,
       "description": "bne -- conditional branch"
     },
     {
@@ -14191,7 +14191,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "bl target -- direct call"
     },
     {
@@ -14201,7 +14201,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 4.0,
-      "p_over": 0.9816843611112658,
+      "p_over": 0.98168436111,
       "description": "b target -- direct branch"
     },
     {
@@ -14221,7 +14221,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0001,
-      "p_over": 9.077887561559361e-05,
+      "p_over": 9.0778875616e-05,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -14271,7 +14271,7 @@
       "fixed_bits": 16,
       "observed": 6,
       "expected": 5.9496,
-      "p_over": 0.5461839593399115,
+      "p_over": 0.54618395934,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -14281,7 +14281,7 @@
       "fixed_bits": 16,
       "observed": 4,
       "expected": 5.9496,
-      "p_over": 0.8442375161836495,
+      "p_over": 0.84423751618,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -14291,7 +14291,7 @@
       "fixed_bits": 16,
       "observed": 9,
       "expected": 5.9496,
-      "p_over": 0.14759764878138892,
+      "p_over": 0.14759764878,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -14301,7 +14301,7 @@
       "fixed_bits": 6,
       "observed": 6217,
       "expected": 6092.3438,
-      "p_over": 0.05512591027385906,
+      "p_over": 0.055125910274,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -14311,7 +14311,7 @@
       "fixed_bits": 6,
       "observed": 6092,
       "expected": 6092.3438,
-      "p_over": 0.5017569490557324,
+      "p_over": 0.50175694906,
       "description": "jal target -- direct call"
     },
     {
@@ -14321,7 +14321,7 @@
       "fixed_bits": 6,
       "observed": 6120,
       "expected": 6092.3438,
-      "p_over": 0.3615478820717856,
+      "p_over": 0.36154788207,
       "description": "beq -- conditional branch"
     },
     {
@@ -14331,7 +14331,7 @@
       "fixed_bits": 6,
       "observed": 6320,
       "expected": 6092.3438,
-      "p_over": 0.0017689461634193431,
+      "p_over": 0.0017689461634,
       "description": "bne -- conditional branch"
     },
     {
@@ -14341,7 +14341,7 @@
       "fixed_bits": 6,
       "observed": 6164,
       "expected": 6092.3438,
-      "p_over": 0.1792988117859766,
+      "p_over": 0.17929881179,
       "description": "lw -- word load"
     },
     {
@@ -14351,7 +14351,7 @@
       "fixed_bits": 6,
       "observed": 6062,
       "expected": 6092.3438,
-      "p_over": 0.6512716562197082,
+      "p_over": 0.65127165622,
       "description": "sw -- word store"
     },
     {
@@ -14361,7 +14361,7 @@
       "fixed_bits": 7,
       "observed": 3052,
       "expected": 3046.1719,
-      "p_over": 0.45795104524556196,
+      "p_over": 0.45795104525,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -14371,7 +14371,7 @@
       "fixed_bits": 6,
       "observed": 6241,
       "expected": 6092.3438,
-      "p_over": 0.028419696578722772,
+      "p_over": 0.028419696579,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -14401,7 +14401,7 @@
       "fixed_bits": 17,
       "observed": 2,
       "expected": 2.9748,
-      "p_over": 0.7970526148532988,
+      "p_over": 0.79705261485,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -14411,7 +14411,7 @@
       "fixed_bits": 17,
       "observed": 2,
       "expected": 2.9748,
-      "p_over": 0.7970526148532988,
+      "p_over": 0.79705261485,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -14421,7 +14421,7 @@
       "fixed_bits": 8,
       "observed": 1503,
       "expected": 1523.0859,
-      "p_over": 0.6966086140417278,
+      "p_over": 0.69660861404,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -14431,7 +14431,7 @@
       "fixed_bits": 8,
       "observed": 1551,
       "expected": 1523.0859,
-      "p_over": 0.23722577516770063,
+      "p_over": 0.23722577517,
       "description": "bl target -- direct call"
     },
     {
@@ -14441,7 +14441,7 @@
       "fixed_bits": 8,
       "observed": 1530,
       "expected": 1523.0859,
-      "p_over": 0.42969048784087815,
+      "p_over": 0.42969048784,
       "description": "b target -- direct branch"
     },
     {
@@ -14451,7 +14451,7 @@
       "fixed_bits": 12,
       "observed": 75,
       "expected": 95.1929,
-      "p_over": 0.985660367634953,
+      "p_over": 0.98566036763,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -14461,7 +14461,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0001,
-      "p_over": 9.077887561559361e-05,
+      "p_over": 9.0778875616e-05,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -14511,7 +14511,7 @@
       "fixed_bits": 16,
       "observed": 8,
       "expected": 5.9496,
-      "p_over": 0.24910473379692644,
+      "p_over": 0.2491047338,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -14521,7 +14521,7 @@
       "fixed_bits": 16,
       "observed": 11,
       "expected": 5.9496,
-      "p_over": 0.04057225232442996,
+      "p_over": 0.040572252324,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -14531,7 +14531,7 @@
       "fixed_bits": 16,
       "observed": 6,
       "expected": 5.9496,
-      "p_over": 0.5461839593399115,
+      "p_over": 0.54618395934,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -14541,7 +14541,7 @@
       "fixed_bits": 6,
       "observed": 5927,
       "expected": 6092.3438,
-      "p_over": 0.9829268410887168,
+      "p_over": 0.98292684109,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -14551,7 +14551,7 @@
       "fixed_bits": 6,
       "observed": 6241,
       "expected": 6092.3438,
-      "p_over": 0.028419696578722772,
+      "p_over": 0.028419696579,
       "description": "jal target -- direct call"
     },
     {
@@ -14561,7 +14561,7 @@
       "fixed_bits": 6,
       "observed": 6033,
       "expected": 6092.3438,
-      "p_over": 0.7764612061927187,
+      "p_over": 0.77646120619,
       "description": "beq -- conditional branch"
     },
     {
@@ -14571,7 +14571,7 @@
       "fixed_bits": 6,
       "observed": 6133,
       "expected": 6092.3438,
-      "p_over": 0.301226255490117,
+      "p_over": 0.30122625549,
       "description": "bne -- conditional branch"
     },
     {
@@ -14581,7 +14581,7 @@
       "fixed_bits": 6,
       "observed": 6174,
       "expected": 6092.3438,
-      "p_over": 0.14774407243643453,
+      "p_over": 0.14774407244,
       "description": "lw -- word load"
     },
     {
@@ -14591,7 +14591,7 @@
       "fixed_bits": 6,
       "observed": 6166,
       "expected": 6092.3438,
-      "p_over": 0.17267067858510232,
+      "p_over": 0.17267067859,
       "description": "sw -- word store"
     },
     {
@@ -14601,7 +14601,7 @@
       "fixed_bits": 7,
       "observed": 3105,
       "expected": 3046.1719,
-      "p_over": 0.1432392277295358,
+      "p_over": 0.14323922773,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -14611,7 +14611,7 @@
       "fixed_bits": 6,
       "observed": 6138,
       "expected": 6092.3438,
-      "p_over": 0.27929551734502533,
+      "p_over": 0.27929551735,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -14641,7 +14641,7 @@
       "fixed_bits": 17,
       "observed": 3,
       "expected": 2.9748,
-      "p_over": 0.5711352743934194,
+      "p_over": 0.57113527439,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -14651,7 +14651,7 @@
       "fixed_bits": 17,
       "observed": 1,
       "expected": 2.9748,
-      "p_over": 0.9489411924674012,
+      "p_over": 0.94894119247,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -14661,7 +14661,7 @@
       "fixed_bits": 8,
       "observed": 1505,
       "expected": 1523.0859,
-      "p_over": 0.6784698752129914,
+      "p_over": 0.67846987521,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -14671,7 +14671,7 @@
       "fixed_bits": 8,
       "observed": 1586,
       "expected": 1523.0859,
-      "p_over": 0.0534726960986646,
+      "p_over": 0.053472696099,
       "description": "bl target -- direct call"
     },
     {
@@ -14681,7 +14681,7 @@
       "fixed_bits": 8,
       "observed": 1546,
       "expected": 1523.0859,
-      "p_over": 0.27855565024771184,
+      "p_over": 0.27855565025,
       "description": "b target -- direct branch"
     },
     {
@@ -14691,7 +14691,7 @@
       "fixed_bits": 12,
       "observed": 94,
       "expected": 95.1929,
-      "p_over": 0.5623271087961856,
+      "p_over": 0.5623271088,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -14701,7 +14701,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0001,
-      "p_over": 9.077887561559361e-05,
+      "p_over": 9.0778875616e-05,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -14751,7 +14751,7 @@
       "fixed_bits": 16,
       "observed": 2,
       "expected": 5.9496,
-      "p_over": 0.9818824988717517,
+      "p_over": 0.98188249887,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -14761,7 +14761,7 @@
       "fixed_bits": 16,
       "observed": 6,
       "expected": 5.9496,
-      "p_over": 0.5461839593399115,
+      "p_over": 0.54618395934,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -14771,7 +14771,7 @@
       "fixed_bits": 16,
       "observed": 4,
       "expected": 5.9496,
-      "p_over": 0.8442375161836495,
+      "p_over": 0.84423751618,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -14781,7 +14781,7 @@
       "fixed_bits": 6,
       "observed": 5970,
       "expected": 6092.3438,
-      "p_over": 0.9414934961158539,
+      "p_over": 0.94149349612,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -14791,7 +14791,7 @@
       "fixed_bits": 6,
       "observed": 6169,
       "expected": 6092.3438,
-      "p_over": 0.16302548266849232,
+      "p_over": 0.16302548267,
       "description": "jal target -- direct call"
     },
     {
@@ -14801,7 +14801,7 @@
       "fixed_bits": 6,
       "observed": 6006,
       "expected": 6092.3438,
-      "p_over": 0.8656828031310533,
+      "p_over": 0.86568280313,
       "description": "beq -- conditional branch"
     },
     {
@@ -14811,7 +14811,7 @@
       "fixed_bits": 6,
       "observed": 6072,
       "expected": 6092.3438,
-      "p_over": 0.6028144077779427,
+      "p_over": 0.60281440778,
       "description": "bne -- conditional branch"
     },
     {
@@ -14821,7 +14821,7 @@
       "fixed_bits": 6,
       "observed": 6078,
       "expected": 6092.3438,
-      "p_over": 0.5729023722389557,
+      "p_over": 0.57290237224,
       "description": "lw -- word load"
     },
     {
@@ -14831,7 +14831,7 @@
       "fixed_bits": 6,
       "observed": 6126,
       "expected": 6092.3438,
-      "p_over": 0.33316336358002585,
+      "p_over": 0.33316336358,
       "description": "sw -- word store"
     },
     {
@@ -14841,7 +14841,7 @@
       "fixed_bits": 7,
       "observed": 3051,
       "expected": 3046.1719,
-      "p_over": 0.4651455891417272,
+      "p_over": 0.46514558914,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -14851,7 +14851,7 @@
       "fixed_bits": 6,
       "observed": 6013,
       "expected": 6092.3438,
-      "p_over": 0.8453116451775351,
+      "p_over": 0.84531164518,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -14881,7 +14881,7 @@
       "fixed_bits": 17,
       "observed": 3,
       "expected": 2.9748,
-      "p_over": 0.5711352743934194,
+      "p_over": 0.57113527439,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -14901,7 +14901,7 @@
       "fixed_bits": 8,
       "observed": 1559,
       "expected": 1523.0859,
-      "p_over": 0.17872300078243844,
+      "p_over": 0.17872300078,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -14911,7 +14911,7 @@
       "fixed_bits": 8,
       "observed": 1451,
       "expected": 1523.0859,
-      "p_over": 0.9676330404934351,
+      "p_over": 0.96763304049,
       "description": "bl target -- direct call"
     },
     {
@@ -14921,7 +14921,7 @@
       "fixed_bits": 8,
       "observed": 1518,
       "expected": 1523.0859,
-      "p_over": 0.5518431035030498,
+      "p_over": 0.5518431035,
       "description": "b target -- direct branch"
     },
     {
@@ -14931,7 +14931,7 @@
       "fixed_bits": 12,
       "observed": 82,
       "expected": 95.1929,
-      "p_over": 0.9224474480723602,
+      "p_over": 0.92244744807,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -14941,7 +14941,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0001,
-      "p_over": 9.077887561559361e-05,
+      "p_over": 9.0778875616e-05,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -14991,7 +14991,7 @@
       "fixed_bits": 16,
       "observed": 4,
       "expected": 5.9496,
-      "p_over": 0.8442375161836495,
+      "p_over": 0.84423751618,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -15001,7 +15001,7 @@
       "fixed_bits": 16,
       "observed": 4,
       "expected": 5.9496,
-      "p_over": 0.8442375161836495,
+      "p_over": 0.84423751618,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -15011,7 +15011,7 @@
       "fixed_bits": 16,
       "observed": 4,
       "expected": 5.9496,
-      "p_over": 0.8442375161836495,
+      "p_over": 0.84423751618,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -15021,7 +15021,7 @@
       "fixed_bits": 6,
       "observed": 5953,
       "expected": 6092.3438,
-      "p_over": 0.9628883636383955,
+      "p_over": 0.96288836364,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -15031,7 +15031,7 @@
       "fixed_bits": 6,
       "observed": 6209,
       "expected": 6092.3438,
-      "p_over": 0.0675135519056726,
+      "p_over": 0.067513551906,
       "description": "jal target -- direct call"
     },
     {
@@ -15041,7 +15041,7 @@
       "fixed_bits": 6,
       "observed": 6121,
       "expected": 6092.3438,
-      "p_over": 0.356758729136784,
+      "p_over": 0.35675872914,
       "description": "beq -- conditional branch"
     },
     {
@@ -15051,7 +15051,7 @@
       "fixed_bits": 6,
       "observed": 6044,
       "expected": 6092.3438,
-      "p_over": 0.7321627265835124,
+      "p_over": 0.73216272658,
       "description": "bne -- conditional branch"
     },
     {
@@ -15061,7 +15061,7 @@
       "fixed_bits": 6,
       "observed": 6167,
       "expected": 6092.3438,
-      "p_over": 0.16941596069940218,
+      "p_over": 0.1694159607,
       "description": "lw -- word load"
     },
     {
@@ -15071,7 +15071,7 @@
       "fixed_bits": 6,
       "observed": 6132,
       "expected": 6092.3438,
-      "p_over": 0.305703811713709,
+      "p_over": 0.30570381171,
       "description": "sw -- word store"
     },
     {
@@ -15081,7 +15081,7 @@
       "fixed_bits": 7,
       "observed": 3000,
       "expected": 3046.1719,
-      "p_over": 0.7985817719852771,
+      "p_over": 0.79858177199,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -15091,7 +15091,7 @@
       "fixed_bits": 6,
       "observed": 6239,
       "expected": 6092.3438,
-      "p_over": 0.030127683120464703,
+      "p_over": 0.03012768312,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -15131,7 +15131,7 @@
       "fixed_bits": 17,
       "observed": 3,
       "expected": 2.9748,
-      "p_over": 0.5711352743934194,
+      "p_over": 0.57113527439,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -15141,7 +15141,7 @@
       "fixed_bits": 8,
       "observed": 1522,
       "expected": 1523.0859,
-      "p_over": 0.5110993271559547,
+      "p_over": 0.51109932716,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -15151,7 +15151,7 @@
       "fixed_bits": 8,
       "observed": 1454,
       "expected": 1523.0859,
-      "p_over": 0.9616548211889914,
+      "p_over": 0.96165482119,
       "description": "bl target -- direct call"
     },
     {
@@ -15161,7 +15161,7 @@
       "fixed_bits": 8,
       "observed": 1562,
       "expected": 1523.0859,
-      "p_over": 0.15935483767800568,
+      "p_over": 0.15935483768,
       "description": "b target -- direct branch"
     },
     {
@@ -15171,7 +15171,7 @@
       "fixed_bits": 12,
       "observed": 100,
       "expected": 95.1929,
-      "p_over": 0.32449617784652485,
+      "p_over": 0.32449617785,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -15181,7 +15181,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0007,
-      "p_over": 0.0006546976799535198,
+      "p_over": 0.00065469767995,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -15231,7 +15231,7 @@
       "fixed_bits": 16,
       "observed": 49,
       "expected": 42.9203,
-      "p_over": 0.1951314060965187,
+      "p_over": 0.1951314061,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -15241,7 +15241,7 @@
       "fixed_bits": 16,
       "observed": 39,
       "expected": 42.9203,
-      "p_over": 0.7456452847914997,
+      "p_over": 0.74564528479,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -15251,7 +15251,7 @@
       "fixed_bits": 16,
       "observed": 44,
       "expected": 42.9203,
-      "p_over": 0.45472335669146113,
+      "p_over": 0.45472335669,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -15261,7 +15261,7 @@
       "fixed_bits": 6,
       "observed": 43641,
       "expected": 43950.4062,
-      "p_over": 0.9300103885041332,
+      "p_over": 0.9300103885,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -15271,7 +15271,7 @@
       "fixed_bits": 6,
       "observed": 43669,
       "expected": 43950.4062,
-      "p_over": 0.9102519815122565,
+      "p_over": 0.91025198151,
       "description": "jal target -- direct call"
     },
     {
@@ -15281,7 +15281,7 @@
       "fixed_bits": 6,
       "observed": 43879,
       "expected": 43950.4062,
-      "p_over": 0.63330062776396,
+      "p_over": 0.63330062776,
       "description": "beq -- conditional branch"
     },
     {
@@ -15291,7 +15291,7 @@
       "fixed_bits": 6,
       "observed": 44374,
       "expected": 43950.4062,
-      "p_over": 0.02166354742241651,
+      "p_over": 0.021663547422,
       "description": "bne -- conditional branch"
     },
     {
@@ -15301,7 +15301,7 @@
       "fixed_bits": 6,
       "observed": 44018,
       "expected": 43950.4062,
-      "p_over": 0.3735663899375407,
+      "p_over": 0.37356638994,
       "description": "lw -- word load"
     },
     {
@@ -15311,7 +15311,7 @@
       "fixed_bits": 6,
       "observed": 43739,
       "expected": 43950.4062,
-      "p_over": 0.8433707350167376,
+      "p_over": 0.84337073502,
       "description": "sw -- word store"
     },
     {
@@ -15321,7 +15321,7 @@
       "fixed_bits": 7,
       "observed": 22107,
       "expected": 21975.2031,
-      "p_over": 0.18698124083670048,
+      "p_over": 0.18698124084,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -15331,7 +15331,7 @@
       "fixed_bits": 6,
       "observed": 43977,
       "expected": 43950.4062,
-      "p_over": 0.44952867471768554,
+      "p_over": 0.44952867472,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -15361,7 +15361,7 @@
       "fixed_bits": 17,
       "observed": 24,
       "expected": 21.4602,
-      "p_over": 0.3194545858872775,
+      "p_over": 0.31945458589,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -15371,7 +15371,7 @@
       "fixed_bits": 17,
       "observed": 22,
       "expected": 21.4602,
-      "p_over": 0.48214895899418553,
+      "p_over": 0.48214895899,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -15381,7 +15381,7 @@
       "fixed_bits": 8,
       "observed": 11056,
       "expected": 10987.6016,
-      "p_over": 0.2570324505284397,
+      "p_over": 0.25703245053,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -15391,7 +15391,7 @@
       "fixed_bits": 8,
       "observed": 10966,
       "expected": 10987.6016,
-      "p_over": 0.5816353945103752,
+      "p_over": 0.58163539451,
       "description": "bl target -- direct call"
     },
     {
@@ -15401,7 +15401,7 @@
       "fixed_bits": 8,
       "observed": 11025,
       "expected": 10987.6016,
-      "p_over": 0.3606277919831653,
+      "p_over": 0.36062779198,
       "description": "b target -- direct branch"
     },
     {
@@ -15411,7 +15411,7 @@
       "fixed_bits": 12,
       "observed": 656,
       "expected": 686.7251,
-      "p_over": 0.8794958345060969,
+      "p_over": 0.87949583451,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -15421,7 +15421,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0007,
-      "p_over": 0.0006546976799535198,
+      "p_over": 0.00065469767995,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -15471,7 +15471,7 @@
       "fixed_bits": 16,
       "observed": 31,
       "expected": 42.9203,
-      "p_over": 0.9757814073810759,
+      "p_over": 0.97578140738,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -15481,7 +15481,7 @@
       "fixed_bits": 16,
       "observed": 45,
       "expected": 42.9203,
-      "p_over": 0.39549736306718053,
+      "p_over": 0.39549736307,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -15491,7 +15491,7 @@
       "fixed_bits": 16,
       "observed": 59,
       "expected": 42.9203,
-      "p_over": 0.011406131348490778,
+      "p_over": 0.011406131348,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -15501,7 +15501,7 @@
       "fixed_bits": 6,
       "observed": 43975,
       "expected": 43950.4062,
-      "p_over": 0.4533063151150596,
+      "p_over": 0.45330631512,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -15511,7 +15511,7 @@
       "fixed_bits": 6,
       "observed": 43750,
       "expected": 43950.4062,
-      "p_over": 0.8304482698691811,
+      "p_over": 0.83044826987,
       "description": "jal target -- direct call"
     },
     {
@@ -15521,7 +15521,7 @@
       "fixed_bits": 6,
       "observed": 44456,
       "expected": 43950.4062,
-      "p_over": 0.007939537077221955,
+      "p_over": 0.0079395370772,
       "description": "beq -- conditional branch"
     },
     {
@@ -15531,7 +15531,7 @@
       "fixed_bits": 6,
       "observed": 43818,
       "expected": 43950.4062,
-      "p_over": 0.7361686884516421,
+      "p_over": 0.73616868845,
       "description": "bne -- conditional branch"
     },
     {
@@ -15541,7 +15541,7 @@
       "fixed_bits": 6,
       "observed": 43560,
       "expected": 43950.4062,
-      "p_over": 0.9687152642069663,
+      "p_over": 0.96871526421,
       "description": "lw -- word load"
     },
     {
@@ -15551,7 +15551,7 @@
       "fixed_bits": 6,
       "observed": 43600,
       "expected": 43950.4062,
-      "p_over": 0.9526824499132442,
+      "p_over": 0.95268244991,
       "description": "sw -- word store"
     },
     {
@@ -15561,7 +15561,7 @@
       "fixed_bits": 7,
       "observed": 22068,
       "expected": 21975.2031,
-      "p_over": 0.265660983425435,
+      "p_over": 0.26566098343,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -15571,7 +15571,7 @@
       "fixed_bits": 6,
       "observed": 43559,
       "expected": 43950.4062,
-      "p_over": 0.9690498038174652,
+      "p_over": 0.96904980382,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -15601,7 +15601,7 @@
       "fixed_bits": 17,
       "observed": 20,
       "expected": 21.4602,
-      "p_over": 0.6528624216809309,
+      "p_over": 0.65286242168,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -15611,7 +15611,7 @@
       "fixed_bits": 17,
       "observed": 23,
       "expected": 21.4602,
-      "p_over": 0.3979843801841645,
+      "p_over": 0.39798438018,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -15621,7 +15621,7 @@
       "fixed_bits": 8,
       "observed": 11002,
       "expected": 10987.6016,
-      "p_over": 0.4453726693322708,
+      "p_over": 0.44537266933,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -15631,7 +15631,7 @@
       "fixed_bits": 8,
       "observed": 10992,
       "expected": 10987.6016,
-      "p_over": 0.48326485003240394,
+      "p_over": 0.48326485003,
       "description": "bl target -- direct call"
     },
     {
@@ -15641,7 +15641,7 @@
       "fixed_bits": 8,
       "observed": 11087,
       "expected": 10987.6016,
-      "p_over": 0.17149817935128406,
+      "p_over": 0.17149817935,
       "description": "b target -- direct branch"
     },
     {
@@ -15651,7 +15651,7 @@
       "fixed_bits": 12,
       "observed": 658,
       "expected": 686.7251,
-      "p_over": 0.8634934680270253,
+      "p_over": 0.86349346803,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -15661,7 +15661,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0007,
-      "p_over": 0.0006546976799535198,
+      "p_over": 0.00065469767995,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -15711,7 +15711,7 @@
       "fixed_bits": 16,
       "observed": 48,
       "expected": 42.9203,
-      "p_over": 0.23816966197892941,
+      "p_over": 0.23816966198,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -15721,7 +15721,7 @@
       "fixed_bits": 16,
       "observed": 43,
       "expected": 42.9203,
-      "p_over": 0.5154392088625793,
+      "p_over": 0.51543920886,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -15731,7 +15731,7 @@
       "fixed_bits": 16,
       "observed": 50,
       "expected": 42.9203,
-      "p_over": 0.1574331274309534,
+      "p_over": 0.15743312743,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -15741,7 +15741,7 @@
       "fixed_bits": 6,
       "observed": 44214,
       "expected": 43950.4062,
-      "p_over": 0.10431478568495339,
+      "p_over": 0.10431478568,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -15751,7 +15751,7 @@
       "fixed_bits": 6,
       "observed": 44296,
       "expected": 43950.4062,
-      "p_over": 0.049626813741703274,
+      "p_over": 0.049626813742,
       "description": "jal target -- direct call"
     },
     {
@@ -15761,7 +15761,7 @@
       "fixed_bits": 6,
       "observed": 43704,
       "expected": 43950.4062,
-      "p_over": 0.8800742971287967,
+      "p_over": 0.88007429713,
       "description": "beq -- conditional branch"
     },
     {
@@ -15771,7 +15771,7 @@
       "fixed_bits": 6,
       "observed": 44053,
       "expected": 43950.4062,
-      "p_over": 0.31228904198029245,
+      "p_over": 0.31228904198,
       "description": "bne -- conditional branch"
     },
     {
@@ -15781,7 +15781,7 @@
       "fixed_bits": 6,
       "observed": 43988,
       "expected": 43950.4062,
-      "p_over": 0.42884233483913026,
+      "p_over": 0.42884233484,
       "description": "lw -- word load"
     },
     {
@@ -15791,7 +15791,7 @@
       "fixed_bits": 6,
       "observed": 43948,
       "expected": 43950.4062,
-      "p_over": 0.504578885990595,
+      "p_over": 0.50457888599,
       "description": "sw -- word store"
     },
     {
@@ -15801,7 +15801,7 @@
       "fixed_bits": 7,
       "observed": 22054,
       "expected": 21975.2031,
-      "p_over": 0.2975195200172653,
+      "p_over": 0.29751952002,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -15811,7 +15811,7 @@
       "fixed_bits": 6,
       "observed": 43980,
       "expected": 43950.4062,
-      "p_over": 0.4438708861030666,
+      "p_over": 0.4438708861,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -15841,7 +15841,7 @@
       "fixed_bits": 17,
       "observed": 25,
       "expected": 21.4602,
-      "p_over": 0.24923534023954963,
+      "p_over": 0.24923534024,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -15851,7 +15851,7 @@
       "fixed_bits": 17,
       "observed": 14,
       "expected": 21.4602,
-      "p_over": 0.9645726563531466,
+      "p_over": 0.96457265635,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -15861,7 +15861,7 @@
       "fixed_bits": 8,
       "observed": 10955,
       "expected": 10987.6016,
-      "p_over": 0.6221069229707858,
+      "p_over": 0.62210692297,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -15871,7 +15871,7 @@
       "fixed_bits": 8,
       "observed": 10983,
       "expected": 10987.6016,
-      "p_over": 0.5175075134387588,
+      "p_over": 0.51750751344,
       "description": "bl target -- direct call"
     },
     {
@@ -15881,7 +15881,7 @@
       "fixed_bits": 8,
       "observed": 11055,
       "expected": 10987.6016,
-      "p_over": 0.2601181002570614,
+      "p_over": 0.26011810026,
       "description": "b target -- direct branch"
     },
     {
@@ -15891,7 +15891,7 @@
       "fixed_bits": 12,
       "observed": 702,
       "expected": 686.7251,
-      "p_over": 0.27998350575934333,
+      "p_over": 0.27998350576,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -15901,7 +15901,7 @@
       "fixed_bits": 32,
       "observed": 1,
       "expected": 0.0007,
-      "p_over": 0.0006546976799535198,
+      "p_over": 0.00065469767995,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -15951,7 +15951,7 @@
       "fixed_bits": 16,
       "observed": 47,
       "expected": 42.9203,
-      "p_over": 0.2863015573042941,
+      "p_over": 0.2863015573,
       "description": "addiu $sp, $sp, imm -- stack-frame adjust (prologue/epilogue)"
     },
     {
@@ -15961,7 +15961,7 @@
       "fixed_bits": 16,
       "observed": 46,
       "expected": 42.9203,
-      "p_over": 0.33900850715687136,
+      "p_over": 0.33900850716,
       "description": "sw $ra, imm($sp) -- return-address spill in a prologue"
     },
     {
@@ -15971,7 +15971,7 @@
       "fixed_bits": 16,
       "observed": 49,
       "expected": 42.9203,
-      "p_over": 0.1951314060965187,
+      "p_over": 0.1951314061,
       "description": "lw $ra, imm($sp) -- return-address reload in an epilogue"
     },
     {
@@ -15981,7 +15981,7 @@
       "fixed_bits": 6,
       "observed": 43897,
       "expected": 43950.4062,
-      "p_over": 0.6005410968548721,
+      "p_over": 0.60054109685,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -15991,7 +15991,7 @@
       "fixed_bits": 6,
       "observed": 43670,
       "expected": 43950.4062,
-      "p_over": 0.9094765133601563,
+      "p_over": 0.90947651336,
       "description": "jal target -- direct call"
     },
     {
@@ -16001,7 +16001,7 @@
       "fixed_bits": 6,
       "observed": 43831,
       "expected": 43950.4062,
-      "p_over": 0.7155146450533627,
+      "p_over": 0.71551464505,
       "description": "beq -- conditional branch"
     },
     {
@@ -16011,7 +16011,7 @@
       "fixed_bits": 6,
       "observed": 43910,
       "expected": 43950.4062,
-      "p_over": 0.5764178759826685,
+      "p_over": 0.57641787598,
       "description": "bne -- conditional branch"
     },
     {
@@ -16021,7 +16021,7 @@
       "fixed_bits": 6,
       "observed": 44026,
       "expected": 43950.4062,
-      "p_over": 0.3592058494952092,
+      "p_over": 0.3592058495,
       "description": "lw -- word load"
     },
     {
@@ -16031,7 +16031,7 @@
       "fixed_bits": 6,
       "observed": 43911,
       "expected": 43950.4062,
-      "p_over": 0.5745490878793403,
+      "p_over": 0.57454908788,
       "description": "sw -- word store"
     },
     {
@@ -16041,7 +16041,7 @@
       "fixed_bits": 7,
       "observed": 22078,
       "expected": 21975.2031,
-      "p_over": 0.2440144427801475,
+      "p_over": 0.24401444278,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -16051,7 +16051,7 @@
       "fixed_bits": 6,
       "observed": 43821,
       "expected": 43950.4062,
-      "p_over": 0.7314710347344012,
+      "p_over": 0.73147103473,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -16081,7 +16081,7 @@
       "fixed_bits": 17,
       "observed": 20,
       "expected": 21.4602,
-      "p_over": 0.6528624216809309,
+      "p_over": 0.65286242168,
       "description": "push {..., lr} -- stmfd sp!, {..., lr} prologue"
     },
     {
@@ -16091,7 +16091,7 @@
       "fixed_bits": 17,
       "observed": 16,
       "expected": 21.4602,
-      "p_over": 0.9059384075150578,
+      "p_over": 0.90593840752,
       "description": "pop {..., pc} -- ldmfd sp!, {..., pc} epilogue"
     },
     {
@@ -16101,7 +16101,7 @@
       "fixed_bits": 8,
       "observed": 10818,
       "expected": 10987.6016,
-      "p_over": 0.9471686531919694,
+      "p_over": 0.94716865319,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -16111,7 +16111,7 @@
       "fixed_bits": 8,
       "observed": 10869,
       "expected": 10987.6016,
-      "p_over": 0.871069100288675,
+      "p_over": 0.87106910029,
       "description": "bl target -- direct call"
     },
     {
@@ -16121,7 +16121,7 @@
       "fixed_bits": 8,
       "observed": 11047,
       "expected": 10987.6016,
-      "p_over": 0.28547215222889544,
+      "p_over": 0.28547215223,
       "description": "b target -- direct branch"
     },
     {
@@ -16131,7 +16131,7 @@
       "fixed_bits": 12,
       "observed": 648,
       "expected": 686.7251,
-      "p_over": 0.9302626897397579,
+      "p_over": 0.93026268974,
       "description": "ldr rt, [rn, #imm] -- includes ldr rX, [pc, #imm] literal loads"
     },
     {
@@ -16141,7 +16141,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 2.886579864025407e-15,
+      "p_over": 2.886579864e-15,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -16221,7 +16221,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -16231,7 +16231,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "jal target -- direct call"
     },
     {
@@ -16241,7 +16241,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "beq -- conditional branch"
     },
     {
@@ -16261,7 +16261,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "lw -- word load"
     },
     {
@@ -16271,7 +16271,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "sw -- word store"
     },
     {
@@ -16281,7 +16281,7 @@
       "fixed_bits": 7,
       "observed": 3,
       "expected": 2.5156,
-      "p_over": 0.4601886327167495,
+      "p_over": 0.46018863272,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -16351,7 +16351,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 1.2578,
-      "p_over": 0.7157248011577123,
+      "p_over": 0.71572480116,
       "description": "bl target -- direct call"
     },
     {
@@ -16381,7 +16381,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 2.886579864025407e-15,
+      "p_over": 2.886579864e-15,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -16461,7 +16461,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -16471,7 +16471,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "jal target -- direct call"
     },
     {
@@ -16481,7 +16481,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "beq -- conditional branch"
     },
     {
@@ -16511,7 +16511,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "sw -- word store"
     },
     {
@@ -16581,7 +16581,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 1.2578,
-      "p_over": 0.7157248011577123,
+      "p_over": 0.71572480116,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -16591,7 +16591,7 @@
       "fixed_bits": 8,
       "observed": 2,
       "expected": 1.2578,
-      "p_over": 0.3581599026138973,
+      "p_over": 0.35815990261,
       "description": "bl target -- direct call"
     },
     {
@@ -16621,7 +16621,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 2.886579864025407e-15,
+      "p_over": 2.886579864e-15,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -16711,7 +16711,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "jal target -- direct call"
     },
     {
@@ -16721,7 +16721,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "beq -- conditional branch"
     },
     {
@@ -16731,7 +16731,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "bne -- conditional branch"
     },
     {
@@ -16741,7 +16741,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "lw -- word load"
     },
     {
@@ -16751,7 +16751,7 @@
       "fixed_bits": 6,
       "observed": 62,
       "expected": 5.0312,
-      "p_over": 1.1102230246251565e-16,
+      "p_over": 1.1102230246e-16,
       "description": "sw -- word store"
     },
     {
@@ -16771,7 +16771,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 5.0312,
-      "p_over": 0.9606120644504631,
+      "p_over": 0.96061206445,
       "description": "cache -- cache maintenance (I-cache flush after load)"
     },
     {
@@ -16861,7 +16861,7 @@
       "fixed_bits": 32,
       "observed": 2,
       "expected": 0.0,
-      "p_over": 2.886579864025407e-15,
+      "p_over": 2.886579864e-15,
       "description": "sll $zero, $zero, 0 -- alignment fill in compiled MIPS"
     },
     {
@@ -16941,7 +16941,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "lui $rt, imm -- upper-half constant load (address materialisation)"
     },
     {
@@ -16951,7 +16951,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "jal target -- direct call"
     },
     {
@@ -16961,7 +16961,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "beq -- conditional branch"
     },
     {
@@ -16971,7 +16971,7 @@
       "fixed_bits": 6,
       "observed": 3,
       "expected": 5.0312,
-      "p_over": 0.877955435776601,
+      "p_over": 0.87795543578,
       "description": "bne -- conditional branch"
     },
     {
@@ -16981,7 +16981,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "lw -- word load"
     },
     {
@@ -16991,7 +16991,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 5.0312,
-      "p_over": 0.9934693578363463,
+      "p_over": 0.99346935784,
       "description": "sw -- word store"
     },
     {
@@ -17001,7 +17001,7 @@
       "fixed_bits": 7,
       "observed": 3,
       "expected": 2.5156,
-      "p_over": 0.4601886327167495,
+      "p_over": 0.46018863272,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -17071,7 +17071,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 1.2578,
-      "p_over": 0.7157248011577123,
+      "p_over": 0.71572480116,
       "description": "bl target -- direct call"
     },
     {
@@ -17201,7 +17201,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 32.0,
-      "p_over": 0.9999999999999873,
+      "p_over": 1.0,
       "description": "beq -- conditional branch"
     },
     {
@@ -17241,7 +17241,7 @@
       "fixed_bits": 7,
       "observed": 1,
       "expected": 16.0,
-      "p_over": 0.9999998874648253,
+      "p_over": 0.99999988746,
       "description": "mfc0/eret/COP0 move -- privileged control-register access"
     },
     {
@@ -17441,7 +17441,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 32.0,
-      "p_over": 0.9999999999995821,
+      "p_over": 1.0,
       "description": "beq -- conditional branch"
     },
     {
@@ -17451,7 +17451,7 @@
       "fixed_bits": 6,
       "observed": 1,
       "expected": 32.0,
-      "p_over": 0.9999999999999873,
+      "p_over": 1.0,
       "description": "bne -- conditional branch"
     },
     {
@@ -17681,7 +17681,7 @@
       "fixed_bits": 6,
       "observed": 2,
       "expected": 32.0,
-      "p_over": 0.9999999999995821,
+      "p_over": 1.0,
       "description": "beq -- conditional branch"
     },
     {
@@ -18741,7 +18741,7 @@
       "fixed_bits": 8,
       "observed": 1,
       "expected": 0.0156,
-      "p_over": 0.015503562994591547,
+      "p_over": 0.015503562995,
       "description": "svc/swi -- supervisor call"
     },
     {
@@ -19601,6 +19601,13 @@
       "observed": 2,
       "passed": true,
       "note": ""
+    },
+    {
+      "check": "products-hold-no-raw-libm-floats",
+      "expected": "0 floats beyond 12 digits",
+      "observed": "0 unquantised floats",
+      "passed": true,
+      "note": "p-values and any other libm-derived float are quantised by _q()"
     }
   ]
 }

@@ -232,7 +232,9 @@ Findings from this phase (all re-derived from the bytes and the PHASE 04 verdict
   deterministic JSON form (`docs/disassembly-project.md`) carrying the exact
   Ghidra import settings, and the limitation is stated in the report;
 - `make verify05` re-runs PHASE 04 and audits every committed product
-  (27/27 checks).
+  (28/28 checks), including a host-independence check that no product carries
+  a raw libm-derived float (those differ between glibc versions and would
+  break the CI staleness audit on a different machine).
 
 **Objective:** find all machine-code regions and decode them with the correct processor model.
 

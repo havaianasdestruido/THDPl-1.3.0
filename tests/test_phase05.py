@@ -26,6 +26,7 @@ installed (it is *not* a test dependency; the suite skips it silently).
 from __future__ import annotations
 
 import json
+import math
 import random
 import subprocess
 import sys
@@ -55,7 +56,7 @@ EXPECTED = {
     "encoded_regions": 9,
     "words_censused": 3289531,
     "exact_anchor_hits": 0,
-    "checks": 21,
+    "checks": 22,
     "mips_vectors": 20,
     "arm_vectors": 11,
     "processor": "MIPS:LE:32:default",
@@ -488,6 +489,45 @@ class CommittedProductTests(_ArtifactBacked):
         for key in ("artifact", "summary", "regions", "anchor_census", "checks",
                     "isa_decoders", "controls", "listings"):
             self.assertEqual(committed[key], fresh[key], key)
+
+    def test_products_hold_no_raw_libm_floats(self) -> None:
+        """Products must be byte-identical on every host, so no float may carry
+        more precision than libm can agree on between builds.
+
+        `math.exp`/`math.erfc` are correctly rounded on most glibc builds but
+        not all; a raw p-value (*500 values with 17 significant digits*) makes
+        the CI staleness audit fail on a machine that is not this one.  The
+        quantiser in ``disassembly._q`` keeps 11 significant digits, which is
+        stable against several ulps of libm variation.
+        """
+        import re
+
+        payload = json.loads((REPORTS / "executable-map.json").read_text(encoding="utf-8"))
+        offenders: list[str] = []
+
+        def walk(obj: object, path: str = "") -> None:
+            if isinstance(obj, float):
+                digits = re.sub(r"[^0-9]", "", repr(obj).split("e")[0]).lstrip("0")
+                if len(digits) > 12:
+                    offenders.append(f"{path}={obj!r}")
+            elif isinstance(obj, dict):
+                for key, value in obj.items():
+                    walk(value, f"{path}.{key}")
+            elif isinstance(obj, list):
+                for index, value in enumerate(obj):
+                    walk(value, f"{path}[{index}]")
+
+        walk(payload)
+        self.assertEqual(offenders, [], "unquantised floats would break host independence")
+
+    def test_quantiser_is_stable_against_libm_drift(self) -> None:
+        for value in (3.49e-09, 1.87e-05, 0.5, 0.9999999, 0.0123, 1e-12, 0.98765):
+            expected = DS._q(value)
+            for direction in (-1, 1):
+                perturbed = value
+                for _ in range(4):  # a few ulps is the realistic libm drift
+                    perturbed = math.nextafter(perturbed, direction * math.inf)
+                self.assertEqual(DS._q(perturbed), expected, f"{value} ± ulps")
 
     def test_report_is_byte_identical(self) -> None:
         committed = (REPORTS / "disassembly-report.md").read_text(encoding="utf-8")

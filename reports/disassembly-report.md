@@ -286,8 +286,9 @@ Consequently `analysis/firmware.gpr` is written as the documented JSON project f
 | structure-and-metadata-not-marked-code | 0 | 0 | **PASS** |
 | listings-cover-every-executable-region | 0 | 0 | **PASS** |
 | control-listings-present | 2 | 2 | **PASS** |
+| products-hold-no-raw-libm-floats | 0 floats beyond 12 digits | 0 unquantised floats | **PASS** |
 
-21/21 checks passed. `tools/build_disassembly verify` re-derives all of them and exits non-zero on any mismatch.
+22/22 checks passed. `tools/build_disassembly verify` re-derives all of them and exits non-zero on any mismatch.
 
 ---
 

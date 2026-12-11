@@ -249,7 +249,7 @@ for the tooling ([`reports/disassembly-report.md`](reports/disassembly-report.md
   binary `.gpr`.
 - **`make verify05` re-runs PHASE 04** (all its oracles) and audits every
   committed product for staleness, so the verdicts the scan consumes can never
-  silently drift from the image. 27/27 checks pass.
+  silently drift from the image. 28/28 checks pass.
 - When a PHASE 04 blocker clears, `make project05` flips that region to
   `listed`/`rx` and writes its listing — no code change needed.
 
@@ -278,7 +278,7 @@ $ python3 tools/decode_payloads verify
 
 $ python3 tools/build_disassembly verify
 …
-27/27 checks passed     # deep: re-runs PHASE 04 and audits every product
+28/28 checks passed     # deep: re-runs PHASE 04 and audits every product
 
 $ python3 -m unittest discover -s tests -v
 Ran 338 tests … OK (1 optional capstone cross-check skipped)

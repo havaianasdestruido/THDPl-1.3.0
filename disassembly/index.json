@@ -1,0 +1,175 @@
+{
+  "schema": "thdpl/disassembly-index/v1",
+  "phase": "05",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "processor": "MIPS:LE:32:default",
+  "entries": [
+    {
+      "region": "head-block-1",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "address": "0xE0000000",
+      "status": "blocked (undetermined-encoded; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "head-block-2",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "address": "0xE0001000",
+      "status": "blocked (ecb-block-cipher; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "config-area",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "address": "0xE0006000",
+      "status": "blocked (ecb-block-cipher; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "address": "0xE000E000",
+      "status": "not-code (parsed structure)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "payload-1",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "address": "0x8FF00000",
+      "status": "blocked (ecb-block-cipher; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "address": "0xE000F000",
+      "status": "not-code (parsed structure)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "payload-2",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "address": "0x81600000",
+      "status": "blocked (undetermined-encoded; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "mid-payload",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "address": "0x816B8B40",
+      "status": "blocked (undetermined-encoded; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "loader-record",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "address": "0xE0010000",
+      "status": "not-code (parsed structure)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "metadata-block-1",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "address": "0xE0011000",
+      "status": "not-code (plaintext metadata)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "address": "0xE0012000",
+      "status": "not-code (parsed structure)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "payload-3",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "address": "0x80010000",
+      "status": "blocked (undetermined-encoded; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "address": "0x81EBC170",
+      "status": "blocked (undetermined-encoded; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "pre-header",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "address": "0x85D67400",
+      "status": "blocked (ecb-block-cipher; PHASE 04)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "address": "0x9E000000",
+      "status": "not-code (plaintext metadata)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "container-trailer",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "address": "0xE0013000",
+      "status": "not-code (parsed structure)",
+      "executable": false,
+      "listing": null
+    },
+    {
+      "region": "synthetic-mips-module",
+      "file_offset": "n/a (synthetic control)",
+      "length": "0x000003C",
+      "address": "0x80010000",
+      "status": "listed (positive control)",
+      "executable": true,
+      "listing": "disassembly/synthetic-mips-module.jsonl"
+    },
+    {
+      "region": "synthetic-arm-module",
+      "file_offset": "n/a (synthetic control)",
+      "length": "0x0000014",
+      "address": "0x80010000",
+      "status": "listed (positive control)",
+      "executable": true,
+      "listing": "disassembly/synthetic-arm-module.jsonl"
+    }
+  ],
+  "note": "one entry per carved region and per control module; only regions with a listing file contain decoded instructions, and every firmware region is blocked until its PHASE 04 transform clears"
+}

@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–05 work.
+# Reproducible commands for the PHASE 00–06 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -12,6 +12,7 @@ PYTHON ?= python3
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
         phase05 project05 verify05 regions05 census05 blocks05 listing05 summary05 phase05-all \
+        bootflow verify06 phase06 flow06 modules06 xrefs06 windows06 summary06 phase06-all \
         clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
 
 help:
@@ -73,6 +74,17 @@ help:
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
 	@echo "  make phase05-all - phase05 together with the PHASE 00–04 checks"
+	@echo ""
+	@echo "PHASE 06"
+	@echo "  make bootflow   - write reports/boot-flow.{json,md}, reports/module-map.{json,csv,md} and"
+	@echo "                   analysis/{call-graph,xrefs,boot-memory-map}.json"
+	@echo "  make verify06   - re-check every PHASE 06 invariant (re-runs PHASE 04+05, audits the products)"
+	@echo "  make phase06    - bootflow + verify06 + tests"
+	@echo "  make flow06     - the boot-flow stage table"
+	@echo "  make modules06  - the per-region module table"
+	@echo "  make xrefs06    - anchors + structural pointer references"
+	@echo "  make windows06  - the seven load windows"
+	@echo "  make summary06  - one-screen summary of the PHASE 06 analysis"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -204,6 +216,36 @@ summary05:
 	$(PYTHON) tools/build_disassembly summary
 
 phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 test
+
+# --- PHASE 06 ---------------------------------------------------------------
+
+bootflow:
+	$(PYTHON) tools/map_bootflow scan
+
+verify06:
+	$(PYTHON) tools/map_bootflow verify
+
+# The scan layer consumes the committed PHASE 04 verdicts and the committed
+# PHASE 05 executable map, so the PHASE 05 project is rebuilt first; verify06
+# itself re-derives both phases from the bytes.
+phase06: project05 bootflow verify06 test
+
+flow06:
+	$(PYTHON) tools/map_bootflow flow
+
+modules06:
+	$(PYTHON) tools/map_bootflow modules
+
+xrefs06:
+	$(PYTHON) tools/map_bootflow xrefs
+
+windows06:
+	$(PYTHON) tools/map_bootflow windows
+
+summary06:
+	$(PYTHON) tools/map_bootflow summary
+
+phase06-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 bootflow verify06 test
 
 # Disposable scratch space for later phases (never evidence).
 clean-work:

@@ -1,0 +1,438 @@
+{
+  "schema": "thdpl/call-graph/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "note": "structural reference graph: edges are pointers, length fields, checksum coverage and byte-identical copies re-derived from plaintext structures. It is *not* a code call graph -- see code_call_graph below.",
+  "nodes": [
+    {
+      "id": "image",
+      "kind": "image",
+      "file_offset": "0x0000000",
+      "length": "0x0CBC010",
+      "note": "the whole package; the trailer CRC covers it"
+    },
+    {
+      "id": "head-block-1",
+      "kind": "payload",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "address": "0xE0000000",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false
+    },
+    {
+      "id": "head-block-2",
+      "kind": "payload",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "address": "0xE0001000",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false
+    },
+    {
+      "id": "config-area",
+      "kind": "data",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "address": "0xE0006000",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false
+    },
+    {
+      "id": "descriptor-record@0x0010000",
+      "kind": "structure",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "address": "0xE000E000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    },
+    {
+      "id": "payload-1",
+      "kind": "payload",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "address": "0x8FF00000",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false
+    },
+    {
+      "id": "descriptor-record@0x0026400",
+      "kind": "structure",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "address": "0xE000F000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    },
+    {
+      "id": "payload-2",
+      "kind": "payload",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "address": "0x81600000",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false
+    },
+    {
+      "id": "mid-payload",
+      "kind": "payload",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "address": "0x816B8B40",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false
+    },
+    {
+      "id": "loader-record",
+      "kind": "structure",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "address": "0xE0010000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    },
+    {
+      "id": "metadata-block-1",
+      "kind": "data",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "address": "0xE0011000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    },
+    {
+      "id": "descriptor-record@0x0080000",
+      "kind": "structure",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "address": "0xE0012000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    },
+    {
+      "id": "payload-3",
+      "kind": "payload",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "address": "0x80010000",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false
+    },
+    {
+      "id": "bulk-tail",
+      "kind": "payload",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "address": "0x81EBC170",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false
+    },
+    {
+      "id": "pre-header",
+      "kind": "payload",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "address": "0x85D67400",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false
+    },
+    {
+      "id": "sphe-header-area",
+      "kind": "payload",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "address": "0x9E000000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    },
+    {
+      "id": "container-trailer",
+      "kind": "structure",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "address": "0xE0013000",
+      "transform_verdict": "none-plaintext",
+      "executable": false
+    }
+  ],
+  "edges": [
+    {
+      "source": "container-trailer",
+      "kind": "checksum-covers",
+      "target": "image",
+      "source_offset": "0x0CBC00C",
+      "field": "crc32_be",
+      "value": "0x53EF35DD",
+      "confidence": "confirmed",
+      "evidence": "trailer-crc-verifies"
+    },
+    {
+      "source": "sphe-header-area",
+      "kind": "region-length",
+      "target": "descriptor-record@0x0080000",
+      "source_offset": "0x0CBA00C",
+      "field": "sphe15.+0x0C",
+      "value": "0x0C3A000",
+      "confidence": "probable",
+      "evidence": "sphe15-region-length-field"
+    },
+    {
+      "source": "loader-record",
+      "kind": "pointer",
+      "target": "descriptor-record@0x0010000",
+      "source_offset": "0x0054A80",
+      "field": "descriptor record 1 pointer (PHASE 02 E17)",
+      "value": "0x0010000",
+      "confidence": "probable",
+      "evidence": "loader-record-pointer-fields"
+    },
+    {
+      "source": "loader-record",
+      "kind": "pointer",
+      "target": "descriptor-record@0x0080000",
+      "source_offset": "0x0054AB0",
+      "field": "descriptor record 3 pointer (PHASE 02 E17)",
+      "value": "0x0080000",
+      "confidence": "probable",
+      "evidence": "loader-record-pointer-fields"
+    },
+    {
+      "source": "loader-record",
+      "kind": "pointer",
+      "target": "descriptor-record@0x0080000",
+      "source_offset": "0x0054AC4",
+      "field": "descriptor record 3 pointer, second slot (PHASE 02 E17)",
+      "value": "0x0080000",
+      "confidence": "probable",
+      "evidence": "loader-record-pointer-fields"
+    },
+    {
+      "source": "descriptor-record@0x0010000",
+      "kind": "descriptor-next",
+      "target": "descriptor-record@0x0026400",
+      "source_offset": "0x001000C",
+      "field": "descriptor.next_record",
+      "value": "0x0026400",
+      "confidence": "probable",
+      "evidence": "descriptor-chain-verified"
+    },
+    {
+      "source": "descriptor-record@0x0010000",
+      "kind": "descriptor-payload",
+      "target": "payload-1",
+      "source_offset": "0x0010010",
+      "field": "descriptor.data_offset",
+      "value": "0x0010400",
+      "confidence": "probable",
+      "evidence": "descriptor-chain-verified"
+    },
+    {
+      "source": "descriptor-record@0x0010000",
+      "kind": "load-address",
+      "target": "payload-1",
+      "source_offset": "0x0010018",
+      "field": "descriptor.field_18 (LMA)",
+      "value": "0x8FF00000",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "kind": "descriptor-next",
+      "target": "descriptor-record@0x0080000",
+      "source_offset": "0x002640C",
+      "field": "descriptor.next_record",
+      "value": "0x0080000",
+      "confidence": "probable",
+      "evidence": "descriptor-chain-verified"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "kind": "descriptor-payload",
+      "target": "payload-2",
+      "source_offset": "0x0026410",
+      "field": "descriptor.data_offset",
+      "value": "0x0026800",
+      "confidence": "probable",
+      "evidence": "descriptor-chain-verified"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "kind": "load-address",
+      "target": "payload-2",
+      "source_offset": "0x0026418",
+      "field": "descriptor.field_18 (LMA)",
+      "value": "0x81600000",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "kind": "subentry-payload",
+      "target": "mid-payload",
+      "source_offset": "0x002642C",
+      "field": "subentry.file_off",
+      "value": "0x003BC00",
+      "confidence": "probable",
+      "evidence": "descriptor-addressed-payloads"
+    },
+    {
+      "source": "descriptor-record@0x0026400",
+      "kind": "load-address",
+      "target": "mid-payload",
+      "source_offset": "0x0026434",
+      "field": "subentry.load_addr",
+      "value": "0x816B8B40",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "descriptor-payload",
+      "target": "payload-3",
+      "source_offset": "0x0080010",
+      "field": "descriptor.data_offset",
+      "value": "0x0081000",
+      "confidence": "probable",
+      "evidence": "descriptor-chain-verified"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "load-address",
+      "target": "payload-3",
+      "source_offset": "0x0080018",
+      "field": "descriptor.field_18 (LMA)",
+      "value": "0x80010000",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "subentry-payload",
+      "target": "bulk-tail",
+      "source_offset": "0x008002C",
+      "field": "subentry.file_off",
+      "value": "0x01FE000",
+      "confidence": "probable",
+      "evidence": "descriptor-addressed-payloads"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "load-address",
+      "target": "bulk-tail",
+      "source_offset": "0x0080034",
+      "field": "subentry.load_addr",
+      "value": "0x81EBC170",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "subentry-payload",
+      "target": "pre-header",
+      "source_offset": "0x0080860",
+      "field": "subentry.file_off",
+      "value": "0x0CB9000",
+      "confidence": "probable",
+      "evidence": "descriptor-addressed-payloads"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "load-address",
+      "target": "pre-header",
+      "source_offset": "0x0080868",
+      "field": "subentry.load_addr",
+      "value": "0x85D67400",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "subentry-payload",
+      "target": "sphe-header-area",
+      "source_offset": "0x008087C",
+      "field": "subentry.file_off",
+      "value": "0x0CBA000",
+      "confidence": "probable",
+      "evidence": "descriptor-addressed-payloads"
+    },
+    {
+      "source": "descriptor-record@0x0080000",
+      "kind": "load-address",
+      "target": "sphe-header-area",
+      "source_offset": "0x0080884",
+      "field": "subentry.load_addr",
+      "value": "0x9E000000",
+      "confidence": "probable",
+      "evidence": "load-windows-seven"
+    },
+    {
+      "source": "metadata-block-1",
+      "kind": "duplicate-copy",
+      "target": "sphe-header-area",
+      "source_offset": "0x007F01E",
+      "field": "metadata string block (0x4B bytes)",
+      "value": "byte-identical",
+      "confidence": "confirmed",
+      "evidence": "metadata-copies-identical"
+    },
+    {
+      "source": "sphe-header-area",
+      "kind": "duplicate-copy",
+      "target": "metadata-block-1",
+      "source_offset": "0x0CBA102",
+      "field": "metadata string block (0x4B bytes)",
+      "value": "byte-identical",
+      "confidence": "confirmed",
+      "evidence": "metadata-copies-identical"
+    }
+  ],
+  "edge_kinds": [
+    "checksum-covers",
+    "descriptor-next",
+    "descriptor-payload",
+    "duplicate-copy",
+    "load-address",
+    "pointer",
+    "region-length",
+    "subentry-payload"
+  ],
+  "code_call_graph": {
+    "status": "empty-by-evidence",
+    "nodes": 0,
+    "edges": 0,
+    "scanned_regions": 0,
+    "hits": [],
+    "reason": "PHASE 05: 0 of 16 regions are executable code (3,289,531 words censused, zero exact MIPS/ARM anchors in four byte orders). With no code bytes there is no call edge to extract; the structural graph in call-graph.json is the only reference graph the stored bytes support.",
+    "phase05_evidence": {
+      "executable_regions": 0,
+      "words_censused": 3289531,
+      "exact_anchor_hits": 0
+    }
+  },
+  "controls": {
+    "positive": {
+      "planted_pointer": "0x0010400",
+      "planted_pointer_at": "0x08",
+      "pointer_hits": [
+        "0x0000008"
+      ],
+      "pointer_found": true,
+      "anchor_found": true,
+      "anchor_offset": "0x0000020"
+    },
+    "negative": {
+      "seed": "0x0606",
+      "bytes": 4096,
+      "pointer_hits": 0,
+      "anchor_hits": 0,
+      "clean": true
+    },
+    "passed": true
+  }
+}

@@ -1,0 +1,849 @@
+{
+  "schema": "thdpl/boot-flow/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "summary": {
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "stages": 7,
+    "stages_established": 4,
+    "stages_partial": 2,
+    "stages_unresolved": 1,
+    "descriptor_records": 3,
+    "subentry_slots": 82,
+    "subentries_populated": 4,
+    "descriptor_addressed_payloads": 7,
+    "load_windows_in_dram": 6,
+    "structural_edges": 23,
+    "pointer_xrefs": 20,
+    "code_xrefs": 0,
+    "anchor_strings": 6,
+    "long_string_runs": 4,
+    "executable_regions": 0,
+    "entry_point": "unresolved",
+    "os_runtime": "unresolved",
+    "module_rows": 16,
+    "categories": 14,
+    "checks_passed": 27,
+    "checks_total": 27
+  },
+  "stages": [
+    {
+      "id": "container-integrity",
+      "title": "Whole-image integrity gate",
+      "structures": [
+        "container-trailer"
+      ],
+      "status": "established",
+      "confidence": "confirmed",
+      "established": "the final 16 bytes are 8 x 00 + '!BCV' + a big-endian CRC-32 that verifies over every preceding byte of the image, so whoever reads this package (an updater or boot path outside this image) can validate it in one pass",
+      "evidence": [
+        "trailer-crc-verifies"
+      ],
+      "open_questions": [
+        "which code validates the trailer -- no validator exists in this image's plaintext, and no payload is decoded"
+      ]
+    },
+    {
+      "id": "platform-header",
+      "title": "Platform / package header (SPHE15)",
+      "structures": [
+        "sphe-header-area"
+      ],
+      "status": "established",
+      "confidence": "probable",
+      "established": "the SPHE15 marker at 0xCBA000 opens the platform header; its +0x0C dword (0x00C3A000) equals exactly the span [0x80000, 0xCBA000) -- the third descriptor record through the header itself -- and the 12-byte build stamp ties the header to the LOADER record",
+      "evidence": [
+        "sphe15-marker-unique",
+        "sphe15-region-length-field",
+        "build-stamp-shared"
+      ],
+      "open_questions": [
+        "the header's +0x04 dword (0x00803531) and +0x08 magic (0x29644D21) are not checksums of any tested range (PHASE 01 §5) -- semantics unresolved"
+      ]
+    },
+    {
+      "id": "assembly-index",
+      "title": "Assembly index: descriptor chain + sub-entry tables",
+      "structures": [
+        "descriptor-record@0x0010000",
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "status": "established",
+      "confidence": "probable",
+      "established": "three self-consistent records chained 0x10000 -> 0x26400 -> 0x80000 -> 0 declare the payloads at 0x10400/0x26800/0x81000; the record-2 and record-3 sub-entry tables (5 + 77 parsed slots, 4 populated) declare four further payloads -- seven descriptor-addressed modules in total, each with a file offset, a stored length, an LMA and an unpacked size",
+      "evidence": [
+        "descriptor-chain-three-records",
+        "descriptor-chain-verified",
+        "subentry-tables-parse",
+        "descriptor-addressed-payloads"
+      ],
+      "open_questions": [
+        "the record +0x00 magic/digest fields are not any checksum of the record or payload (PHASE 01 §4) -- the index carries no verified integrity of its own beyond the whole-image CRC"
+      ]
+    },
+    {
+      "id": "loader-pointer-table",
+      "title": "LOADER record: the pointer table into the index",
+      "structures": [
+        "loader-record"
+      ],
+      "status": "established",
+      "confidence": "probable",
+      "established": "the plaintext record after the 'LOADER\\n' tag carries little-endian dwords pointing at descriptor record 1 (+0x08) and descriptor record 3 twice (+0x38, +0x4C), plus the same 12-byte build stamp as the platform header -- the loader/updater machinery addresses the descriptor table directly",
+      "evidence": [
+        "loader-record-pointer-fields",
+        "pointer-xrefs-all-attributed",
+        "build-stamp-shared"
+      ],
+      "open_questions": [
+        "which component reads the LOADER record: no plaintext code exists, and every payload that could hold it is encoded (PHASE 04)"
+      ]
+    },
+    {
+      "id": "load-dispatch",
+      "title": "Load/dispatch model: seven runtime windows",
+      "structures": [
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "mid-payload",
+        "bulk-tail",
+        "pre-header",
+        "sphe-header-area"
+      ],
+      "status": "partial",
+      "confidence": "probable",
+      "established": "seven windows tile a coherent DRAM picture: payload-3 at 0x80010000 (physical 0x00010000, the conventional +64 KiB base), payload-2 at 0x81600000, mid-payload at 0x816B8B40, bulk-tail at 0x81EBC170 whose unpacked extent ends exactly at pre-header's LMA 0x85D67400, payload-1 in the top 1 MiB at 0x8FF00000 -- six of seven windows fit the documented 256 MiB DRAM; the seventh (sphe-header-area at 0x9E000000, physical 0x1E000000) lies outside it",
+      "evidence": [
+        "load-windows-seven",
+        "load-windows-non-overlapping",
+        "load-windows-bulk-tail-tiles-pre-header",
+        "load-windows-dram-fit"
+      ],
+      "open_questions": [
+        "the dispatch order (which window loads first) is not written anywhere in plaintext; the exact semantics of sub-entry +0x18 when it is smaller than +0x10 (pre-header: 0x400 vs 0x508) is unresolved",
+        "sphe-header-area's 0x9E000000 LMA is outside the 256 MiB DRAM -- memory-mapped flash window (hypothesis) or an address convention this phase cannot test"
+      ]
+    },
+    {
+      "id": "runtime-entry",
+      "title": "Runtime / OS boundaries and entry point",
+      "structures": [],
+      "status": "unresolved",
+      "confidence": "unresolved",
+      "established": "nothing: PHASE 05 found zero executable regions and zero exact instruction anchors in four byte orders, PHASE 02's string census past the chance ceiling contains only the metadata strings, and no vector table, ELF header, OS banner or scheduler artefact exists in any plaintext region",
+      "evidence": [
+        "code-xrefs-zero",
+        "long-string-census"
+      ],
+      "open_questions": [
+        "entry point, exception/interrupt vectors, memory setup, scheduler and application entry are all gated on decoding a payload (PHASE 04 blocker) -- the ranked candidates live in the entry_points record of this report"
+      ]
+    },
+    {
+      "id": "update-path-metadata",
+      "title": "Update/recovery path: metadata present, consumer unknown",
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "status": "partial",
+      "confidence": "confirmed (data) / unresolved (behaviour)",
+      "established": "two byte-identical length-prefixed copies of the upgrade metadata (tftp://cdtftp01/user name/rom_net_upgrade.bin, demo_1500, demo_1500@sunmedia) exist at 0x7F01E and 0xCBA102, each preceded by a u16 length of 0x4B that matches the block exactly",
+      "evidence": [
+        "metadata-copies-identical",
+        "anchor-occurrence-counts",
+        "long-string-census"
+      ],
+      "open_questions": [
+        "no code reference to either copy exists in the stored bytes (there is no code); whether the URL is a boot parameter, a download endpoint or unused data is unresolved -- the host and tokens are recorded as strings only, never as live credentials"
+      ]
+    }
+  ],
+  "structures": {
+    "descriptor_chain": [
+      {
+        "record_offset": "0x0010000",
+        "record_offset_int": 65536,
+        "magic_le": "0x0297290C",
+        "flags": "0x00000001",
+        "sentinel": "0x40000000",
+        "next_record": "0x0026400",
+        "data_offset": "0x0010400",
+        "data_length": "0x0015F90",
+        "data_end": "0x0026390",
+        "field_18": "0x8FF00000",
+        "field_1c": "0x00015F90",
+        "header_size": "0x0000400",
+        "padding_after_payload": "0x0000070",
+        "confidence": "probable",
+        "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed",
+        "subentry_slots": 0,
+        "subentries_populated": []
+      },
+      {
+        "record_offset": "0x0026400",
+        "record_offset_int": 156672,
+        "magic_le": "0x6EC6DBD0",
+        "flags": "0x00000001",
+        "sentinel": "0x40000000",
+        "next_record": "0x0080000",
+        "data_offset": "0x0026800",
+        "data_length": "0x0015058",
+        "data_end": "0x003B858",
+        "field_18": "0x81600000",
+        "field_1c": "0x0002F460",
+        "header_size": "0x0000400",
+        "padding_after_payload": "0x00003A8",
+        "confidence": "probable",
+        "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed",
+        "subentry_slots": 5,
+        "subentries_populated": [
+          {
+            "record_offset": "0x0026400",
+            "index": 0,
+            "entry_offset": "0x0026420",
+            "type": "0x80000001",
+            "reserved": "0x00000000",
+            "checksum": "0xFB91043A",
+            "file_off": "0x003BC00",
+            "file_len": "0x0018E78",
+            "file_end": "0x0054A78",
+            "load_addr": "0x816B8B40",
+            "unpacked": "0x003EE18",
+            "ratio": 2.5249,
+            "empty": false
+          }
+        ]
+      },
+      {
+        "record_offset": "0x0080000",
+        "record_offset_int": 524288,
+        "magic_le": "0x644738E5",
+        "flags": "0x00000001",
+        "sentinel": "0x40000000",
+        "next_record": null,
+        "data_offset": "0x0081000",
+        "data_length": "0x017CC58",
+        "data_end": "0x01FDC58",
+        "field_18": "0x80010000",
+        "field_1c": "0x003E5538",
+        "header_size": "0x0001000",
+        "padding_after_payload": "0x00003A8",
+        "confidence": "probable",
+        "note": "fields 0x0C/0x10/0x14 are mutually consistent (next-record pointer, 1 KiB-aligned payload offset, payload length that lands on a 0xFF pad); the record itself carries no checksum that this phase could verify, so it is probable rather than confirmed",
+        "subentry_slots": 77,
+        "subentries_populated": [
+          {
+            "record_offset": "0x0080000",
+            "index": 0,
+            "entry_offset": "0x0080020",
+            "type": "0x80000002",
+            "reserved": "0x00000000",
+            "checksum": "0x969A46B2",
+            "file_off": "0x01FE000",
+            "file_len": "0x0ABAE68",
+            "file_end": "0x0CB8E68",
+            "load_addr": "0x81EBC170",
+            "unpacked": "0x3EAB290",
+            "ratio": 5.8405,
+            "empty": false
+          },
+          {
+            "record_offset": "0x0080000",
+            "index": 75,
+            "entry_offset": "0x0080854",
+            "type": "0x80000002",
+            "reserved": "0x00000000",
+            "checksum": "0x00000000",
+            "file_off": "0x0CB9000",
+            "file_len": "0x0000508",
+            "file_end": "0x0CB9508",
+            "load_addr": "0x85D67400",
+            "unpacked": "0x0000400",
+            "ratio": 0.795,
+            "empty": false
+          },
+          {
+            "record_offset": "0x0080000",
+            "index": 76,
+            "entry_offset": "0x0080870",
+            "type": "0x80000000",
+            "reserved": "0x00000000",
+            "checksum": "0x00000000",
+            "file_off": "0x0CBA000",
+            "file_len": "0x0002000",
+            "file_end": "0x0CBC000",
+            "load_addr": "0x9E000000",
+            "unpacked": "0x0002000",
+            "ratio": 1.0,
+            "empty": false
+          }
+        ]
+      }
+    ],
+    "loader_record": {
+      "offset": "0x0054A78",
+      "length": "0x0000080",
+      "tag": "LOADER\n",
+      "pointer_fields": {
+        "0x0054A80": "0x0010000",
+        "0x0054AB0": "0x0080000",
+        "0x0054AC4": "0x0080000"
+      },
+      "field_labels": {
+        "0x0054A80": "descriptor record 1 pointer (PHASE 02 E17)",
+        "0x0054AB0": "descriptor record 3 pointer (PHASE 02 E17)",
+        "0x0054AC4": "descriptor record 3 pointer, second slot (PHASE 02 E17)"
+      },
+      "build_stamp_offset": "0x0054A8E",
+      "build_stamp": {
+        "raw_hex": "e907031811072f3223106200",
+        "year_le_u16": 2025,
+        "month": 3,
+        "day": 24,
+        "hour": 17,
+        "minute": 7,
+        "second": 47,
+        "iso_reading": "2025-03-24 17:07:47",
+        "tail_dword_le": "0x00621023"
+      }
+    },
+    "sphe15_header": {
+      "offset": "0x0CBA000",
+      "marker": "SPHE15",
+      "dword_04": "0x0803531",
+      "magic_08": "0x29644D21",
+      "region_length_field": "0x0C3A000",
+      "region_length_span": "[0x0080000, 0x0CBA000)",
+      "region_length_matches_span": true,
+      "build_stamp_offset": "0x0CBA010",
+      "build_stamp": {
+        "raw_hex": "e907031811072f3223106200",
+        "year_le_u16": 2025,
+        "month": 3,
+        "day": 24,
+        "hour": 17,
+        "minute": 7,
+        "second": 47,
+        "iso_reading": "2025-03-24 17:07:47",
+        "tail_dword_le": "0x00621023"
+      }
+    },
+    "metadata": {
+      "copies": [
+        {
+          "strings_offset": "0x007F01E",
+          "length_prefix_offset": "0x007F01C",
+          "declared_length": "0x000004B",
+          "block_length": 75,
+          "tokens": [
+            "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+            "demo_1500",
+            "demo_1500@sunmedia"
+          ]
+        },
+        {
+          "strings_offset": "0x0CBA102",
+          "length_prefix_offset": "0x0CBA100",
+          "declared_length": "0x000004B",
+          "block_length": 75,
+          "tokens": [
+            "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+            "demo_1500",
+            "demo_1500@sunmedia"
+          ]
+        }
+      ],
+      "byte_identical": true,
+      "declared_length_matches": true,
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ],
+      "consumer": "unresolved -- no code reference exists in the stored bytes (PHASE 05: zero executable regions)"
+    },
+    "trailer": {
+      "offset": "0x0CBC000",
+      "algorithm": "crc32_zlib",
+      "stored": "0x53EF35DD",
+      "computed": "0x53EF35DD",
+      "verified": true,
+      "covers": "[0x0, 0x0CBC000)",
+      "note": "CRC-32 (zlib/ISO-HDLC) of [0x0, file_size-16) equals the four bytes at 0x0CBC00C read big-endian; the trailer is therefore a zero pad + '!BCV' + big-endian CRC-32 over the whole preceding image"
+    }
+  },
+  "load_windows": [
+    {
+      "region": "payload-3",
+      "source": "descriptor 0x0080000 +0x18",
+      "kind": "descriptor-header",
+      "file_offset": "0x0081000",
+      "stored": "0x017CC58",
+      "lma": "0x80010000",
+      "unpacked": "0x03E5538",
+      "ratio": 2.6192,
+      "window": "[0x80010000, 0x803F5538)",
+      "kseg0": true,
+      "physical": "0x00010000",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "payload-2",
+      "source": "descriptor 0x0026400 +0x18",
+      "kind": "descriptor-header",
+      "file_offset": "0x0026800",
+      "stored": "0x0015058",
+      "lma": "0x81600000",
+      "unpacked": "0x002F460",
+      "ratio": 2.2488,
+      "window": "[0x81600000, 0x8162F460)",
+      "kseg0": true,
+      "physical": "0x01600000",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "mid-payload",
+      "source": "sub-entry 0x0026420 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x003BC00",
+      "stored": "0x0018E78",
+      "lma": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "ratio": 2.5249,
+      "window": "[0x816B8B40, 0x816F7958)",
+      "kseg0": true,
+      "physical": "0x016B8B40",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "bulk-tail",
+      "source": "sub-entry 0x0080020 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x01FE000",
+      "stored": "0x0ABAE68",
+      "lma": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "ratio": 5.8405,
+      "window": "[0x81EBC170, 0x85D67400)",
+      "kseg0": true,
+      "physical": "0x01EBC170",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "pre-header",
+      "source": "sub-entry 0x0080854 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x0CB9000",
+      "stored": "0x0000508",
+      "lma": "0x85D67400",
+      "unpacked": "0x0000400",
+      "ratio": 0.795,
+      "window": "[0x85D67400, 0x85D67800)",
+      "kseg0": true,
+      "physical": "0x05D67400",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "payload-1",
+      "source": "descriptor 0x0010000 +0x18",
+      "kind": "descriptor-header",
+      "file_offset": "0x0010400",
+      "stored": "0x0015F90",
+      "lma": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "ratio": 1.0,
+      "window": "[0x8FF00000, 0x8FF15F90)",
+      "kseg0": true,
+      "physical": "0x0FF00000",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "sphe-header-area",
+      "source": "sub-entry 0x0080870 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x0CBA000",
+      "stored": "0x0002000",
+      "lma": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "window": "[0x9E000000, 0x9E002000)",
+      "kseg0": true,
+      "physical": "0x1E000000",
+      "fits_256mib_dram": false
+    }
+  ],
+  "entry_points": {
+    "status": "unresolved",
+    "why": "PHASE 05: zero executable regions, zero exact instruction anchors in four byte orders; no vector table, ELF header or entry symbol exists in any plaintext region",
+    "candidates": [
+      {
+        "rank": 1,
+        "candidate": "SoC boot ROM -> first-stage loader outside this image",
+        "confidence": "hypothesis",
+        "evidence": "the image carries no reset vector and no ELF/loader semantics; a boot path must exist somewhere this package does not store"
+      },
+      {
+        "rank": 2,
+        "candidate": "payload-1 at 0x8FF00000 (identity load ratio 1.000, top-of-DRAM window)",
+        "confidence": "hypothesis",
+        "evidence": "PHASE 02 §7.3: not size-altering on load, small (90,000 B), block-structured -- the prime first-stage candidate"
+      },
+      {
+        "rank": 3,
+        "candidate": "payload-3 at 0x80010000 (main-body candidate at DRAM +64 KiB)",
+        "confidence": "hypothesis",
+        "evidence": "PHASE 02 §7.1: largest header payload (1,559,640 B stored / 0x3E5538 unpacked) at the conventional kernel base"
+      }
+    ],
+    "requirement": "decode a payload (PHASE 04 blocker), then locate a vector table or entry symbol in PHASE 05/07"
+  },
+  "os_runtime": {
+    "status": "unresolved",
+    "candidates": [
+      {
+        "candidate": "proprietary Sunplus RTOS/kernel",
+        "confidence": "unresolved",
+        "evidence": "no banner, path or service string exists past the chance ceiling"
+      },
+      {
+        "candidate": "eCos",
+        "confidence": "unresolved (external only)",
+        "evidence": "a 2012 forum post guesses eCos for a sibling SPHE1502 product -- external context about another device, not evidence about this image (PHASE 02 §3.2)"
+      },
+      {
+        "candidate": "bare-metal application",
+        "confidence": "unresolved",
+        "evidence": "equally consistent with the absence of any OS identifier"
+      }
+    ],
+    "negative_evidence": "PHASE 02 string census past the chance ceiling contains only the metadata strings; PHASE 05: no code; no Linux/eCos/ThreadX/u-boot banner, path or service identifier exists in plaintext",
+    "requirement": "decode a payload, then identify the OS from its strings, system-call patterns or scheduler code"
+  },
+  "update_path": {
+    "metadata": {
+      "copies": [
+        {
+          "strings_offset": "0x007F01E",
+          "length_prefix_offset": "0x007F01C",
+          "declared_length": "0x000004B",
+          "block_length": 75,
+          "tokens": [
+            "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+            "demo_1500",
+            "demo_1500@sunmedia"
+          ]
+        },
+        {
+          "strings_offset": "0x0CBA102",
+          "length_prefix_offset": "0x0CBA100",
+          "declared_length": "0x000004B",
+          "block_length": 75,
+          "tokens": [
+            "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+            "demo_1500",
+            "demo_1500@sunmedia"
+          ]
+        }
+      ],
+      "byte_identical": true,
+      "declared_length_matches": true,
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ],
+      "consumer": "unresolved -- no code reference exists in the stored bytes (PHASE 05: zero executable regions)"
+    },
+    "loader_record": {
+      "offset": "0x0054A78",
+      "pointer_fields": {
+        "0x0054A80": "0x0010000",
+        "0x0054AB0": "0x0080000",
+        "0x0054AC4": "0x0080000"
+      }
+    },
+    "code_references": {
+      "scanned_regions": 0,
+      "hits": [],
+      "reason": "PHASE 05: 0 of 16 regions are executable code (3,289,531 words censused, zero exact MIPS/ARM anchors in four byte orders). With no code bytes there is no call edge to extract; the structural graph in call-graph.json is the only reference graph the stored bytes support.",
+      "phase05_evidence": {
+        "executable_regions": 0,
+        "words_censused": 3289531,
+        "exact_anchor_hits": 0
+      }
+    },
+    "status": "metadata confirmed as data; the consumer, download behaviour and any credential semantics are unresolved -- the URL host and tokens are recorded as strings only, never as live credentials or reachable services"
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "offsets": "0x0CBC000",
+      "observation": "CRC-32 over [0x0, size-16) equals the stored big-endian trailer field",
+      "reading": "the image is validated as a whole by a consumer outside this package",
+      "confidence": "confirmed",
+      "method": "check trailer-crc-verifies"
+    },
+    {
+      "id": "E02",
+      "offsets": "0x0010000, 0x0026400, 0x0080000",
+      "observation": "three records chained by +0x0C next-pointers, each with payload/length/LMA fields; 82 sub-entry slots, 4 populated",
+      "reading": "a single assembly index describes seven descriptor-addressed modules",
+      "confidence": "probable",
+      "method": "checks descriptor-chain-*, subentry-tables-parse, descriptor-addressed-payloads"
+    },
+    {
+      "id": "E03",
+      "offsets": "0x0054A78+0x08, +0x38, +0x4C",
+      "observation": "three little-endian dwords equal descriptor record offsets 0x10000/0x80000/0x80000",
+      "reading": "the LOADER record is a pointer table into the assembly index",
+      "confidence": "probable",
+      "method": "check loader-record-pointer-fields + pointer-xrefs-all-attributed"
+    },
+    {
+      "id": "E04",
+      "offsets": "0x0CBA000+0x0C",
+      "observation": "0x00C3A000 == 0x0CBA000 - 0x0080000 exactly",
+      "reading": "the platform header declares the span from descriptor record 3 to itself",
+      "confidence": "probable",
+      "method": "check sphe15-region-length-field"
+    },
+    {
+      "id": "E05",
+      "offsets": "0x0CBA010, 0x0054A8E",
+      "observation": "identical 12-byte build stamps reading 2025-03-24 17:07:47 under the u16-year reading",
+      "reading": "header and LOADER record come from one build, two days before the public release",
+      "confidence": "probable (reading) / confirmed (equality)",
+      "method": "check build-stamp-shared"
+    },
+    {
+      "id": "E06",
+      "offsets": "0x007F01E, 0x0CBA102",
+      "observation": "two byte-identical 0x4B-byte NUL-string blocks with matching u16 length prefixes",
+      "reading": "the upgrade metadata is stored twice from different contexts (the dwords before the prefixes differ)",
+      "confidence": "confirmed",
+      "method": "check metadata-copies-identical"
+    },
+    {
+      "id": "E07",
+      "offsets": "7 load windows",
+      "observation": "bulk-tail's unpacked extent [0x81EBC170, 0x85D67400) ends exactly at pre-header's LMA; six of seven windows fit the 256 MiB DRAM",
+      "reading": "the LMA/unpacked fields describe a coherent runtime layout, not arbitrary values",
+      "confidence": "probable",
+      "method": "checks load-windows-bulk-tail-tiles-pre-header, load-windows-dram-fit, load-windows-non-overlapping"
+    },
+    {
+      "id": "E08",
+      "offsets": "0x0CBA000 sub-entry LMA",
+      "observation": "sphe-header-area's LMA 0x9E000000 maps to physical 0x1E000000 -- beyond the 256 MiB DRAM",
+      "reading": "outside-DRAM address: memory-mapped flash window (hypothesis) or a foreign address convention",
+      "confidence": "confirmed (arithmetic) / unresolved (semantics)",
+      "method": "check load-windows-dram-fit"
+    },
+    {
+      "id": "E09",
+      "offsets": "all plaintext structures",
+      "observation": "20 aligned target dwords, every one attributable to a parsed field; zero in metadata/trailer windows",
+      "reading": "the reference graph is fully accounted for -- no stray pointers hide in plaintext",
+      "confidence": "confirmed",
+      "method": "check pointer-xrefs-all-attributed + controls"
+    },
+    {
+      "id": "E10",
+      "offsets": "whole image",
+      "observation": "anchor counts: URL x2, identity x2, token x4, SPHE15 x1, LOADER x1, !BCV x1; exactly 4 runs >= 18 chars",
+      "reading": "no string past the chance ceiling exists besides the known metadata",
+      "confidence": "confirmed",
+      "method": "checks anchor-occurrence-counts, long-string-census"
+    },
+    {
+      "id": "E11",
+      "offsets": "code",
+      "observation": "0 executable regions (PHASE 05) -> 0 code references; positive control finds planted references, noise finds none",
+      "reading": "the empty code call graph is a fact about the bytes, not a broken extractor",
+      "confidence": "confirmed (negative)",
+      "method": "checks code-xrefs-zero, xref-positive-control, xref-negative-control"
+    },
+    {
+      "id": "E12",
+      "offsets": "entry point / OS",
+      "observation": "no vectors, no OS identifier, no entry symbol in any plaintext region",
+      "reading": "entry point and runtime identity stay unresolved with ranked candidates",
+      "confidence": "unresolved",
+      "method": "stage runtime-entry + entry_points record"
+    }
+  ],
+  "checks": [
+    {
+      "check": "descriptor-chain-three-records",
+      "expected": "0x0010000, 0x0026400, 0x0080000",
+      "observed": "0x0010000, 0x0026400, 0x0080000",
+      "passed": true
+    },
+    {
+      "check": "descriptor-chain-verified",
+      "expected": "6 chain/payload tests",
+      "observed": "6/6 passed",
+      "passed": true
+    },
+    {
+      "check": "subentry-tables-parse",
+      "expected": "slots 0 + 5 + 77, 4 populated",
+      "observed": "slots 0 + 5 + 77, 4 populated",
+      "passed": true
+    },
+    {
+      "check": "descriptor-addressed-payloads",
+      "expected": "7 (3 header + 4 sub-entry)",
+      "observed": "7 (3 header + 4 sub-entry)",
+      "passed": true
+    },
+    {
+      "check": "load-windows-seven",
+      "expected": "7 windows, one per descriptor-addressed region",
+      "observed": "7: payload-3, payload-2, mid-payload, bulk-tail, pre-header, payload-1, sphe-header-area",
+      "passed": true
+    },
+    {
+      "check": "load-windows-non-overlapping",
+      "expected": "0 overlapping pairs (touching allowed)",
+      "observed": "0 overlaps",
+      "passed": true
+    },
+    {
+      "check": "load-windows-bulk-tail-tiles-pre-header",
+      "expected": "bulk-tail extent ends at pre-header LMA = 0x85D67400",
+      "observed": "0x85D67400",
+      "passed": true
+    },
+    {
+      "check": "load-windows-dram-fit",
+      "expected": "6/7 windows inside the 256 MiB DRAM; sphe-header-area (0x9E000000) recorded outside",
+      "observed": "6/7 inside; outside: sphe-header-area",
+      "passed": true
+    },
+    {
+      "check": "trailer-crc-verifies",
+      "expected": "CRC-32 over [0x0, size-16) equals the stored big-endian field",
+      "observed": "stored=0x53EF35DD computed=0x53EF35DD",
+      "passed": true
+    },
+    {
+      "check": "sphe15-region-length-field",
+      "expected": "0x00C3A000 == 0x0CBA000 - 0x0080000",
+      "observed": "0x0C3A000",
+      "passed": true
+    },
+    {
+      "check": "sphe15-marker-unique",
+      "expected": "exactly one SPHE15 marker at 0x0CBA000",
+      "observed": "1 at 0x0CBA000",
+      "passed": true
+    },
+    {
+      "check": "loader-record-pointer-fields",
+      "expected": "0x0054A80=0x0010000 + 0x0054AB0=0x0080000 + 0x0054AC4=0x0080000",
+      "observed": "0x0054A80=0x0010000 + 0x0054AB0=0x0080000 + 0x0054AC4=0x0080000",
+      "passed": true
+    },
+    {
+      "check": "build-stamp-shared",
+      "expected": "equal 12-byte stamps reading 2025-03-24 17:07:47",
+      "observed": "equal=True iso=2025-03-24 17:07:47",
+      "passed": true
+    },
+    {
+      "check": "metadata-copies-identical",
+      "expected": "2 copies, byte-identical 0x4B-byte blocks with matching prefixes",
+      "observed": "copies=2 identical=True prefix_ok=True",
+      "passed": true
+    },
+    {
+      "check": "anchor-occurrence-counts",
+      "expected": "upgrade-url x2, account-identity x2, account-token x4, platform-marker x1, loader-tag x1, trailer-magic x1",
+      "observed": "upgrade-url x2, account-identity x2, account-token x4, platform-marker x1, loader-tag x1, trailer-magic x1",
+      "passed": true
+    },
+    {
+      "check": "long-string-census",
+      "expected": "4 runs >= 18 chars, all inside the metadata blocks",
+      "observed": "4 at 0x007F01E, 0x007F056, 0x0CBA102, 0x0CBA13A",
+      "passed": true
+    },
+    {
+      "check": "pointer-xrefs-all-attributed",
+      "expected": "every aligned target dword in a plaintext structure names a parsed field (20 hits)",
+      "observed": "20 hits, 0 unattributed",
+      "passed": true
+    },
+    {
+      "check": "structural-edges-complete",
+      "expected": "22 required edges present",
+      "observed": "22/22; graph has 23 edges total",
+      "passed": true
+    },
+    {
+      "check": "code-xrefs-zero",
+      "expected": "0 executable regions -> 0 code references",
+      "observed": "scanned=0 hits=0",
+      "passed": true
+    },
+    {
+      "check": "xref-positive-control",
+      "expected": "planted pointer 0x0010400 at +0x08 and planted anchor at +0x20 are found",
+      "observed": "pointer_found=True anchor_found=True",
+      "passed": true
+    },
+    {
+      "check": "xref-negative-control",
+      "expected": "deterministic 4 KiB noise yields 0 pointer and 0 anchor hits",
+      "observed": "pointer_hits=0 anchor_hits=0",
+      "passed": true
+    },
+    {
+      "check": "module-map-covers-regions",
+      "expected": "16 rows, one per carved region",
+      "observed": "16 rows; missing=none; extra=none",
+      "passed": true
+    },
+    {
+      "check": "module-map-verdicts-match-phase04",
+      "expected": "every module row is consistent with the region's PHASE 04 verdict (encoded rows mention the encoding, plaintext rows never claim one)",
+      "observed": "16/16 consistent",
+      "passed": true
+    },
+    {
+      "check": "category-ledger-complete",
+      "expected": "all 9 PLAN.md receiver-function categories + structural rows, each with status and requirement",
+      "observed": "14 rows; missing=none; incomplete=none",
+      "passed": true
+    },
+    {
+      "check": "stage-model-complete",
+      "expected": "7 stages, each with status, confidence and verifying checks",
+      "observed": "7 stages; incomplete=none",
+      "passed": true
+    },
+    {
+      "check": "phase04-verdicts-consumed",
+      "expected": "16 committed PHASE 04 verdicts drive the module map",
+      "observed": "16 verdicts",
+      "passed": true,
+      "note": "scan fails loudly if reports/transform-pipeline.json is missing"
+    },
+    {
+      "check": "phase05-product-consumed",
+      "expected": "committed executable map: 16 regions, 0 executable",
+      "observed": "16 regions, 0 executable",
+      "passed": true,
+      "note": "the no-code fact that makes the code call graph empty comes from PHASE 05"
+    }
+  ]
+}

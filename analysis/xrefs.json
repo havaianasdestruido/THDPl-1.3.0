@@ -1,0 +1,346 @@
+{
+  "schema": "thdpl/xrefs/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "method": "anchors are searched as raw byte substrings over the whole image; the pointer scan reads 4-byte-aligned little-endian dwords in the seven PHASE 04 plaintext regions and keeps values that equal a structural target (region file offset, LMA, or the SPHE15 region-length value). Value 0 is excluded: it is the NULL/terminator used by every structure here, never a reference to file offset 0.",
+  "anchors": [
+    {
+      "name": "upgrade-url",
+      "needle": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "expected": 2,
+      "count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F01E",
+          "region": "metadata-block-1"
+        },
+        {
+          "offset": "0x0CBA102",
+          "region": "sphe-header-area"
+        }
+      ],
+      "note": "TFTP upgrade URL; both copies live inside length-prefixed metadata blocks"
+    },
+    {
+      "name": "account-identity",
+      "needle": "demo_1500@sunmedia",
+      "expected": 2,
+      "count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F056",
+          "region": "metadata-block-1"
+        },
+        {
+          "offset": "0x0CBA13A",
+          "region": "sphe-header-area"
+        }
+      ],
+      "note": "account/identity token; both copies inside the metadata blocks"
+    },
+    {
+      "name": "account-token",
+      "needle": "demo_1500",
+      "expected": 4,
+      "count": 4,
+      "occurrences": [
+        {
+          "offset": "0x007F04C",
+          "region": "metadata-block-1"
+        },
+        {
+          "offset": "0x007F056",
+          "region": "metadata-block-1"
+        },
+        {
+          "offset": "0x0CBA130",
+          "region": "sphe-header-area"
+        },
+        {
+          "offset": "0x0CBA13A",
+          "region": "sphe-header-area"
+        }
+      ],
+      "note": "model token; 2 standalone + 2 as a prefix of the identity string"
+    },
+    {
+      "name": "platform-marker",
+      "needle": "SPHE15",
+      "expected": 1,
+      "count": 1,
+      "occurrences": [
+        {
+          "offset": "0x0CBA000",
+          "region": "sphe-header-area"
+        }
+      ],
+      "note": "Sunplus SPHE15xx family marker at the platform header"
+    },
+    {
+      "name": "loader-tag",
+      "needle": "LOADER\n",
+      "expected": 1,
+      "count": 1,
+      "occurrences": [
+        {
+          "offset": "0x0054A78",
+          "region": "loader-record"
+        }
+      ],
+      "note": "tag that opens the plaintext LOADER record"
+    },
+    {
+      "name": "trailer-magic",
+      "needle": "!BCV",
+      "expected": 1,
+      "count": 1,
+      "occurrences": [
+        {
+          "offset": "0x0CBC008",
+          "region": "container-trailer"
+        }
+      ],
+      "note": "magic before the big-endian CRC-32 in the container trailer"
+    }
+  ],
+  "long_strings": {
+    "ceiling": 18,
+    "expected": 4,
+    "runs": [
+      {
+        "offset": "0x007F01E",
+        "length": 45,
+        "region": "metadata-block-1",
+        "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+      },
+      {
+        "offset": "0x007F056",
+        "length": 18,
+        "region": "metadata-block-1",
+        "text": "demo_1500@sunmedia"
+      },
+      {
+        "offset": "0x0CBA102",
+        "length": 45,
+        "region": "sphe-header-area",
+        "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin"
+      },
+      {
+        "offset": "0x0CBA13A",
+        "length": 18,
+        "region": "sphe-header-area",
+        "text": "demo_1500@sunmedia"
+      }
+    ]
+  },
+  "pointer_xrefs": [
+    {
+      "region": "descriptor-record@0x0010000",
+      "offset": "0x001000C",
+      "value": "0x0026400",
+      "target": "region:descriptor-record@0x0026400",
+      "field": "descriptor.next_record",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "offset": "0x0010010",
+      "value": "0x0010400",
+      "target": "region:payload-1",
+      "field": "descriptor.data_offset",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "offset": "0x0010018",
+      "value": "0x8FF00000",
+      "target": "lma:payload-1",
+      "field": "descriptor.field_18 (LMA)",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x002640C",
+      "value": "0x0080000",
+      "target": "region:descriptor-record@0x0080000",
+      "field": "descriptor.next_record",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x0026410",
+      "value": "0x0026800",
+      "target": "region:payload-2",
+      "field": "descriptor.data_offset",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x0026418",
+      "value": "0x81600000",
+      "target": "lma:payload-2",
+      "field": "descriptor.field_18 (LMA)",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x002642C",
+      "value": "0x003BC00",
+      "target": "region:mid-payload",
+      "field": "subentry.file_off",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "offset": "0x0026434",
+      "value": "0x816B8B40",
+      "target": "lma:mid-payload",
+      "field": "subentry.load_addr",
+      "attributed": true
+    },
+    {
+      "region": "loader-record",
+      "offset": "0x0054A80",
+      "value": "0x0010000",
+      "target": "region:descriptor-record@0x0010000",
+      "field": "descriptor record 1 pointer (PHASE 02 E17)",
+      "attributed": true
+    },
+    {
+      "region": "loader-record",
+      "offset": "0x0054AB0",
+      "value": "0x0080000",
+      "target": "region:descriptor-record@0x0080000",
+      "field": "descriptor record 3 pointer (PHASE 02 E17)",
+      "attributed": true
+    },
+    {
+      "region": "loader-record",
+      "offset": "0x0054AC4",
+      "value": "0x0080000",
+      "target": "region:descriptor-record@0x0080000",
+      "field": "descriptor record 3 pointer, second slot (PHASE 02 E17)",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080010",
+      "value": "0x0081000",
+      "target": "region:payload-3",
+      "field": "descriptor.data_offset",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080018",
+      "value": "0x80010000",
+      "target": "lma:payload-3",
+      "field": "descriptor.field_18 (LMA)",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x008002C",
+      "value": "0x01FE000",
+      "target": "region:bulk-tail",
+      "field": "subentry.file_off",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080034",
+      "value": "0x81EBC170",
+      "target": "lma:bulk-tail",
+      "field": "subentry.load_addr",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080860",
+      "value": "0x0CB9000",
+      "target": "region:pre-header",
+      "field": "subentry.file_off",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080868",
+      "value": "0x85D67400",
+      "target": "lma:pre-header",
+      "field": "subentry.load_addr",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x008087C",
+      "value": "0x0CBA000",
+      "target": "region:sphe-header-area",
+      "field": "subentry.file_off",
+      "attributed": true
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "offset": "0x0080884",
+      "value": "0x9E000000",
+      "target": "lma:sphe-header-area",
+      "field": "subentry.load_addr",
+      "attributed": true
+    },
+    {
+      "region": "sphe-header-area",
+      "offset": "0x0CBA00C",
+      "value": "0x0C3A000",
+      "target": "sphe15-region-length",
+      "field": "region-length field over [0x80000, 0xCBA000) (PHASE 01 §5)",
+      "attributed": true
+    }
+  ],
+  "pointer_summary": {
+    "hits": 20,
+    "attributed": 20,
+    "unattributed": 0,
+    "windows": [
+      "descriptor-record@0x0010000",
+      "descriptor-record@0x0026400",
+      "loader-record",
+      "metadata-block-1",
+      "descriptor-record@0x0080000",
+      "sphe-header-area",
+      "container-trailer"
+    ]
+  },
+  "code_references": {
+    "scanned_regions": 0,
+    "hits": [],
+    "reason": "PHASE 05: 0 of 16 regions are executable code (3,289,531 words censused, zero exact MIPS/ARM anchors in four byte orders). With no code bytes there is no call edge to extract; the structural graph in call-graph.json is the only reference graph the stored bytes support.",
+    "phase05_evidence": {
+      "executable_regions": 0,
+      "words_censused": 3289531,
+      "exact_anchor_hits": 0
+    }
+  },
+  "controls": {
+    "positive": {
+      "planted_pointer": "0x0010400",
+      "planted_pointer_at": "0x08",
+      "pointer_hits": [
+        "0x0000008"
+      ],
+      "pointer_found": true,
+      "anchor_found": true,
+      "anchor_offset": "0x0000020"
+    },
+    "negative": {
+      "seed": "0x0606",
+      "bytes": 4096,
+      "pointer_hits": 0,
+      "anchor_hits": 0,
+      "clean": true
+    },
+    "passed": true
+  }
+}

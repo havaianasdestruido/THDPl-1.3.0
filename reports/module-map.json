@@ -1,0 +1,509 @@
+{
+  "schema": "thdpl/module-map/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "summary": {
+    "regions": 16,
+    "by_confidence": {
+      "confirmed": 1,
+      "probable": 6,
+      "hypothesis": 4,
+      "unresolved": 5
+    },
+    "executable_regions": 0,
+    "categories": 14,
+    "categories_attributed": 3,
+    "categories_candidate_only": 4,
+    "categories_not_attributable": 7
+  },
+  "regions": [
+    {
+      "region": "head-block-1",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "address": "0xE0000000",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false,
+      "role": "pre-descriptor payload: the first 792 bytes after the 8-byte zero lead-in; bounded by a zero run, not referenced by any structure",
+      "category": "unresolved (container/first-stage candidate)",
+      "confidence": "unresolved",
+      "evidence": "PHASE 03/04: undetermined encoding; pointer scan: 0 references",
+      "requirement": "decode the transform (PHASE 04 blocker), then read strings/xrefs"
+    },
+    {
+      "region": "head-block-2",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "address": "0xE0001000",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false,
+      "role": "encoded block-structured region carrying the 0x30-stride repeated-block table (PATTERN_B, 37 occurrences)",
+      "category": "configuration / record-table candidate",
+      "confidence": "hypothesis",
+      "evidence": "PHASE 02 §6.1: 32 of 36 PATTERN_B gaps are exactly 0x30 bytes",
+      "requirement": "key (PHASE 04) -> disassemble (PHASE 05/07) -> attribute by xrefs"
+    },
+    {
+      "region": "config-area",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "address": "0xE0006000",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false,
+      "role": "encoded structured region (32 KiB) with 953 PATTERN_A blocks; the name comes from PHASE 03's carving, not from a code reference",
+      "category": "configuration candidate",
+      "confidence": "hypothesis",
+      "evidence": "PHASE 03: structured (chi2 106,475) + PHASE 04: ECB-enciphered",
+      "requirement": "key (PHASE 04) -> disassemble -> attribute by xrefs"
+    },
+    {
+      "region": "descriptor-record@0x0010000",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "address": "0xE000E000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "assembly index entry -- chain head; declares payload-1 (0x10400, LMA 0x8FF00000)",
+      "category": "container / index structures",
+      "confidence": "probable",
+      "evidence": "PHASE 01 §4 chain + this phase's pointer scan (3 attributed hits)",
+      "requirement": "none for the structure; its digest field stays unresolved (PHASE 04 §3.2)"
+    },
+    {
+      "region": "payload-1",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "address": "0x8FF00000",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false,
+      "role": "descriptor-addressed module; stored == unpacked (ratio 1.000) at LMA 0x8FF00000, the top 1 MiB of the DRAM map",
+      "category": "first-stage runtime / loader candidate",
+      "confidence": "hypothesis",
+      "evidence": "PHASE 02 §7.3 identity ratio + top-of-memory window + block structure; PHASE 04: ECB-enciphered",
+      "requirement": "decode (ECB key) -> entry-point/vector analysis in PHASE 05/07"
+    },
+    {
+      "region": "descriptor-record@0x0026400",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "address": "0xE000F000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "assembly index entry; declares payload-2 plus sub-entry mid-payload",
+      "category": "container / index structures",
+      "confidence": "probable",
+      "evidence": "PHASE 01 §4 chain + sub-entry parse (1 populated slot of 5)",
+      "requirement": "none for the structure; digest field unresolved (PHASE 04)"
+    },
+    {
+      "region": "payload-2",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "address": "0x81600000",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false,
+      "role": "descriptor-addressed module; 2.249x packed at LMA 0x81600000 (physical 0x01600000)",
+      "category": "application module candidate -- function unresolved",
+      "confidence": "unresolved",
+      "evidence": "PHASE 02 §7.1 LMA reading; PHASE 04: undetermined encoding",
+      "requirement": "decode (PHASE 04 blocker) -> disassemble -> attribute by xrefs"
+    },
+    {
+      "region": "mid-payload",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "address": "0x816B8B40",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false,
+      "role": "sub-entry-addressed module (record 2 slot 0); 2.525x packed at LMA 0x816B8B40, 0x896E0 bytes past the end of payload-2's window",
+      "category": "application module candidate -- function unresolved",
+      "confidence": "unresolved",
+      "evidence": "sub-entry +0x0C/+0x14 fields re-derived this phase; PHASE 04: undetermined encoding",
+      "requirement": "decode (PHASE 04 blocker) -> disassemble -> attribute by xrefs"
+    },
+    {
+      "region": "loader-record",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "address": "0xE0010000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "plaintext loader pointer table: +0x08 -> descriptor record 1, +0x38/+0x4C -> record 3; carries the shared 12-byte build stamp (2025-03-24 17:07:47 reading)",
+      "category": "boot / update loader index (structure confirmed)",
+      "confidence": "probable",
+      "evidence": "PHASE 02 E17 + this phase's attributed pointer hits (3)",
+      "requirement": "the component that reads it is inside an encoded payload"
+    },
+    {
+      "region": "metadata-block-1",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "address": "0xE0011000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "upgrade-metadata copy 1: u16 length 0x4B + NUL-terminated URL / token / identity strings (byte-identical to copy 2)",
+      "category": "update / recovery metadata",
+      "confidence": "probable",
+      "evidence": "PHASE 01 §6 field-by-field comparison + this phase's copy check",
+      "requirement": "the consumer of the metadata is code this image does not expose"
+    },
+    {
+      "region": "descriptor-record@0x0080000",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "address": "0xE0012000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "assembly index entry with the 77-slot sub-entry table; declares payload-3, bulk-tail, pre-header and sphe-header-area",
+      "category": "container / index structures",
+      "confidence": "probable",
+      "evidence": "PHASE 01 §4 chain + sub-entry parse (3 populated slots of 77)",
+      "requirement": "none for the structure; digest fields unresolved (PHASE 04)"
+    },
+    {
+      "region": "payload-3",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "address": "0x80010000",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false,
+      "role": "largest header payload; 2.619x packed at LMA 0x80010000 (physical 0x00010000, DRAM +64 KiB)",
+      "category": "main application candidate",
+      "confidence": "hypothesis",
+      "evidence": "PHASE 02 §7.1/§7.2 size + conventional base; PHASE 04: undetermined encoding",
+      "requirement": "decode (PHASE 04 blocker) -> entry-point and module split in PHASE 05/07"
+    },
+    {
+      "region": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "address": "0x81EBC170",
+      "transform_verdict": "undetermined-encoded",
+      "executable": false,
+      "role": "largest sub-entry module: 11,251,304 B stored -> 62,712,528 B unpacked at LMA 0x81EBC170; its unpacked extent ends exactly at pre-header's LMA",
+      "category": "largest content module candidate -- function unresolved",
+      "confidence": "unresolved",
+      "evidence": "sub-entry fields + the exact window tiling re-derived this phase; PHASE 04: undetermined encoding",
+      "requirement": "decode (PHASE 04 blocker) -> disassemble -> attribute by xrefs"
+    },
+    {
+      "region": "pre-header",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "address": "0x85D67400",
+      "transform_verdict": "ecb-block-cipher",
+      "executable": false,
+      "role": "small sub-entry region before the platform header: 0x508 B stored with 0x400 declared unpacked (the only window whose declared unpacked size is smaller than its stored size)",
+      "category": "structure / staging page candidate",
+      "confidence": "unresolved",
+      "evidence": "PHASE 03: 61-block PATTERN_A run, 68.6% 0xFF bytes; PHASE 04: ECB",
+      "requirement": "key (PHASE 04) -> disassemble -> attribute by xrefs"
+    },
+    {
+      "region": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "address": "0x9E000000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "SPHE15 platform header + upgrade-metadata copy 2; also sub-entry-addressed at LMA 0x9E000000 (outside the 256 MiB DRAM)",
+      "category": "platform header / update metadata",
+      "confidence": "probable",
+      "evidence": "PHASE 01/02 header parse + sub-entry slot 76 re-derived this phase",
+      "requirement": "the meaning of the 0x9E000000 address and the header's unknown dwords"
+    },
+    {
+      "region": "container-trailer",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "address": "0xE0013000",
+      "transform_verdict": "none-plaintext",
+      "executable": false,
+      "role": "'!BCV' + big-endian CRC-32 over [0x0, size-16) -- verifies against every preceding byte",
+      "category": "integrity / packaging",
+      "confidence": "confirmed",
+      "evidence": "PHASE 01 §7 + this phase's trailer re-verification",
+      "requirement": "none"
+    }
+  ],
+  "categories": [
+    {
+      "category": "container / index structures",
+      "status": "attributed",
+      "candidates": "descriptor-record@0x0010000, descriptor-record@0x0026400, descriptor-record@0x0080000",
+      "confidence": "probable",
+      "evidence": "chain pointers, payload fields and sub-entry tables all parse and cross-check",
+      "requirement": "none (structure); the record digest fields stay unresolved"
+    },
+    {
+      "category": "integrity / packaging",
+      "status": "attributed",
+      "candidates": "container-trailer",
+      "confidence": "confirmed",
+      "evidence": "CRC-32 re-verified over [0x0, size-16) this phase",
+      "requirement": "none"
+    },
+    {
+      "category": "platform header",
+      "status": "attributed",
+      "candidates": "sphe-header-area",
+      "confidence": "probable",
+      "evidence": "SPHE15 marker + region-length field + shared build stamp",
+      "requirement": "semantics of the +0x04/+0x08 dwords (unresolved since PHASE 01)"
+    },
+    {
+      "category": "update / recovery",
+      "status": "metadata-attributed, code path unresolved",
+      "candidates": "metadata-block-1, sphe-header-area (copy 2), loader-record",
+      "confidence": "probable (metadata) / unresolved (behaviour)",
+      "evidence": "two byte-identical upgrade-metadata copies + loader pointer table",
+      "requirement": "decode a payload and find the code that reads the metadata"
+    },
+    {
+      "category": "configuration",
+      "status": "candidate-only",
+      "candidates": "config-area, head-block-2",
+      "confidence": "hypothesis",
+      "evidence": "structured/encoded regions with record-table shape; no code reference exists",
+      "requirement": "key (PHASE 04) -> disassemble -> string/xref attribution"
+    },
+    {
+      "category": "bootloader / runtime initialization",
+      "status": "candidate-only",
+      "candidates": "payload-1 (first-stage), payload-3 (base)",
+      "confidence": "hypothesis",
+      "evidence": "identity-ratio top-of-DRAM window; conventional +64 KiB base",
+      "requirement": "decode -> locate vectors/entry (PHASE 05/07)"
+    },
+    {
+      "category": "application / receiver functions (aggregate)",
+      "status": "candidate-only",
+      "candidates": "payload-3, bulk-tail, payload-2, mid-payload",
+      "confidence": "unresolved",
+      "evidence": "size and layout only -- no functional evidence exists in stored bytes",
+      "requirement": "decode -> disassemble -> attribute by string/xref evidence"
+    },
+    {
+      "category": "tuner / demodulator control",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "no tuner/demod string, table or reference exists in any plaintext region",
+      "requirement": "decode a payload, then search its strings/xrefs for tuner control"
+    },
+    {
+      "category": "transport-stream processing",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "no TS-related plaintext exists above the chance ceiling",
+      "requirement": "decode a payload, then search its strings/xrefs"
+    },
+    {
+      "category": "audio / video",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "no codec/UI string exists in plaintext; payloads are encoded",
+      "requirement": "decode a payload, then search its strings/xrefs"
+    },
+    {
+      "category": "user interface",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "no menu/locale/UI string exists past the chance ceiling (PHASE 02)",
+      "requirement": "decode a payload, then search its strings/xrefs"
+    },
+    {
+      "category": "remote control",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "no IR/RC-related plaintext exists",
+      "requirement": "decode a payload, then search its strings/xrefs"
+    },
+    {
+      "category": "storage",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "no filesystem or storage-driver identifier exists in plaintext",
+      "requirement": "decode a payload, then search its strings/xrefs"
+    },
+    {
+      "category": "networking",
+      "status": "not-attributable-yet",
+      "candidates": "none",
+      "confidence": "unresolved",
+      "evidence": "the only network-flavoured bytes are the TFTP URL inside the update metadata -- data, not a networking module",
+      "requirement": "decode a payload, then search its strings/xrefs"
+    }
+  ],
+  "interfaces": {
+    "visible": [
+      {
+        "name": "descriptor / sub-entry contract",
+        "fields": [
+          "+0x0C file_off (absolute image offset)",
+          "+0x10 file_len (stored length)",
+          "+0x14 load_addr (LMA)",
+          "+0x18 unpacked (declared unpacked size)",
+          "+0x08 per-entry digest (algorithm unresolved, PHASE 04)"
+        ],
+        "confidence": "probable",
+        "note": "the only inter-module contract visible in plaintext: every descriptor-addressed region is described by these four geometry fields"
+      },
+      {
+        "name": "loader pointer table",
+        "fields": [
+          "+0x08 -> descriptor record 1",
+          "+0x38 -> descriptor record 3",
+          "+0x4C -> descriptor record 3 (second slot)"
+        ],
+        "confidence": "probable",
+        "note": "how a consumer reaches the assembly index"
+      },
+      {
+        "name": "whole-image CRC contract",
+        "fields": [
+          "!BCV + CRC-32 BE over [0x0, size-16)"
+        ],
+        "confidence": "confirmed",
+        "note": "integrity gate for whoever reads the package"
+      },
+      {
+        "name": "metadata duplicate",
+        "fields": [
+          "u16 length 0x4B + URL / token / identity strings"
+        ],
+        "confidence": "confirmed",
+        "note": "two byte-identical copies in different contexts"
+      }
+    ],
+    "not_visible": [
+      {
+        "name": "function-pointer tables",
+        "reason": "would live inside encoded payloads (9 of 16 regions blocked by PHASE 04)",
+        "requirement": "decode a payload, then scan it for aligned pointer tables"
+      },
+      {
+        "name": "hardware register definitions",
+        "reason": "no register address appears in any plaintext structure; the pointer scan covers every plaintext dword",
+        "requirement": "decode a payload, then map its constants against the SoC datasheet"
+      },
+      {
+        "name": "inter-module call interfaces",
+        "reason": "PHASE 05: zero executable regions, so zero call edges exist to extract",
+        "requirement": "decode + disassemble (PHASE 05/07), then build the call graph from code"
+      },
+      {
+        "name": "global runtime state",
+        "reason": "no BSS/data image exists in plaintext; only the index structures are visible",
+        "requirement": "decode a payload, then identify state from data references"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E01",
+      "offsets": "0x0CBC000",
+      "observation": "CRC-32 over [0x0, size-16) equals the stored big-endian trailer field",
+      "reading": "the image is validated as a whole by a consumer outside this package",
+      "confidence": "confirmed",
+      "method": "check trailer-crc-verifies"
+    },
+    {
+      "id": "E02",
+      "offsets": "0x0010000, 0x0026400, 0x0080000",
+      "observation": "three records chained by +0x0C next-pointers, each with payload/length/LMA fields; 82 sub-entry slots, 4 populated",
+      "reading": "a single assembly index describes seven descriptor-addressed modules",
+      "confidence": "probable",
+      "method": "checks descriptor-chain-*, subentry-tables-parse, descriptor-addressed-payloads"
+    },
+    {
+      "id": "E03",
+      "offsets": "0x0054A78+0x08, +0x38, +0x4C",
+      "observation": "three little-endian dwords equal descriptor record offsets 0x10000/0x80000/0x80000",
+      "reading": "the LOADER record is a pointer table into the assembly index",
+      "confidence": "probable",
+      "method": "check loader-record-pointer-fields + pointer-xrefs-all-attributed"
+    },
+    {
+      "id": "E04",
+      "offsets": "0x0CBA000+0x0C",
+      "observation": "0x00C3A000 == 0x0CBA000 - 0x0080000 exactly",
+      "reading": "the platform header declares the span from descriptor record 3 to itself",
+      "confidence": "probable",
+      "method": "check sphe15-region-length-field"
+    },
+    {
+      "id": "E05",
+      "offsets": "0x0CBA010, 0x0054A8E",
+      "observation": "identical 12-byte build stamps reading 2025-03-24 17:07:47 under the u16-year reading",
+      "reading": "header and LOADER record come from one build, two days before the public release",
+      "confidence": "probable (reading) / confirmed (equality)",
+      "method": "check build-stamp-shared"
+    },
+    {
+      "id": "E06",
+      "offsets": "0x007F01E, 0x0CBA102",
+      "observation": "two byte-identical 0x4B-byte NUL-string blocks with matching u16 length prefixes",
+      "reading": "the upgrade metadata is stored twice from different contexts (the dwords before the prefixes differ)",
+      "confidence": "confirmed",
+      "method": "check metadata-copies-identical"
+    },
+    {
+      "id": "E07",
+      "offsets": "7 load windows",
+      "observation": "bulk-tail's unpacked extent [0x81EBC170, 0x85D67400) ends exactly at pre-header's LMA; six of seven windows fit the 256 MiB DRAM",
+      "reading": "the LMA/unpacked fields describe a coherent runtime layout, not arbitrary values",
+      "confidence": "probable",
+      "method": "checks load-windows-bulk-tail-tiles-pre-header, load-windows-dram-fit, load-windows-non-overlapping"
+    },
+    {
+      "id": "E08",
+      "offsets": "0x0CBA000 sub-entry LMA",
+      "observation": "sphe-header-area's LMA 0x9E000000 maps to physical 0x1E000000 -- beyond the 256 MiB DRAM",
+      "reading": "outside-DRAM address: memory-mapped flash window (hypothesis) or a foreign address convention",
+      "confidence": "confirmed (arithmetic) / unresolved (semantics)",
+      "method": "check load-windows-dram-fit"
+    },
+    {
+      "id": "E09",
+      "offsets": "all plaintext structures",
+      "observation": "20 aligned target dwords, every one attributable to a parsed field; zero in metadata/trailer windows",
+      "reading": "the reference graph is fully accounted for -- no stray pointers hide in plaintext",
+      "confidence": "confirmed",
+      "method": "check pointer-xrefs-all-attributed + controls"
+    },
+    {
+      "id": "E10",
+      "offsets": "whole image",
+      "observation": "anchor counts: URL x2, identity x2, token x4, SPHE15 x1, LOADER x1, !BCV x1; exactly 4 runs >= 18 chars",
+      "reading": "no string past the chance ceiling exists besides the known metadata",
+      "confidence": "confirmed",
+      "method": "checks anchor-occurrence-counts, long-string-census"
+    },
+    {
+      "id": "E11",
+      "offsets": "code",
+      "observation": "0 executable regions (PHASE 05) -> 0 code references; positive control finds planted references, noise finds none",
+      "reading": "the empty code call graph is a fact about the bytes, not a broken extractor",
+      "confidence": "confirmed (negative)",
+      "method": "checks code-xrefs-zero, xref-positive-control, xref-negative-control"
+    },
+    {
+      "id": "E12",
+      "offsets": "entry point / OS",
+      "observation": "no vectors, no OS identifier, no entry symbol in any plaintext region",
+      "reading": "entry point and runtime identity stay unresolved with ranked candidates",
+      "confidence": "unresolved",
+      "method": "stage runtime-entry + entry_points record"
+    }
+  ]
+}

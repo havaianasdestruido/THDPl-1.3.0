@@ -32,3 +32,13 @@ Thumbs.db
 # and `tools/carve_segments scan` re-creates them byte for byte. Same reasoning
 # as evidence/*.bin above.
 segments/raw/*.bin
+
+# --- PHASE 04 decoded regions ----------------------------------------------
+# decoded/ holds transform outputs produced only when a region passes its
+# decode oracle; they are reproducible from the image plus the tooling, and
+# decoded/manifest.json (tracked) records region, hashes, decoder parameters
+# and validation for every decoded and blocked region. As of PHASE 04 no
+# region decodes, so nothing but the manifest exists.
+decoded/*
+!decoded/manifest.json
+!decoded/.gitkeep

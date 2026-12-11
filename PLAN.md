@@ -182,6 +182,8 @@ Findings from this phase (each with cited evidence and a confidence rating):
 
 ## PHASE 04 — Recover any compression, encryption, or obfuscation layer
 
+**Status: complete.** See [`reports/transform-pipeline.md`](reports/transform-pipeline.md)
+
 **Objective:** convert protected payloads into their actual bytes before disassembly.
 
 **Tasks**

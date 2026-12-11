@@ -1,0 +1,456 @@
+{
+  "schema": "thdpl/boot-memory-map/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "address_model": "KSEG0-style cached view (0x8xxxxxxx -> physical 0x0xxxxxxx), the reading PHASE 02 §7 established as probable; an 0x80000000-based ARM-style DRAM alias is equally consistent, so every physical value below carries probable confidence",
+  "dram": {
+    "assumed_size": "0x10000000",
+    "assumed_size_note": "256 MiB, matches the documented retail configuration",
+    "window_count": 6,
+    "windows": [
+      {
+        "region": "payload-3",
+        "source": "descriptor 0x0080000 +0x18",
+        "kind": "descriptor-header",
+        "file_offset": "0x0081000",
+        "stored": "0x017CC58",
+        "lma": "0x80010000",
+        "unpacked": "0x03E5538",
+        "ratio": 2.6192,
+        "window": "[0x80010000, 0x803F5538)",
+        "kseg0": true,
+        "physical": "0x00010000",
+        "fits_256mib_dram": true
+      },
+      {
+        "region": "payload-2",
+        "source": "descriptor 0x0026400 +0x18",
+        "kind": "descriptor-header",
+        "file_offset": "0x0026800",
+        "stored": "0x0015058",
+        "lma": "0x81600000",
+        "unpacked": "0x002F460",
+        "ratio": 2.2488,
+        "window": "[0x81600000, 0x8162F460)",
+        "kseg0": true,
+        "physical": "0x01600000",
+        "fits_256mib_dram": true
+      },
+      {
+        "region": "mid-payload",
+        "source": "sub-entry 0x0026420 +0x14",
+        "kind": "sub-entry",
+        "file_offset": "0x003BC00",
+        "stored": "0x0018E78",
+        "lma": "0x816B8B40",
+        "unpacked": "0x003EE18",
+        "ratio": 2.5249,
+        "window": "[0x816B8B40, 0x816F7958)",
+        "kseg0": true,
+        "physical": "0x016B8B40",
+        "fits_256mib_dram": true
+      },
+      {
+        "region": "bulk-tail",
+        "source": "sub-entry 0x0080020 +0x14",
+        "kind": "sub-entry",
+        "file_offset": "0x01FE000",
+        "stored": "0x0ABAE68",
+        "lma": "0x81EBC170",
+        "unpacked": "0x3EAB290",
+        "ratio": 5.8405,
+        "window": "[0x81EBC170, 0x85D67400)",
+        "kseg0": true,
+        "physical": "0x01EBC170",
+        "fits_256mib_dram": true
+      },
+      {
+        "region": "pre-header",
+        "source": "sub-entry 0x0080854 +0x14",
+        "kind": "sub-entry",
+        "file_offset": "0x0CB9000",
+        "stored": "0x0000508",
+        "lma": "0x85D67400",
+        "unpacked": "0x0000400",
+        "ratio": 0.795,
+        "window": "[0x85D67400, 0x85D67800)",
+        "kseg0": true,
+        "physical": "0x05D67400",
+        "fits_256mib_dram": true
+      },
+      {
+        "region": "payload-1",
+        "source": "descriptor 0x0010000 +0x18",
+        "kind": "descriptor-header",
+        "file_offset": "0x0010400",
+        "stored": "0x0015F90",
+        "lma": "0x8FF00000",
+        "unpacked": "0x0015F90",
+        "ratio": 1.0,
+        "window": "[0x8FF00000, 0x8FF15F90)",
+        "kseg0": true,
+        "physical": "0x0FF00000",
+        "fits_256mib_dram": true
+      }
+    ],
+    "total_unpacked_bytes": 70340048,
+    "lowest_window": "payload-3",
+    "lowest_physical": "0x00010000",
+    "reserved_below_lowest": "[0x00000000, 0x00010000) is not covered by any descriptor-addressed window -- the conventional vector/boot area"
+  },
+  "outside_dram": [
+    {
+      "region": "sphe-header-area",
+      "source": "sub-entry 0x0080870 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x0CBA000",
+      "stored": "0x0002000",
+      "lma": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "window": "[0x9E000000, 0x9E002000)",
+      "kseg0": true,
+      "physical": "0x1E000000",
+      "fits_256mib_dram": false,
+      "reading": "physical 0x1E000000 exceeds the 256 MiB DRAM -- memory-mapped flash window (hypothesis) or a foreign address convention; recorded, not interpreted"
+    }
+  ],
+  "load_windows": [
+    {
+      "region": "payload-3",
+      "source": "descriptor 0x0080000 +0x18",
+      "kind": "descriptor-header",
+      "file_offset": "0x0081000",
+      "stored": "0x017CC58",
+      "lma": "0x80010000",
+      "unpacked": "0x03E5538",
+      "ratio": 2.6192,
+      "window": "[0x80010000, 0x803F5538)",
+      "kseg0": true,
+      "physical": "0x00010000",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "payload-2",
+      "source": "descriptor 0x0026400 +0x18",
+      "kind": "descriptor-header",
+      "file_offset": "0x0026800",
+      "stored": "0x0015058",
+      "lma": "0x81600000",
+      "unpacked": "0x002F460",
+      "ratio": 2.2488,
+      "window": "[0x81600000, 0x8162F460)",
+      "kseg0": true,
+      "physical": "0x01600000",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "mid-payload",
+      "source": "sub-entry 0x0026420 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x003BC00",
+      "stored": "0x0018E78",
+      "lma": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "ratio": 2.5249,
+      "window": "[0x816B8B40, 0x816F7958)",
+      "kseg0": true,
+      "physical": "0x016B8B40",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "bulk-tail",
+      "source": "sub-entry 0x0080020 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x01FE000",
+      "stored": "0x0ABAE68",
+      "lma": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "ratio": 5.8405,
+      "window": "[0x81EBC170, 0x85D67400)",
+      "kseg0": true,
+      "physical": "0x01EBC170",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "pre-header",
+      "source": "sub-entry 0x0080854 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x0CB9000",
+      "stored": "0x0000508",
+      "lma": "0x85D67400",
+      "unpacked": "0x0000400",
+      "ratio": 0.795,
+      "window": "[0x85D67400, 0x85D67800)",
+      "kseg0": true,
+      "physical": "0x05D67400",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "payload-1",
+      "source": "descriptor 0x0010000 +0x18",
+      "kind": "descriptor-header",
+      "file_offset": "0x0010400",
+      "stored": "0x0015F90",
+      "lma": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "ratio": 1.0,
+      "window": "[0x8FF00000, 0x8FF15F90)",
+      "kseg0": true,
+      "physical": "0x0FF00000",
+      "fits_256mib_dram": true
+    },
+    {
+      "region": "sphe-header-area",
+      "source": "sub-entry 0x0080870 +0x14",
+      "kind": "sub-entry",
+      "file_offset": "0x0CBA000",
+      "stored": "0x0002000",
+      "lma": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "window": "[0x9E000000, 0x9E002000)",
+      "kseg0": true,
+      "physical": "0x1E000000",
+      "fits_256mib_dram": false
+    }
+  ],
+  "flash_map": [
+    {
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "region": "head-block-1",
+      "kind": "payload",
+      "transform_verdict": "undetermined-encoded",
+      "address": "0xE0000000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "region": "head-block-2",
+      "kind": "payload",
+      "transform_verdict": "ecb-block-cipher",
+      "address": "0xE0001000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "region": "config-area",
+      "kind": "data",
+      "transform_verdict": "ecb-block-cipher",
+      "address": "0xE0006000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "region": "descriptor-record@0x0010000",
+      "kind": "structure",
+      "transform_verdict": "none-plaintext",
+      "address": "0xE000E000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "region": "payload-1",
+      "kind": "payload",
+      "transform_verdict": "ecb-block-cipher",
+      "address": "0x8FF00000",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "region": "descriptor-record@0x0026400",
+      "kind": "structure",
+      "transform_verdict": "none-plaintext",
+      "address": "0xE000F000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "region": "payload-2",
+      "kind": "payload",
+      "transform_verdict": "undetermined-encoded",
+      "address": "0x81600000",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "region": "mid-payload",
+      "kind": "payload",
+      "transform_verdict": "undetermined-encoded",
+      "address": "0x816B8B40",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "region": "loader-record",
+      "kind": "structure",
+      "transform_verdict": "none-plaintext",
+      "address": "0xE0010000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "region": "metadata-block-1",
+      "kind": "data",
+      "transform_verdict": "none-plaintext",
+      "address": "0xE0011000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "region": "descriptor-record@0x0080000",
+      "kind": "structure",
+      "transform_verdict": "none-plaintext",
+      "address": "0xE0012000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    },
+    {
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "region": "payload-3",
+      "kind": "payload",
+      "transform_verdict": "undetermined-encoded",
+      "address": "0x80010000",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "region": "bulk-tail",
+      "kind": "payload",
+      "transform_verdict": "undetermined-encoded",
+      "address": "0x81EBC170",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "region": "pre-header",
+      "kind": "payload",
+      "transform_verdict": "ecb-block-cipher",
+      "address": "0x85D67400",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "region": "sphe-header-area",
+      "kind": "payload",
+      "transform_verdict": "none-plaintext",
+      "address": "0x9E000000",
+      "address_source": "descriptor load address (PHASE 02/03 corroborated)",
+      "address_confidence": "probable",
+      "descriptor_addressed": true
+    },
+    {
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "region": "container-trailer",
+      "kind": "structure",
+      "transform_verdict": "none-plaintext",
+      "address": "0xE0013000",
+      "address_source": "synthetic container window (file offset mapped at 0xE0000000); no load address exists for this section",
+      "address_confidence": "hypothesis",
+      "descriptor_addressed": false
+    }
+  ],
+  "entry_candidates": [
+    {
+      "rank": 1,
+      "candidate": "SoC boot ROM -> first-stage loader outside this image",
+      "confidence": "hypothesis",
+      "evidence": "the image carries no reset vector and no ELF/loader semantics; a boot path must exist somewhere this package does not store"
+    },
+    {
+      "rank": 2,
+      "candidate": "payload-1 at 0x8FF00000 (identity load ratio 1.000, top-of-DRAM window)",
+      "confidence": "hypothesis",
+      "evidence": "PHASE 02 §7.3: not size-altering on load, small (90,000 B), block-structured -- the prime first-stage candidate"
+    },
+    {
+      "rank": 3,
+      "candidate": "payload-3 at 0x80010000 (main-body candidate at DRAM +64 KiB)",
+      "confidence": "hypothesis",
+      "evidence": "PHASE 02 §7.1: largest header payload (1,559,640 B stored / 0x3E5538 unpacked) at the conventional kernel base"
+    }
+  ],
+  "relations": {
+    "phase05_memory_map": "analysis/memory-map.json (file-offset blocks + synthetic 0xE0000000 navigation window); this document adds the runtime/address-space reading on top",
+    "phase02_load_model": "reports/platform-identification.md §7"
+  },
+  "checks": [
+    {
+      "check": "load-windows-seven",
+      "expected": "7 windows, one per descriptor-addressed region",
+      "observed": "7: payload-3, payload-2, mid-payload, bulk-tail, pre-header, payload-1, sphe-header-area",
+      "passed": true
+    },
+    {
+      "check": "load-windows-non-overlapping",
+      "expected": "0 overlapping pairs (touching allowed)",
+      "observed": "0 overlaps",
+      "passed": true
+    },
+    {
+      "check": "load-windows-bulk-tail-tiles-pre-header",
+      "expected": "bulk-tail extent ends at pre-header LMA = 0x85D67400",
+      "observed": "0x85D67400",
+      "passed": true
+    },
+    {
+      "check": "load-windows-dram-fit",
+      "expected": "6/7 windows inside the 256 MiB DRAM; sphe-header-area (0x9E000000) recorded outside",
+      "observed": "6/7 inside; outside: sphe-header-area",
+      "passed": true
+    },
+    {
+      "check": "code-xrefs-zero",
+      "expected": "0 executable regions -> 0 code references",
+      "observed": "scanned=0 hits=0",
+      "passed": true
+    }
+  ]
+}

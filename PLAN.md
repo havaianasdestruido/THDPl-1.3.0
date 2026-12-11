@@ -260,6 +260,49 @@ Findings from this phase (all re-derived from the bytes and the PHASE 04 verdict
 
 ## PHASE 06 — Reconstruct boot flow, operating-system/runtime boundaries, and module relationships
 
+**Status: complete.** See [`reports/boot-flow.md`](reports/boot-flow.md) for the
+staged boot-flow model and [`reports/module-map.md`](reports/module-map.md) for
+the per-region/per-category attribution, `reports/boot-flow.{json,md}` +
+`reports/module-map.{json,csv,md}` for the machine-readable forms, and
+`analysis/{call-graph,xrefs,boot-memory-map}.json` for the reference graph,
+cross-reference export and runtime memory map. Reproduce with `make phase06`.
+
+Findings from this phase (all re-derived from the bytes, none assumed):
+
+- **the assembly question is answered from structure**: the image is one
+  vendor package — a CRC-32 trailer gate (`!BCV`, re-verified), the SPHE15
+  platform header (its `+0x0C` field equals the span `[0x80000, 0xCBA000)`
+  exactly), a three-record descriptor chain `0x10000 → 0x26400 → 0x80000`
+  with 82 sub-entry slots (4 populated), and a plaintext LOADER record whose
+  dwords address descriptor records 1 and 3 — **seven descriptor-addressed
+  modules** in total (probable);
+- **the load model is self-consistent**: seven LMA/unpacked windows sort and
+  never overlap, six fit the documented 256 MiB DRAM, and `bulk-tail`'s
+  unpacked extent ends **exactly** at `pre-header`'s LMA (`0x85D67400`);
+  `sphe-header-area`'s `0x9E000000` LMA sits outside the DRAM (recorded, not
+  interpreted);
+- **the reference graph is fully accounted for**: an aligned dword scan over
+  the seven plaintext regions finds **20** structural pointers, every one
+  attributable to a parsed field; the structural call graph has **23 edges**
+  (checksum, region-length, LOADER pointers, chain, sub-entries, load
+  addresses, the byte-identical metadata pair), while the **code** call graph
+  is empty by evidence (PHASE 05: 0 executable regions) — and a
+  planted-reference control plus a noise control prove the extractor itself
+  works;
+- **entry point and OS/runtime remain unresolved, individually listed** with
+  ranked candidates and the exact requirement to resolve each (decode a
+  payload, PHASE 04's blocker); no RTOS/library fingerprint is asserted;
+- **the update path is data-confirmed, behaviour-unresolved**: both metadata
+  copies (`rom_net_upgrade.bin` URL, `demo_1500` tokens) are located,
+  byte-identical and traced — no code reference exists in the stored bytes,
+  and the host/tokens are recorded as strings only, never as credentials;
+- **the module map attributes nothing without a reference**: 16 region rows
+  + 14 category rows covering every receiver-function category PLAN.md lists
+  (tuner, TS, A/V, UI, remote, storage, networking, update/recovery,
+  configuration), each with status, confidence, evidence and requirement;
+  `make verify06` re-runs PHASE 04 + PHASE 05, re-checks 27 invariants and
+  audits all 8 products byte-for-byte.
+
 **Objective:** establish what each executable component does and how the whole firmware is assembled.
 
 **Tasks**

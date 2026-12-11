@@ -1,4 +1,4 @@
-# Reproducible commands for the PHASE 00–04 work.
+# Reproducible commands for the PHASE 00–05 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
 # image; `init` only creates the read-only evidence copy and the reports, and
@@ -11,6 +11,7 @@ PYTHON ?= python3
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
+        deps phase05 inventory verify05 emap escores esummary project05 phase05-all \
         clean-work clean-reports clean-segments clean-decoded
 
 help:
@@ -59,6 +60,18 @@ help:
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
+	@echo ""
+	@echo "PHASE 05"
+	@echo "  make deps     - install the pinned analysis requirements (capstone)"
+	@echo "  make inventory- write reports/executable-map.{json,csv,md}, analysis/firmware-project.json + disassembly/*"
+	@echo "  make verify05 - re-check every PHASE 05 invariant (non-zero exit on mismatch)"
+	@echo "  make phase05  - inventory + verify05 + tests"
+	@echo "  make emap     - print the byte-accurate executable map"
+	@echo "  make escores  - print sweep scores, gate controls and the random band"
+	@echo "  make esummary - one-screen summary of the executable inventory"
+	@echo "  make project05- print the disassembly project (JSON)"
+	@echo ""
+	@echo "  make phase05-all - phase05 together with the PHASE 00/01/02/03/04 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -161,16 +174,51 @@ dsummary:
 
 phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
 
+# --- PHASE 05 ---------------------------------------------------------------
+
+# capstone is required for the PHASE 05 sweep (pinned in requirements.txt);
+# the PHASE 00-04 workflows never install it, so their test runs skip the
+# capstone-only cases.
+deps:
+	$(PYTHON) -m pip install -r requirements.txt
+
+inventory:
+	$(PYTHON) tools/inventory_code scan
+
+verify05:
+	$(PYTHON) tools/inventory_code verify
+
+phase05: inventory verify05 test
+
+emap:
+	$(PYTHON) tools/inventory_code map
+
+escores:
+	$(PYTHON) tools/inventory_code scores
+
+esummary:
+	$(PYTHON) tools/inventory_code summary
+
+project05:
+	$(PYTHON) tools/inventory_code project
+
+phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 inventory verify05 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
 
-# Remove the *generated* PHASE 01–04 products (they are reproducible from the image).
+# Remove the *generated* PHASE 01–05 products (they are reproducible from the
+# image; PHASE 05 additionally needs `pip install -r requirements.txt`).
 clean-reports:
 	rm -f reports/region-map.json reports/region-map.csv reports/container-format.md \
 	      reports/platform-evidence.json reports/platform-identification.md \
 	      reports/signature-scan.json reports/signature-scan.md \
-	      reports/transform-pipeline.json reports/transform-pipeline.md
+	      reports/transform-pipeline.json reports/transform-pipeline.md \
+	      reports/executable-map.json reports/executable-map.csv reports/executable-map.md \
+	      analysis/firmware-project.json \
+	      disassembly/README.md disassembly/address-map.csv disassembly/scorecard.md
+	rm -rf disassembly/reference disassembly/rejected
 
 # Remove the carved segments (regenerate with `make carve`).
 clean-segments:

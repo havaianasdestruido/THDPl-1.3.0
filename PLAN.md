@@ -230,6 +230,8 @@ Findings from this phase (each with cited evidence and a confidence rating):
 - Every candidate code range has a confirmed or explicitly provisional ISA and address mapping.
 - The disassembler does not treat large data/resource areas as code without evidence.
 
+**Status: complete.** See [`reports/executable-map.md`](reports/executable-map.md). Zero confirmed code ranges were nominated (every payload region remains blocked by PHASE 04); the five-engine gate, the 7-window address map, the equivalent project ([`analysis/firmware-project.json`](analysis/firmware-project.json)) and the `disassembly/` listings are the deliverables.
+
 ## PHASE 06 — Reconstruct boot flow, operating-system/runtime boundaries, and module relationships
 
 **Objective:** establish what each executable component does and how the whole firmware is assembled.

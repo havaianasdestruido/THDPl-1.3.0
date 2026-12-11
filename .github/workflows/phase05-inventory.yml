@@ -1,0 +1,48 @@
+name: PHASE 05 executable inventory
+
+# Enforces the PHASE 05 invariants on every change: the executable-map
+# report, the disassembly project and the disassembly/ listings must all
+# re-derive byte for byte from the supplied image under the pinned capstone
+# engine, every gate control (known code accepted, wrong engines, padding,
+# ciphertext tables, random band) must keep passing, and no code range may be
+# nominated without the gate.
+#
+# This is the only workflow that installs requirements.txt: PHASE 05 needs
+# capstone, the earlier phases' tools are stdlib-only and keep running on
+# bare setup-python.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the pinned disassembly engine (capstone)
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Run the executable inventory and write the disassembly project
+        run: python3 tools/inventory_code scan --no-log
+
+      - name: Fail if the committed PHASE 05 products are stale
+        run: git diff --exit-code -- reports/executable-map.json reports/executable-map.csv reports/executable-map.md analysis/firmware-project.json disassembly/
+
+      - name: Verify PHASE 05 invariants
+        run: make verify05
+
+      - name: Run tests
+        run: make test

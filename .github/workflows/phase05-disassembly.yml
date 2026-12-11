@@ -1,0 +1,55 @@
+name: PHASE 05 disassembly inventory
+
+# Enforces the PHASE 05 invariants on every change: the executable map,
+# report, disassembly project, memory map and listing index must re-derive
+# byte for byte from the supplied image; the anchor census must keep proving
+# the "no code" negative in all four byte orders; the encoded regions must
+# stay un-executable; and `verify` re-runs PHASE 04 to prove the verdicts the
+# scan consumes are still current.
+#
+# PHASE 04 products (reports/transform-pipeline.json) are a hard input of the
+# scan layer, so they are regenerated first (`make decode`), and only then is
+# staleness checked. `verify` itself re-derives PHASE 04 from the bytes.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  disassembly:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Re-derive the PHASE 04 verdicts the scan consumes
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Build the PHASE 05 map and disassembly project
+        run: python3 tools/build_disassembly scan --no-log
+
+      - name: Fail if the committed PHASE 05 products are stale
+        run: |
+          git diff --exit-code -- \
+            reports/executable-map.json reports/executable-map.csv \
+            reports/disassembly-report.md \
+            analysis/firmware.gpr analysis/memory-map.json \
+            disassembly/index.json \
+            disassembly/synthetic-mips-module.jsonl \
+            disassembly/synthetic-arm-module.jsonl
+
+      - name: Verify PHASE 05 invariants (deep: re-runs PHASE 04)
+        run: make verify05
+
+      - name: Run tests
+        run: make test

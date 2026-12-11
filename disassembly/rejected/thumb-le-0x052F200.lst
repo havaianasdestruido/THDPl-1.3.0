@@ -1,0 +1,35 @@
+; PHASE 05 disassembly listing -- near-miss window at 0x052F200 (bulk-tail, 5/5 anchors passed)
+; source      : bin/TroyHDPlatinum_v1_3_0.bin
+; engine      : thumb-le (ARM32 Thumb-state little-endian (Ghidra: ARM:LE:32:v5t thumb) -- PHASE 02 fallback)
+; file range  : 0x052F200..0x052F600 (1024 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : REJECTED -- engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)
+;
+; file_offset  va           bytes              instruction
+0x0052F200  -            E1 1C              adds r1, r4, #3
+0x0052F202  -            EF A0              adr r0, #0x3bc
+0x0052F204  -            0B 14              asrs r3, r1, #0x10
+0x0052F206  -            B2 1B              subs r2, r6, r6
+0x0052F208  -            35 FD 9F 09        ldc2 p9, c0, [r5, #-0x27c]!
+0x0052F20C  -            69 99              ldr r1, [sp, #0x1a4]
+0x0052F20E  -            D0 EC 4F CA        vldmia r0, {s25, s26, s27, s28, s29, s30, s31}
+0x0052F212  -            5E 57              ldrsb r6, [r3, r5]
+0x0052F214  -            FC 83              strh r4, [r7, #0x1e]
+0x0052F216  -            AB 2B              cmp r3, #0xab
+0x0052F218  -            01 B0              add sp, #4
+0x0052F21A  -            BE 31              adds r1, #0xbe
+0x0052F21C  -            26 9B              ldr r3, [sp, #0x98]
+0x0052F21E  -            20 4D              ldr r5, [pc, #0x80]
+0x0052F220  -            57 74              strb r7, [r2, #0x11]
+0x0052F222  -            9C 70              strb r4, [r3, #2]
+0x0052F224  -            3A 6F              ldr r2, [r7, #0x70]
+0x0052F226  -            EA 19              adds r2, r5, r7
+0x0052F228  -            3D 6B              ldr r5, [r7, #0x30]
+0x0052F22A  -            2D C9              ldm r1!, {r0, r2, r3, r5}
+0x0052F22C  -            37 7A              ldrb r7, [r6, #8]
+0x0052F22E  -            25 C2              stm r2!, {r0, r2, r5}
+0x0052F230  -            71 FC 58 29        ldc2l p9, c2, [r1], #-0x160
+0x0052F234  -            21 63              str r1, [r4, #0x30]
+0x0052F236  -            1C C9              ldm r1!, {r2, r3, r4}
+0x0052F238  -            CC 2A              cmp r2, #0xcc
+0x0052F23A  -            8A 80              strh r2, [r1, #4]

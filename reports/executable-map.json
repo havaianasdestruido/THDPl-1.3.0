@@ -1,0 +1,2811 @@
+{
+  "schema": "thdpl/executable-map/v1",
+  "phase": "05",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size": 13352976,
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "engine": {
+    "name": "capstone",
+    "version": "5.0.7",
+    "engines": {
+      "mips32-le": "MIPS32 little-endian (Ghidra: MIPS:LE:32:default) -- PHASE 02 primary hypothesis",
+      "mips32-be": "MIPS32 big-endian (Ghidra: MIPS:BE:32:default) -- completeness control",
+      "mips32-micro-le": "microMIPS32 little-endian (Ghidra: MIPS:LE:32:micro) -- compressed-ISA control",
+      "arm-le": "ARM32 ARM-state little-endian (Ghidra: ARM:LE:32:v5t) -- PHASE 02 fallback",
+      "thumb-le": "ARM32 Thumb-state little-endian (Ghidra: ARM:LE:32:v5t thumb) -- PHASE 02 fallback"
+    },
+    "capability_limitations": {
+      "mips32-le": null,
+      "mips32-be": null,
+      "mips32-micro-le": "capstone returns raw branch offsets for microMIPS conditional branches, so target coherence cannot be computed (in-window rate measures 0 on random data and on known code) while random-data validity reaches 1.0000",
+      "arm-le": null,
+      "thumb-le": "random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+    },
+    "gate": {
+      "min_valid_rate": 0.9,
+      "min_in_window_rate": 0.4,
+      "min_branches": 6,
+      "max_dominant_block": 0.5,
+      "window_size": 1024,
+      "stride": 512
+    }
+  },
+  "rows": [
+    {
+      "row_id": 0,
+      "file_offset": "0x0000000",
+      "file_offset_dec": 0,
+      "length": "0x0000318",
+      "length_dec": 792,
+      "end": "0x0000318",
+      "source": "head-block-1",
+      "kind": "segment",
+      "phase04_verdict": "undetermined-encoded",
+      "classification": "encoded-undetermined",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "PHASE 04 verdict undetermined-encoded; entropy 7.6593, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.7266,
+          "best_in_window": 0.0435,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.6992,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.7229,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 0.9375,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 0.9593,
+          "best_in_window": 0.5455,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 1,
+      "file_offset": "0x0000318",
+      "file_offset_dec": 792,
+      "length": "0x0000CE8",
+      "length_dec": 3304,
+      "end": "0x0001000",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-zero",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0x00 run of 0x0000CE8 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 2,
+      "file_offset": "0x0001000",
+      "file_offset_dec": 4096,
+      "length": "0x0004CD0",
+      "length_dec": 19664,
+      "end": "0x0005CD0",
+      "source": "head-block-2",
+      "kind": "segment",
+      "phase04_verdict": "ecb-block-cipher",
+      "classification": "encoded-ecb",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "PHASE 04 verdict ecb-block-cipher; 11 PATTERN_A blocks in 6 runs (longest 6) plus 53 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "windows_scored": 38,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 38,
+          "best_valid": 0.7383,
+          "best_in_window": 0.0,
+          "rejected": 38
+        },
+        "mips32-be": {
+          "windows": 38,
+          "best_valid": 0.7383,
+          "best_in_window": 0.0,
+          "rejected": 38
+        },
+        "mips32-micro-le": {
+          "windows": 38,
+          "best_valid": 0.748,
+          "best_in_window": 0.0,
+          "rejected": 38
+        },
+        "arm-le": {
+          "windows": 38,
+          "best_valid": 0.9297,
+          "best_in_window": 0.0,
+          "rejected": 38
+        },
+        "thumb-le": {
+          "windows": 38,
+          "best_valid": 0.9713,
+          "best_in_window": 0.7308,
+          "rejected": 38
+        }
+      }
+    },
+    {
+      "row_id": 3,
+      "file_offset": "0x0005CD0",
+      "file_offset_dec": 23760,
+      "length": "0x0002130",
+      "length_dec": 8496,
+      "end": "0x0007E00",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-zero",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0x00 run of 0x0002130 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 4,
+      "file_offset": "0x0007E00",
+      "file_offset_dec": 32256,
+      "length": "0x0008000",
+      "length_dec": 32768,
+      "end": "0x000FE00",
+      "source": "config-area",
+      "kind": "segment",
+      "phase04_verdict": "ecb-block-cipher",
+      "classification": "encoded-ecb",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "PHASE 04 verdict ecb-block-cipher; 953 PATTERN_A blocks in 4 runs (longest 571) plus 41 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded)",
+      "windows_scored": 63,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 63,
+          "best_valid": 1.0,
+          "best_in_window": 0.0714,
+          "rejected": 63
+        },
+        "mips32-be": {
+          "windows": 63,
+          "best_valid": 0.7578,
+          "best_in_window": 0.1,
+          "rejected": 63
+        },
+        "mips32-micro-le": {
+          "windows": 63,
+          "best_valid": 0.765,
+          "best_in_window": 0.0435,
+          "rejected": 63
+        },
+        "arm-le": {
+          "windows": 63,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 63
+        },
+        "thumb-le": {
+          "windows": 63,
+          "best_valid": 1.0,
+          "best_in_window": 0.7812,
+          "rejected": 63
+        }
+      }
+    },
+    {
+      "row_id": 5,
+      "file_offset": "0x000FE00",
+      "file_offset_dec": 65024,
+      "length": "0x0000200",
+      "length_dec": 512,
+      "end": "0x0010000",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000200 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 6,
+      "file_offset": "0x0010000",
+      "file_offset_dec": 65536,
+      "length": "0x000002C",
+      "length_dec": 44,
+      "end": "0x001002C",
+      "source": "descriptor-record@0x0010000",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-structure",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "content slice of descriptor-record@0x0010000 (none-plaintext); uniform padding split out",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.8182,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.8182,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.625,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 7,
+      "file_offset": "0x001002C",
+      "file_offset_dec": 65580,
+      "length": "0x00003D4",
+      "length_dec": 980,
+      "end": "0x0010400",
+      "source": "descriptor-record@0x0010000",
+      "kind": "segment-padding",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x00003D4 bytes inside descriptor-record@0x0010000 (structure slack, split at >= 64 B)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 8,
+      "file_offset": "0x0010400",
+      "file_offset_dec": 66560,
+      "length": "0x0015F90",
+      "length_dec": 90000,
+      "end": "0x0026390",
+      "source": "payload-1",
+      "kind": "segment",
+      "phase04_verdict": "ecb-block-cipher",
+      "classification": "encoded-ecb",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "0x8FF00000",
+      "va_end": "0x8FF15F90",
+      "va_basis": "descriptor LMA + offset (probable); applies to the decoded image -- PHASE 04 blocker stands",
+      "evidence": "PHASE 04 verdict ecb-block-cipher; 39 PATTERN_A blocks in 8 runs (longest 21) plus 250 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded); load window 0x8FF00000+0x0015F90",
+      "windows_scored": 175,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 175,
+          "best_valid": 0.7266,
+          "best_in_window": 0.1,
+          "rejected": 175
+        },
+        "mips32-be": {
+          "windows": 175,
+          "best_valid": 0.707,
+          "best_in_window": 0.0526,
+          "rejected": 175
+        },
+        "mips32-micro-le": {
+          "windows": 175,
+          "best_valid": 0.7655,
+          "best_in_window": 0.0,
+          "rejected": 175
+        },
+        "arm-le": {
+          "windows": 175,
+          "best_valid": 0.957,
+          "best_in_window": 0.0,
+          "rejected": 175
+        },
+        "thumb-le": {
+          "windows": 175,
+          "best_valid": 0.9819,
+          "best_in_window": 0.7941,
+          "rejected": 175
+        }
+      }
+    },
+    {
+      "row_id": 9,
+      "file_offset": "0x0026390",
+      "file_offset_dec": 156560,
+      "length": "0x0000070",
+      "length_dec": 112,
+      "end": "0x0026400",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000070 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 10,
+      "file_offset": "0x0026400",
+      "file_offset_dec": 156672,
+      "length": "0x000009C",
+      "length_dec": 156,
+      "end": "0x002649C",
+      "source": "descriptor-record@0x0026400",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-structure",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "content slice of descriptor-record@0x0026400 (none-plaintext); uniform padding split out",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.4648,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.3789,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.8246,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 0.5156,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 0.523,
+          "best_in_window": 0.5,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 11,
+      "file_offset": "0x002649C",
+      "file_offset_dec": 156828,
+      "length": "0x0000364",
+      "length_dec": 868,
+      "end": "0x0026800",
+      "source": "descriptor-record@0x0026400",
+      "kind": "segment-padding",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000364 bytes inside descriptor-record@0x0026400 (structure slack, split at >= 64 B)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 12,
+      "file_offset": "0x0026800",
+      "file_offset_dec": 157696,
+      "length": "0x0015058",
+      "length_dec": 86104,
+      "end": "0x003B858",
+      "source": "payload-2",
+      "kind": "segment",
+      "phase04_verdict": "undetermined-encoded",
+      "classification": "encoded-undetermined",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "0x81600000",
+      "va_end": "0x81615058",
+      "va_basis": "descriptor LMA + offset (probable); applies to the decoded image -- PHASE 04 blocker stands",
+      "evidence": "PHASE 04 verdict undetermined-encoded; entropy 7.9978, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature; load window 0x81600000+0x002F460",
+      "windows_scored": 168,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 168,
+          "best_valid": 0.6992,
+          "best_in_window": 0.0556,
+          "rejected": 168
+        },
+        "mips32-be": {
+          "windows": 168,
+          "best_valid": 0.6992,
+          "best_in_window": 0.0769,
+          "rejected": 168
+        },
+        "mips32-micro-le": {
+          "windows": 168,
+          "best_valid": 0.7788,
+          "best_in_window": 0.0,
+          "rejected": 168
+        },
+        "arm-le": {
+          "windows": 168,
+          "best_valid": 0.9023,
+          "best_in_window": 0.0,
+          "rejected": 168
+        },
+        "thumb-le": {
+          "windows": 168,
+          "best_valid": 0.9734,
+          "best_in_window": 0.7674,
+          "rejected": 168
+        }
+      }
+    },
+    {
+      "row_id": 13,
+      "file_offset": "0x003B858",
+      "file_offset_dec": 243800,
+      "length": "0x00003A8",
+      "length_dec": 936,
+      "end": "0x003BC00",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x00003A8 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 14,
+      "file_offset": "0x003BC00",
+      "file_offset_dec": 244736,
+      "length": "0x0018E78",
+      "length_dec": 102008,
+      "end": "0x0054A78",
+      "source": "mid-payload",
+      "kind": "segment",
+      "phase04_verdict": "undetermined-encoded",
+      "classification": "encoded-undetermined",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "0x816B8B40",
+      "va_end": "0x816D19B8",
+      "va_basis": "descriptor LMA + offset (probable); applies to the decoded image -- PHASE 04 blocker stands",
+      "evidence": "PHASE 04 verdict undetermined-encoded; entropy 7.9983, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature; load window 0x816B8B40+0x003EE18",
+      "windows_scored": 199,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 199,
+          "best_valid": 0.7031,
+          "best_in_window": 0.0455,
+          "rejected": 199
+        },
+        "mips32-be": {
+          "windows": 199,
+          "best_valid": 0.6992,
+          "best_in_window": 0.069,
+          "rejected": 199
+        },
+        "mips32-micro-le": {
+          "windows": 199,
+          "best_valid": 0.7358,
+          "best_in_window": 0.0,
+          "rejected": 199
+        },
+        "arm-le": {
+          "windows": 199,
+          "best_valid": 0.9219,
+          "best_in_window": 0.0,
+          "rejected": 199
+        },
+        "thumb-le": {
+          "windows": 199,
+          "best_valid": 0.9773,
+          "best_in_window": 0.8286,
+          "rejected": 199
+        }
+      }
+    },
+    {
+      "row_id": 15,
+      "file_offset": "0x0054A78",
+      "file_offset_dec": 346744,
+      "length": "0x0000080",
+      "length_dec": 128,
+      "end": "0x0054AF8",
+      "source": "loader-record",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-structure",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "PHASE 04 verdict none-plaintext; carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.8125,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.75,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.7561,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 0.875,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 16,
+      "file_offset": "0x0054AF8",
+      "file_offset_dec": 346872,
+      "length": "0x002A524",
+      "length_dec": 173348,
+      "end": "0x007F01C",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x002A524 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 17,
+      "file_offset": "0x007F01C",
+      "file_offset_dec": 520220,
+      "length": "0x000004D",
+      "length_dec": 77,
+      "end": "0x007F069",
+      "source": "metadata-block-1",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-metadata",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "PHASE 04 verdict none-plaintext; known vendor plaintext tags readable in the stored bytes",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.3684,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.3158,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.7667,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 0.9474,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 18,
+      "file_offset": "0x007F069",
+      "file_offset_dec": 520297,
+      "length": "0x0000F97",
+      "length_dec": 3991,
+      "end": "0x0080000",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000F97 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 19,
+      "file_offset": "0x0080000",
+      "file_offset_dec": 524288,
+      "length": "0x0000898",
+      "length_dec": 2200,
+      "end": "0x0080898",
+      "source": "descriptor-record@0x0080000",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-structure",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "content slice of descriptor-record@0x0080000 (none-plaintext); uniform padding split out",
+      "windows_scored": 4,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 4,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 4
+        },
+        "mips32-be": {
+          "windows": 4,
+          "best_valid": 0.8594,
+          "best_in_window": 0.0,
+          "rejected": 4
+        },
+        "mips32-micro-le": {
+          "windows": 4,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 4
+        },
+        "arm-le": {
+          "windows": 4,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 4
+        },
+        "thumb-le": {
+          "windows": 4,
+          "best_valid": 1.0,
+          "best_in_window": 1.0,
+          "rejected": 4
+        }
+      }
+    },
+    {
+      "row_id": 20,
+      "file_offset": "0x0080898",
+      "file_offset_dec": 526488,
+      "length": "0x0000768",
+      "length_dec": 1896,
+      "end": "0x0081000",
+      "source": "descriptor-record@0x0080000",
+      "kind": "segment-padding",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000768 bytes inside descriptor-record@0x0080000 (structure slack, split at >= 64 B)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 21,
+      "file_offset": "0x0081000",
+      "file_offset_dec": 528384,
+      "length": "0x017CC58",
+      "length_dec": 1559640,
+      "end": "0x01FDC58",
+      "source": "payload-3",
+      "kind": "segment",
+      "phase04_verdict": "undetermined-encoded",
+      "classification": "encoded-undetermined",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "0x80010000",
+      "va_end": "0x8018CC58",
+      "va_basis": "descriptor LMA + offset (probable); applies to the decoded image -- PHASE 04 blocker stands",
+      "evidence": "PHASE 04 verdict undetermined-encoded; entropy 7.9999, 0 distinct repeated blocks: no block structure, no standard decoder, no affine signature; load window 0x80010000+0x03E5538",
+      "windows_scored": 3046,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 3046,
+          "best_valid": 0.7383,
+          "best_in_window": 0.1,
+          "rejected": 3046
+        },
+        "mips32-be": {
+          "windows": 3046,
+          "best_valid": 0.7266,
+          "best_in_window": 0.087,
+          "rejected": 3046
+        },
+        "mips32-micro-le": {
+          "windows": 3046,
+          "best_valid": 0.7842,
+          "best_in_window": 0.0,
+          "rejected": 3046
+        },
+        "arm-le": {
+          "windows": 3046,
+          "best_valid": 0.9414,
+          "best_in_window": 0.0526,
+          "rejected": 3046
+        },
+        "thumb-le": {
+          "windows": 3046,
+          "best_valid": 0.9813,
+          "best_in_window": 0.8667,
+          "rejected": 3046
+        }
+      }
+    },
+    {
+      "row_id": 22,
+      "file_offset": "0x01FDC58",
+      "file_offset_dec": 2088024,
+      "length": "0x00003A8",
+      "length_dec": 936,
+      "end": "0x01FE000",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x00003A8 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 23,
+      "file_offset": "0x01FE000",
+      "file_offset_dec": 2088960,
+      "length": "0x0ABAE68",
+      "length_dec": 11251304,
+      "end": "0x0CB8E68",
+      "source": "bulk-tail",
+      "kind": "segment",
+      "phase04_verdict": "undetermined-encoded",
+      "classification": "encoded-undetermined",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "0x81EBC170",
+      "va_end": "0x82976FD8",
+      "va_basis": "descriptor LMA + offset (probable); applies to the decoded image -- PHASE 04 blocker stands",
+      "evidence": "PHASE 04 verdict undetermined-encoded; entropy 8.0000, 1 distinct repeated blocks: no block structure, no standard decoder, no affine signature; load window 0x81EBC170+0x3EAB290",
+      "windows_scored": 21975,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 21975,
+          "best_valid": 0.7539,
+          "best_in_window": 0.1176,
+          "rejected": 21975
+        },
+        "mips32-be": {
+          "windows": 21975,
+          "best_valid": 0.7461,
+          "best_in_window": 0.1176,
+          "rejected": 21975
+        },
+        "mips32-micro-le": {
+          "windows": 21975,
+          "best_valid": 0.7778,
+          "best_in_window": 0.0588,
+          "rejected": 21975
+        },
+        "arm-le": {
+          "windows": 21975,
+          "best_valid": 0.9414,
+          "best_in_window": 0.0588,
+          "rejected": 21975
+        },
+        "thumb-le": {
+          "windows": 21975,
+          "best_valid": 0.9835,
+          "best_in_window": 0.8889,
+          "rejected": 21975
+        }
+      }
+    },
+    {
+      "row_id": 24,
+      "file_offset": "0x0CB8E68",
+      "file_offset_dec": 13340264,
+      "length": "0x0000198",
+      "length_dec": 408,
+      "end": "0x0CB9000",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000198 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 25,
+      "file_offset": "0x0CB9000",
+      "file_offset_dec": 13340672,
+      "length": "0x0000508",
+      "length_dec": 1288,
+      "end": "0x0CB9508",
+      "source": "pre-header",
+      "kind": "segment",
+      "phase04_verdict": "ecb-block-cipher",
+      "classification": "encoded-ecb",
+      "code_status": "blocked-pending-decode",
+      "isa": "MIPS32 LE (provisional)",
+      "isa_confidence": "probable (PHASE 02; no decoded instruction stream yet)",
+      "va_start": "0x85D67400",
+      "va_end": "0x85D67908",
+      "va_basis": "descriptor LMA + offset (probable); applies to the decoded image -- PHASE 04 blocker stands",
+      "evidence": "PHASE 04 verdict ecb-block-cipher; 61 PATTERN_A blocks in 1 runs (longest 61) plus 1 distinct repeated blocks; identical-block runs are impossible in CBC/stream modes and singleton bytes are uniform (affine family excluded); load window 0x85D67400+0x0000400",
+      "windows_scored": 3,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 3,
+          "best_valid": 0.9922,
+          "best_in_window": 0.0,
+          "rejected": 3
+        },
+        "mips32-be": {
+          "windows": 3,
+          "best_valid": 0.7383,
+          "best_in_window": 0.0,
+          "rejected": 3
+        },
+        "mips32-micro-le": {
+          "windows": 3,
+          "best_valid": 0.7879,
+          "best_in_window": 0.0,
+          "rejected": 3
+        },
+        "arm-le": {
+          "windows": 3,
+          "best_valid": 0.9961,
+          "best_in_window": 0.0,
+          "rejected": 3
+        },
+        "thumb-le": {
+          "windows": 3,
+          "best_valid": 1.0,
+          "best_in_window": 0.6364,
+          "rejected": 3
+        }
+      }
+    },
+    {
+      "row_id": 26,
+      "file_offset": "0x0CB9508",
+      "file_offset_dec": 13341960,
+      "length": "0x0000AF8",
+      "length_dec": 2808,
+      "end": "0x0CBA000",
+      "source": "inter-segment gap",
+      "kind": "gap",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0000AF8 bytes between PHASE 04 segments (PHASE 01 zero/erased-fill row)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 27,
+      "file_offset": "0x0CBA000",
+      "file_offset_dec": 13344768,
+      "length": "0x0000064",
+      "length_dec": 100,
+      "end": "0x0CBA064",
+      "source": "sphe-header-area",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-header",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "0x9E000000",
+      "va_end": "0x9E000064",
+      "va_basis": "descriptor LMA + offset (probable); plaintext segment, file bytes map directly",
+      "evidence": "content slice of sphe-header-area (none-plaintext); uniform padding split out; load window 0x9E000000+0x0002000",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.4,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.8,
+          "best_in_window": 0.4,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.6364,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 0.92,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 28,
+      "file_offset": "0x0CBA064",
+      "file_offset_dec": 13344868,
+      "length": "0x0000098",
+      "length_dec": 152,
+      "end": "0x0CBA0FC",
+      "source": "sphe-header-area",
+      "kind": "segment-padding",
+      "phase04_verdict": "padding",
+      "classification": "padding-zero",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0x00 run of 0x0000098 bytes inside sphe-header-area (structure slack, split at >= 64 B)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 29,
+      "file_offset": "0x0CBA0FC",
+      "file_offset_dec": 13345020,
+      "length": "0x0000051",
+      "length_dec": 81,
+      "end": "0x0CBA14D",
+      "source": "sphe-header-area",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-header",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "0x9E0000FC",
+      "va_end": "0x9E00014D",
+      "va_basis": "descriptor LMA + offset (probable); plaintext segment, file bytes map directly",
+      "evidence": "content slice of sphe-header-area (none-plaintext); uniform padding split out; load window 0x9E000000+0x0002000",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.4,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 0.35,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.7742,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 0.95,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 1.0,
+          "rejected": 1
+        }
+      }
+    },
+    {
+      "row_id": 30,
+      "file_offset": "0x0CBA14D",
+      "file_offset_dec": 13345101,
+      "length": "0x0001EB3",
+      "length_dec": 7859,
+      "end": "0x0CBC000",
+      "source": "sphe-header-area",
+      "kind": "segment-padding",
+      "phase04_verdict": "padding",
+      "classification": "padding-ff",
+      "code_status": "not-code-padding",
+      "isa": "none",
+      "isa_confidence": "n/a",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "constant 0xFF run of 0x0001EB3 bytes inside sphe-header-area (structure slack, split at >= 64 B)",
+      "windows_scored": 0,
+      "candidates": 0
+    },
+    {
+      "row_id": 31,
+      "file_offset": "0x0CBC000",
+      "file_offset_dec": 13352960,
+      "length": "0x0000010",
+      "length_dec": 16,
+      "end": "0x0CBC010",
+      "source": "container-trailer",
+      "kind": "segment",
+      "phase04_verdict": "none-plaintext",
+      "classification": "container-structure",
+      "code_status": "no-code-evidence",
+      "isa": "none",
+      "isa_confidence": "n/a (plaintext structure/metadata, no code evidence)",
+      "va_start": "",
+      "va_end": "",
+      "va_basis": "",
+      "evidence": "PHASE 04 verdict none-plaintext; carved as a parsed structure (descriptor record / LOADER / trailer)",
+      "windows_scored": 1,
+      "candidates": 0,
+      "engine_stats": {
+        "mips32-le": {
+          "windows": 1,
+          "best_valid": 0.75,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-be": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "mips32-micro-le": {
+          "windows": 1,
+          "best_valid": 0.8,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "arm-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        },
+        "thumb-le": {
+          "windows": 1,
+          "best_valid": 1.0,
+          "best_in_window": 0.0,
+          "rejected": 1
+        }
+      }
+    }
+  ],
+  "sweep": {
+    "window_size": 1024,
+    "stride": 512,
+    "windows_total": 26080,
+    "windows_scored": 25673,
+    "windows_skipped_padding": 407,
+    "fallback_rows_scored": 6,
+    "engines": [
+      "mips32-le",
+      "mips32-be",
+      "mips32-micro-le",
+      "arm-le",
+      "thumb-le"
+    ],
+    "per_engine_windows": {
+      "thumb-le": 8,
+      "arm-le": 8,
+      "mips32-le": 8,
+      "mips32-micro-le": 8,
+      "mips32-be": 6
+    },
+    "best_by_engine": {
+      "mips32-le": {
+        "valid_rate": 1.0,
+        "in_window_rate": 0.0,
+        "offset": "0x0008800"
+      },
+      "mips32-be": {
+        "valid_rate": 0.8594,
+        "in_window_rate": 0.0,
+        "offset": "0x0080200"
+      },
+      "mips32-micro-le": {
+        "valid_rate": 1.0,
+        "in_window_rate": 0.0,
+        "offset": "0x0080200"
+      },
+      "arm-le": {
+        "valid_rate": 1.0,
+        "in_window_rate": 0.0,
+        "offset": "0x0008800"
+      },
+      "thumb-le": {
+        "valid_rate": 1.0,
+        "in_window_rate": 0.0,
+        "offset": "0x0008800"
+      }
+    },
+    "candidate_count": 0,
+    "content_rows_scored": 17
+  },
+  "candidates": [],
+  "exemplars": [
+    {
+      "offset": "0x052F200",
+      "offset_int": 5435904,
+      "engine": "thumb-le",
+      "source": "bulk-tail",
+      "anchors_passed": 5,
+      "in_window_rate": 0.6,
+      "valid_rate": 0.9835,
+      "reason": "engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+    },
+    {
+      "offset": "0x04F5800",
+      "offset_int": 5199872,
+      "engine": "thumb-le",
+      "source": "bulk-tail",
+      "anchors_passed": 5,
+      "in_window_rate": 0.6,
+      "valid_rate": 0.9835,
+      "reason": "engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+    },
+    {
+      "offset": "0x0010400",
+      "offset_int": 66560,
+      "engine": "arm-le",
+      "source": "payload-1",
+      "anchors_passed": 4,
+      "in_window_rate": 0.0,
+      "valid_rate": 0.957,
+      "reason": "in-window branch targets 0.0% < 40% (targets do not cohere)"
+    },
+    {
+      "offset": "0x000D800",
+      "offset_int": 55296,
+      "engine": "arm-le",
+      "source": "config-area",
+      "anchors_passed": 4,
+      "in_window_rate": 0.0,
+      "valid_rate": 0.9453,
+      "reason": "in-window branch targets 0.0% < 40% (targets do not cohere)"
+    },
+    {
+      "offset": "0x0080200",
+      "offset_int": 524800,
+      "engine": "mips32-le",
+      "source": "descriptor-record@0x0080000",
+      "anchors_passed": 3,
+      "in_window_rate": 0.0,
+      "valid_rate": 1.0,
+      "reason": "only 0 strict control-flow instructions < 6 (no coherent control flow)"
+    },
+    {
+      "offset": "0x0080200",
+      "offset_int": 524800,
+      "engine": "mips32-micro-le",
+      "source": "descriptor-record@0x0080000",
+      "anchors_passed": 3,
+      "in_window_rate": 0.0,
+      "valid_rate": 1.0,
+      "reason": "only 0 strict control-flow instructions < 6 (no coherent control flow)"
+    },
+    {
+      "offset": "0x0026200",
+      "offset_int": 156160,
+      "engine": "mips32-micro-le",
+      "source": "descriptor-record@0x0026400",
+      "anchors_passed": 3,
+      "in_window_rate": 0.0,
+      "valid_rate": 0.8246,
+      "reason": "validity 82.5% < 90% (not a dense instruction stream)"
+    },
+    {
+      "offset": "0x0008400",
+      "offset_int": 33792,
+      "engine": "mips32-le",
+      "source": "config-area",
+      "anchors_passed": 3,
+      "in_window_rate": 0.0,
+      "valid_rate": 0.8203,
+      "reason": "validity 82.0% < 90% (not a dense instruction stream)"
+    }
+  ],
+  "controls": {
+    "controls": [
+      {
+        "control": "trid-front-block",
+        "engine": "mips32-le",
+        "expect": "candidate",
+        "observed": "candidate",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 9,
+        "in_segment_rate": 0.6667,
+        "reason": "all anchors agree (validity, control-flow coherence)"
+      },
+      {
+        "control": "trid-front-block",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.5192,
+        "branches": 13,
+        "in_segment_rate": 0.0769,
+        "reason": "validity 51.9% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "trid-front-block",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.6791,
+        "branches": 12,
+        "in_segment_rate": 0.0833,
+        "reason": "validity 67.9% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "trid-front-block",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.7115,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "validity 71.2% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "trid-front-block",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.942,
+        "branches": 9,
+        "in_segment_rate": 0.8889,
+        "reason": "engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+      },
+      {
+        "control": "synthetic-mips-function",
+        "engine": "mips32-le",
+        "expect": "candidate",
+        "observed": "candidate",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 6,
+        "in_segment_rate": 1.0,
+        "reason": "all anchors agree (validity, control-flow coherence)"
+      },
+      {
+        "control": "synthetic-mips-function",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.8333,
+        "branches": 10,
+        "in_segment_rate": 0.1,
+        "reason": "validity 83.3% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "synthetic-mips-function",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.5333,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "validity 53.3% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "synthetic-mips-function",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9333,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "only 0 strict control-flow instructions < 6 (no coherent control flow)"
+      },
+      {
+        "control": "synthetic-mips-function",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "only 0 strict control-flow instructions < 6 (no coherent control flow)"
+      },
+      {
+        "control": "pattern-a-run@0xDA30",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 100% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "pattern-a-run@0xDA30",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.75,
+        "branches": 64,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 100% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "pattern-a-run@0xDA30",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.7143,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 100% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "pattern-a-run@0xDA30",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 100% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "pattern-a-run@0xDA30",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 100% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "zero-run@0x318",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "zero-run@0x318",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "zero-run@0x318",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "zero-run@0x318",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "zero-run@0x318",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "ff-run@0x54AF8",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "ff-run@0x54AF8",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "ff-run@0x54AF8",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "ff-run@0x54AF8",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "ff-run@0x54AF8",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.0,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "uniform byte window (padding/erased fill), not code"
+      },
+      {
+        "control": "descriptor-table@0x80000",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9805,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "only 0 strict control-flow instructions < 6 (no coherent control flow)"
+      },
+      {
+        "control": "descriptor-table@0x80000",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.8359,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "validity 83.6% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "descriptor-table@0x80000",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9618,
+        "branches": 1,
+        "in_segment_rate": 0.0,
+        "reason": "only 1 strict control-flow instructions < 6 (no coherent control flow)"
+      },
+      {
+        "control": "descriptor-table@0x80000",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9922,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "only 0 strict control-flow instructions < 6 (no coherent control flow)"
+      },
+      {
+        "control": "descriptor-table@0x80000",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 1.0,
+        "branches": 1,
+        "in_segment_rate": 1.0,
+        "reason": "only 1 strict control-flow instructions < 6 (no coherent control flow)"
+      },
+      {
+        "control": "payload-1-head@0x10400",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.7266,
+        "branches": 7,
+        "in_segment_rate": 0.0,
+        "reason": "validity 72.7% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "payload-1-head@0x10400",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.707,
+        "branches": 32,
+        "in_segment_rate": 0.0,
+        "reason": "validity 70.7% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "payload-1-head@0x10400",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.7182,
+        "branches": 11,
+        "in_segment_rate": 0.0,
+        "reason": "validity 71.8% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "payload-1-head@0x10400",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.957,
+        "branches": 10,
+        "in_segment_rate": 0.0,
+        "reason": "in-window branch targets 0.0% < 40% (targets do not cohere)"
+      },
+      {
+        "control": "payload-1-head@0x10400",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9819,
+        "branches": 15,
+        "in_segment_rate": 0.6,
+        "reason": "engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+      },
+      {
+        "control": "bulk-tail-head@0x1FE000",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.6875,
+        "branches": 30,
+        "in_segment_rate": 0.0,
+        "reason": "validity 68.8% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "bulk-tail-head@0x1FE000",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.6094,
+        "branches": 27,
+        "in_segment_rate": 0.0,
+        "reason": "validity 60.9% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "bulk-tail-head@0x1FE000",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.6693,
+        "branches": 25,
+        "in_segment_rate": 0.0,
+        "reason": "validity 66.9% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "bulk-tail-head@0x1FE000",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9102,
+        "branches": 14,
+        "in_segment_rate": 0.0,
+        "reason": "in-window branch targets 0.0% < 40% (targets do not cohere)"
+      },
+      {
+        "control": "bulk-tail-head@0x1FE000",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9569,
+        "branches": 37,
+        "in_segment_rate": 0.5135,
+        "reason": "engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+      },
+      {
+        "control": "sphe-header@0xCBA000",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.2188,
+        "branches": 1,
+        "in_segment_rate": 1.0,
+        "reason": "dominant repeated 16-byte block 67% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "sphe-header@0xCBA000",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.2539,
+        "branches": 6,
+        "in_segment_rate": 0.5,
+        "reason": "dominant repeated 16-byte block 67% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "sphe-header@0xCBA000",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9309,
+        "branches": 1,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 67% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "sphe-header@0xCBA000",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.3125,
+        "branches": 0,
+        "in_segment_rate": 0.0,
+        "reason": "dominant repeated 16-byte block 67% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "sphe-header@0xCBA000",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.3229,
+        "branches": 1,
+        "in_segment_rate": 1.0,
+        "reason": "dominant repeated 16-byte block 67% >= 50% (structured ciphertext/table, not code)"
+      },
+      {
+        "control": "config-area@0x7E00",
+        "engine": "mips32-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.5938,
+        "branches": 21,
+        "in_segment_rate": 0.0,
+        "reason": "validity 59.4% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "config-area@0x7E00",
+        "engine": "mips32-be",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.6406,
+        "branches": 32,
+        "in_segment_rate": 0.0,
+        "reason": "validity 64.1% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "config-area@0x7E00",
+        "engine": "mips32-micro-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.6885,
+        "branches": 19,
+        "in_segment_rate": 0.0,
+        "reason": "validity 68.8% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "config-area@0x7E00",
+        "engine": "arm-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.8789,
+        "branches": 15,
+        "in_segment_rate": 0.0,
+        "reason": "validity 87.9% < 90% (not a dense instruction stream)"
+      },
+      {
+        "control": "config-area@0x7E00",
+        "engine": "thumb-le",
+        "expect": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "valid_rate": 0.9627,
+        "branches": 38,
+        "in_segment_rate": 0.6316,
+        "reason": "engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+      }
+    ],
+    "total": 50,
+    "passed": 50,
+    "all_passed": true
+  },
+  "random_bands": {
+    "seed": "0x50A5E",
+    "windows_per_engine": 256,
+    "engines": {
+      "mips32-le": {
+        "n": 256,
+        "valid_mean": 0.6158,
+        "valid_max": 0.7031,
+        "in_window_mean": 0.0047,
+        "in_window_max": 0.5,
+        "gate_passes": 0
+      },
+      "mips32-be": {
+        "n": 256,
+        "valid_mean": 0.6171,
+        "valid_max": 1.0,
+        "in_window_mean": 0.0022,
+        "in_window_max": 0.0714,
+        "gate_passes": 0
+      },
+      "mips32-micro-le": {
+        "n": 256,
+        "valid_mean": 0.6859,
+        "valid_max": 1.0,
+        "in_window_mean": 0.0,
+        "in_window_max": 0.0,
+        "gate_passes": 0
+      },
+      "arm-le": {
+        "n": 256,
+        "valid_mean": 0.8664,
+        "valid_max": 1.0,
+        "in_window_mean": 0.0,
+        "in_window_max": 0.0,
+        "gate_passes": 0
+      },
+      "thumb-le": {
+        "n": 256,
+        "valid_mean": 0.9406,
+        "valid_max": 0.9775,
+        "in_window_mean": 0.5796,
+        "in_window_max": 0.766,
+        "gate_passes": 0
+      }
+    },
+    "all_rejected": true
+  },
+  "signature_rescan": {
+    "slices": 16,
+    "decoded_outputs": 0,
+    "executable_hits": [],
+    "hits_total": 0,
+    "short_magic_noise": [
+      {
+        "slice": "segment:head-block-2",
+        "signature": "PE-MZ",
+        "hits": 1,
+        "expected_random": 0.3
+      },
+      {
+        "slice": "segment:config-area",
+        "signature": "PE-MZ",
+        "hits": 1,
+        "expected_random": 0.5
+      },
+      {
+        "slice": "segment:payload-1",
+        "signature": "PE-MZ",
+        "hits": 2,
+        "expected_random": 1.3733
+      },
+      {
+        "slice": "segment:payload-2",
+        "signature": "PE-MZ",
+        "hits": 3,
+        "expected_random": 1.3138
+      },
+      {
+        "slice": "segment:payload-3",
+        "signature": "PE-MZ",
+        "hits": 27,
+        "expected_random": 23.7982
+      },
+      {
+        "slice": "segment:bulk-tail",
+        "signature": "PE-MZ",
+        "hits": 177,
+        "expected_random": 171.6813
+      }
+    ],
+    "note": "only >= 4-byte executable magics count; 2-3 byte magics (PE-MZ) hit by chance in ciphertext and are reported as noise",
+    "per_slice": {
+      "segment:head-block-1": 0,
+      "segment:head-block-2": 0,
+      "segment:config-area": 0,
+      "segment:descriptor-record@0x0010000": 0,
+      "segment:payload-1": 0,
+      "segment:descriptor-record@0x0026400": 0,
+      "segment:payload-2": 0,
+      "segment:mid-payload": 0,
+      "segment:loader-record": 0,
+      "segment:metadata-block-1": 0,
+      "segment:descriptor-record@0x0080000": 0,
+      "segment:payload-3": 0,
+      "segment:bulk-tail": 0,
+      "segment:pre-header": 0,
+      "segment:sphe-header-area": 0,
+      "segment:container-trailer": 0
+    }
+  },
+  "front_block_scan": {
+    "front_block_bytes": 416,
+    "whole_block_offset": null,
+    "block16_hits": [],
+    "longest_raw_match": 0,
+    "longest_raw_match_offset": null,
+    "byteswap32_head_absent": true
+  },
+  "anchors": {
+    "prologue": [
+      {
+        "segment": "head-block-1",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 198,
+        "chance_addiu_sp_sp": 0.003
+      },
+      {
+        "segment": "head-block-2",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 4916,
+        "chance_addiu_sp_sp": 0.075
+      },
+      {
+        "segment": "config-area",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 8192,
+        "chance_addiu_sp_sp": 0.125
+      },
+      {
+        "segment": "descriptor-record@0x0010000",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 256,
+        "chance_addiu_sp_sp": 0.004
+      },
+      {
+        "segment": "payload-1",
+        "jr_ra": 0,
+        "addiu_sp_sp": 1,
+        "sw_ra": 0,
+        "words": 22500,
+        "chance_addiu_sp_sp": 0.343
+      },
+      {
+        "segment": "descriptor-record@0x0026400",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 256,
+        "chance_addiu_sp_sp": 0.004
+      },
+      {
+        "segment": "payload-2",
+        "jr_ra": 0,
+        "addiu_sp_sp": 1,
+        "sw_ra": 1,
+        "words": 21526,
+        "chance_addiu_sp_sp": 0.328
+      },
+      {
+        "segment": "mid-payload",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 1,
+        "words": 25502,
+        "chance_addiu_sp_sp": 0.389
+      },
+      {
+        "segment": "loader-record",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 32,
+        "chance_addiu_sp_sp": 0.0
+      },
+      {
+        "segment": "metadata-block-1",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 19,
+        "chance_addiu_sp_sp": 0.0
+      },
+      {
+        "segment": "descriptor-record@0x0080000",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 1024,
+        "chance_addiu_sp_sp": 0.016
+      },
+      {
+        "segment": "payload-3",
+        "jr_ra": 0,
+        "addiu_sp_sp": 6,
+        "sw_ra": 4,
+        "words": 389910,
+        "chance_addiu_sp_sp": 5.95
+      },
+      {
+        "segment": "bulk-tail",
+        "jr_ra": 0,
+        "addiu_sp_sp": 49,
+        "sw_ra": 39,
+        "words": 2812826,
+        "chance_addiu_sp_sp": 42.92
+      },
+      {
+        "segment": "pre-header",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 322,
+        "chance_addiu_sp_sp": 0.005
+      },
+      {
+        "segment": "sphe-header-area",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 2048,
+        "chance_addiu_sp_sp": 0.031
+      },
+      {
+        "segment": "container-trailer",
+        "jr_ra": 0,
+        "addiu_sp_sp": 0,
+        "sw_ra": 0,
+        "words": 4,
+        "chance_addiu_sp_sp": 0.0
+      }
+    ],
+    "strings": [
+      {
+        "anchor": "tftp-upgrade-url",
+        "occurrences": 2,
+        "offsets": [
+          "0x007F01E",
+          "0x0CBA102"
+        ]
+      },
+      {
+        "anchor": "demo-1500-sunmedia",
+        "occurrences": 2,
+        "offsets": [
+          "0x007F056",
+          "0x0CBA13A"
+        ]
+      },
+      {
+        "anchor": "sphe15-marker",
+        "occurrences": 1,
+        "offsets": [
+          "0x0CBA000"
+        ]
+      },
+      {
+        "anchor": "loader-tag",
+        "occurrences": 1,
+        "offsets": [
+          "0x0054A78"
+        ]
+      }
+    ],
+    "pointer_census": {
+      "rows": [
+        {
+          "segment": "head-block-2",
+          "va_singles": 11,
+          "file_singles": 5,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "config-area",
+          "va_singles": 18,
+          "file_singles": 6,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "descriptor-record@0x0010000",
+          "va_singles": 1,
+          "file_singles": 4,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "payload-1",
+          "va_singles": 112,
+          "file_singles": 16,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "descriptor-record@0x0026400",
+          "va_singles": 2,
+          "file_singles": 7,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "payload-2",
+          "va_singles": 77,
+          "file_singles": 18,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "mid-payload",
+          "va_singles": 99,
+          "file_singles": 19,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "loader-record",
+          "va_singles": 0,
+          "file_singles": 4,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "descriptor-record@0x0080000",
+          "va_singles": 4,
+          "file_singles": 11,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "payload-3",
+          "va_singles": 1657,
+          "file_singles": 313,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "bulk-tail",
+          "va_singles": 11729,
+          "file_singles": 2153,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "pre-header",
+          "va_singles": 1,
+          "file_singles": 0,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        },
+        {
+          "segment": "sphe-header-area",
+          "va_singles": 0,
+          "file_singles": 5,
+          "va_runs_ge4": 0,
+          "file_runs_ge4": 0
+        }
+      ],
+      "va_runs_ge4": [],
+      "file_runs_ge4": [],
+      "va_singles": 13711,
+      "file_singles": 2561,
+      "words": 3289531,
+      "chance_va_singles": 13470.0,
+      "chance_file_singles": 2556.8,
+      "chance_va_runs_ge4": 0.000925
+    },
+    "vectors": [
+      {
+        "name": "mips-reset-kseg1",
+        "address": "0xBFC00000",
+        "note": "boot ROM window; no bytes in this image"
+      },
+      {
+        "name": "mips-reset-kseg0",
+        "address": "0x80000000",
+        "note": "RAM reset alias; no payload covers [0x80000000,0x80010000)"
+      },
+      {
+        "name": "mips-tlb-refill",
+        "address": "0x80000000",
+        "note": "TLB refill vector; same unmapped page"
+      },
+      {
+        "name": "mips-general-exception",
+        "address": "0x80000180",
+        "note": "general exception vector; same unmapped page"
+      }
+    ]
+  },
+  "project": {
+    "schema": "thdpl/disassembly-project/v1",
+    "project_name": "firmware",
+    "artifact": {
+      "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+      "size_bytes": 13352976,
+      "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+    },
+    "ghidra": {
+      "gpr_path": "analysis/firmware.gpr",
+      "status": "not-materialized-here",
+      "reason": "this analysis environment has no JVM/Ghidra; the project is defined here in full and materialised on a Ghidra host with the recipe in reports/executable-map.md §6",
+      "equivalent": "analysis/firmware-project.json (this file)",
+      "script": "analysis/ghidra_load.py"
+    },
+    "language": {
+      "ghidra_id": "MIPS:LE:32:default",
+      "processor": "MIPS",
+      "endian": "little",
+      "bits": 32,
+      "instruction_width": 4,
+      "confidence": "probable (PHASE 02: documented MIPS 24KEc family, little-endian container; no decoded stream yet)"
+    },
+    "fallback_languages": [
+      {
+        "ghidra_id": "MIPS:BE:32:default",
+        "why": "completeness control"
+      },
+      {
+        "ghidra_id": "MIPS:LE:32:micro",
+        "why": "compressed-ISA control (engine cannot nominate: see capability limitations)"
+      },
+      {
+        "ghidra_id": "ARM:LE:32:v5t",
+        "why": "PHASE 02 demoted ARM hypothesis"
+      },
+      {
+        "ghidra_id": "ARM:LE:32:v7",
+        "why": "H.265-era SoC alternative"
+      }
+    ],
+    "loader": {
+      "kind": "raw-binary",
+      "note": "no ELF/loader semantics exist in this image (PHASE 02 §8); each memory block below is initialised from its file range only after PHASE 04 unblocks the transform"
+    },
+    "memory_blocks": [
+      {
+        "name": "payload-1",
+        "file_offset": "0x0010400",
+        "file_length": "0x0015F90",
+        "base_address": "0x8FF00000",
+        "length": "0x0015F90",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "encoded-no-bytes",
+        "transform": "ecb-block-cipher",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": "PHASE 04: ECB key unknown"
+      },
+      {
+        "name": "payload-2",
+        "file_offset": "0x0026800",
+        "file_length": "0x0015058",
+        "base_address": "0x81600000",
+        "length": "0x002F460",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "encoded-no-bytes",
+        "transform": "undetermined-encoded",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": "PHASE 04: undetermined encoding"
+      },
+      {
+        "name": "mid-payload",
+        "file_offset": "0x003BC00",
+        "file_length": "0x0018E78",
+        "base_address": "0x816B8B40",
+        "length": "0x003EE18",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "encoded-no-bytes",
+        "transform": "undetermined-encoded",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": "PHASE 04: undetermined encoding"
+      },
+      {
+        "name": "payload-3",
+        "file_offset": "0x0081000",
+        "file_length": "0x017CC58",
+        "base_address": "0x80010000",
+        "length": "0x03E5538",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "encoded-no-bytes",
+        "transform": "undetermined-encoded",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": "PHASE 04: undetermined encoding"
+      },
+      {
+        "name": "bulk-tail",
+        "file_offset": "0x01FE000",
+        "file_length": "0x0ABAE68",
+        "base_address": "0x81EBC170",
+        "length": "0x3EAB290",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "encoded-no-bytes",
+        "transform": "undetermined-encoded",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": "PHASE 04: undetermined encoding"
+      },
+      {
+        "name": "pre-header",
+        "file_offset": "0x0CB9000",
+        "file_length": "0x0000508",
+        "base_address": "0x85D67400",
+        "length": "0x0000400",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "encoded-no-bytes",
+        "transform": "ecb-block-cipher",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": "PHASE 04: ECB key unknown"
+      },
+      {
+        "name": "sphe-header-area",
+        "file_offset": "0x0CBA000",
+        "file_length": "0x0002000",
+        "base_address": "0x9E000000",
+        "length": "0x0002000",
+        "permissions": "r-x",
+        "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+        "init_state": "plaintext-bytes-available",
+        "transform": "none-plaintext",
+        "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+        "blocker": ""
+      }
+    ],
+    "container_file_block": {
+      "name": "container-image",
+      "base_address": "0x00000000",
+      "length": "0x0CBC010",
+      "permissions": "r--",
+      "note": "whole file for file-offset analysis; not a runtime mapping"
+    },
+    "entry_candidates": [
+      {
+        "address": "0x8FF00000",
+        "segment": "payload-1",
+        "rank": 1,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      },
+      {
+        "address": "0x80010000",
+        "segment": "payload-3",
+        "rank": 2,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      },
+      {
+        "address": "0x81600000",
+        "segment": "payload-2",
+        "rank": 3,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      },
+      {
+        "address": "0x816B8B40",
+        "segment": "mid-payload",
+        "rank": 4,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      },
+      {
+        "address": "0x81EBC170",
+        "segment": "bulk-tail",
+        "rank": 5,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      },
+      {
+        "address": "0x85D67400",
+        "segment": "pre-header",
+        "rank": 6,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      },
+      {
+        "address": "0x9E000000",
+        "segment": "sphe-header-area",
+        "rank": 7,
+        "confidence": "unresolved (no decoded instruction stream)",
+        "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+      }
+    ],
+    "vectors": [
+      {
+        "name": "mips-reset-kseg1",
+        "address": "0xBFC00000",
+        "note": "boot ROM window; no bytes in this image"
+      },
+      {
+        "name": "mips-reset-kseg0",
+        "address": "0x80000000",
+        "note": "RAM reset alias; no payload covers [0x80000000,0x80010000)"
+      },
+      {
+        "name": "mips-tlb-refill",
+        "address": "0x80000000",
+        "note": "TLB refill vector; same unmapped page"
+      },
+      {
+        "name": "mips-general-exception",
+        "address": "0x80000180",
+        "note": "general exception vector; same unmapped page"
+      }
+    ],
+    "string_anchors": [
+      {
+        "anchor": "tftp-upgrade-url",
+        "occurrences": 2,
+        "offsets": [
+          "0x007F01E",
+          "0x0CBA102"
+        ]
+      },
+      {
+        "anchor": "demo-1500-sunmedia",
+        "occurrences": 2,
+        "offsets": [
+          "0x007F056",
+          "0x0CBA13A"
+        ]
+      },
+      {
+        "anchor": "sphe15-marker",
+        "occurrences": 1,
+        "offsets": [
+          "0x0CBA000"
+        ]
+      },
+      {
+        "anchor": "loader-tag",
+        "occurrences": 1,
+        "offsets": [
+          "0x0054A78"
+        ]
+      }
+    ],
+    "confirmed_code_ranges": [],
+    "candidate_code_ranges": [],
+    "capability_limitations": {
+      "mips32-micro-le": "capstone returns raw branch offsets for microMIPS conditional branches, so target coherence cannot be computed (in-window rate measures 0 on random data and on known code) while random-data validity reaches 1.0000",
+      "thumb-le": "random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+    },
+    "blockers": [
+      "PHASE 04: four ECB regions need the AES/vendor key",
+      "PHASE 04: five undetermined regions need the vendor packer or a same-format sample",
+      "entry point unresolved until a payload decodes"
+    ]
+  },
+  "checks": [
+    {
+      "check": "segments-match-phase04-geometry",
+      "expected": "16 segments",
+      "observed": "16",
+      "passed": true
+    },
+    {
+      "check": "regime-verdicts-match-committed-phase04",
+      "expected": "all 16 verdicts equal to reports/transform-pipeline.json",
+      "observed": "0 mismatches",
+      "passed": true
+    },
+    {
+      "check": "map-rows-tile-image",
+      "expected": "contiguous non-overlapping rows covering 0x0CBC010 bytes",
+      "observed": "32 rows ending at 0x0CBC010",
+      "passed": true
+    },
+    {
+      "check": "padding-rows-are-uniform",
+      "expected": "every padding row is a single repeated byte",
+      "observed": "0 non-uniform",
+      "passed": true
+    },
+    {
+      "check": "internal-padding-splits-respect-minimum",
+      "expected": "every segment-padding row >= 64 bytes",
+      "observed": "0 too small",
+      "passed": true
+    },
+    {
+      "check": "phase01-padding-covered-by-phase05",
+      "expected": "every PHASE 01 zero-fill / erased-flash byte is padding here too, except the documented loader-record tail [0x54AC7,0x54AF8)",
+      "observed": "13 ranges checked, uncovered=[('0x0054AC7', '0x0000031')]",
+      "passed": true,
+      "note": "granularity differs by design: PHASE 01 keeps descriptor tables in one row, PHASE 05 splits their >= 64 B erased tails into padding rows (finer, never wider); the loader-record tail is the one byte-range the two conventions classify differently"
+    },
+    {
+      "check": "executable-signature-rescan-zero",
+      "expected": "0 executable-class signatures in every carved slice and decoded output",
+      "observed": "0 hits over 16 slices",
+      "passed": true
+    },
+    {
+      "check": "known-front-block-absent-whole-image",
+      "expected": "no 416-byte / 16-byte block of the public TrID boot code in the image",
+      "observed": "whole=None blocks16=0 longest_raw=0B",
+      "passed": true
+    },
+    {
+      "check": "sweep-covers-every-content-row",
+      "expected": "every non-padding row has >= 1 scored window",
+      "observed": "0 unscored",
+      "passed": true
+    },
+    {
+      "check": "gate-selftest-all-controls-pass",
+      "expected": "every positive control nominated and every negative rejected, under every engine",
+      "observed": "50/50 passed",
+      "passed": true
+    },
+    {
+      "check": "known-code-nominates-under-primary-engine",
+      "expected": "front block and synthetic function are candidates under mips32-le",
+      "observed": "2/2 candidate",
+      "passed": true
+    },
+    {
+      "check": "wrong-engines-reject-known-code",
+      "expected": "mips32-be / micro / arm / thumb reject both known-code controls",
+      "observed": "8/8 rejected",
+      "passed": true
+    },
+    {
+      "check": "random-band-control-all-rejected",
+      "expected": "0 gate passes across the seeded random band",
+      "observed": "all_rejected=True",
+      "passed": true
+    },
+    {
+      "check": "no-candidate-code-ranges",
+      "expected": "0",
+      "observed": "0",
+      "passed": true
+    },
+    {
+      "check": "no-code-row-without-gate-pass",
+      "expected": "rows labelled candidate-code == candidate windows",
+      "observed": "0 rows vs 0 windows",
+      "passed": true
+    },
+    {
+      "check": "return-instruction-absent-everywhere",
+      "expected": "jr ra (0x03E00008) count == 0 in every segment",
+      "observed": "0",
+      "passed": true
+    },
+    {
+      "check": "prologue-words-at-chance",
+      "expected": "addiu sp,sp count <= max(4, 3x chance) in every segment",
+      "observed": "0 over expectation",
+      "passed": true
+    },
+    {
+      "check": "no-va-pointer-runs-outside-structures",
+      "expected": "aligned runs of >= 4 load-window dwords only inside parsed structures",
+      "observed": "0 stray",
+      "passed": true
+    },
+    {
+      "check": "loader-file-offset-cross-references",
+      "expected": "LOADER record still references descriptor offsets 0x10000 / 0x80000",
+      "observed": "True",
+      "passed": true
+    },
+    {
+      "check": "string-anchors-rederive",
+      "expected": "{'tftp-upgrade-url': 2, 'demo-1500-sunmedia': 2, 'sphe15-marker': 1, 'loader-tag': 1}",
+      "observed": "{'tftp-upgrade-url': 2, 'demo-1500-sunmedia': 2, 'sphe15-marker': 1, 'loader-tag': 1}",
+      "passed": true
+    },
+    {
+      "check": "project-blocks-match-lma-geometry",
+      "expected": "7 memory blocks at their descriptor LMAs",
+      "observed": "ok",
+      "passed": true
+    },
+    {
+      "check": "project-language-matches-phase02",
+      "expected": "MIPS:LE:32:default, little endian, 4-byte instructions",
+      "observed": "MIPS:LE:32:default, little, width=4",
+      "passed": true
+    },
+    {
+      "check": "every-row-has-isa-confidence-evidence",
+      "expected": "all rows documented",
+      "observed": "0 incomplete",
+      "passed": true
+    },
+    {
+      "check": "va-mapping-has-basis",
+      "expected": "va_start present iff va_basis non-empty",
+      "observed": "0 inconsistent",
+      "passed": true
+    },
+    {
+      "check": "engine-capabilities-documented",
+      "expected": "mips32-micro-le and thumb-le carry measured nomination limitations",
+      "observed": "['mips32-micro-le', 'thumb-le']",
+      "passed": true
+    },
+    {
+      "check": "sweep-geometry",
+      "expected": "window=1024 stride=512",
+      "observed": "window=1024 stride=512",
+      "passed": true
+    },
+    {
+      "check": "gate-thresholds-calibrated",
+      "expected": "valid>=0.90, in-window>=0.40, branches>=6, dominance<0.50",
+      "observed": "valid>=0.9, in-window>=0.4, branches>=6, dominance<0.5",
+      "passed": true
+    }
+  ],
+  "summary": {
+    "rows": 32,
+    "bytes": 13352976,
+    "by_classification": {
+      "container-header": 2,
+      "container-metadata": 1,
+      "container-structure": 5,
+      "encoded-ecb": 4,
+      "encoded-undetermined": 5,
+      "padding-ff": 12,
+      "padding-zero": 3
+    },
+    "by_code_status": {
+      "blocked-pending-decode": 9,
+      "no-code-evidence": 8,
+      "not-code-padding": 15
+    },
+    "content_rows_scored": 17,
+    "windows_scored": 25673,
+    "windows_skipped_padding": 407,
+    "engines": 5,
+    "candidates": 0,
+    "exemplars": 8,
+    "controls_passed": 50,
+    "controls_total": 50,
+    "random_band_all_rejected": true,
+    "load_windows": 7,
+    "memory_blocks": 7,
+    "signature_hits": 0,
+    "front_block_longest_match": 0,
+    "checks": 27,
+    "checks_failed": 0
+  }
+}

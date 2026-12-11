@@ -1,0 +1,30 @@
+; PHASE 05 disassembly listing -- near-miss window at 0x04F5800 (bulk-tail, 5/5 anchors passed)
+; source      : bin/TroyHDPlatinum_v1_3_0.bin
+; engine      : thumb-le (ARM32 Thumb-state little-endian (Ghidra: ARM:LE:32:v5t thumb) -- PHASE 02 fallback)
+; file range  : 0x04F5800..0x04F5C00 (1024 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : REJECTED -- engine cannot nominate candidates: random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)
+;
+; file_offset  va           bytes              instruction
+0x004F5800  -            4B BB              cbnz r3, #0x4f5856
+0x004F5802  -            E1 81              strh r1, [r4, #0xe]
+0x004F5804  -            05 2D              cmp r5, #5
+0x004F5806  -            AB BE              bkpt #0xab
+0x004F5808  -            4C BA              rev16 r4, r1
+0x004F580A  -            D5 A5              adr r5, #0x354
+0x004F580C  -            D3 C9              ldm r1, {r0, r1, r4, r6, r7}
+0x004F580E  -            FF 5F              ldrsh r7, [r7, r7]
+0x004F5810  -            39 E5              b #0x4f5286
+0x004F5812  -            DA 8F              ldrh r2, [r3, #0x3e]
+0x004F5814  -            10 97              str r7, [sp, #0x40]
+0x004F5816  -            FF 42              cmn r7, r7
+0x004F5818  -            68 2B              cmp r3, #0x68
+0x004F581A  -            F9 E8 C6 8B        ldrd r8, fp, [sb], #0x318
+0x004F581E  -            66 8B              ldrh r6, [r4, #0x1a]
+0x004F5820  -            2A BB              cbnz r2, #0x4f586e
+0x004F5822  -            55 CB              ldm r3!, {r0, r2, r4, r6}
+0x004F5824  -            66 8B              ldrh r6, [r4, #0x1a]
+0x004F5826  -            7A AE              add r6, sp, #0x1e8
+0x004F5828  -            C1 1F              subs r1, r0, #7
+0x004F582A  -            87 5D              ldrb r7, [r0, r6]
+0x004F582C  -            36 A6              adr r6, #0xd8

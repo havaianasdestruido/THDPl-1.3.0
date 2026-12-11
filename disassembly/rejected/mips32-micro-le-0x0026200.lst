@@ -1,0 +1,9 @@
+; PHASE 05 disassembly listing -- near-miss window at 0x0026200 (descriptor-record@0x0026400, 3/5 anchors passed)
+; source      : bin/TroyHDPlatinum_v1_3_0.bin
+; engine      : mips32-micro-le (microMIPS32 little-endian (Ghidra: MIPS:LE:32:micro) -- compressed-ISA control)
+; file range  : 0x0026200..0x0026600 (1024 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : REJECTED -- validity 82.5% < 90% (not a dense instruction stream)
+;
+; file_offset  va           bytes              instruction
+0x00026200  -            55 6D              addiur1sp $v0, 0xa8

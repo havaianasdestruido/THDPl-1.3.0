@@ -1,0 +1,11 @@
+; PHASE 05 disassembly listing -- near-miss window at 0x0010400 (payload-1, 4/5 anchors passed)
+; source      : bin/TroyHDPlatinum_v1_3_0.bin
+; engine      : arm-le (ARM32 ARM-state little-endian (Ghidra: ARM:LE:32:v5t) -- PHASE 02 fallback)
+; file range  : 0x0010400..0x0010800 (1024 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : REJECTED -- in-window branch targets 0.0% < 40% (targets do not cohere)
+;
+; file_offset  va           bytes              instruction
+0x00010400  -            A4 5C 8C 1C        stcne p12, c5, [ip], {0xa4}
+0x00010404  -            83 A9 71 27        ldrbhs sl, [r1, -r3, lsl #19]!
+0x00010408  -            61 34 56 4F        svcmi #0x563461

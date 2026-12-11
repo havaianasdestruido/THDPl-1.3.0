@@ -1,0 +1,262 @@
+{
+  "schema": "thdpl/disassembly-project/v1",
+  "project_name": "firmware",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "size_bytes": 13352976,
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "ghidra": {
+    "gpr_path": "analysis/firmware.gpr",
+    "status": "not-materialized-here",
+    "reason": "this analysis environment has no JVM/Ghidra; the project is defined here in full and materialised on a Ghidra host with the recipe in reports/executable-map.md §6",
+    "equivalent": "analysis/firmware-project.json (this file)",
+    "script": "analysis/ghidra_load.py"
+  },
+  "language": {
+    "ghidra_id": "MIPS:LE:32:default",
+    "processor": "MIPS",
+    "endian": "little",
+    "bits": 32,
+    "instruction_width": 4,
+    "confidence": "probable (PHASE 02: documented MIPS 24KEc family, little-endian container; no decoded stream yet)"
+  },
+  "fallback_languages": [
+    {
+      "ghidra_id": "MIPS:BE:32:default",
+      "why": "completeness control"
+    },
+    {
+      "ghidra_id": "MIPS:LE:32:micro",
+      "why": "compressed-ISA control (engine cannot nominate: see capability limitations)"
+    },
+    {
+      "ghidra_id": "ARM:LE:32:v5t",
+      "why": "PHASE 02 demoted ARM hypothesis"
+    },
+    {
+      "ghidra_id": "ARM:LE:32:v7",
+      "why": "H.265-era SoC alternative"
+    }
+  ],
+  "loader": {
+    "kind": "raw-binary",
+    "note": "no ELF/loader semantics exist in this image (PHASE 02 §8); each memory block below is initialised from its file range only after PHASE 04 unblocks the transform"
+  },
+  "memory_blocks": [
+    {
+      "name": "payload-1",
+      "file_offset": "0x0010400",
+      "file_length": "0x0015F90",
+      "base_address": "0x8FF00000",
+      "length": "0x0015F90",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "encoded-no-bytes",
+      "transform": "ecb-block-cipher",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": "PHASE 04: ECB key unknown"
+    },
+    {
+      "name": "payload-2",
+      "file_offset": "0x0026800",
+      "file_length": "0x0015058",
+      "base_address": "0x81600000",
+      "length": "0x002F460",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "encoded-no-bytes",
+      "transform": "undetermined-encoded",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": "PHASE 04: undetermined encoding"
+    },
+    {
+      "name": "mid-payload",
+      "file_offset": "0x003BC00",
+      "file_length": "0x0018E78",
+      "base_address": "0x816B8B40",
+      "length": "0x003EE18",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "encoded-no-bytes",
+      "transform": "undetermined-encoded",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": "PHASE 04: undetermined encoding"
+    },
+    {
+      "name": "payload-3",
+      "file_offset": "0x0081000",
+      "file_length": "0x017CC58",
+      "base_address": "0x80010000",
+      "length": "0x03E5538",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "encoded-no-bytes",
+      "transform": "undetermined-encoded",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": "PHASE 04: undetermined encoding"
+    },
+    {
+      "name": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "file_length": "0x0ABAE68",
+      "base_address": "0x81EBC170",
+      "length": "0x3EAB290",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "encoded-no-bytes",
+      "transform": "undetermined-encoded",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": "PHASE 04: undetermined encoding"
+    },
+    {
+      "name": "pre-header",
+      "file_offset": "0x0CB9000",
+      "file_length": "0x0000508",
+      "base_address": "0x85D67400",
+      "length": "0x0000400",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "encoded-no-bytes",
+      "transform": "ecb-block-cipher",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": "PHASE 04: ECB key unknown"
+    },
+    {
+      "name": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "file_length": "0x0002000",
+      "base_address": "0x9E000000",
+      "length": "0x0002000",
+      "permissions": "r-x",
+      "permission_basis": "provisional: PHASE 02 probable MIPS32 payload window; write permission withheld because no bytes are loaded yet",
+      "init_state": "plaintext-bytes-available",
+      "transform": "none-plaintext",
+      "va_basis": "descriptor/sub-entry LMA field (probable, PHASE 02 §7)",
+      "blocker": ""
+    }
+  ],
+  "container_file_block": {
+    "name": "container-image",
+    "base_address": "0x00000000",
+    "length": "0x0CBC010",
+    "permissions": "r--",
+    "note": "whole file for file-offset analysis; not a runtime mapping"
+  },
+  "entry_candidates": [
+    {
+      "address": "0x8FF00000",
+      "segment": "payload-1",
+      "rank": 1,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    },
+    {
+      "address": "0x80010000",
+      "segment": "payload-3",
+      "rank": 2,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    },
+    {
+      "address": "0x81600000",
+      "segment": "payload-2",
+      "rank": 3,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    },
+    {
+      "address": "0x816B8B40",
+      "segment": "mid-payload",
+      "rank": 4,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    },
+    {
+      "address": "0x81EBC170",
+      "segment": "bulk-tail",
+      "rank": 5,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    },
+    {
+      "address": "0x85D67400",
+      "segment": "pre-header",
+      "rank": 6,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    },
+    {
+      "address": "0x9E000000",
+      "segment": "sphe-header-area",
+      "rank": 7,
+      "confidence": "unresolved (no decoded instruction stream)",
+      "basis": "PHASE 02 §4 ranking: identity-ratio top-of-DRAM window first, then the main 0x80010000 body; no vector table exists yet"
+    }
+  ],
+  "vectors": [
+    {
+      "name": "mips-reset-kseg1",
+      "address": "0xBFC00000",
+      "note": "boot ROM window; no bytes in this image"
+    },
+    {
+      "name": "mips-reset-kseg0",
+      "address": "0x80000000",
+      "note": "RAM reset alias; no payload covers [0x80000000,0x80010000)"
+    },
+    {
+      "name": "mips-tlb-refill",
+      "address": "0x80000000",
+      "note": "TLB refill vector; same unmapped page"
+    },
+    {
+      "name": "mips-general-exception",
+      "address": "0x80000180",
+      "note": "general exception vector; same unmapped page"
+    }
+  ],
+  "string_anchors": [
+    {
+      "anchor": "tftp-upgrade-url",
+      "occurrences": 2,
+      "offsets": [
+        "0x007F01E",
+        "0x0CBA102"
+      ]
+    },
+    {
+      "anchor": "demo-1500-sunmedia",
+      "occurrences": 2,
+      "offsets": [
+        "0x007F056",
+        "0x0CBA13A"
+      ]
+    },
+    {
+      "anchor": "sphe15-marker",
+      "occurrences": 1,
+      "offsets": [
+        "0x0CBA000"
+      ]
+    },
+    {
+      "anchor": "loader-tag",
+      "occurrences": 1,
+      "offsets": [
+        "0x0054A78"
+      ]
+    }
+  ],
+  "confirmed_code_ranges": [],
+  "candidate_code_ranges": [],
+  "capability_limitations": {
+    "mips32-micro-le": "capstone returns raw branch offsets for microMIPS conditional branches, so target coherence cannot be computed (in-window rate measures 0 on random data and on known code) while random-data validity reaches 1.0000",
+    "thumb-le": "random-data validity reaches 1.0000 (measured 43/20000 windows at >=0.99) and thumb's +/-256-byte branch ranges pass the coherence anchor by chance (random in-window mean 0.57)"
+  },
+  "blockers": [
+    "PHASE 04: four ECB regions need the AES/vendor key",
+    "PHASE 04: five undetermined regions need the vendor packer or a same-format sample",
+    "entry point unresolved until a payload decodes"
+  ]
+}

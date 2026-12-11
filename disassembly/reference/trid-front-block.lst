@@ -1,0 +1,114 @@
+; PHASE 05 disassembly listing -- TrID SPHE15xx front block (positive control)
+; positive control: known little-endian MIPS boot code
+; gate: valid=1.000 branches=9 in_window=0.667 -> CANDIDATE
+; source      : EXTERNAL reference: TrID bin-sunmedia-fw-sphe15.trid.xml front block (416 bytes of family boot code) -- absent from this image, used only as the gate's positive control
+; engine      : mips32-le (MIPS32 little-endian (Ghidra: MIPS:LE:32:default) -- PHASE 02 primary hypothesis)
+; file range  : 0x0000000..0x00001A0 (416 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : CANDIDATE -- all anchors agree (validity, control-flow coherence)
+;
+; file_offset  va           bytes              instruction
+0x00000000  -            B5 6F 00 24        addiu $zero, $zero, 0x6fb5
+0x00000004  -            19 08 1A 3C        lui $k0, 0x819
+0x00000008  -            11 20 5A 37        ori $k0, $k0, 0x2011
+0x0000000C  -            53 55 1A 3C        lui $k0, 0x5553
+0x00000010  -            4E 50 5A 37        ori $k0, $k0, 0x504e
+0x00000014  -            4C 55 1B 3C        lui $k1, 0x554c
+0x00000018  -            53 20 7B 37        ori $k1, $k1, 0x2053
+0x0000001C  -            46 6F 1A 3C        lui $k0, 0x6f46
+0x00000020  -            72 20 5A 37        ori $k0, $k0, 0x2072
+0x00000024  -            44 69 1B 3C        lui $k1, 0x6944
+0x00000028  -            76 78 7B 37        ori $k1, $k1, 0x7876
+0x0000002C  -            00 80 00 34        ori $zero, $zero, 0x8000
+0x00000030  -            00 B8 00 34        ori $zero, $zero, 0xb800
+0x00000034  -            00 60 1A 40        mfc0 $k0, $t4, 0
+0x00000038  -            C0 04 5A 7F        ext $k0, $k0, 0x13, 1
+0x0000003C  -            79 01 40 17        bnez $k0, 0x624
+0x00000040  -            00 00 00 00        nop
+0x00000044  -            00 48 80 40        mtc0 $zero, $t1, 0
+0x00000048  -            09 00 11 04        bal 0x70
+0x0000004C  -            00 00 00 00        nop
+0x00000050  -            57 01 00 10        b 0x5b0
+0x00000054  -            00 00 00 00        nop
+0x00000058  -            00 60 1A 40        mfc0 $k0, $t4, 0
+0x0000005C  -            C0 04 5A 7F        ext $k0, $k0, 0x13, 1
+0x00000060  -            7A 01 40 17        bnez $k0, 0x64c
+0x00000064  -            00 00 00 00        nop
+0x00000068  -            FC BF 1D 3C        lui $sp, 0xbffc
+0x0000006C  -            00 0E BD 37        ori $sp, $sp, 0xe00
+0x00000070  -            FE BF 1A 3C        lui $k0, 0xbffe
+0x00000074  -            10 02 5B 8F        lw $k1, 0x210($k0)
+0x00000078  -            80 03 01 3C        lui $at, 0x380
+0x0000007C  -            25 D8 61 03        or $k1, $k1, $at
+0x00000080  -            10 02 5B AF        sw $k1, 0x210($k0)
+0x00000084  -            84 02 5B 8F        lw $k1, 0x284($k0)
+0x00000088  -            80 03 01 3C        lui $at, 0x380
+0x0000008C  -            25 D8 61 03        or $k1, $k1, $at
+0x00000090  -            84 02 5B AF        sw $k1, 0x284($k0)
+0x00000094  -            AC 02 5B 8F        lw $k1, 0x2ac($k0)
+0x00000098  -            80 03 01 3C        lui $at, 0x380
+0x0000009C  -            25 D8 61 03        or $k1, $k1, $at
+0x000000A0  -            00 01 01 3C        lui $at, 0x100
+0x000000A4  -            26 D8 61 03        xor $k1, $k1, $at
+0x000000A8  -            AC 02 5B AF        sw $k1, 0x2ac($k0)
+0x000000AC  -            98 02 5B 8F        lw $k1, 0x298($k0)
+0x000000B0  -            80 03 01 3C        lui $at, 0x380
+0x000000B4  -            25 D8 61 03        or $k1, $k1, $at
+0x000000B8  -            08 00 E0 03        jr $ra
+0x000000BC  -            98 02 5B AF        sw $k1, 0x298($k0)
+0x000000C0  -            01 80 0A 40        mfc0 $t2, $s0, 1
+0x000000C4  -            C0 14 4B 7D        ext $t3, $t2, 0x13, 3
+0x000000C8  -            02 00 0E 24        addiu $t6, $zero, 2
+0x000000CC  -            04 58 6E 01        sllv $t3, $t6, $t3
+0x000000D0  -            80 15 4C 7D        ext $t4, $t2, 0x16, 3
+0x000000D4  -            40 00 0E 24        addiu $t6, $zero, 0x40
+0x000000D8  -            04 60 8E 01        sllv $t4, $t6, $t4
+0x000000DC  -            00 14 4D 7D        ext $t5, $t2, 0x10, 3
+0x000000E0  -            01 00 AD 21        addi $t5, $t5, 1
+0x000000E4  -            02 60 8D 71        mul $t4, $t4, $t5
+0x000000E8  -            00 80 0E 3C        lui $t6, 0x8000
+0x000000EC  -            00 E0 80 40        mtc0 $zero, $gp, 0
+0x000000F0  -            00 E8 80 40        mtc0 $zero, $sp, 0
+0x000000F4  -            21 78 80 01        move $t7, $t4
+0x000000F8  -            00 00 C8 BD        cache 8, ($t6)
+0x000000FC  -            FF FF EF 21        addi $t7, $t7, -1
+0x00000100  -            FD FF E0 15        bnez $t7, 0xf8
+0x00000104  -            20 70 CB 01        add $t6, $t6, $t3
+0x00000108  -            80 12 4B 7D        ext $t3, $t2, 0xa, 3
+0x0000010C  -            02 00 0E 24        addiu $t6, $zero, 2
+0x00000110  -            04 58 6E 01        sllv $t3, $t6, $t3
+0x00000114  -            40 13 4C 7D        ext $t4, $t2, 0xd, 3
+0x00000118  -            40 00 0E 24        addiu $t6, $zero, 0x40
+0x0000011C  -            04 60 8E 01        sllv $t4, $t6, $t4
+0x00000120  -            C0 11 4D 7D        ext $t5, $t2, 7, 3
+0x00000124  -            01 00 AD 21        addi $t5, $t5, 1
+0x00000128  -            02 60 8D 71        mul $t4, $t4, $t5
+0x0000012C  -            06 00 80 10        beqz $a0, 0x148
+0x00000130  -            00 80 0E 3C        lui $t6, 0x8000
+0x00000134  -            21 78 80 01        move $t7, $t4
+0x00000138  -            00 00 C1 BD        cache 1, ($t6)
+0x0000013C  -            FF FF EF 21        addi $t7, $t7, -1
+0x00000140  -            FD FF E0 15        bnez $t7, 0x138
+0x00000144  -            20 70 CB 01        add $t6, $t6, $t3
+0x00000148  -            00 80 0E 3C        lui $t6, 0x8000
+0x0000014C  -            00 E0 80 40        mtc0 $zero, $gp, 0
+0x00000150  -            00 E8 80 40        mtc0 $zero, $sp, 0
+0x00000154  -            02 E0 80 40        mtc0 $zero, $gp, 2
+0x00000158  -            02 E8 80 40        mtc0 $zero, $sp, 2
+0x0000015C  -            21 78 80 01        move $t7, $t4
+0x00000160  -            00 00 C9 BD        cache 9, ($t6)
+0x00000164  -            FF FF EF 21        addi $t7, $t7, -1
+0x00000168  -            FD FF E0 15        bnez $t7, 0x160
+0x0000016C  -            20 70 CB 01        add $t6, $t6, $t3
+0x00000170  -            06 00 80 14        bnez $a0, 0x18c
+0x00000174  -            00 00 00 00        nop
+0x00000178  -            00 80 1A 40        mfc0 $k0, $s0, 0
+0x0000017C  -            F8 FF 01 24        addiu $at, $zero, -8
+0x00000180  -            24 D0 41 03        and $k0, $k0, $at
+0x00000184  -            03 00 5A 37        ori $k0, $k0, 3
+0x00000188  -            00 80 9A 40        mtc0 $k0, $s0, 0
+0x0000018C  -            FF DF 08 3C        lui $t0, 0xdfff
+0x00000190  -            FF FF 08 35        ori $t0, $t0, 0xffff
+0x00000194  -            24 F8 E8 03        and $ra, $ra, $t0
+0x00000198  -            08 00 E0 03        jr $ra
+0x0000019C  -            00 00 00 00        nop

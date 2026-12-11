@@ -1,0 +1,9 @@
+; PHASE 05 disassembly listing -- near-miss window at 0x0008400 (config-area, 3/5 anchors passed)
+; source      : bin/TroyHDPlatinum_v1_3_0.bin
+; engine      : mips32-le (MIPS32 little-endian (Ghidra: MIPS:LE:32:default) -- PHASE 02 primary hypothesis)
+; file range  : 0x0008400..0x0008800 (1024 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : REJECTED -- validity 82.0% < 90% (not a dense instruction stream)
+;
+; file_offset  va           bytes              instruction
+0x00008400  -            A5 E0 76 E3        sc $s6, -0x1f5b($k1)

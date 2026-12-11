@@ -1,0 +1,57 @@
+; PHASE 05 disassembly listing -- near-miss window at 0x0080200 (descriptor-record@0x0080000, 3/5 anchors passed)
+; source      : bin/TroyHDPlatinum_v1_3_0.bin
+; engine      : mips32-micro-le (microMIPS32 little-endian (Ghidra: MIPS:LE:32:micro) -- compressed-ISA control)
+; file range  : 0x0080200..0x0080600 (1024 bytes)
+; va range    : - (no established runtime mapping for this range)
+; verdict     : REJECTED -- only 0 strict control-flow instructions < 6 (no coherent control flow)
+;
+; file_offset  va           bytes              instruction
+0x00080200  -            00 00 00 00        nop
+0x00080204  -            00 00 00 00        nop
+0x00080208  -            00 00 00 00        nop
+0x0008020C  -            00 00 00 00        nop
+0x00080210  -            00 00 00 00        nop
+0x00080214  -            00 00 00 00        nop
+0x00080218  -            02 00 00 80        sll $zero, $v0, 0x10
+0x0008021C  -            00 00 00 00        nop
+0x00080220  -            00 00 00 00        nop
+0x00080224  -            00 00 00 00        nop
+0x00080228  -            00 00 00 00        nop
+0x0008022C  -            00 00 00 00        nop
+0x00080230  -            00 00 00 00        nop
+0x00080234  -            02 00 00 80        sll $zero, $v0, 0x10
+0x00080238  -            00 00 00 00        nop
+0x0008023C  -            00 00 00 00        nop
+0x00080240  -            00 00 00 00        nop
+0x00080244  -            00 00 00 00        nop
+0x00080248  -            00 00 00 00        nop
+0x0008024C  -            00 00 00 00        nop
+0x00080250  -            02 00 00 80        sll $zero, $v0, 0x10
+0x00080254  -            00 00 00 00        nop
+0x00080258  -            00 00 00 00        nop
+0x0008025C  -            00 00 00 00        nop
+0x00080260  -            00 00 00 00        nop
+0x00080264  -            00 00 00 00        nop
+0x00080268  -            00 00 00 00        nop
+0x0008026C  -            02 00 00 80        sll $zero, $v0, 0x10
+0x00080270  -            00 00 00 00        nop
+0x00080274  -            00 00 00 00        nop
+0x00080278  -            00 00 00 00        nop
+0x0008027C  -            00 00 00 00        nop
+0x00080280  -            00 00 00 00        nop
+0x00080284  -            00 00 00 00        nop
+0x00080288  -            02 00 00 80        sll $zero, $v0, 0x10
+0x0008028C  -            00 00 00 00        nop
+0x00080290  -            00 00 00 00        nop
+0x00080294  -            00 00 00 00        nop
+0x00080298  -            00 00 00 00        nop
+0x0008029C  -            00 00 00 00        nop
+0x000802A0  -            00 00 00 00        nop
+0x000802A4  -            02 00 00 80        sll $zero, $v0, 0x10
+0x000802A8  -            00 00 00 00        nop
+0x000802AC  -            00 00 00 00        nop
+0x000802B0  -            00 00 00 00        nop
+0x000802B4  -            00 00 00 00        nop
+0x000802B8  -            00 00 00 00        nop
+0x000802BC  -            00 00 00 00        nop
+; ... 208 further instructions not shown (listing truncated at 48; range holds 256 decoded / 512 words)

@@ -1,0 +1,83 @@
+{
+  "schema": "thdpl/disassembly-manifest/v1",
+  "phase": "05",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "status": "blocked-no-decoded-executable-input",
+  "project_spec": "analysis/firmware-project.json",
+  "processor_language_id": "MIPS:LE:32:default",
+  "entry_point": null,
+  "entry_point_status": "unresolved",
+  "regions_considered": 16,
+  "candidate_payload_regions": 9,
+  "encoded_payload_candidates": 8,
+  "confirmed_executable_ranges": 0,
+  "mapped_memory_blocks": 0,
+  "instruction_count": 0,
+  "function_count": 0,
+  "vector_tables": [],
+  "jump_tables": [],
+  "relocations": [],
+  "cross_references": [],
+  "listings": [],
+  "blockers": [
+    {
+      "region": "head-block-1",
+      "file_offset": "0x0000000",
+      "file_length": "0x0000318",
+      "reason": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both"
+    },
+    {
+      "region": "head-block-2",
+      "file_offset": "0x0001000",
+      "file_length": "0x0004CD0",
+      "reason": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)"
+    },
+    {
+      "region": "config-area",
+      "file_offset": "0x0007E00",
+      "file_length": "0x0008000",
+      "reason": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)"
+    },
+    {
+      "region": "payload-1",
+      "file_offset": "0x0010400",
+      "file_length": "0x0015F90",
+      "reason": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)"
+    },
+    {
+      "region": "payload-2",
+      "file_offset": "0x0026800",
+      "file_length": "0x0015058",
+      "reason": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both"
+    },
+    {
+      "region": "mid-payload",
+      "file_offset": "0x003BC00",
+      "file_length": "0x0018E78",
+      "reason": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both"
+    },
+    {
+      "region": "payload-3",
+      "file_offset": "0x0081000",
+      "file_length": "0x017CC58",
+      "reason": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both"
+    },
+    {
+      "region": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "file_length": "0x0ABAE68",
+      "reason": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both"
+    },
+    {
+      "region": "pre-header",
+      "file_offset": "0x0CB9000",
+      "file_length": "0x0000508",
+      "reason": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)"
+    }
+  ],
+  "overall_blocker": "No decoded executable input exists. PHASE 04 reports every encoded range and the exact missing transform/key requirements; plaintext ranges are identified as structures or metadata."
+}

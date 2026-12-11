@@ -1,0 +1,139 @@
+{
+  "schema": "thdpl/disassembly-project/v1",
+  "phase": "05",
+  "project_name": "Troy HD Platinum v1.3.0",
+  "project_format": "declarative raw-binary project manifest (Ghidra-compatible settings)",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "status": "blocked-no-decoded-executable-input",
+  "processor": {
+    "language_id": "MIPS:LE:32:default",
+    "isa_candidate": "MIPS32, 24KE-class (MIPS32r2 + DSP ASE)",
+    "isa_confidence": "probable",
+    "cpu_variant_candidate": "MIPS32, 24KE-class (MIPS32r2 + DSP ASE)",
+    "endianness": "little",
+    "endianness_confidence": "probable",
+    "instruction_width_bytes": 4,
+    "instruction_width_confidence": "probable",
+    "compiler_spec_id": "default"
+  },
+  "loader": {
+    "format": "raw-binary",
+    "source_path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "source_sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "default_image_base": null,
+    "entry_point": null,
+    "entry_point_status": "unresolved",
+    "instruction_alignment_bytes": 4,
+    "auto_analysis_enabled": false
+  },
+  "candidate_load_windows": [
+    {
+      "region": "payload-3",
+      "file_offset": "0x0081000",
+      "file_length": "0x017CC58",
+      "load_address": "0x80010000",
+      "memory_size": "0x03E5538",
+      "load_end_exclusive": "0x803F5538",
+      "address_confidence": "probable",
+      "source_status": "blocked",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    },
+    {
+      "region": "payload-2",
+      "file_offset": "0x0026800",
+      "file_length": "0x0015058",
+      "load_address": "0x81600000",
+      "memory_size": "0x002F460",
+      "load_end_exclusive": "0x8162F460",
+      "address_confidence": "probable",
+      "source_status": "blocked",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    },
+    {
+      "region": "mid-payload",
+      "file_offset": "0x003BC00",
+      "file_length": "0x0018E78",
+      "load_address": "0x816B8B40",
+      "memory_size": "0x003EE18",
+      "load_end_exclusive": "0x816F7958",
+      "address_confidence": "probable",
+      "source_status": "blocked",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    },
+    {
+      "region": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "file_length": "0x0ABAE68",
+      "load_address": "0x81EBC170",
+      "memory_size": "0x3EAB290",
+      "load_end_exclusive": "0x85D67400",
+      "address_confidence": "probable",
+      "source_status": "blocked",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    },
+    {
+      "region": "pre-header",
+      "file_offset": "0x0CB9000",
+      "file_length": "0x0000508",
+      "load_address": "0x85D67400",
+      "memory_size": "0x0000400",
+      "load_end_exclusive": "0x85D67800",
+      "address_confidence": "probable",
+      "source_status": "blocked",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    },
+    {
+      "region": "payload-1",
+      "file_offset": "0x0010400",
+      "file_length": "0x0015F90",
+      "load_address": "0x8FF00000",
+      "memory_size": "0x0015F90",
+      "load_end_exclusive": "0x8FF15F90",
+      "address_confidence": "probable",
+      "source_status": "blocked",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    },
+    {
+      "region": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "file_length": "0x0002000",
+      "load_address": "0x9E000000",
+      "memory_size": "0x0002000",
+      "load_end_exclusive": "0x9E002000",
+      "address_confidence": "probable",
+      "source_status": "plaintext",
+      "mapped": false,
+      "permissions": "not-assigned",
+      "mapping_reason": "Descriptor load metadata is a candidate mapping only. This source slice is not mapped until a validated decoded representation exists; code/data permissions therefore remain unknown."
+    }
+  ],
+  "memory_blocks": [],
+  "mapping_policy": {
+    "permissions": "not-assigned-until-content-is-validated",
+    "map_stored_encoded_payloads": false,
+    "mark_any_range_executable": false,
+    "reason": "No decoded executable byte stream or entry point exists. Candidate LMA windows are metadata only; do not import ciphertext as raw code or infer execute permission from a payload label."
+  },
+  "disassembler": {
+    "preferred": "Ghidra",
+    "language_id": "MIPS:LE:32:default",
+    "execution_performed": false,
+    "baseline_availability": "not-installed (see reports/tooling.md)"
+  }
+}

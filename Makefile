@@ -1,8 +1,8 @@
-# Reproducible commands for the PHASE 00–04 work.
+# Reproducible commands for the PHASE 00–05 work.
 #
 # Run from the repository root. Nothing here writes to the supplied firmware
-# image; `init` only creates the read-only evidence copy and the reports, and
-# `scan`/`identify` only read the image to regenerate the maps and reports.
+# image; phase commands only read the image and regenerate maps, manifests and
+# reports. PHASE 05 deliberately avoids disassembling encoded bytes.
 
 PYTHON ?= python3
 
@@ -11,7 +11,8 @@ PYTHON ?= python3
         phase02 identify verify02 candidates evidence02 psummary phase02-all \
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
-        clean-work clean-reports clean-segments clean-decoded
+        phase05 inventory verify05 regions05 isummary phase05-all \
+        clean-work clean-reports clean-segments clean-decoded clean-phase05
 
 help:
 	@echo "PHASE 00"
@@ -55,10 +56,18 @@ help:
 	@echo "  make keys04    - print the key-hunt candidates, oracles and hits"
 	@echo "  make dsummary  - one-screen summary of the decode analysis"
 	@echo ""
+	@echo "PHASE 05"
+	@echo "  make inventory - write the executable map, declarative project and disassembly manifest"
+	@echo "  make verify05  - re-hash slices and check every PHASE 05 invariant/product"
+	@echo "  make phase05   - inventory + verify05 + tests"
+	@echo "  make regions05 - print the file-offset / candidate-address map"
+	@echo "  make isummary  - one-screen summary (the current phase is blocked without decoded bytes)"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
+	@echo "  make phase05-all - phase05 together with the PHASE 00/01/02/03/04 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -161,6 +170,24 @@ dsummary:
 
 phase04-all: verify scan verify01 identify verify02 carve verify03 decode verify04 test
 
+# --- PHASE 05 ---------------------------------------------------------------
+
+inventory:
+	$(PYTHON) tools/inventory_executables scan
+
+verify05:
+	$(PYTHON) tools/inventory_executables verify
+
+phase05: inventory verify05 test
+
+regions05:
+	$(PYTHON) tools/inventory_executables regions
+
+isummary:
+	$(PYTHON) tools/inventory_executables summary
+
+phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 inventory verify05 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -181,3 +208,9 @@ clean-segments:
 # passes its oracle; the manifest is kept as the tracked record).
 clean-decoded:
 	find decoded -maxdepth 1 -name '*.bin' -delete
+
+# Remove generated PHASE 05 products (the project/map can be regenerated from
+# the image plus the committed PHASE 02–04 manifests).
+clean-phase05:
+	rm -f reports/executable-map.json reports/executable-map.csv reports/executable-inventory.md \
+	      analysis/firmware-project.json disassembly/manifest.json

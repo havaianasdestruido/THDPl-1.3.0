@@ -1,0 +1,299 @@
+#!/usr/bin/env python3
+"""PLAN.md PHASE 05: inventory candidate code and prepare a disassembly project.
+
+Usage
+-----
+    python3 tools/inventory_executables scan       # write executable map, project spec and manifest
+    python3 tools/inventory_executables verify     # re-hash and check committed products
+    python3 tools/inventory_executables summary    # short machine-readable summary
+    python3 tools/inventory_executables regions    # print the file-offset/address map
+
+The command reads the immutable firmware and the PHASE 02/03/04 machine-readable
+products. It does not run a disassembler over encoded bytes. In this artifact
+PHASE 04 has no decoded outputs, so an empty instruction manifest is the correct
+and reproducible result—not an omitted scan.
+
+Exit codes
+----------
+    0  inventory and generated products are valid
+    1  a PHASE 05 product is stale or a verification invariant failed
+    2  the image is missing, differs from the baseline, or an input manifest is invalid
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+from typing import Any
+
+from thdpl import __version__
+from thdpl.artifact import (
+    DEFAULT_INPUT,
+    ArtifactError,
+    REPO_ROOT,
+    digests,
+    display_path,
+    load_expectations,
+    resolve_input,
+)
+from thdpl.disassembly import (
+    ExecutableInventoryError,
+    build_executable_inventory,
+    generated_products,
+    render_map_csv,
+)
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+PHASE = "05"
+TOOL_NAME = "tools/inventory_executables"
+SEGMENTS_MANIFEST = REPO_ROOT / "segments" / "manifest.json"
+DECODED_MANIFEST = REPO_ROOT / "decoded" / "manifest.json"
+PLATFORM_EVIDENCE = REPO_ROOT / "reports" / "platform-evidence.json"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def _read_json(path: Path) -> dict[str, Any]:
+    if not path.is_file():
+        raise ExecutableInventoryError(f"required phase input is missing: {display_path(path)}")
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ExecutableInventoryError(f"cannot read {display_path(path)}: {exc}") from exc
+    if not isinstance(value, dict):
+        raise ExecutableInventoryError(f"{display_path(path)} must contain a JSON object")
+    return value
+
+
+def load_inventory(args: argparse.Namespace) -> tuple[Path, dict[str, str], dict[str, Any]]:
+    """Resolve the image, enforce the baseline, and build the verified map."""
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    expected_sha256 = str(expectations["sha256"]).lower()
+    if measured["sha256"] != expected_sha256:
+        raise ArtifactError(
+            f"{display_path(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"expects {expected_sha256}. PHASE 05 uses the baselined artifact only; re-baseline "
+            "deliberately before analyzing a different sample."
+        )
+    data = input_path.read_bytes()
+    expected_size = int(expectations["size_bytes"])
+    if len(data) != expected_size:
+        raise ArtifactError(
+            f"{display_path(input_path)} is {len(data)} bytes, expected {expected_size}."
+        )
+
+    segments = _read_json(SEGMENTS_MANIFEST)
+    decoded = _read_json(DECODED_MANIFEST)
+    platform = _read_json(PLATFORM_EVIDENCE)
+    # The phase manifests identify the canonical artifact path. A byte-identical
+    # explicit copy may be analyzed, but the inventory continues to refer to the
+    # canonical evidence identity rather than embedding a machine-specific path.
+    artifact_path = str(segments.get("artifact", {}).get("path", DEFAULT_INPUT.as_posix()))
+    inventory = build_executable_inventory(
+        artifact=data,
+        artifact_path=artifact_path,
+        segment_manifest=segments,
+        decoded_manifest=decoded,
+        platform_evidence=platform,
+    )
+    return input_path, measured, inventory
+
+
+def _write_products(inventory: dict[str, Any]) -> list[Path]:
+    products = generated_products(inventory)
+    written: list[Path] = []
+    for relative, content in products.items():
+        path = REPO_ROOT / relative
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+        written.append(path)
+    return written
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, measured, inventory = load_inventory(args)
+    outputs = _write_products(inventory)
+    summary = inventory["summary"]
+
+    echo(f"image                  : {inventory['artifact']['path']} ({inventory['artifact']['size']:,} bytes)")
+    echo(f"sha256                 : {inventory['artifact']['sha256']}")
+    echo(f"processor candidate    : {inventory['architecture']['language_id']} ({inventory['architecture']['isa_confidence']})")
+    echo(f"carved ranges          : {summary['carved_regions']} verified")
+    echo(f"blocked / plaintext    : {summary['phase04_blocked_regions']} / {summary['phase04_plaintext_regions']}")
+    echo(f"decoded                : {summary['phase04_decoded_regions']}")
+    echo(f"candidate load windows : {summary['candidate_load_windows']} (none mapped)")
+    echo(f"executable ranges      : {summary['confirmed_executable_ranges']}")
+    echo(f"instructions           : {summary['instructions_emitted']}")
+    echo("disassembly status     : blocked; no decoded executable bytes")
+    echo("wrote                  : " + ", ".join(display_path(path) for path in outputs))
+
+    if not args.no_log:
+        records = []
+        for path in outputs:
+            payload = path.read_bytes()
+            records.append(
+                file_record(Path(display_path(path)), hashlib.sha256(payload).hexdigest(), len(payload))
+            )
+        append_log(
+            REPO_ROOT / "reports" / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="executable-code-inventory",
+                command=f"python3 {TOOL_NAME} scan",
+                input_record={
+                    "path": display_path(input_path),
+                    "sha256": measured["sha256"],
+                    "size": inventory["artifact"]["size"],
+                },
+                outputs=records,
+                status="ok",
+                notes=(
+                    f"{summary['carved_regions']} ranges; {summary['phase04_decoded_regions']} decoded; "
+                    "no executable bytes disassembled because all coded payload candidates remain blocked"
+                ),
+            ),
+        )
+    return 0
+
+
+def _verification_checks(inventory: dict[str, Any]) -> tuple[list[dict[str, Any]], bool]:
+    checks = [dict(row) for row in inventory["checks"]]
+    stale: list[str] = []
+    for relative, expected in generated_products(inventory).items():
+        path = REPO_ROOT / relative
+        observed = path.read_bytes() if path.is_file() else None
+        if observed != expected:
+            stale.append(relative)
+    checks.append(
+        {
+            "check": "committed-products-current",
+            "passed": not stale,
+            "expected": "all five generated Phase 05 products match a fresh analysis",
+            "observed": "current" if not stale else "stale or missing: " + ", ".join(stale),
+        }
+    )
+    return checks, not stale
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    _input_path, _measured, inventory = load_inventory(args)
+    checks, products_current = _verification_checks(inventory)
+    passed = sum(bool(row["passed"]) for row in checks)
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase05-verify/v1",
+                "artifact": inventory["artifact"],
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+            ensure_ascii=False,
+        ))
+    else:
+        for row in checks:
+            state = "PASS" if row["passed"] else "FAIL"
+            echo(f"[{state}] {row['check']}")
+            if not row["passed"]:
+                echo(f"       expected {row['expected']}, observed {row['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+        echo("Phase status: blocked; this verifies the inventory, not a firmware disassembly.")
+    return 0 if passed == len(checks) and products_current else 1
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    _input_path, _measured, inventory = load_inventory(args)
+    echo(json.dumps(
+        {
+            "artifact": inventory["artifact"],
+            "status": inventory["status"],
+            "summary": inventory["summary"],
+            "architecture": inventory["architecture"],
+        },
+        indent=2,
+        ensure_ascii=False,
+    ))
+    return 0
+
+
+def cmd_regions(args: argparse.Namespace) -> int:
+    _input_path, _measured, inventory = load_inventory(args)
+    if args.json:
+        echo(json.dumps(inventory["segments"], indent=2, ensure_ascii=False))
+        return 0
+    echo("region                         file offset   file length  load address  Phase 04       code / disassembly")
+    echo("-" * 132)
+    for row in inventory["segments"]:
+        load = row["load_address"] or "—"
+        disposition = f"{row['code_candidate']} / {row['disassembly_status']}"
+        echo(
+            f"{row['region']:<30} {row['file_offset']:<12} {row['file_length']:<12} "
+            f"{load:<13} {row['phase04_verdict']:<14} {disposition}"
+        )
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="inventory_executables",
+        description="PLAN.md PHASE 05 — inventory code candidates without disassembling encoded payloads.",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/inventory_executables scan\n"
+            "  python3 tools/inventory_executables verify --json\n"
+            "  python3 tools/inventory_executables regions\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(subparser: argparse.ArgumentParser) -> None:
+        subparser.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan = subparsers.add_parser("scan", help="write the executable map, project spec and disassembly manifest")
+    add_common(scan)
+    scan.add_argument("--no-log", action="store_true", help="do not append to reports/analysis-log.jsonl")
+    scan.set_defaults(func=cmd_scan)
+
+    verify = subparsers.add_parser("verify", help="re-hash inputs and check all generated products")
+    add_common(verify)
+    verify.add_argument("--json", action="store_true", help="emit machine-readable checks")
+    verify.set_defaults(func=cmd_verify)
+
+    summary = subparsers.add_parser("summary", help="print the inventory status and processor model")
+    add_common(summary)
+    summary.set_defaults(func=cmd_summary)
+
+    regions = subparsers.add_parser("regions", help="print the file-offset and candidate-address map")
+    add_common(regions)
+    regions.add_argument("--json", action="store_true", help="emit machine-readable rows")
+    regions.set_defaults(func=cmd_regions)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except (ArtifactError, ExecutableInventoryError) as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

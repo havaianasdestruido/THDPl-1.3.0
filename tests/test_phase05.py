@@ -406,7 +406,16 @@ class MemoryMapTests(_ArtifactBacked):
                          EXPECTED["descriptor_blocks"])
         self.assertEqual(project["block_summary"]["container_window"],
                          EXPECTED["container_blocks"])
-        self.assertTrue(project["ghidra"]["unavailable_in_this_environment"])
+        # The project must not embed host facts: everything a Ghidra host
+        # needs is here, and nothing that only one machine could produce.
+        self.assertIn("json", project["ghidra"]["project_form"])
+        # ...and nothing that only one machine could produce.
+        import json as _json
+
+        for key in ("toolchain", "ghidra"):
+            blob = _json.dumps(project.get(key, {}))
+            for needle in ("/usr/", "3.11.", "supported_architectures"):
+                self.assertNotIn(needle, blob)
 
 
 # --------------------------------------------------------------------------- #

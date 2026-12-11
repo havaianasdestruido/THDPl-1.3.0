@@ -451,7 +451,7 @@
       "Delay_Slot_Handling": "on",
       "Instruction_Alignment": "4"
     },
-    "unavailable_in_this_environment": true,
+    "project_form": "json -- deterministic and host-independent; the binary .gpr is produced by importing this program on a Ghidra host",
     "handoff": "import the image with BinaryLoader, then create the blocks from the json: blocks (name/address/length/permissions); mark every block with raw_only=true as data until its PHASE 04 blocker clears.  Only blocks with executable=true may be disassembled."
   }
 }

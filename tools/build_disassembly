@@ -48,9 +48,11 @@ from thdpl.artifact import (
 from thdpl.container import hexs, write_json
 from thdpl.disassembly import (
     PHASE,
+    TOOLCHAIN_RECORD,
     DisassemblyAnalysis,
     deep_verification,
     executable_map_rows,
+    probe_disassemblers,
     render_markdown,
 )
 from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
@@ -387,6 +389,25 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 echo(f"       expected {check['expected']}, observed {check['observed']}")
         echo()
         echo(f"{passed}/{len(checks)} checks passed")
+        # The live probe is printed, never written into a product: the
+        # products must stay host-independent (see TOOLCHAIN_RECORD).
+        probe = probe_disassemblers()
+        echo()
+        echo("toolchain on this host (informational; not part of any product)")
+        echo(f"  python {probe['host']['python']} on {probe['host']['platform']}")
+        for name, info in sorted(probe["tools"].items()):
+            if info["available"]:
+                extra = ""
+                if name == "objdump":
+                    extra = (f" (can_disassemble_mips="
+                             f"{info.get('can_disassemble_mips')})")
+                elif info.get("version"):
+                    extra = f" ({info['version']})"
+                echo(f"  {name}: {info['path']}{extra}")
+        echo(f"  MIPS-capable external disassembler: "
+             f"{'yes' if probe['can_disassemble_mips'] else 'no'}")
+        echo(f"  reproduction needs: {TOOLCHAIN_RECORD['reproduces_this_phase']['python']}, "
+             f"packages {TOOLCHAIN_RECORD['reproduces_this_phase']['packages']}")
     return 0 if passed == len(checks) else 1
 
 

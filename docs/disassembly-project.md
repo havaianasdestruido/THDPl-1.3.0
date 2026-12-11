@@ -30,7 +30,7 @@ Instead the project is written as deterministic JSON with the schema
 | `blocks[]` | one memory block per carved region: `name`, `address`, `length`, `file_offset`, `permissions`, `executable`, `transform_verdict`, `address_source`, `address_confidence`, `raw_only` |
 | `block_summary` | counts: total, descriptor-addressed, container-window, executable, raw-only |
 | `listing_index[]` | per region: file offset, address, listing status, listing file |
-| `ghidra` | import settings (`BinaryLoader`, language, analysis options) and an explicit `unavailable_in_this_environment: true` |
+| `ghidra` | import settings (`BinaryLoader`, language, analysis options), the project form, and the replay instructions |
 
 `analysis/memory-map.json` is the same block list without the project wrapper,
 for tools that only want to place bytes.  `disassembly/index.json` is the

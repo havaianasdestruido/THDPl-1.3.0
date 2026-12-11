@@ -32,7 +32,7 @@ PHASE 05's job is to say where the machine code is, prove it with a disassembler
 | How many regions are code? | **0 of 16** — 9 are encoded/blocked (PHASE 04), the rest are parsed structures or plaintext metadata | confirmed |
 | How many instructions were decoded? | The two synthetic control modules: 20 instructions, all listed in `disassembly/`; no firmware instruction was decoded because none is present in decoded form | confirmed |
 | Does a disassembly project exist? | **Yes:** `analysis/firmware.gpr` (16 blocks, each with address, length, permissions and the PHASE 04 verdict) plus `analysis/memory-map.json` | confirmed |
-| Is Ghidra available here? | **No** — no Ghidra/rizin/radare2/MIPS objdump on this host (§9). The project file states this and records the exact Ghidra settings needed to replay the import | confirmed (environment) |
+| Does the project need Ghidra to exist? | **No** — `analysis/firmware.gpr` is the deterministic JSON project form, regenerable with the standard library alone; §9 records the exact Ghidra settings that replay the import | confirmed |
 
 What *is* new and positive in this phase:
 
@@ -245,21 +245,17 @@ PLAN.md's exit criterion allows exactly this: *every candidate code range has a 
 
 ## 9. Toolchain and the Ghidra limitation
 
-| tool | available | role |
-|---|---|---|
-| `analyzeHeadless` | no | Ghidra headless import/analysis |
-| `arm-none-eabi-objdump` | no | GNU ARM cross-disassembler |
-| `capstone` | no | python binding, used only as an optional cross-check |
-| `ghidra` | no | primary project host (analysis/firmware.gpr) |
-| `mips-linux-gnu-objdump` | no | GNU MIPS cross-disassembler |
-| `mipsel-linux-gnu-objdump` | no | GNU MIPS LE cross-disassembler |
-| `objdump` | yes | host binutils (x86 only on this platform) |
-| `radare2` | no | alternative disassembler (MIPS/ARM) |
-| `rizin` | no | alternative disassembler (MIPS/ARM) |
+| requirement | value |
+|---|---|
+| reproduces this phase | >=3.11, packages none (stdlib only) |
+| primary project host | Ghidra (`MIPS:LE:32:default`, not required -- analysis/firmware.gpr is the documented JSON project form, importable with BinaryLoader on any Ghidra host) |
+| optional cross-check | capstone (python binding) — never required; tests/test_phase05.py runs the decoder cross-check automatically wherever the binding exists |
 
-The host `objdump` advertises architectures `i386 i386:x86-64 i386:x64-32 i8086 i386:intel i386:x86-64:intel i386:x64-32:intel iamcu iamcu:intel` — MIPS is not among them.
+This table is a **requirement**, not a host probe. Nothing in this phase depends on tool paths or interpreter versions, so the products stay identical on any machine that has CPython. The live probe is printed by `verify` and recorded by PHASE 00's `make tooling` in `reports/tooling.{json,md}`; embedding it here would make every product host-specific and un-auditable.
 
-no MIPS/ARM-capable external disassembler is installed on this host; the in-repo decoders are self-tested against hand-assembled vectors and the synthetic control modules, and the project file records the Ghidra settings needed to replay the import on a host that has Ghidra
+no MIPS/ARM-capable external disassembler is installed on the analysis host; the in-repo decoders are self-tested against hand-assembled vectors and the synthetic control modules, and the project file records the Ghidra settings needed to replay the import on a host that has Ghidra
+
+That limitation was observed, not assumed: during this phase's analysis session none of Ghidra, `analyzeHeadless`, rizin, radare2 or a MIPS-capable `objdump` was found on the host, and the host `objdump` advertises only x86 targets. `verify` prints the live probe for the machine it runs on, and PHASE 00's `reports/tooling.json` keeps the persisted inventory of the original analysis host — neither is embedded in a PHASE 05 product, so the products cannot disagree with the machine regenerating them.
 
 Consequently `analysis/firmware.gpr` is written as the documented JSON project form rather than a binary Ghidra `.gpr`, and its `ghidra` block records the import settings. This is a deliberate, recorded limitation, not a silent substitution: when a Ghidra installation is available, importing the image with `BinaryLoader` and applying the block list reproduces the project exactly, and `tests/test_phase05.py` cross-checks the decoders against `capstone` automatically if that binding is present.
 

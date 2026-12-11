@@ -17,7 +17,8 @@ reproducible tooling under `tools/` and an evidence-backed report under `reports
 | **03** | Carve and fingerprint every candidate payload | **complete** — see [`reports/signature-scan.md`](reports/signature-scan.md) |
 | **04** | Recover any compression, encryption or obfuscation layer | **complete** — see [`reports/transform-pipeline.md`](reports/transform-pipeline.md) |
 | **05** | Executable-code inventory + disassembly project | **complete** — see [`reports/disassembly-report.md`](reports/disassembly-report.md) |
-| 06–10 | Boot flow, decompilation, reconstruction | not started |
+| **06** | Boot flow, OS/runtime boundaries and module relationships | **complete** — see [`reports/boot-flow.md`](reports/boot-flow.md) and [`reports/module-map.md`](reports/module-map.md) |
+| 07–10 | Decompilation, reconstruction, protocols | not started |
 
 ## Why?
 
@@ -53,6 +54,9 @@ make phase04   # decode, verify04, test
 make project05 # PHASE 05: executable map + report + analysis/firmware.gpr + disassembly/
 make verify05  # PHASE 05: re-check every invariant (re-runs PHASE 04, audits the products)
 make phase05   # decode, project05, verify05, test
+make map06     # PHASE 06: boot-flow report + module map + xrefs/module-graph exports
+make verify06  # PHASE 06: re-check every invariant (re-runs PHASE 04, audits the products)
+make phase06   # decode, map06, verify06, test
 ```
 
 Then:
@@ -75,6 +79,11 @@ python3 tools/build_disassembly census    # PHASE 05: exact-mask anchor census
 python3 tools/build_disassembly blocks    # PHASE 05: memory blocks of the project
 python3 tools/build_disassembly listing mips  # PHASE 05: disassemble a control module
 python3 tools/build_disassembly summary   # PHASE 05: summary (JSON)
+python3 tools/map_bootflow boot           # PHASE 06: boot-stage table
+python3 tools/map_bootflow modules        # PHASE 06: module inventory with roles and windows
+python3 tools/map_bootflow xrefs          # PHASE 06: cross-references (fields, dwords, fragments)
+python3 tools/map_bootflow strings        # PHASE 06: the traced upgrade strings
+python3 tools/map_bootflow summary        # PHASE 06: summary (JSON)
 ```
 
 ## Layout
@@ -253,6 +262,54 @@ for the tooling ([`reports/disassembly-report.md`](reports/disassembly-report.md
 - When a PHASE 04 blocker clears, `make project05` flips that region to
   `listed`/`rx` and writes its listing — no code change needed.
 
+## What PHASE 06 established
+
+PHASE 06's question — *what does each executable component do, and how is the
+whole firmware assembled?* — splits cleanly on this image: the **container's
+boot contract** is fully reconstructed, while **code-level behaviour stays
+behind PHASE 04's blockers** and is tracked, never guessed
+([`reports/boot-flow.md`](reports/boot-flow.md),
+[`reports/module-map.md`](reports/module-map.md)):
+
+- **The descriptor chain is the loader's module directory** — a walkable
+  3-record chain (`0x0010000 -> 0x0026400 -> 0x0080000 -> 0`) declaring 7
+  payloads as `(file offset, stored length, load address, unpacked size)`
+  quadruples: the Sunplus `m_info.lma/lma_size` contract. 7 load steps map
+  into 6 DRAM windows in a 256 MiB KSEG0-style view (the SPHE15 window at
+  `0x9E000000` is the documented outlier), with **exact adjacency** where
+  `bulk-tail`'s window ends at `0x85D67400` and `pre-header`'s begins.
+- **The `LOADER` record at `0x0054A78` is the first-stage loader's parameter
+  block** (probable): the only plaintext structure pointing into the chain
+  (three pointer dwords), sharing its **12-byte build stamp**
+  (`2025-03-24 17:07:47`) and parameter marker with the SPHE15 header — the
+  loader parameters and the platform header come from the same build.
+- **PLAN.md's upgrade strings are answered one by one**: `tftp://cdtftp01/user
+  name/rom_net_upgrade.bin` is a **download parameter** — the credential
+  reading is *rejected* against the vendor template's literal `user name`
+  placeholder — and `demo_1500` / `demo_1500@sunmedia` are **boot/platform
+  parameters** (model@vendor identity tags). Both copies of the block are
+  byte-identical and live inside declared structures. This is the network-
+  upgrade contract; its implementing code is inside the encoded payloads.
+- **The image is a multi-module container behind a first-stage loader**, not a
+  bootloader+app pair: 4 ranked entry candidates (none confirmable without
+  decoded bytes), an OS/runtime boundary that stays *unresolved* (zero OS
+  fingerprints in stored bytes), and a call graph that is **blocked by
+  evidence** — `analysis/xrefs.json` exports it *empty with the blocker
+  inline*, so an empty graph can never be mistaken for an unexplored one.
+  Structural cross-references stand in for code xrefs: 15 field-derived edges,
+  19 dword hits and 12 shared-fragment links (build stamp, parameter marker,
+  metadata copy) across the plaintext structures.
+- **Every code-level question is in an 8-entry unresolved ledger (U1–U8)** and
+  every receiver-function category is mapped to its carrier region and
+  requirement — firmware-update, startup and recovery paths are *mapped at the
+  contract level* and individually listed as unresolved at the implementation
+  level (PHASE 06's exit-criteria audit, `boot-flow.md` §11).
+- **`make verify06` re-runs PHASE 04** (all its oracles) and audits every
+  committed product for staleness. 29/29 scan checks pass; the deep layer is
+  36/36. When a PHASE 04 blocker clears, `tools/map_bootflow scan` folds the
+  decoded module into the load sequence and stage ledger — no code change
+  needed.
+
 ## Verification
 
 ```sh
@@ -280,6 +337,10 @@ $ python3 tools/build_disassembly verify
 …
 28/28 checks passed     # deep: re-runs PHASE 04 and audits every product
 
+$ python3 tools/map_bootflow verify
+…
+36/36 checks passed     # deep: re-runs PHASE 04 and audits every product
+
 $ python3 -m unittest discover -s tests -v
-Ran 338 tests … OK (1 optional capstone cross-check skipped)
+Ran 390 tests … OK (1 optional capstone cross-check skipped)
 ```

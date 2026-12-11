@@ -1,0 +1,1370 @@
+{
+  "schema": "thdpl/boot-model/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976,
+    "size_hex": "0x0CBC010"
+  },
+  "summary": {
+    "size": 13352976,
+    "size_hex": "0x0CBC010",
+    "records": 3,
+    "declared_payloads": 7,
+    "modules": 16,
+    "load_windows": 7,
+    "dram_windows": 6,
+    "load_steps": 7,
+    "stages": 8,
+    "stages_blocked": 3,
+    "entry_candidates": 4,
+    "strings_traced": 3,
+    "categories": 9,
+    "call_graph_edges": 0,
+    "shared_fragments": 12,
+    "unresolved_items": 8,
+    "checks_passed": 29,
+    "checks_total": 29,
+    "processor": "MIPS:LE:32:default"
+  },
+  "descriptor_chain": {
+    "root": "0x0010000",
+    "terminator": "0x0000000",
+    "walk": [
+      {
+        "order": 1,
+        "record": "0x0010000",
+        "magic": "0x0297290C",
+        "payload": "0x0010400",
+        "payload_length": "0x0015F90"
+      },
+      {
+        "order": 2,
+        "record": "0x0026400",
+        "magic": "0x6EC6DBD0",
+        "payload": "0x0026800",
+        "payload_length": "0x0015058"
+      },
+      {
+        "order": 3,
+        "record": "0x0080000",
+        "magic": "0x644738E5",
+        "payload": "0x0081000",
+        "payload_length": "0x017CC58"
+      }
+    ],
+    "links": [
+      {
+        "from": "0x0010000",
+        "to": "0x0026400",
+        "via": "record+0x0C next-record pointer"
+      },
+      {
+        "from": "0x0026400",
+        "to": "0x0080000",
+        "via": "record+0x0C next-record pointer"
+      },
+      {
+        "from": "0x0080000",
+        "to": null,
+        "via": "record+0x0C next-record pointer"
+      }
+    ],
+    "walk_covers_all_records": true,
+    "walk_equals_file_order": true,
+    "record_count": 3
+  },
+  "loader_record": {
+    "offset": "0x0054A78",
+    "tag": "LOADER\n",
+    "tag_valid": true,
+    "size": "0x0000080",
+    "build_stamp_hex": "e907031811072f3223106200",
+    "build_stamp_matches_sphe": true,
+    "param_marker_hex": "ff04ff05",
+    "pointer_references": [
+      {
+        "relative": "+0x08",
+        "value": "0x00010000",
+        "references": "descriptor-record-1"
+      },
+      {
+        "relative": "+0x38",
+        "value": "0x00080000",
+        "references": "descriptor-record-3"
+      },
+      {
+        "relative": "+0x4C",
+        "value": "0x00080000",
+        "references": "descriptor-record-3"
+      }
+    ],
+    "pointer_reference_count": 3
+  },
+  "sphe_header": {
+    "offset": "0x0CBA000",
+    "magic": "SPHE15",
+    "magic_valid": true,
+    "region_length_field": "0x00C3A000",
+    "region_length_reading": "0x80000 + 0x00C3A000 = 0x00CBA000 (the header's own file offset; PHASE 01's verified reading)",
+    "region_length_consistent": true,
+    "build_stamp": {
+      "raw_hex": "e907031811072f3223106200",
+      "year_le_u16": 2025,
+      "month": 3,
+      "day": 24,
+      "hour": 17,
+      "minute": 7,
+      "second": 47,
+      "iso_reading": "2025-03-24 17:07:47",
+      "tail_dword_le": "0x00621023"
+    },
+    "build_stamp_hex": "e907031811072f3223106200",
+    "param_marker_hex": "ff04ff05"
+  },
+  "metadata_blocks": [
+    {
+      "segment": "metadata-block-1",
+      "block_offset": "0x007F01C",
+      "strings_offset": "0x007F01E",
+      "declared_length": 75,
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ],
+      "total": 77,
+      "string_bytes": 75,
+      "valid": true,
+      "fills_exactly": true
+    },
+    {
+      "segment": "sphe-header-area",
+      "block_offset": "0x0CBA100",
+      "strings_offset": "0x0CBA102",
+      "declared_length": 75,
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ],
+      "total": 77,
+      "string_bytes": 75,
+      "valid": true,
+      "fills_exactly": true
+    }
+  ],
+  "modules": [
+    {
+      "name": "head-block-1",
+      "kind": "payload",
+      "role": "unclassified pre-descriptor data",
+      "role_confidence": "probable",
+      "parent": "pre-descriptor-area",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "note": "pre-descriptor bytes; no plaintext structure explains them (PHASE 04)"
+    },
+    {
+      "name": "head-block-2",
+      "kind": "payload",
+      "role": "unclassified pre-descriptor data",
+      "role_confidence": "probable",
+      "parent": "pre-descriptor-area",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "note": "pre-descriptor bytes; no plaintext structure explains them (PHASE 04)"
+    },
+    {
+      "name": "config-area",
+      "kind": "data",
+      "role": "unclassified pre-descriptor data",
+      "role_confidence": "probable",
+      "parent": "pre-descriptor-area",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "note": "configuration candidate (hypothesis): 32 KiB structured area before the first descriptor; role unproven"
+    },
+    {
+      "name": "descriptor-record@0x0010000",
+      "kind": "structure",
+      "role": "module directory record",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0010000",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "module directory record: header fields (payload pointer, load address, unpacked size) + sub-entry table"
+    },
+    {
+      "name": "payload-1",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0010000",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "lma": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "ratio": 1.0,
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "note": "declared payload body; internal composition is the PHASE 04 verdict carried in the transform column"
+    },
+    {
+      "name": "descriptor-record@0x0026400",
+      "kind": "structure",
+      "role": "module directory record",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0026400",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "module directory record: header fields (payload pointer, load address, unpacked size) + sub-entry table"
+    },
+    {
+      "name": "payload-2",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0026400",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "lma": "0x81600000",
+      "unpacked": "0x002F460",
+      "ratio": 2.2488,
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "note": "declared payload body; internal composition is the PHASE 04 verdict carried in the transform column"
+    },
+    {
+      "name": "mid-payload",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0026400",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "lma": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "ratio": 2.5249,
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "note": "declared payload body; internal composition is the PHASE 04 verdict carried in the transform column"
+    },
+    {
+      "name": "loader-record",
+      "kind": "structure",
+      "role": "first-stage loader parameter block",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0026400",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "carries dwords referencing descriptor-record-1 and descriptor-record-3 plus the shared build stamp"
+    },
+    {
+      "name": "metadata-block-1",
+      "kind": "data",
+      "role": "upgrade metadata copy",
+      "role_confidence": "confirmed (plaintext), role probable",
+      "parent": "descriptor-record@0x0026400",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "byte-identical copy of the upgrade metadata string block (also inside the SPHE15 header)"
+    },
+    {
+      "name": "descriptor-record@0x0080000",
+      "kind": "structure",
+      "role": "module directory record",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0080000",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "module directory record: header fields (payload pointer, load address, unpacked size) + sub-entry table"
+    },
+    {
+      "name": "payload-3",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0080000",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "lma": "0x80010000",
+      "unpacked": "0x03E5538",
+      "ratio": 2.6192,
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "note": "declared payload body; internal composition is the PHASE 04 verdict carried in the transform column"
+    },
+    {
+      "name": "bulk-tail",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0080000",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "lma": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "ratio": 5.8405,
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "note": "declared payload body; internal composition is the PHASE 04 verdict carried in the transform column"
+    },
+    {
+      "name": "pre-header",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0080000",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "lma": "0x85D67400",
+      "unpacked": "0x0000400",
+      "ratio": 0.795,
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "note": "update-staging candidate (hypothesis): 4 KiB page, PATTERN_A block run, loads exactly where bulk-tail's window ends"
+    },
+    {
+      "name": "sphe-header-area",
+      "kind": "payload",
+      "role": "declared module payload",
+      "role_confidence": "probable",
+      "parent": "descriptor-record@0x0080000",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "lma": "0x9E000000",
+      "unpacked": "0x0002000",
+      "ratio": 1.0,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "declared payload body; internal composition is the PHASE 04 verdict carried in the transform column"
+    },
+    {
+      "name": "container-trailer",
+      "kind": "structure",
+      "role": "integrity trailer",
+      "role_confidence": "confirmed",
+      "parent": "container-trailer",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "lma": null,
+      "unpacked": null,
+      "ratio": null,
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "note": "covers the whole image: 8 x 00 + '!BCV' + big-endian CRC-32 (PHASE 01)"
+    }
+  ],
+  "load_windows": [
+    {
+      "segment": "payload-3",
+      "record": "descriptor-record@0x0080000",
+      "file_offset": "0x0081000",
+      "lma_hex": "0x80010000",
+      "unpacked_hex": "0x03E5538",
+      "window_end_hex": "0x803F5538",
+      "ratio": 2.6192,
+      "in_dram_view": true,
+      "stored_length": "0x017CC58",
+      "unpacked": "0x03E5538"
+    },
+    {
+      "segment": "payload-2",
+      "record": "descriptor-record@0x0026400",
+      "file_offset": "0x0026800",
+      "lma_hex": "0x81600000",
+      "unpacked_hex": "0x002F460",
+      "window_end_hex": "0x8162F460",
+      "ratio": 2.2488,
+      "in_dram_view": true,
+      "stored_length": "0x0015058",
+      "unpacked": "0x002F460"
+    },
+    {
+      "segment": "mid-payload",
+      "record": "descriptor-record@0x0026400",
+      "file_offset": "0x003BC00",
+      "lma_hex": "0x816B8B40",
+      "unpacked_hex": "0x003EE18",
+      "window_end_hex": "0x816F7958",
+      "ratio": 2.5249,
+      "in_dram_view": true,
+      "stored_length": "0x0018E78",
+      "unpacked": "0x003EE18"
+    },
+    {
+      "segment": "bulk-tail",
+      "record": "descriptor-record@0x0080000",
+      "file_offset": "0x01FE000",
+      "lma_hex": "0x81EBC170",
+      "unpacked_hex": "0x3EAB290",
+      "window_end_hex": "0x85D67400",
+      "ratio": 5.8405,
+      "in_dram_view": true,
+      "stored_length": "0x0ABAE68",
+      "unpacked": "0x3EAB290"
+    },
+    {
+      "segment": "pre-header",
+      "record": "descriptor-record@0x0080000",
+      "file_offset": "0x0CB9000",
+      "lma_hex": "0x85D67400",
+      "unpacked_hex": "0x0000400",
+      "window_end_hex": "0x85D67800",
+      "ratio": 0.795,
+      "in_dram_view": true,
+      "stored_length": "0x0000508",
+      "unpacked": "0x0000400"
+    },
+    {
+      "segment": "payload-1",
+      "record": "descriptor-record@0x0010000",
+      "file_offset": "0x0010400",
+      "lma_hex": "0x8FF00000",
+      "unpacked_hex": "0x0015F90",
+      "window_end_hex": "0x8FF15F90",
+      "ratio": 1.0,
+      "in_dram_view": true,
+      "stored_length": "0x0015F90",
+      "unpacked": "0x0015F90"
+    },
+    {
+      "segment": "sphe-header-area",
+      "record": "descriptor-record@0x0080000",
+      "file_offset": "0x0CBA000",
+      "lma_hex": "0x9E000000",
+      "unpacked_hex": "0x0002000",
+      "window_end_hex": "0x9E002000",
+      "ratio": 1.0,
+      "in_dram_view": false,
+      "stored_length": "0x0002000",
+      "unpacked": "0x0002000"
+    }
+  ],
+  "dram_map": {
+    "view": "MIPS KSEG0-style cached DRAM (0x8xxxxxxx = physical 0x0xxxxxxx)",
+    "dram_windows": [
+      "payload-3",
+      "payload-2",
+      "mid-payload",
+      "bulk-tail",
+      "pre-header",
+      "payload-1"
+    ],
+    "outlier_windows": [
+      {
+        "segment": "sphe-header-area",
+        "lma": "0x9E000000",
+        "note": "flash-resident metadata: LMA outside the 256 MiB map; the entry type 0x80000000 may mark it non-loaded (PHASE 03 E09 hypothesis)"
+      }
+    ],
+    "overlaps": [],
+    "adjacency": [
+      {
+        "from": "bulk-tail",
+        "to": "pre-header",
+        "at": "0x85D67400",
+        "kind": "exact"
+      }
+    ],
+    "gaps": [
+      {
+        "after": "payload-3",
+        "before": "payload-2",
+        "gap": "0x120AAC8",
+        "gap_bytes": 18918088
+      },
+      {
+        "after": "payload-2",
+        "before": "mid-payload",
+        "gap": "0x00896E0",
+        "gap_bytes": 562912
+      },
+      {
+        "after": "mid-payload",
+        "before": "bulk-tail",
+        "gap": "0x07C4818",
+        "gap_bytes": 8144920
+      },
+      {
+        "after": "pre-header",
+        "before": "payload-1",
+        "gap": "0xA198800",
+        "gap_bytes": 169445376
+      }
+    ],
+    "record_spans": [
+      {
+        "record": "descriptor-record@0x0080000",
+        "start": "0x80010000",
+        "end": "0x85D67800",
+        "modules": [
+          "bulk-tail",
+          "payload-3",
+          "pre-header"
+        ]
+      },
+      {
+        "record": "descriptor-record@0x0026400",
+        "start": "0x81600000",
+        "end": "0x816F7958",
+        "modules": [
+          "mid-payload",
+          "payload-2"
+        ]
+      },
+      {
+        "record": "descriptor-record@0x0010000",
+        "start": "0x8FF00000",
+        "end": "0x8FF15F90",
+        "modules": [
+          "payload-1"
+        ]
+      }
+    ],
+    "record_span_containment": [
+      {
+        "inner": "descriptor-record@0x0026400",
+        "outer": "descriptor-record@0x0080000"
+      }
+    ]
+  },
+  "load_sequence": [
+    {
+      "step": 1,
+      "record": "0x0010000",
+      "segment": "payload-1",
+      "file_offset": "0x0010400",
+      "stored_length": "0x0015F90",
+      "lma": "0x8FF00000",
+      "unpacked": "0x0015F90",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "ecb-block-cipher",
+      "decode_status": "blocked"
+    },
+    {
+      "step": 2,
+      "record": "0x0026400",
+      "segment": "payload-2",
+      "file_offset": "0x0026800",
+      "stored_length": "0x0015058",
+      "lma": "0x81600000",
+      "unpacked": "0x002F460",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "undetermined-encoded",
+      "decode_status": "blocked"
+    },
+    {
+      "step": 3,
+      "record": "0x0026400",
+      "segment": "mid-payload",
+      "file_offset": "0x003BC00",
+      "stored_length": "0x0018E78",
+      "lma": "0x816B8B40",
+      "unpacked": "0x003EE18",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "undetermined-encoded",
+      "decode_status": "blocked"
+    },
+    {
+      "step": 4,
+      "record": "0x0080000",
+      "segment": "payload-3",
+      "file_offset": "0x0081000",
+      "stored_length": "0x017CC58",
+      "lma": "0x80010000",
+      "unpacked": "0x03E5538",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "undetermined-encoded",
+      "decode_status": "blocked"
+    },
+    {
+      "step": 5,
+      "record": "0x0080000",
+      "segment": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "stored_length": "0x0ABAE68",
+      "lma": "0x81EBC170",
+      "unpacked": "0x3EAB290",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "undetermined-encoded",
+      "decode_status": "blocked"
+    },
+    {
+      "step": 6,
+      "record": "0x0080000",
+      "segment": "pre-header",
+      "file_offset": "0x0CB9000",
+      "stored_length": "0x0000508",
+      "lma": "0x85D67400",
+      "unpacked": "0x0000400",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "ecb-block-cipher",
+      "decode_status": "blocked"
+    },
+    {
+      "step": 7,
+      "record": "0x0080000",
+      "segment": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "stored_length": "0x0002000",
+      "lma": "0x9E000000",
+      "unpacked": "0x0002000",
+      "contract": "copy file_off..+file_len to LMA, unpack to `unpacked` bytes (m_info.lma/lma_size convention, PHASE 04 oracle 1)",
+      "transform": "none-plaintext",
+      "decode_status": "not-applicable-plaintext"
+    }
+  ],
+  "stages": [
+    {
+      "id": "rom-boot",
+      "name": "SoC boot ROM fetch",
+      "actor": "SPHE15xx boot ROM (mask ROM, not in the image)",
+      "status": "unresolved",
+      "inputs": [],
+      "finding": "no boot code is stored in this image; the ROM's flash-read behaviour is undocumented in the sources this project may use",
+      "requirement": "the SPHE15xx boot ROM documentation or a passive serial boot log from the device"
+    },
+    {
+      "id": "loader-params",
+      "name": "First-stage loader parameter block",
+      "actor": "first-stage loader (region unidentified)",
+      "status": "probable",
+      "inputs": [
+        "loader-record"
+      ],
+      "finding": "the LOADER record at 0x0054A78 carries 3 dwords referencing descriptor records (chain root and record 3), the shared build stamp and the shared parameter marker",
+      "requirement": ""
+    },
+    {
+      "id": "chain-walk",
+      "name": "Descriptor-chain walk (module directory)",
+      "actor": "first-stage loader / container reader",
+      "status": "confirmed (structure)",
+      "inputs": [
+        "descriptor-record@0x0010000",
+        "descriptor-record@0x0026400",
+        "descriptor-record@0x0080000"
+      ],
+      "finding": "next-record pointers form the chain 0x0010000 -> 0x0026400 -> 0x0080000 -> 0; each record's sub-entry table declares payloads as (file_off, file_len, LMA, unpacked) quadruples",
+      "requirement": ""
+    },
+    {
+      "id": "module-load",
+      "name": "Module load and unpack",
+      "actor": "first-stage loader / container reader",
+      "status": "probable (contract), execution unresolved",
+      "inputs": [
+        "payload-1",
+        "payload-2",
+        "mid-payload",
+        "payload-3",
+        "bulk-tail",
+        "pre-header",
+        "sphe-header-area"
+      ],
+      "finding": "7 declared payloads load into 6 DRAM windows (7 total, 1 flagged outlier); DRAM adjacency: bulk-tail -> pre-header at 0x85D67400 (exact)",
+      "requirement": "the decoded loader code (PHASE 04 blocker) to confirm copy order and the unpack routine"
+    },
+    {
+      "id": "integrity-check",
+      "name": "Image and payload integrity",
+      "actor": "loader and/or vendor upgrade tooling",
+      "status": "probable / unresolved",
+      "inputs": [
+        "container-trailer"
+      ],
+      "finding": "the container trailer CRC-32 verifies over every preceding byte (PHASE 01/04, confirmed); the seven per-payload digest fields match no standard checksum (496 trials, PHASE 04) and stay algorithm-unresolved",
+      "requirement": "the vendor digest routine or a second sample pair"
+    },
+    {
+      "id": "runtime-start",
+      "name": "Runtime entry / application start",
+      "actor": "loaded module code",
+      "status": "blocked",
+      "inputs": [],
+      "finding": "no vector table, no entry-point field and zero decoded instructions (PHASE 05); the entry candidates are ranked in the entry table but none is confirmed",
+      "requirement": "decoded executable bytes (PHASE 04 key/unpacker) so the entry census in PHASE 05 can light up"
+    },
+    {
+      "id": "net-upgrade",
+      "name": "Network upgrade (TFTP download and reflash)",
+      "actor": "vendor upgrade tooling + device update code",
+      "status": "probable (metadata contract), implementation blocked",
+      "inputs": [
+        "metadata-block-1",
+        "sphe-header-area",
+        "pre-header"
+      ],
+      "finding": "the platform metadata declares the upgrade source tftp://cdtftp01/user name/rom_net_upgrade.bin with the model identity `demo_1500@sunmedia`; who downloads, who verifies and who flashes lives inside the encoded payloads",
+      "requirement": "decoded update code (PHASE 04) plus PHASE 08 protocol work on the recovered metadata"
+    },
+    {
+      "id": "recovery",
+      "name": "Failure / recovery path",
+      "actor": "unresolved",
+      "status": "unresolved",
+      "inputs": [],
+      "finding": "no plaintext structure in the image describes a recovery or fallback path; none can be excluded either",
+      "requirement": "decoded code or a device recovery-mode observation (PHASE 09)"
+    }
+  ],
+  "entry_candidates": [
+    {
+      "rank": 1,
+      "target": "first-stage loader (region unidentified)",
+      "address": null,
+      "confidence": "unresolved",
+      "rationale": "the SoC boot ROM reads flash before any descriptor exists; the LOADER record's pointers presuppose loader code that is not plaintext anywhere in the image (head-block-1/2 are encoded)",
+      "requirement": "PHASE 04 decode of head-block-1/head-block-2"
+    },
+    {
+      "rank": 2,
+      "target": "payload-1",
+      "address": "0x8FF00000",
+      "confidence": "probable",
+      "rationale": "identity ratio 1.000 (stored == unpacked: copied verbatim), top-of-DRAM window, first descriptor in the chain -- PHASE 02's ranked candidate for the first in-image module to run",
+      "requirement": "decoded payload-1 bytes; a vector table at its base"
+    },
+    {
+      "rank": 3,
+      "target": "payload-3 (main application body)",
+      "address": "0x80010000",
+      "confidence": "probable",
+      "rationale": "largest unpacked window (0x03E5538 bytes), conventional DRAM +64 KiB base (0x80010000), contiguous low-memory placement of a kernel/RTOS-class body (PHASE 02 E15/E16)",
+      "requirement": "decoded payload-3 bytes; entry/start symbol or vector table"
+    },
+    {
+      "rank": 4,
+      "target": "mid-payload (payload-2 cluster continuation)",
+      "address": "0x816B8B40",
+      "confidence": "hypothesis",
+      "rationale": "loads inside record 2's span; could be an extension module of payload-2 rather than an entry point",
+      "requirement": "decoded mid-payload bytes"
+    }
+  ],
+  "string_trace": [
+    {
+      "text": "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+      "length": 45,
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F01E",
+          "block": "0x007F01C"
+        },
+        {
+          "offset": "0x0CBA102",
+          "block": "0x0CBA100"
+        }
+      ],
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "verdict": "download-parameter",
+      "credential_reading": "rejected -- the user component 'user name' is a literal placeholder (embedded space), matching the documented Sunplus/Sunmedia reference template (PHASE 02 E03/E04)",
+      "url": {
+        "scheme": "tftp",
+        "host": "cdtftp01",
+        "path": "user name/rom_net_upgrade.bin",
+        "user_component": "user name",
+        "file_name": "rom_net_upgrade.bin"
+      },
+      "plan_answer": "download parameter (TFTP endpoint + image name), not a credential: the user component is a placeholder default",
+      "confidence": "probable"
+    },
+    {
+      "text": "demo_1500",
+      "length": 9,
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F04C",
+          "block": "0x007F04A"
+        },
+        {
+          "offset": "0x0CBA130",
+          "block": "0x0CBA12E"
+        }
+      ],
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "verdict": "boot-parameter",
+      "credential_reading": "not applicable",
+      "url": null,
+      "plan_answer": "boot/platform parameter: model/demo identifier token",
+      "confidence": "probable"
+    },
+    {
+      "text": "demo_1500@sunmedia",
+      "length": 18,
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "offset": "0x007F056",
+          "block": "0x007F054"
+        },
+        {
+          "offset": "0x0CBA13A",
+          "block": "0x0CBA138"
+        }
+      ],
+      "structures": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "verdict": "boot-parameter",
+      "credential_reading": "not applicable",
+      "url": null,
+      "plan_answer": "boot/platform parameter: `model@vendor` platform identity tag (model 'demo_1500', vendor 'sunmedia')",
+      "confidence": "probable"
+    }
+  ],
+  "os_runtime": {
+    "verdict": "unresolved",
+    "statement": "no operating-system or runtime boundary is detectable in the stored bytes; whatever executes lives inside the encoded payloads",
+    "negatives": [
+      "no ELF, uImage or filesystem magic anywhere in the image (PHASE 03, breadth-first sweep)",
+      "no OS banner or version string above the random-chance ceiling: the only >=18-byte strings in 13.35 MB are the metadata strings (4 runs, all inside the two metadata blocks)",
+      "no symbol tables, import tables or relocation records (PHASE 05 census; not a single decoded instruction exists)",
+      "the container contract (LMA/unpacked-size pairs, m_info.lma/lma_size naming) is loader-level, not OS-level"
+    ],
+    "candidates": [
+      {
+        "hypothesis": "vendor RTOS / bare-metal scheduler",
+        "support": "typical for SPHE15xx-class STB SoCs of this generation",
+        "confidence": "hypothesis (no artifact evidence)"
+      },
+      {
+        "hypothesis": "embedded Linux-class kernel",
+        "support": "none in the artifact; listed only to keep the field open",
+        "confidence": "hypothesis (no artifact evidence)"
+      }
+    ],
+    "requirement": "decoded payload code (PHASE 04) or a passive boot log (PHASE 09)"
+  },
+  "categories": [
+    {
+      "category": "tuner-demod",
+      "label": "tuner/demodulator control",
+      "status": "unresolved",
+      "candidate_regions": [
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "mid-payload",
+        "bulk-tail"
+      ],
+      "evidence": "no plaintext evidence exists for this function; every candidate module body is encoded (PHASE 04)",
+      "requirement": "decoded payload code (PHASE 04)"
+    },
+    {
+      "category": "transport-stream",
+      "label": "transport-stream processing",
+      "status": "unresolved",
+      "candidate_regions": [
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "mid-payload",
+        "bulk-tail"
+      ],
+      "evidence": "no plaintext evidence exists for this function; every candidate module body is encoded (PHASE 04)",
+      "requirement": "decoded payload code (PHASE 04)"
+    },
+    {
+      "category": "audio-video",
+      "label": "audio/video decode and presentation",
+      "status": "unresolved",
+      "candidate_regions": [
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "mid-payload",
+        "bulk-tail"
+      ],
+      "evidence": "no plaintext evidence exists for this function; every candidate module body is encoded (PHASE 04)",
+      "requirement": "decoded payload code (PHASE 04)"
+    },
+    {
+      "category": "ui",
+      "label": "user interface (menus, display, OSD)",
+      "status": "unresolved",
+      "candidate_regions": [
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "mid-payload",
+        "bulk-tail"
+      ],
+      "evidence": "no plaintext evidence exists for this function; every candidate module body is encoded (PHASE 04)",
+      "requirement": "decoded payload code (PHASE 04)"
+    },
+    {
+      "category": "remote-control",
+      "label": "remote-control input",
+      "status": "unresolved",
+      "candidate_regions": [
+        "payload-1",
+        "payload-2",
+        "payload-3",
+        "mid-payload",
+        "bulk-tail"
+      ],
+      "evidence": "no plaintext evidence exists for this function; every candidate module body is encoded (PHASE 04)",
+      "requirement": "decoded payload code (PHASE 04)"
+    },
+    {
+      "category": "storage",
+      "label": "storage/flash access",
+      "status": "partially mapped (container level)",
+      "candidate_regions": [
+        "container geometry (PHASE 01/03)"
+      ],
+      "evidence": "the flash container layout itself is mapped byte-accurately (descriptor chain, erased-flash padding, trailer); any filesystem or settings store is inside encoded payloads",
+      "requirement": "decoded payload code (PHASE 04); PHASE 08 for formats"
+    },
+    {
+      "category": "networking",
+      "label": "networking (Ethernet/TCP-IP)",
+      "status": "probable (parameters), implementation unresolved",
+      "candidate_regions": [
+        "metadata-block-1",
+        "sphe-header-area"
+      ],
+      "evidence": "TFTP upgrade endpoint and image name in platform metadata (string trace); no stack/firmware evidence is decodable",
+      "requirement": "decoded payload code (PHASE 04)"
+    },
+    {
+      "category": "update-recovery",
+      "label": "update/recovery (net upgrade, reflash)",
+      "status": "probable (contract), implementation blocked",
+      "candidate_regions": [
+        "metadata-block-1",
+        "sphe-header-area",
+        "pre-header"
+      ],
+      "evidence": "the `rom_net_upgrade.bin` network-upgrade contract (string trace) plus per-payload digest fields and the container CRC-32 (integrity gate); pre-header is a staging candidate (hypothesis)",
+      "requirement": "decoded update code; recovery path unresolved"
+    },
+    {
+      "category": "configuration",
+      "label": "configuration and persistent settings",
+      "status": "hypothesis",
+      "candidate_regions": [
+        "config-area",
+        "pre-header"
+      ],
+      "evidence": "PHASE 03 bounded a 32 KiB structured `config-area` and a 4 KiB `pre-header` page before the platform header; no field semantics are recoverable while both are encoded",
+      "requirement": "PHASE 04 decode of config-area/pre-header"
+    }
+  ],
+  "structures": [
+    {
+      "name": "descriptor-record@0x0010000",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "kind": "module directory record",
+      "fields": [
+        "+0x00 magic/digest (unexplained)",
+        "+0x04 flags = 1 (probable)",
+        "+0x08 sentinel = 0x40000000 (probable)",
+        "+0x0C next record offset (probable)",
+        "+0x10 payload file offset (probable)",
+        "+0x14 payload length (probable)",
+        "+0x18 load address / LMA (probable)",
+        "+0x1C unpacked size (probable)",
+        "+0x20 sub-entry table (0 slots parsed)"
+      ],
+      "confidence": "probable",
+      "provenance": "PHASE 01 field model; sub-entries PHASE 03"
+    },
+    {
+      "name": "descriptor-record@0x0026400",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "kind": "module directory record",
+      "fields": [
+        "+0x00 magic/digest (unexplained)",
+        "+0x04 flags = 1 (probable)",
+        "+0x08 sentinel = 0x40000000 (probable)",
+        "+0x0C next record offset (probable)",
+        "+0x10 payload file offset (probable)",
+        "+0x14 payload length (probable)",
+        "+0x18 load address / LMA (probable)",
+        "+0x1C unpacked size (probable)",
+        "+0x20 sub-entry table (5 slots parsed)"
+      ],
+      "confidence": "probable",
+      "provenance": "PHASE 01 field model; sub-entries PHASE 03"
+    },
+    {
+      "name": "descriptor-record@0x0080000",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "kind": "module directory record",
+      "fields": [
+        "+0x00 magic/digest (unexplained)",
+        "+0x04 flags = 1 (probable)",
+        "+0x08 sentinel = 0x40000000 (probable)",
+        "+0x0C next record offset (probable)",
+        "+0x10 payload file offset (probable)",
+        "+0x14 payload length (probable)",
+        "+0x18 load address / LMA (probable)",
+        "+0x1C unpacked size (probable)",
+        "+0x20 sub-entry table (77 slots parsed)"
+      ],
+      "confidence": "probable",
+      "provenance": "PHASE 01 field model; sub-entries PHASE 03"
+    },
+    {
+      "name": "loader-record",
+      "file_offset": "0x0054A78",
+      "length": "0x88",
+      "kind": "first-stage loader parameter block",
+      "fields": [
+        "+0x00 tag `LOADER\\n` (confirmed)",
+        "+0x08 dword 0x00010000 -> descriptor-record-1 (probable pointer)",
+        "+0x16 12-byte build stamp (shared with SPHE15+0x10)",
+        "+0x27 parameter marker `ff 04 ff 05` (shared with SPHE15+0x53)",
+        "+0x2B pattern 0x1122334455667788 (vendor template marker)",
+        "+0x38 dword 0x00080000 -> descriptor-record-3 (probable pointer)",
+        "+0x4C dword 0x00080000 -> descriptor-record-3 (probable pointer)"
+      ],
+      "confidence": "probable",
+      "provenance": "PHASE 01 (tag/stamp), PHASE 02 (xrefs), PHASE 06 (boot reading)"
+    },
+    {
+      "name": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "length": "0x2000",
+      "kind": "platform identity + upgrade metadata",
+      "fields": [
+        "+0x00 magic `SPHE15` (confirmed)",
+        "+0x0C region-length field 0x00C3A000 (probable; PHASE 01)",
+        "+0x10 12-byte build stamp (shared with LOADER+0x16)",
+        "+0x53 parameter marker `ff 04 ff 05` (shared with LOADER+0x27)",
+        "+0xFC metadata string block (length-prefixed, 3 strings)"
+      ],
+      "confidence": "probable",
+      "provenance": "PHASE 01/02; metadata block parsed by PHASE 06"
+    },
+    {
+      "name": "metadata-block-1",
+      "file_offset": "0x007F01C",
+      "length": "0x4D",
+      "kind": "upgrade metadata copy",
+      "fields": [
+        "+0x00 u16 LE length prefix (confirmed by arithmetic)",
+        "+0x02 three NUL-terminated strings (see string trace)"
+      ],
+      "confidence": "confirmed (framing), role probable",
+      "provenance": "PHASE 01/03; framing parsed by PHASE 06"
+    },
+    {
+      "name": "container-trailer",
+      "file_offset": "0x00CBC000",
+      "length": "0x10",
+      "kind": "integrity trailer",
+      "fields": [
+        "+0x00 8 zero bytes",
+        "+0x08 magic `!BCV` (confirmed)",
+        "+0x0C CRC-32 big-endian over [0x0, 0xCBC000) (verified, PHASE 01/04)"
+      ],
+      "confidence": "confirmed",
+      "provenance": "PHASE 01/04"
+    }
+  ],
+  "call_graph": {
+    "status": "blocked",
+    "nodes": [],
+    "edges": [],
+    "reason": "PHASE 05 proved zero decoded instructions in every stored region and PHASE 04 leaves nine regions blocked; no call site, function start or vtable can exist in the evidence available to this phase",
+    "requirement": "a decoded executable region (PHASE 04 key or unpacker); the day one decodes, `tools/build_disassembly scan` lists it and this export can grow real edges"
+  },
+  "unresolved": [
+    {
+      "id": "U1",
+      "question": "Where is the runtime entry point / vector table?",
+      "status": "unresolved",
+      "blocker": "zero decoded instructions (PHASE 05); no entry-point field exists in any parsed structure",
+      "requirement": "decoded executable bytes (PHASE 04) + entry census re-run"
+    },
+    {
+      "id": "U2",
+      "question": "In what order are modules loaded and started?",
+      "status": "unresolved",
+      "blocker": "the container has no order field; only table position and the chain walk exist, and the loader code is encoded",
+      "requirement": "decoded first-stage loader, or a vendor boot log for this model"
+    },
+    {
+      "id": "U3",
+      "question": "What computes the per-payload digest fields?",
+      "status": "unresolved",
+      "blocker": "496 checksum trials match nothing (PHASE 04 §3)",
+      "requirement": "the vendor digest routine or a second sample pair"
+    },
+    {
+      "id": "U4",
+      "question": "What is the OS/runtime, and where is its boundary?",
+      "status": "unresolved",
+      "blocker": "no OS fingerprint exists in stored bytes (see OS/runtime section)",
+      "requirement": "decoded payload code (PHASE 04) or a passive boot log (PHASE 09)"
+    },
+    {
+      "id": "U5",
+      "question": "Who downloads rom_net_upgrade.bin, verifies it, and flashes it?",
+      "status": "unresolved",
+      "blocker": "the upgrade contract is in metadata (probable); the implementing code is inside the encoded payloads",
+      "requirement": "decoded update code (PHASE 04) + PHASE 08 protocol analysis"
+    },
+    {
+      "id": "U6",
+      "question": "What is the failure/recovery path?",
+      "status": "unresolved",
+      "blocker": "no plaintext evidence and no decoded code",
+      "requirement": "decoded code or a controlled recovery-mode observation (PHASE 09)"
+    },
+    {
+      "id": "U7",
+      "question": "What do the unexplained SPHE15 header and LOADER record fields mean?",
+      "status": "unresolved",
+      "blocker": "SPHE15+0x08 dword, the +0x20..+0x52 dword-pattern region and the LOADER dwords beyond the pointers have no corroborating field",
+      "requirement": "vendor header specification or a second sample of the format"
+    },
+    {
+      "id": "U8",
+      "question": "Where does the first-stage loader live?",
+      "status": "unresolved",
+      "blocker": "head-block-1/head-block-2 are encoded (PHASE 04) and the LOADER record is parameters, not code",
+      "requirement": "PHASE 04 decode of the pre-descriptor area payloads"
+    }
+  ],
+  "checks": [
+    {
+      "check": "chain-walk-covers-all-records",
+      "expected": "walk visits every record once and terminates at 0",
+      "observed": "3/3 records, terminator 0x0000000",
+      "passed": true
+    },
+    {
+      "check": "chain-order-equals-file-order",
+      "expected": "walk order == ascending file order",
+      "observed": "equal",
+      "passed": true
+    },
+    {
+      "check": "every-segment-has-a-role",
+      "expected": "16 segments each carry a structural role",
+      "observed": "16/16",
+      "passed": true
+    },
+    {
+      "check": "declared-payloads-mapped",
+      "expected": "7 declared payloads (3 header + 4 sub-entry) carry LMA/unpacked contracts",
+      "observed": "7 mapped",
+      "passed": true
+    },
+    {
+      "check": "load-windows-pairwise-disjoint",
+      "expected": "no two DRAM-view windows overlap",
+      "observed": "0 overlaps",
+      "passed": true
+    },
+    {
+      "check": "load-windows-256mb-map",
+      "expected": "6 windows inside the 256 MiB KSEG0-style view, outliers flagged",
+      "observed": "6 in map, 1 flagged (sphe-header-area)",
+      "passed": true
+    },
+    {
+      "check": "bulk-pre-lma-adjacency",
+      "expected": "bulk-tail window end == pre-header window start (0x85D67400)",
+      "observed": "0x85D67400",
+      "passed": true,
+      "note": "independent re-derivation of PHASE 03 E02"
+    },
+    {
+      "check": "record-spans-interleave",
+      "expected": "record-2's DRAM span sits inside record-3's (modules interleave across records)",
+      "observed": "1 containment pairs",
+      "passed": true
+    },
+    {
+      "check": "entry-candidates-ranked",
+      "expected": ">= 3 ranked candidates, none claimed confirmed, each with a requirement",
+      "observed": "4 candidates, ranks [1, 2, 3, 4], confirmed=0",
+      "passed": true
+    },
+    {
+      "check": "boot-stages-accounted",
+      "expected": "8 stages from ROM fetch to recovery, each with status + evidence",
+      "observed": "8 stages: chain-walk, integrity-check, loader-params, module-load, net-upgrade, recovery, rom-boot, runtime-start",
+      "passed": true
+    },
+    {
+      "check": "exit-startup-paths-mapped-or-unresolved",
+      "expected": "startup path (runtime-start) mapped or listed unresolved with a requirement",
+      "observed": "runtime-start: blocked",
+      "passed": true,
+      "note": "PLAN.md exit criterion"
+    },
+    {
+      "check": "exit-update-and-recovery-mapped-or-unresolved",
+      "expected": "firmware-update path mapped; failure/recovery listed with a requirement",
+      "observed": "net-upgrade: probable (metadata contract), implementation blocked; recovery: unresolved",
+      "passed": true,
+      "note": "PLAN.md exit criterion"
+    },
+    {
+      "check": "string-copies-identical",
+      "expected": "both metadata string blocks parse to identical strings/lengths",
+      "observed": "2 blocks, identical=True",
+      "passed": true
+    },
+    {
+      "check": "string-block-length-prefix",
+      "expected": "u16 LE length prefix == total string bytes (framing confirmed)",
+      "observed": "0x007F01C: declared 75, strings 75; 0x0CBA100: declared 75, strings 75",
+      "passed": true
+    },
+    {
+      "check": "every-string-classified",
+      "expected": "each traced string carries a taxonomy verdict + PLAN.md answer",
+      "observed": "3/3",
+      "passed": true
+    },
+    {
+      "check": "string-occurrences-complete",
+      "expected": "occurrence counts come from a whole-image scan",
+      "observed": "tftp://cdtftp01/user nam: 2; demo_1500: 2; demo_1500@sunmedia: 2",
+      "passed": true
+    },
+    {
+      "check": "meaningful-strings-are-the-tracked-ones",
+      "expected": "every >=18-byte string in the image is one of the three metadata strings",
+      "observed": "4 runs, untracked: none",
+      "passed": true,
+      "note": "re-derived string census (chance ceiling: expected ~0.1 runs at 18 bytes)"
+    },
+    {
+      "check": "no-string-is-diagnostic-or-unused",
+      "expected": "no traced string classified diagnostics/unused-data; credential reading tested",
+      "observed": "download-parameter; boot-parameter; boot-parameter",
+      "passed": true
+    },
+    {
+      "check": "loader-record-xrefs-found",
+      "expected": ">= 2 LOADER dwords reference descriptor records",
+      "observed": "3 pointer references",
+      "passed": true
+    },
+    {
+      "check": "build-stamp-shared",
+      "expected": "12-byte build stamp identical in LOADER record and SPHE15 header",
+      "observed": "identical=True, stamp e907031811072f3223106200",
+      "passed": true
+    },
+    {
+      "check": "parameter-marker-shared",
+      "expected": "the `ff 04 ff 05` marker links the LOADER record and the SPHE15 header",
+      "observed": "loader=ff04ff05 sphe=ff04ff05",
+      "passed": true,
+      "note": "re-derived at +0x27/+0x53; PHASE 02's shared fragment"
+    },
+    {
+      "check": "shared-fragments-link-structures",
+      "expected": "every reported fragment spans >= 2 regions; loader<->sphe are linked",
+      "observed": "12 fragments, 3 link loader-record<->sphe-header-area",
+      "passed": true
+    },
+    {
+      "check": "structure-xrefs-cover-fields",
+      "expected": "every parsed non-zero pointer field also shows up in the dword scan",
+      "observed": "15 field edges, 19 dword hits, 0 missing",
+      "passed": true
+    },
+    {
+      "check": "call-graph-blocked-without-edges",
+      "expected": "call graph is empty with an explicit blocker and requirement",
+      "observed": "status=blocked, edges=0",
+      "passed": true
+    },
+    {
+      "check": "categories-accounted",
+      "expected": "all 9 PLAN.md receiver categories mapped or explicitly unresolved",
+      "observed": "9/9: tuner-demod=unresolved, transport-stream=unresolved, audio-video=unresolved, ui=unresolved, remote-control=unresolved, storage=partially mapped (container level), networking=probable (parameters), implementation unresolved, update-recovery=probable (contract), implementation blocked, configuration=hypothesis",
+      "passed": true
+    },
+    {
+      "check": "os-runtime-boundary-explicit",
+      "expected": "OS/runtime verdict documented with its negative evidence",
+      "observed": "verdict=unresolved, 4 negatives",
+      "passed": true
+    },
+    {
+      "check": "unresolved-ledger-precise",
+      "expected": "every unresolved item has a blocker and a requirement",
+      "observed": "8/8",
+      "passed": true
+    },
+    {
+      "check": "exit-major-entry-and-modules-accounted",
+      "expected": "entry candidates ranked + every module boundary assigned a role",
+      "observed": "4 entries, 16 modules",
+      "passed": true,
+      "note": "PLAN.md exit criterion"
+    },
+    {
+      "check": "products-hold-no-raw-libm-floats",
+      "expected": "no float beyond 12 digits (host-independent products)",
+      "observed": "0 unquantised floats",
+      "passed": true
+    }
+  ]
+}

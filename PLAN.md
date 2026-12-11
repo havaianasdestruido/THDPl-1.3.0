@@ -260,6 +260,15 @@ Findings from this phase (all re-derived from the bytes and the PHASE 04 verdict
 
 ## PHASE 06 — Reconstruct boot flow, operating-system/runtime boundaries, and module relationships
 
+**Status: complete.** See [`reports/boot-flow.md`](reports/boot-flow.md) and
+[`reports/module-map.md`](reports/module-map.md) for the result,
+`reports/boot-model.json` + `reports/module-map.csv` + `analysis/xrefs.json` +
+`analysis/module-graph.json` for the machine-readable models, and
+`tools/map_bootflow` for the scanner. The container's boot contract is
+reconstructed; code-level behaviour stays behind PHASE 04's blockers and is
+individually listed in the reports' unresolved ledgers. Reproduce with
+`make phase06`.
+
 **Objective:** establish what each executable component does and how the whole firmware is assembled.
 
 **Tasks**

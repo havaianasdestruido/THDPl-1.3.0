@@ -1,0 +1,455 @@
+{
+  "schema": "thdpl/runtime-boundaries/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "address_spaces": [
+    {
+      "name": "file-offset space",
+      "range": "[0x00000000, 0x00CBC010)",
+      "meaning": "flash/upgrade image as supplied",
+      "confidence": "confirmed"
+    },
+    {
+      "name": "runtime DRAM view",
+      "range": "[0x80000000, 0x90000000)",
+      "meaning": "256 MiB KSEG0-style cached view implied by the descriptor LMAs and the retail DDR3 spec",
+      "confidence": "probable"
+    },
+    {
+      "name": "physical alias rule",
+      "range": "addr & 0x1FFFFFFF",
+      "meaning": "conventional MIPS KSEG0 translation; not independently verified for this SoC",
+      "confidence": "hypothesis"
+    },
+    {
+      "name": "synthetic navigation window",
+      "range": "0xE0000000 + file offset",
+      "meaning": "PHASE 05 address for sections without an LMA; a navigation aid, not a runtime claim",
+      "confidence": "hypothesis"
+    },
+    {
+      "name": "out-of-map SPHE window",
+      "range": "[0x9E000000, 0x9E002000)",
+      "meaning": "flash-resident platform header; its LMA field has different (unresolved) semantics",
+      "confidence": "hypothesis"
+    }
+  ],
+  "declared_windows": [
+    {
+      "module": "payload-3",
+      "declared_by": "header@0x0080000",
+      "entry_type": null,
+      "load_address": "0x80010000",
+      "unpacked_size": "0x03E5538",
+      "window": "[0x80010000, 0x803F5538)",
+      "physical_alias_if_kseg0": "0x00010000",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x017CC58",
+      "unpacked_over_stored": "2.6192",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "payload-2",
+      "declared_by": "header@0x0026400",
+      "entry_type": null,
+      "load_address": "0x81600000",
+      "unpacked_size": "0x002F460",
+      "window": "[0x81600000, 0x8162F460)",
+      "physical_alias_if_kseg0": "0x01600000",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0015058",
+      "unpacked_over_stored": "2.2488",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "mid-payload",
+      "declared_by": "sub0@0x0026420",
+      "entry_type": "0x80000001",
+      "load_address": "0x816B8B40",
+      "unpacked_size": "0x003EE18",
+      "window": "[0x816B8B40, 0x816F7958)",
+      "physical_alias_if_kseg0": "0x016B8B40",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0018E78",
+      "unpacked_over_stored": "2.5249",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "bulk-tail",
+      "declared_by": "sub0@0x0080020",
+      "entry_type": "0x80000002",
+      "load_address": "0x81EBC170",
+      "unpacked_size": "0x3EAB290",
+      "window": "[0x81EBC170, 0x85D67400)",
+      "physical_alias_if_kseg0": "0x01EBC170",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0ABAE68",
+      "unpacked_over_stored": "5.8404",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "pre-header",
+      "declared_by": "sub75@0x0080854",
+      "entry_type": "0x80000002",
+      "load_address": "0x85D67400",
+      "unpacked_size": "0x0000400",
+      "window": "[0x85D67400, 0x85D67800)",
+      "physical_alias_if_kseg0": "0x05D67400",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0000508",
+      "unpacked_over_stored": "0.7950",
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "payload-1",
+      "declared_by": "header@0x0010000",
+      "entry_type": null,
+      "load_address": "0x8FF00000",
+      "unpacked_size": "0x0015F90",
+      "window": "[0x8FF00000, 0x8FF15F90)",
+      "physical_alias_if_kseg0": "0x0FF00000",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0015F90",
+      "unpacked_over_stored": "1.0000",
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "sphe-header-area",
+      "declared_by": "sub76@0x0080870",
+      "entry_type": "0x80000000",
+      "load_address": "0x9E000000",
+      "unpacked_size": "0x0002000",
+      "window": "[0x9E000000, 0x9E002000)",
+      "physical_alias_if_kseg0": "0x1E000000",
+      "in_256mb_dram_view": false,
+      "stored_length": "0x0002000",
+      "unpacked_over_stored": "1.0000",
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "confidence": "probable"
+    }
+  ],
+  "dram_windows": [
+    {
+      "module": "payload-3",
+      "declared_by": "header@0x0080000",
+      "entry_type": null,
+      "load_address": "0x80010000",
+      "unpacked_size": "0x03E5538",
+      "window": "[0x80010000, 0x803F5538)",
+      "physical_alias_if_kseg0": "0x00010000",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x017CC58",
+      "unpacked_over_stored": "2.6192",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "payload-2",
+      "declared_by": "header@0x0026400",
+      "entry_type": null,
+      "load_address": "0x81600000",
+      "unpacked_size": "0x002F460",
+      "window": "[0x81600000, 0x8162F460)",
+      "physical_alias_if_kseg0": "0x01600000",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0015058",
+      "unpacked_over_stored": "2.2488",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "mid-payload",
+      "declared_by": "sub0@0x0026420",
+      "entry_type": "0x80000001",
+      "load_address": "0x816B8B40",
+      "unpacked_size": "0x003EE18",
+      "window": "[0x816B8B40, 0x816F7958)",
+      "physical_alias_if_kseg0": "0x016B8B40",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0018E78",
+      "unpacked_over_stored": "2.5249",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "bulk-tail",
+      "declared_by": "sub0@0x0080020",
+      "entry_type": "0x80000002",
+      "load_address": "0x81EBC170",
+      "unpacked_size": "0x3EAB290",
+      "window": "[0x81EBC170, 0x85D67400)",
+      "physical_alias_if_kseg0": "0x01EBC170",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0ABAE68",
+      "unpacked_over_stored": "5.8404",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "pre-header",
+      "declared_by": "sub75@0x0080854",
+      "entry_type": "0x80000002",
+      "load_address": "0x85D67400",
+      "unpacked_size": "0x0000400",
+      "window": "[0x85D67400, 0x85D67800)",
+      "physical_alias_if_kseg0": "0x05D67400",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0000508",
+      "unpacked_over_stored": "0.7950",
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    },
+    {
+      "module": "payload-1",
+      "declared_by": "header@0x0010000",
+      "entry_type": null,
+      "load_address": "0x8FF00000",
+      "unpacked_size": "0x0015F90",
+      "window": "[0x8FF00000, 0x8FF15F90)",
+      "physical_alias_if_kseg0": "0x0FF00000",
+      "in_256mb_dram_view": true,
+      "stored_length": "0x0015F90",
+      "unpacked_over_stored": "1.0000",
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "confidence": "probable"
+    }
+  ],
+  "dram_window_gaps": [
+    {
+      "after": "payload-3",
+      "before": "payload-2",
+      "range": "[0x803F5538, 0x81600000)",
+      "length": "0x120AAC8",
+      "adjacent": false,
+      "confidence": "probable"
+    },
+    {
+      "after": "payload-2",
+      "before": "mid-payload",
+      "range": "[0x8162F460, 0x816B8B40)",
+      "length": "0x00896E0",
+      "adjacent": false,
+      "confidence": "probable"
+    },
+    {
+      "after": "mid-payload",
+      "before": "bulk-tail",
+      "range": "[0x816F7958, 0x81EBC170)",
+      "length": "0x07C4818",
+      "adjacent": false,
+      "confidence": "probable"
+    },
+    {
+      "after": "bulk-tail",
+      "before": "pre-header",
+      "range": "[0x85D67400, 0x85D67400)",
+      "length": "0x0000000",
+      "adjacent": true,
+      "confidence": "probable"
+    },
+    {
+      "after": "pre-header",
+      "before": "payload-1",
+      "range": "[0x85D67800, 0x8FF00000)",
+      "length": "0xA198800",
+      "adjacent": false,
+      "confidence": "probable"
+    }
+  ],
+  "out_of_map_windows": [
+    {
+      "module": "sphe-header-area",
+      "declared_by": "sub76@0x0080870",
+      "entry_type": "0x80000000",
+      "load_address": "0x9E000000",
+      "unpacked_size": "0x0002000",
+      "window": "[0x9E000000, 0x9E002000)",
+      "physical_alias_if_kseg0": "0x1E000000",
+      "in_256mb_dram_view": false,
+      "stored_length": "0x0002000",
+      "unpacked_over_stored": "1.0000",
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "confidence": "probable"
+    }
+  ],
+  "declared_unpacked_bytes_in_dram": 70340048,
+  "declared_unpacked_bytes_in_dram_hex": "0x4314DD0",
+  "dram_view_bytes": 268435456,
+  "dram_window_share": "26.20%",
+  "boundaries": {
+    "decode_boundary": {
+      "status": "blocked",
+      "confidence": "confirmed",
+      "observation": "9 of 16 sections encoded; 0 decoded; stored and unpacked sizes differ for 5 of 7 payloads",
+      "requirement": "vendor unpacker / key / differential sample",
+      "evidence": "B04,B09"
+    },
+    "execution_boundary": {
+      "status": "unresolved",
+      "confidence": "unresolved",
+      "observation": "no entry point, no vector table, no decoded instruction, no branch target",
+      "requirement": "decoded payload containing startup code",
+      "evidence": "B01,B10"
+    },
+    "os_boundary": {
+      "status": "unresolved",
+      "confidence": "unresolved",
+      "observation": "no OS/RTOS identifier, banner, syscall pattern or library fingerprint",
+      "requirement": "decoded runtime strings/code or a trusted matching boot log",
+      "evidence": "B12"
+    },
+    "hardware_boundary": {
+      "status": "unresolved",
+      "confidence": "unresolved",
+      "observation": "unexplained parameter dwords in the SPHE15 header; no code reference or datasheet",
+      "requirement": "SoC datasheet and decoded driver code",
+      "evidence": "B11,B13"
+    }
+  },
+  "vectors": {
+    "reset_vector": "unresolved (not present in the image)",
+    "exception_vector_table": "unresolved (not identified)",
+    "interrupt_handlers": "unresolved (not identified)"
+  },
+  "global_state": "unresolved (no decoded data section)",
+  "function_pointer_tables": "unresolved (no decoded address list)",
+  "header_parameter_words": [
+    {
+      "offset": "0x0CBA020",
+      "value_le": "0x00000013",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA024",
+      "value_le": "0x000000E0",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA028",
+      "value_le": "0x00000005",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA02C",
+      "value_le": "0x000000E0",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA030",
+      "value_le": "0x00E00000",
+      "note": "MMIO-like high-half value; no code reference"
+    },
+    {
+      "offset": "0x0CBA038",
+      "value_le": "0x000000E0",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA03C",
+      "value_le": "0x00E00000",
+      "note": "MMIO-like high-half value; no code reference"
+    },
+    {
+      "offset": "0x0CBA044",
+      "value_le": "0x000000E0",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA048",
+      "value_le": "0x60000000",
+      "note": "MMIO-like high-half value; no code reference"
+    },
+    {
+      "offset": "0x0CBA04C",
+      "value_le": "0x10000014",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA050",
+      "value_le": "0xFF000000",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA054",
+      "value_le": "0x0105FF04",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA058",
+      "value_le": "0x00E01000",
+      "note": ""
+    },
+    {
+      "offset": "0x0CBA05C",
+      "value_le": "0xB0000268",
+      "note": "KSEG1-like uncached address (MIPS); no code reference"
+    },
+    {
+      "offset": "0x0CBA060",
+      "value_le": "0x044800E9",
+      "note": ""
+    }
+  ],
+  "inter_module_interfaces": [
+    {
+      "name": "descriptor chain",
+      "kind": "next-record pointers",
+      "confidence": "probable",
+      "evidence": "B02"
+    },
+    {
+      "name": "descriptor header/sub-entry fields",
+      "kind": "stored offset + length + LMA + unpacked size",
+      "confidence": "probable",
+      "evidence": "B02,B04"
+    },
+    {
+      "name": "LOADER record",
+      "kind": "pointers to descriptor records",
+      "confidence": "probable",
+      "evidence": "B06"
+    },
+    {
+      "name": "duplicate metadata / build stamp / parameter fragment",
+      "kind": "shared plaintext configuration schema",
+      "confidence": "confirmed",
+      "evidence": "B06,B07"
+    },
+    {
+      "name": "container trailer",
+      "kind": "verified CRC-32 coverage",
+      "confidence": "confirmed",
+      "evidence": "B08"
+    },
+    {
+      "name": "bulk -> pre-header adjacency",
+      "kind": "exact runtime-window adjacency",
+      "confidence": "probable",
+      "evidence": "B05"
+    }
+  ],
+  "disassembly_project": "analysis/memory-map.json"
+}

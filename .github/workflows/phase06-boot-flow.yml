@@ -1,0 +1,75 @@
+name: PHASE 06 boot flow and module map
+
+# Enforces the PHASE 06 invariants on every change: the module directory,
+# cross-references, boot graph, call-graph contract, runtime boundaries and
+# both reports must re-derive byte for byte from the supplied image. The scan
+# consumes committed PHASE 04 verdicts and the PHASE 05 executable map, so
+# both upstream products are regenerated first with --no-log.
+#
+# `verify06` re-hashes every PHASE 04 verdict against its image slice; the
+# full deep upstream re-runs are `make verify04` / `make verify05` (run by
+# their own workflows).
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  boot-flow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Re-derive the PHASE 04 verdicts the scan consumes
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Re-derive the PHASE 05 executable map the scan consumes
+        run: python3 tools/build_disassembly scan --no-log
+
+      - name: Build the PHASE 06 module map, boot graph and reports
+        run: python3 tools/map_bootflow scan --no-log
+
+      # If this step fails, the products are not host-independent or someone
+      # edited a generated file by hand. Echo the diff so it is diagnosable
+      # from the PR page even when the raw job log is not reachable.
+      - name: Fail if the committed PHASE 06 products are stale
+        shell: bash
+        run: |
+          products=(
+            reports/boot-flow.json
+            reports/boot-flow.md
+            reports/module-map.md
+            reports/module-map.csv
+            reports/boot-flow-coverage.csv
+            analysis/boot-graph.json
+            analysis/boot-flow.dot
+            analysis/xrefs.json
+            analysis/call-graph.json
+            analysis/runtime-boundaries.json
+            docs/runtime-boundaries.md
+          )
+          if git diff --quiet -- "${products[@]}"; then
+            echo "PHASE 06 products are identical on this host."
+            exit 0
+          fi
+          echo "::error::PHASE 06 products are not reproducible on this host; a product embeds a host-dependent value or was edited by hand."
+          git diff --stat -- "${products[@]}"
+          git diff -- "${products[@]}" | head -300
+          exit 1
+
+      - name: Verify PHASE 06 invariants
+        run: make verify06
+
+      - name: Run tests
+        run: make test

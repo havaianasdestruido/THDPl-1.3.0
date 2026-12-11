@@ -1,0 +1,28 @@
+// PHASE 06 structural boot graph -- stages are not functions.
+// Dashed edges are unresolved transitions, never observed control flow.
+digraph thdpl_boot_flow {
+  rankdir=TD;
+  node [shape=box, fontname="Helvetica"];
+  edge [fontname="Helvetica", fontsize=9];
+  S0 [label="S0 power-on / mask ROM\nunresolved / unresolved", style=dashed];
+  S1 [label="S1 container integrity record\nmapped / confirmed", style=solid];
+  S2 [label="S2 descriptor chain (3 records)\nmapped / probable", style=solid];
+  S3 [label="S3 payload directory (7 declared payloads)\nmapped / probable", style=solid];
+  S4 [label="S4 transform / unpack boundary\nblocked / confirmed", style=solid];
+  S5 [label="S5 DRAM placement\npartial / probable", style=dashed];
+  S6 [label="S6 execution transfer / entry point\nunresolved / unresolved", style=dashed];
+  S7 [label="S7 runtime services (scheduler, drivers, UI)\nunresolved / unresolved", style=dashed];
+  S8 [label="S8 firmware update client\npartial / unresolved", style=dashed];
+  S9 [label="S9 failure / recovery handling\nunresolved / unresolved", style=dashed];
+  S0 -> S1 [label="E01 ROM reads flash (external)", style=solid];
+  S1 -> S2 [label="E02 CRC covers the descriptor chain", style=solid];
+  S1 -> S9 [label="E03 CRC-failure path (hypothetical)", style=dashed];
+  S2 -> S3 [label="E04 records carry sub-entry tables", style=solid];
+  S2 -> S5 [label="E05 header LMA / unpacked fields", style=solid];
+  S3 -> S4 [label="E06 stored bytes need a transform", style=solid];
+  S4 -> S5 [label="E07 declared unpacked sizes", style=solid];
+  S5 -> S6 [label="E08 entry point unknown", style=dashed];
+  S6 -> S7 [label="E09 runtime handoff unknown", style=dashed];
+  S7 -> S8 [label="E10 update consumer unknown", style=dashed];
+  S8 -> S9 [label="E11 failure handling unknown", style=dashed];
+}

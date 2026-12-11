@@ -1,0 +1,598 @@
+#!/usr/bin/env python3
+"""PLAN.md PHASE 05 of PLAN.md: inventory executable code and build the project.
+
+Usage
+-----
+    python3 tools/disassemble scan            # write reports/executable-map.{json,csv,md},
+                                              #   analysis/firmware-project.json,
+                                              #   analysis/firmware.gpr, disassembly/
+    python3 tools/disassemble verify          # re-check every PHASE 05 invariant
+    python3 tools/disassemble summary         # machine/human summary
+    python3 tools/disassemble profile         # per-region structural profile table
+    python3 tools/disassemble controls        # decoder self-test + classifier controls
+    python3 tools/disassemble mnemonic-test   # the decoder self-test in isolation
+    python3 tools/disassemble listing --segment payload-3 [--max-lines N]
+    python3 tools/disassemble import          # print the Ghidra import recipe
+
+The tool is read-only with respect to the image (13 MB, streamed once).  It
+writes only derived products.  Listings emitted for regions without code
+evidence are explicitly labelled as evidence samples, never as recovered code.
+
+Exit codes
+----------
+    0  success / all checks passed
+    1  a PHASE 05 invariant failed
+    2  the firmware image is missing or does not match the committed baseline
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import io
+import json
+import sys
+from pathlib import Path
+
+from thdpl import __version__, mips
+from thdpl.artifact import DEFAULT_INPUT, ArtifactError, REPO_ROOT, digests, load_expectations, resolve_input
+from thdpl.container import hexs, write_json
+from thdpl.execmap import (
+    EXECUTABLE_MAP_COLUMNS,
+    LANGUAGE_ID,
+    ExecutableAnalysis,
+    address_map_rows,
+    executable_map_rows,
+    render_markdown,
+)
+from thdpl.provenance import LOG_FILENAME, append_log, file_record, log_entry
+
+PHASE = "05"
+TOOL_NAME = "tools/disassemble"
+EVIDENCE_JSON = "executable-map.json"
+REPORT_MD = "executable-map.md"
+REPORT_CSV = "executable-map.csv"
+ADDRESS_CSV = "address-map.csv"
+PROJECT_JSON = "firmware-project.json"
+PROJECT_GPR = "firmware.gpr"
+
+
+def echo(message: str = "") -> None:
+    print(message)
+
+
+def rel(path: Path) -> str:
+    from thdpl.artifact import display_path
+
+    return display_path(path)
+
+
+def reports_dir() -> Path:
+    return REPO_ROOT / "reports"
+
+
+def analysis_dir() -> Path:
+    return REPO_ROOT / "analysis"
+
+
+def disassembly_dir() -> Path:
+    return REPO_ROOT / "disassembly"
+
+
+# --------------------------------------------------------------------------- #
+# Loading
+# --------------------------------------------------------------------------- #
+
+
+def load_image(args: argparse.Namespace) -> tuple[Path, bytes, dict[str, str]]:
+    input_path = resolve_input(getattr(args, "input", None))
+    expectations = load_expectations()
+    measured = digests(input_path)
+    if measured["sha256"] != str(expectations["sha256"]).lower():
+        raise ArtifactError(
+            f"{rel(input_path)} has sha256 {measured['sha256']}, but the committed baseline "
+            f"record expects {expectations['sha256']}. PHASE 05 analyses the baselined "
+            "artifact only; re-baseline deliberately before analysing a different sample."
+        )
+    with open(input_path, "rb") as handle:
+        data = handle.read()
+    if len(data) != int(expectations["size_bytes"]):
+        raise ArtifactError(
+            f"{rel(input_path)} is {len(data)} bytes, expected {expectations['size_bytes']}."
+        )
+    return input_path, data, measured
+
+
+def build_analysis(args: argparse.Namespace) -> ExecutableAnalysis:
+    input_path, data, measured = load_image(args)
+    return ExecutableAnalysis(
+        data=data, path=rel(input_path), sha256=measured["sha256"]
+    ).analyze()
+
+
+# --------------------------------------------------------------------------- #
+# Product writers
+# --------------------------------------------------------------------------- #
+
+
+def write_csv(path: Path, columns: tuple[str, ...], rows: list[dict[str, object]]) -> Path:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    buffer = io.StringIO()
+    writer = csv.DictWriter(buffer, fieldnames=list(columns), lineterminator="\r\n")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({column: row.get(column, "") for column in columns})
+    path.write_text(buffer.getvalue(), encoding="utf-8")
+    return path
+
+
+def render_gpr(analysis: ExecutableAnalysis) -> str:
+    """Render the tracked Ghidra-project stub.
+
+    A real Ghidra project (``.gpr`` + ``.rep/``) is a binary, lock-file-heavy
+    directory that ``.gitignore`` excludes. What is tracked instead is this
+    declarative stub: the same parameters the importer applies, in a form a
+    reviewer can diff and a script can consume.
+    """
+    project = analysis.project
+    lines = [
+        "# Ghidra project stub for TroyHDPlatinum v1.3.0 (PLAN.md PHASE 05)",
+        f"# Generated by {TOOL_NAME} scan -- do not edit by hand.",
+        f"# The binary .gpr/.rep project is produced by: python3 {TOOL_NAME} import",
+        "",
+        "<PROJECT NAME=\"TroyHDPlatinum_v1_3_0\"",
+        f"         ARTIFACT=\"{project['artifact']['path']}\"",
+        f"         SHA256=\"{project['artifact']['sha256']}\"",
+        f"         LANGUAGE=\"{project['language_id']}\"",
+        f"         PROCESSOR=\"{project['processor_family']}\"",
+        f"         VARIANT=\"{project['processor_variant']}\"",
+        f"         ENDIAN=\"{project['endianness']}\"",
+        f"         INSTRUCTION_WIDTH=\"{project['instruction_width']}\"",
+        f"         IMAGE_BASE=\"{project['image_base']}\"",
+        f"         LOADER=\"{project['loader']['kind']}\">",
+        "",
+    ]
+    for block in project["blocks"]:
+        lines.append(
+            "  <MEMORY_BLOCK"
+            f" NAME=\"{block['name']}\""
+            f" FILE_OFFSET=\"{block['file_offset']}\""
+            f" LENGTH=\"{block['length']}\""
+            f" ADDRESS=\"{block['address'] or 'FILE_ONLY'}\""
+            f" PERMISSIONS=\"{block['permissions']}\""
+            f" CLASSIFICATION=\"{block.get('classification', 'plaintext')}\""
+            " />"
+        )
+    lines.extend([
+        "",
+        f"  <EXECUTABLE_BLOCKS count=\"{project['executable_block_count']}\" />",
+        f"  <AUTO_DISASSEMBLE enabled=\""
+        f"{'true' if project['disassembly_plan']['auto_disassemble'] else 'false'}\" />",
+        f"  <ENTRY_POINTS count=\"{len(project['entry_points'])}\" />",
+        "</PROJECT>",
+        "",
+    ])
+    return "\n".join(lines)
+
+
+#: Listings are documentation, not evidence, so large regions are *sampled*:
+#: the disassembly directory must stay small enough to review and to commit.
+LISTING_HEAD_WORDS = 256
+LISTING_TAIL_WORDS = 64
+
+
+def render_listing(analysis: ExecutableAnalysis, seg) -> str:
+    """Render one region's linear-sweep listing with an honesty header.
+
+    Regions larger than ``LISTING_HEAD_WORDS + LISTING_TAIL_WORDS`` words are
+    sampled: head, an explicit elision marker, tail. ``tools/disassemble listing
+    --segment NAME --max-lines 0`` prints a full listing on demand.
+    """
+    header = [
+        f"# {seg.name}",
+        f"# file offset {hexs(seg.offset)}  length {hexs(seg.length)}  "
+        f"virtual base {'0x%08X' % seg.base if seg.base is not None else '(none)'}",
+        f"# ISA {LANGUAGE_ID}  little-endian  4-byte words",
+        f"# classification: {seg.classification} ({seg.classification_confidence})",
+        f"# reason: {seg.reason}",
+    ]
+    if not seg.is_executable:
+        header += [
+            "#",
+            "# THIS REGION IS NOT CODE. The listing below is a linear decode of its",
+            "# stored bytes and exists only to document that decode: prologue and",
+            "# epilogue counts, branch targets and delay-slot placement all show the",
+            "# statistical profile of data, not of instructions. Do not read it as",
+            "# recovered firmware. The decoder is pinned by `make phase05`.",
+        ]
+    chunk = analysis.data[seg.offset : seg.offset + seg.length]
+    base = seg.base or 0
+    words = len(chunk) // 4
+    if words <= LISTING_HEAD_WORDS + LISTING_TAIL_WORDS:
+        body = mips.disassemble(chunk, base)
+    else:
+        head = mips.disassemble(chunk[: LISTING_HEAD_WORDS * 4], base)
+        tail_start = (words - LISTING_TAIL_WORDS) * 4
+        tail = mips.disassemble(
+            chunk[tail_start:], base + tail_start,
+        )
+        elided = words - LISTING_HEAD_WORDS - LISTING_TAIL_WORDS
+        body = head + [
+            "",
+            f"  ... {elided:,} words elided ({hexs(elided * 4)} bytes, "
+            f"file offsets {hexs(seg.offset + LISTING_HEAD_WORDS * 4)} .. "
+            f"{hexs(seg.offset + tail_start)}) ...",
+            "",
+        ] + tail
+    return "\n".join(header + [""] + body) + "\n"
+
+
+def write_disassembly(analysis: ExecutableAnalysis, root: Path) -> list[Path]:
+    root.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for seg in analysis.segments:
+        name = seg.name.replace("@", "_").replace("-", "_")
+        path = root / f"{hexs(seg.offset)[2:]}_{name}.lst"
+        path.write_text(render_listing(analysis, seg), encoding="utf-8")
+        written.append(path)
+    index = {
+        "schema": "thdpl/disassembly-index/v1",
+        "phase": PHASE,
+        "language_id": LANGUAGE_ID,
+        "artifact": analysis.project["artifact"],
+        "note": (
+            "listings are linear decodes of the stored bytes; no region carries code "
+            "evidence, so no listing is recovered code"
+        ),
+        "listings": [
+            {
+                "segment": seg.name,
+                "file": path.name,
+                "file_offset": hexs(seg.offset),
+                "length": hexs(seg.length),
+                "virtual_base": f"0x{seg.base:08X}" if seg.base is not None else None,
+                "classification": seg.classification,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            }
+            for seg, path in zip(analysis.segments, written)
+        ],
+    }
+    index_path = root / "index.json"
+    write_json(index_path, index)
+    written.append(index_path)
+    return written
+
+
+# --------------------------------------------------------------------------- #
+# Commands
+# --------------------------------------------------------------------------- #
+
+
+def cmd_scan(args: argparse.Namespace) -> int:
+    input_path, data, measured = load_image(args)
+    analysis = ExecutableAnalysis(
+        data=data, path=rel(input_path), sha256=measured["sha256"]
+    ).analyze()
+    target = Path(args.out_dir) if args.out_dir else reports_dir()
+    target.mkdir(parents=True, exist_ok=True)
+    analysis_root = analysis_dir()
+    analysis_root.mkdir(parents=True, exist_ok=True)
+    dis_root = Path(args.disassembly_dir) if args.disassembly_dir else disassembly_dir()
+
+    json_path = target / EVIDENCE_JSON
+    write_json(json_path, analysis.as_dict())
+    md_path = target / REPORT_MD
+    md_path.write_text(render_markdown(analysis), encoding="utf-8")
+    csv_path = write_csv(target / REPORT_CSV, EXECUTABLE_MAP_COLUMNS, executable_map_rows(analysis))
+    address_path = write_csv(
+        target / ADDRESS_CSV,
+        ("segment", "file_offset", "file_length", "virtual_base", "virtual_end",
+         "kind", "permissions", "classification", "note"),
+        address_map_rows(analysis),
+    )
+    project_path = analysis_root / PROJECT_JSON
+    write_json(project_path, analysis.project)
+    gpr_path = analysis_root / PROJECT_GPR
+    gpr_path.write_text(render_gpr(analysis), encoding="utf-8")
+    listing_paths = write_disassembly(analysis, dis_root)
+
+    summary = analysis.summary()
+    echo(f"image        : {analysis.path} ({analysis.size:,} bytes, {hexs(analysis.size)})")
+    echo(f"sha256       : {analysis.sha256}")
+    echo(f"decoder      : minimal MIPS32, self-test "
+         f"{summary['selftest_passed']}/{summary['selftest_checks']} ok")
+    echo(f"controls     : positive={summary['positive_control']} "
+         f"false-positives={summary['false_positives']} "
+         f"(random decodability {summary['random_decodability']:.1%})")
+    echo(f"regions      : {summary['segments']} profiled — "
+         f"{summary['executable_segments']} code, {summary['no_code_segments']} no-code, "
+         f"{summary['structure_segments']} plaintext structure")
+    echo(f"idioms       : jr $31 = {summary['jr_ra_total']}, "
+         f"prologues = {summary['prologue_total']}, jal->self = "
+         f"{summary['jal_in_region_total']}/{summary['jal_total']}, "
+         f"lui pairs = {summary['lui_pairs_total']}")
+    echo(f"sweep        : {summary['sweep_windows']} windows, "
+         f"{summary['sweep_code_windows']} code, max signals {summary['sweep_max_signals']}/5")
+    echo(f"references   : pointer runs = {summary['pointer_runs']}, "
+         f"anchor literals outside structures = {summary['anchor_hits_outside_structures']}, "
+         f"mapped vectors = {summary['vectors_covered']}")
+    echo(f"project      : {len(analysis.project['blocks'])} blocks, "
+         f"{summary['executable_blocks']} executable")
+    checks = analysis.checks()
+    failed = [c for c in checks if not c["passed"]]
+    echo(f"checks       : {len(checks) - len(failed)}/{len(checks)} passed")
+    for check in failed:
+        echo(f"  FAIL {check['check']}: {check['observed']}")
+
+    outputs = []
+    for path in (
+        json_path, md_path, csv_path, address_path, project_path, gpr_path, *listing_paths
+    ):
+        payload = path.read_bytes()
+        outputs.append(
+            file_record(Path(rel(path)), hashlib.sha256(payload).hexdigest(), len(payload))
+        )
+    if not args.no_log:
+        append_log(
+            target / LOG_FILENAME,
+            log_entry(
+                phase=PHASE,
+                action="executable-inventory",
+                command="python3 tools/disassemble scan",
+                input_record={
+                    "path": rel(input_path),
+                    "sha256": measured["sha256"],
+                    "size": len(data),
+                },
+                outputs=outputs,
+                status="ok" if not failed else "failed",
+                notes=(
+                    f"{summary['segments']} regions profiled, "
+                    f"{summary['executable_segments']} classified as code, "
+                    f"{summary['sweep_windows']} sweep windows, {len(failed)} failed checks"
+                ),
+            ),
+        )
+    echo(f"wrote        : {rel(json_path)}, {rel(md_path)}, {rel(csv_path)}, "
+         f"{rel(address_path)}, {rel(project_path)}, {rel(gpr_path)}, {rel(dis_root)}/ "
+         f"({len(listing_paths)} files)")
+    return 0 if not failed else 1
+
+
+def cmd_verify(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    checks = analysis.checks()
+    passed = sum(1 for c in checks if c["passed"])
+    if args.json:
+        echo(json.dumps(
+            {
+                "schema": "thdpl/phase05-verify/v1",
+                "artifact": analysis.path,
+                "sha256": analysis.sha256,
+                "checks": checks,
+                "passed": passed,
+                "total": len(checks),
+            },
+            indent=2,
+        ))
+    else:
+        for check in checks:
+            state = "PASS" if check["passed"] else "FAIL"
+            echo(f"[{state}] {check['check']}")
+            if not check["passed"]:
+                echo(f"       expected {check['expected']}, observed {check['observed']}")
+        echo()
+        echo(f"{passed}/{len(checks)} checks passed")
+    return 0 if passed == len(checks) else 1
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    echo(json.dumps(
+        {"artifact": analysis.path, "sha256": analysis.sha256, **analysis.summary()},
+        indent=2,
+    ))
+    return 0
+
+
+def cmd_profile(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    if args.json:
+        echo(json.dumps([seg.as_dict() for seg in analysis.segments], indent=2))
+        return 0
+    echo(f"{'region':<28} {'offset':>11} {'words':>9} {'pro':>4} {'jr31':>5} "
+         f"{'jal':>6} {'jal>':>5} {'luiP':>5} {'sig':>4} classification")
+    for seg in analysis.segments:
+        profile = seg.profile
+        signals = sum(1 for value in profile.signals().values() if value)
+        echo(
+            f"{seg.name:<28} {hexs(seg.offset):>11} {profile.words:>9,} "
+            f"{profile.prologues:>4} {profile.epilogues:>5} {profile.jal:>6,} "
+            f"{profile.jal_targets_in_region:>5} {profile.lui_pairs:>5} "
+            f"{signals:>4} {seg.classification}"
+        )
+    return 0
+
+
+def cmd_controls(args: argparse.Namespace) -> int:
+    results = mips.selftest()
+    controls = mips.control_results()
+    decodability = mips.random_decodability()
+    passed = mips.selftest_passed(results)
+    if args.json:
+        echo(json.dumps(
+            {
+                "selftest": results,
+                "selftest_passed": passed,
+                "controls": controls,
+                "random_decodability": decodability,
+            },
+            indent=2,
+        ))
+    else:
+        echo(f"decoder self-test : {sum(1 for v in results.values() if v == 'ok')}"
+             f"/{len(results)} ok -> {'PASS' if passed else 'FAIL'}")
+        positive = controls["positive_control"]
+        negative = controls["negative_control"]
+        echo(f"positive control  : {positive['observed']} "
+             f"(expected {positive['expected']}) -> "
+             f"{'PASS' if positive['passed'] else 'FAIL'}")
+        echo(f"negative control  : {negative['verdict_counts']} "
+             f"false positives {negative['false_positives']} -> "
+             f"{'PASS' if negative['passed'] else 'FAIL'}")
+        echo(f"random decodability: {decodability['fraction']:.1%} of "
+             f"{decodability['words']:,} random words decode to a defined encoding")
+    ok = passed and controls["positive_control"]["passed"] and controls["negative_control"]["passed"]
+    return 0 if ok else 1
+
+
+def cmd_mnemonic_test(args: argparse.Namespace) -> int:
+    results = mips.selftest()
+    if args.json:
+        echo(json.dumps(results, indent=2))
+    else:
+        for name, value in results.items():
+            echo(f"[{'PASS' if value == 'ok' else 'FAIL'}] {name}"
+                 + ("" if value == "ok" else f" -- {value}"))
+        echo()
+        passed = sum(1 for value in results.values() if value == "ok")
+        echo(f"{passed}/{len(results)} decoder checks passed")
+    return 0 if mips.selftest_passed(results) else 1
+
+
+def cmd_listing(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    scope = args.segment
+    segments = [
+        seg for seg in analysis.segments
+        if scope is None or seg.name == scope or hexs(seg.offset) == scope
+    ]
+    if not segments:
+        names = ", ".join(seg.name for seg in analysis.segments)
+        echo(f"ERROR: no such segment {scope!r}. Known segments: {names}")
+        return 1
+    for seg in segments:
+        echo(f"# {seg.name} @ {hexs(seg.offset)} "
+             f"({seg.classification})")
+        if not seg.is_executable:
+            echo("# NOT CODE — linear decode of stored bytes, evidence only")
+        lines = mips.disassemble(
+            analysis.data[seg.offset : seg.offset + seg.length], seg.base or 0,
+            max_lines=args.max_lines,
+        )
+        echo("\n".join(lines))
+        echo()
+    return 0
+
+
+def cmd_import(args: argparse.Namespace) -> int:
+    analysis = build_analysis(args)
+    project = analysis.project
+    echo("# Ghidra import recipe (PLAN.md PHASE 05)")
+    echo(f"# language {project['language_id']}, endianness {project['endianness']}, "
+         f"base {project['image_base']}")
+    echo(f"\nghidraRun  # then File > Import File > raw binary, language "
+         f"{project['language_id']}")
+    echo("\n# headless equivalent (Ghidra 11.x):")
+    echo("mkdir -p analysis/ghidra")
+    echo("analyzeHeadless analysis/ghidra THDPl \\")
+    echo("  -import bin/TroyHDPlatinum_v1_3_0.bin \\")
+    echo(f"  -processor {project['language_id']} \\")
+    echo("  -loader BinaryLoader -loader-baseAddr 0x80000000 \\")
+    echo("  -noanalysis   # nothing is executable until a payload decodes")
+    echo("\n# memory blocks (name, file offset, length, address, permissions):")
+    for block in project["blocks"]:
+        echo(f"#   {block['name']:<44} {block['file_offset']:>10} {block['length']:>10} "
+             f"{(block['address'] or 'FILE_ONLY'):>12} {block['permissions']}")
+    echo(f"\n# {project['disassembly_plan']['note']}")
+    return 0
+
+
+# --------------------------------------------------------------------------- #
+# Entry point
+# --------------------------------------------------------------------------- #
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="disassemble",
+        description=(
+            "PLAN.md PHASE 05 -- inventory executable code and establish a correct "
+            "disassembly project."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog=(
+            "examples:\n"
+            "  python3 tools/disassemble scan\n"
+            "  python3 tools/disassemble verify --json\n"
+            "  python3 tools/disassemble controls\n"
+            "  python3 tools/disassemble listing --segment payload-3 --max-lines 40\n"
+        ),
+    )
+    parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    def add_common(sub: argparse.ArgumentParser) -> None:
+        sub.add_argument(
+            "--input",
+            metavar="PATH",
+            help=f"firmware image path (default: $THDPL_INPUT or {DEFAULT_INPUT.as_posix()})",
+        )
+
+    scan_parser = subparsers.add_parser("scan", help="write reports, project and listings")
+    add_common(scan_parser)
+    scan_parser.add_argument("--out-dir", metavar="DIR", help="report directory (default: reports/)")
+    scan_parser.add_argument(
+        "--disassembly-dir", metavar="DIR", help="listing directory (default: disassembly/)"
+    )
+    scan_parser.add_argument("--no-log", action="store_true", help="do not append to the analysis log")
+    scan_parser.set_defaults(func=cmd_scan)
+
+    verify_parser = subparsers.add_parser("verify", help="re-check every PHASE 05 invariant")
+    add_common(verify_parser)
+    verify_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    verify_parser.set_defaults(func=cmd_verify)
+
+    summary_parser = subparsers.add_parser("summary", help="print a short summary")
+    add_common(summary_parser)
+    summary_parser.set_defaults(func=cmd_summary)
+
+    profile_parser = subparsers.add_parser("profile", help="print the per-region profile table")
+    add_common(profile_parser)
+    profile_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    profile_parser.set_defaults(func=cmd_profile)
+
+    controls_parser = subparsers.add_parser("controls", help="decoder self-test and classifier controls")
+    controls_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    controls_parser.set_defaults(func=cmd_controls)
+
+    mnemonic_parser = subparsers.add_parser("mnemonic-test", help="run the decoder self-test")
+    mnemonic_parser.add_argument("--json", action="store_true", help="emit machine-readable results")
+    mnemonic_parser.set_defaults(func=cmd_mnemonic_test)
+
+    listing_parser = subparsers.add_parser("listing", help="print a linear-sweep listing")
+    add_common(listing_parser)
+    listing_parser.add_argument("--segment", metavar="NAME", help="segment name or file offset")
+    listing_parser.add_argument("--max-lines", type=int, default=40, help="line cap (default 40)")
+    listing_parser.set_defaults(func=cmd_listing)
+
+    import_parser = subparsers.add_parser("import", help="print the Ghidra import recipe")
+    add_common(import_parser)
+    import_parser.set_defaults(func=cmd_import)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    try:
+        return int(args.func(args))
+    except ArtifactError as exc:
+        echo(f"ERROR: {exc}")
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

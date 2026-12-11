@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""PHASE 05 executable inventory: scan or verify."""
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from thdpl.phase05 import scan, verify
+
+if len(sys.argv) != 2 or sys.argv[1] not in {"scan", "verify"}:
+    print("usage: python3 tools/phase05 {scan|verify}", file=sys.stderr); raise SystemExit(2)
+try:
+    if sys.argv[1] == "scan":
+        result=scan(); print(f"Wrote inventory for {len(result['rows'])} regions; no executable ranges confirmed.")
+    else:
+        print(f"PHASE 05 verification passed ({verify()} regions).")
+except (OSError, ValueError, KeyError) as exc:
+    print(f"PHASE 05 error: {exc}", file=sys.stderr); raise SystemExit(1)

@@ -181,3 +181,16 @@ clean-segments:
 # passes its oracle; the manifest is kept as the tracked record).
 clean-decoded:
 	find decoded -maxdepth 1 -name '*.bin' -delete
+
+# --- PHASE 05 ---------------------------------------------------------------
+
+.PHONY: phase05 verify05 executable-map phase05-all
+executable-map:
+	$(PYTHON) tools/phase05 scan
+
+verify05:
+	$(PYTHON) tools/phase05 verify
+
+phase05: executable-map verify05 test
+
+phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 executable-map verify05 test

@@ -1,0 +1,335 @@
+# pre-header
+# file offset 0x0CB9000  length 0x0000508  virtual base 0x85D67400
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: no-code-evidence (confirmed)
+# reason: 0/5 structural signals; prologue upper-tail p=1, jr-$31 upper-tail p=1
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  85D67400  13E08928   beq      $ra, $zero, 0x85D498A4
+  85D67404  ABE5A5B4   swl      $a1, -23116($ra)         ; delay slot
+  85D67408  82A5C2B4   lb       $a1, -15692($s5)
+  85D6740C  DE2AF191   ld       $t2, -3695($s1)
+  85D67410  CA1DED63   lwc2     $sp, -4765($s0)
+  85D67414  C3F91BED   ll       $t9, 7149($ra)
+  85D67418  6253C84E   .word    0x6253C84E
+  85D6741C  4500FBC9   cop1     0x100FBC9
+  85D67420  10B9BDC2   beq      $a1, $t9, 0x85D56B2C
+  85D67424  2B521A95   slti     $s2, $k0, 6805           ; delay slot
+  85D67428  0A3B2A3F   j        0x88ECA8FC
+  85D6742C  E081E3C1   sc       $at, -7231($a0)          ; delay slot
+  85D67430  BBB96D55   swr      $t9, 27989($sp)
+  85D67434  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67438  89A96494   lwl      $t1, 25748($t5)
+  85D6743C  0279ACB6   tne      $s5, $s3, $t9
+  85D67440  BBB96D55   swr      $t9, 27989($sp)
+  85D67444  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67448  89A96494   lwl      $t1, 25748($t5)
+  85D6744C  0279ACB6   tne      $s5, $s3, $t9
+  85D67450  BBB96D55   swr      $t9, 27989($sp)
+  85D67454  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67458  89A96494   lwl      $t1, 25748($t5)
+  85D6745C  0279ACB6   tne      $s5, $s3, $t9
+  85D67460  BBB96D55   swr      $t9, 27989($sp)
+  85D67464  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67468  89A96494   lwl      $t1, 25748($t5)
+  85D6746C  0279ACB6   tne      $s5, $s3, $t9
+  85D67470  BBB96D55   swr      $t9, 27989($sp)
+  85D67474  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67478  89A96494   lwl      $t1, 25748($t5)
+  85D6747C  0279ACB6   tne      $s5, $s3, $t9
+  85D67480  BBB96D55   swr      $t9, 27989($sp)
+  85D67484  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67488  89A96494   lwl      $t1, 25748($t5)
+  85D6748C  0279ACB6   tne      $s5, $s3, $t9
+  85D67490  BBB96D55   swr      $t9, 27989($sp)
+  85D67494  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67498  89A96494   lwl      $t1, 25748($t5)
+  85D6749C  0279ACB6   tne      $s5, $s3, $t9
+  85D674A0  BBB96D55   swr      $t9, 27989($sp)
+  85D674A4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D674A8  89A96494   lwl      $t1, 25748($t5)
+  85D674AC  0279ACB6   tne      $s5, $s3, $t9
+  85D674B0  BBB96D55   swr      $t9, 27989($sp)
+  85D674B4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D674B8  89A96494   lwl      $t1, 25748($t5)
+  85D674BC  0279ACB6   tne      $s5, $s3, $t9
+  85D674C0  BBB96D55   swr      $t9, 27989($sp)
+  85D674C4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D674C8  89A96494   lwl      $t1, 25748($t5)
+  85D674CC  0279ACB6   tne      $s5, $s3, $t9
+  85D674D0  BBB96D55   swr      $t9, 27989($sp)
+  85D674D4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D674D8  89A96494   lwl      $t1, 25748($t5)
+  85D674DC  0279ACB6   tne      $s5, $s3, $t9
+  85D674E0  BBB96D55   swr      $t9, 27989($sp)
+  85D674E4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D674E8  89A96494   lwl      $t1, 25748($t5)
+  85D674EC  0279ACB6   tne      $s5, $s3, $t9
+  85D674F0  BBB96D55   swr      $t9, 27989($sp)
+  85D674F4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D674F8  89A96494   lwl      $t1, 25748($t5)
+  85D674FC  0279ACB6   tne      $s5, $s3, $t9
+  85D67500  BBB96D55   swr      $t9, 27989($sp)
+  85D67504  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67508  89A96494   lwl      $t1, 25748($t5)
+  85D6750C  0279ACB6   tne      $s5, $s3, $t9
+  85D67510  BBB96D55   swr      $t9, 27989($sp)
+  85D67514  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67518  89A96494   lwl      $t1, 25748($t5)
+  85D6751C  0279ACB6   tne      $s5, $s3, $t9
+  85D67520  BBB96D55   swr      $t9, 27989($sp)
+  85D67524  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67528  89A96494   lwl      $t1, 25748($t5)
+  85D6752C  0279ACB6   tne      $s5, $s3, $t9
+  85D67530  BBB96D55   swr      $t9, 27989($sp)
+  85D67534  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67538  89A96494   lwl      $t1, 25748($t5)
+  85D6753C  0279ACB6   tne      $s5, $s3, $t9
+  85D67540  BBB96D55   swr      $t9, 27989($sp)
+  85D67544  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67548  89A96494   lwl      $t1, 25748($t5)
+  85D6754C  0279ACB6   tne      $s5, $s3, $t9
+  85D67550  BBB96D55   swr      $t9, 27989($sp)
+  85D67554  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67558  89A96494   lwl      $t1, 25748($t5)
+  85D6755C  0279ACB6   tne      $s5, $s3, $t9
+  85D67560  BBB96D55   swr      $t9, 27989($sp)
+  85D67564  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67568  89A96494   lwl      $t1, 25748($t5)
+  85D6756C  0279ACB6   tne      $s5, $s3, $t9
+  85D67570  BBB96D55   swr      $t9, 27989($sp)
+  85D67574  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67578  89A96494   lwl      $t1, 25748($t5)
+  85D6757C  0279ACB6   tne      $s5, $s3, $t9
+  85D67580  BBB96D55   swr      $t9, 27989($sp)
+  85D67584  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67588  89A96494   lwl      $t1, 25748($t5)
+  85D6758C  0279ACB6   tne      $s5, $s3, $t9
+  85D67590  BBB96D55   swr      $t9, 27989($sp)
+  85D67594  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67598  89A96494   lwl      $t1, 25748($t5)
+  85D6759C  0279ACB6   tne      $s5, $s3, $t9
+  85D675A0  BBB96D55   swr      $t9, 27989($sp)
+  85D675A4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D675A8  89A96494   lwl      $t1, 25748($t5)
+  85D675AC  0279ACB6   tne      $s5, $s3, $t9
+  85D675B0  BBB96D55   swr      $t9, 27989($sp)
+  85D675B4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D675B8  89A96494   lwl      $t1, 25748($t5)
+  85D675BC  0279ACB6   tne      $s5, $s3, $t9
+  85D675C0  BBB96D55   swr      $t9, 27989($sp)
+  85D675C4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D675C8  89A96494   lwl      $t1, 25748($t5)
+  85D675CC  0279ACB6   tne      $s5, $s3, $t9
+  85D675D0  BBB96D55   swr      $t9, 27989($sp)
+  85D675D4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D675D8  89A96494   lwl      $t1, 25748($t5)
+  85D675DC  0279ACB6   tne      $s5, $s3, $t9
+  85D675E0  BBB96D55   swr      $t9, 27989($sp)
+  85D675E4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D675E8  89A96494   lwl      $t1, 25748($t5)
+  85D675EC  0279ACB6   tne      $s5, $s3, $t9
+  85D675F0  BBB96D55   swr      $t9, 27989($sp)
+  85D675F4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D675F8  89A96494   lwl      $t1, 25748($t5)
+  85D675FC  0279ACB6   tne      $s5, $s3, $t9
+  85D67600  BBB96D55   swr      $t9, 27989($sp)
+  85D67604  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67608  89A96494   lwl      $t1, 25748($t5)
+  85D6760C  0279ACB6   tne      $s5, $s3, $t9
+  85D67610  BBB96D55   swr      $t9, 27989($sp)
+  85D67614  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67618  89A96494   lwl      $t1, 25748($t5)
+  85D6761C  0279ACB6   tne      $s5, $s3, $t9
+  85D67620  BBB96D55   swr      $t9, 27989($sp)
+  85D67624  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67628  89A96494   lwl      $t1, 25748($t5)
+  85D6762C  0279ACB6   tne      $s5, $s3, $t9
+  85D67630  BBB96D55   swr      $t9, 27989($sp)
+  85D67634  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67638  89A96494   lwl      $t1, 25748($t5)
+  85D6763C  0279ACB6   tne      $s5, $s3, $t9
+  85D67640  BBB96D55   swr      $t9, 27989($sp)
+  85D67644  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67648  89A96494   lwl      $t1, 25748($t5)
+  85D6764C  0279ACB6   tne      $s5, $s3, $t9
+  85D67650  BBB96D55   swr      $t9, 27989($sp)
+  85D67654  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67658  89A96494   lwl      $t1, 25748($t5)
+  85D6765C  0279ACB6   tne      $s5, $s3, $t9
+  85D67660  BBB96D55   swr      $t9, 27989($sp)
+  85D67664  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67668  89A96494   lwl      $t1, 25748($t5)
+  85D6766C  0279ACB6   tne      $s5, $s3, $t9
+  85D67670  BBB96D55   swr      $t9, 27989($sp)
+  85D67674  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67678  89A96494   lwl      $t1, 25748($t5)
+  85D6767C  0279ACB6   tne      $s5, $s3, $t9
+  85D67680  BBB96D55   swr      $t9, 27989($sp)
+  85D67684  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67688  89A96494   lwl      $t1, 25748($t5)
+  85D6768C  0279ACB6   tne      $s5, $s3, $t9
+  85D67690  BBB96D55   swr      $t9, 27989($sp)
+  85D67694  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67698  89A96494   lwl      $t1, 25748($t5)
+  85D6769C  0279ACB6   tne      $s5, $s3, $t9
+  85D676A0  BBB96D55   swr      $t9, 27989($sp)
+  85D676A4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D676A8  89A96494   lwl      $t1, 25748($t5)
+  85D676AC  0279ACB6   tne      $s5, $s3, $t9
+  85D676B0  BBB96D55   swr      $t9, 27989($sp)
+  85D676B4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D676B8  89A96494   lwl      $t1, 25748($t5)
+  85D676BC  0279ACB6   tne      $s5, $s3, $t9
+  85D676C0  BBB96D55   swr      $t9, 27989($sp)
+  85D676C4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D676C8  89A96494   lwl      $t1, 25748($t5)
+  85D676CC  0279ACB6   tne      $s5, $s3, $t9
+  85D676D0  BBB96D55   swr      $t9, 27989($sp)
+  85D676D4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D676D8  89A96494   lwl      $t1, 25748($t5)
+  85D676DC  0279ACB6   tne      $s5, $s3, $t9
+  85D676E0  BBB96D55   swr      $t9, 27989($sp)
+  85D676E4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D676E8  89A96494   lwl      $t1, 25748($t5)
+  85D676EC  0279ACB6   tne      $s5, $s3, $t9
+  85D676F0  BBB96D55   swr      $t9, 27989($sp)
+  85D676F4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D676F8  89A96494   lwl      $t1, 25748($t5)
+  85D676FC  0279ACB6   tne      $s5, $s3, $t9
+  85D67700  BBB96D55   swr      $t9, 27989($sp)
+  85D67704  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67708  89A96494   lwl      $t1, 25748($t5)
+  85D6770C  0279ACB6   tne      $s5, $s3, $t9
+  85D67710  BBB96D55   swr      $t9, 27989($sp)
+  85D67714  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67718  89A96494   lwl      $t1, 25748($t5)
+  85D6771C  0279ACB6   tne      $s5, $s3, $t9
+  85D67720  BBB96D55   swr      $t9, 27989($sp)
+  85D67724  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67728  89A96494   lwl      $t1, 25748($t5)
+  85D6772C  0279ACB6   tne      $s5, $s3, $t9
+  85D67730  BBB96D55   swr      $t9, 27989($sp)
+  85D67734  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67738  89A96494   lwl      $t1, 25748($t5)
+  85D6773C  0279ACB6   tne      $s5, $s3, $t9
+  85D67740  BBB96D55   swr      $t9, 27989($sp)
+  85D67744  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67748  89A96494   lwl      $t1, 25748($t5)
+  85D6774C  0279ACB6   tne      $s5, $s3, $t9
+  85D67750  BBB96D55   swr      $t9, 27989($sp)
+  85D67754  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67758  89A96494   lwl      $t1, 25748($t5)
+  85D6775C  0279ACB6   tne      $s5, $s3, $t9
+  85D67760  BBB96D55   swr      $t9, 27989($sp)
+  85D67764  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67768  89A96494   lwl      $t1, 25748($t5)
+  85D6776C  0279ACB6   tne      $s5, $s3, $t9
+  85D67770  BBB96D55   swr      $t9, 27989($sp)
+  85D67774  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67778  89A96494   lwl      $t1, 25748($t5)
+  85D6777C  0279ACB6   tne      $s5, $s3, $t9
+  85D67780  BBB96D55   swr      $t9, 27989($sp)
+  85D67784  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67788  89A96494   lwl      $t1, 25748($t5)
+  85D6778C  0279ACB6   tne      $s5, $s3, $t9
+  85D67790  BBB96D55   swr      $t9, 27989($sp)
+  85D67794  2D7FD392   sltiu    $ra, $t3, -11374
+  85D67798  89A96494   lwl      $t1, 25748($t5)
+  85D6779C  0279ACB6   tne      $s5, $s3, $t9
+  85D677A0  BBB96D55   swr      $t9, 27989($sp)
+  85D677A4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D677A8  89A96494   lwl      $t1, 25748($t5)
+  85D677AC  0279ACB6   tne      $s5, $s3, $t9
+  85D677B0  BBB96D55   swr      $t9, 27989($sp)
+  85D677B4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D677B8  89A96494   lwl      $t1, 25748($t5)
+  85D677BC  0279ACB6   tne      $s5, $s3, $t9
+  85D677C0  BBB96D55   swr      $t9, 27989($sp)
+  85D677C4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D677C8  89A96494   lwl      $t1, 25748($t5)
+  85D677CC  0279ACB6   tne      $s5, $s3, $t9
+  85D677D0  BBB96D55   swr      $t9, 27989($sp)
+  85D677D4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D677D8  89A96494   lwl      $t1, 25748($t5)
+  85D677DC  0279ACB6   tne      $s5, $s3, $t9
+  85D677E0  BBB96D55   swr      $t9, 27989($sp)
+  85D677E4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D677E8  89A96494   lwl      $t1, 25748($t5)
+  85D677EC  0279ACB6   tne      $s5, $s3, $t9
+  85D677F0  BBB96D55   swr      $t9, 27989($sp)
+  85D677F4  2D7FD392   sltiu    $ra, $t3, -11374
+  85D677F8  89A96494   lwl      $t1, 25748($t5)
+  85D677FC  0279ACB6   tne      $s5, $s3, $t9
+
+  ... 2 words elided (0x0000008 bytes, file offsets 0x0CB9400 .. 0x0CB9408) ...
+
+  85D67808  D76CC0D6   .word    0xD76CC0D6
+  85D6780C  90A266DD   lbu      $v0, 26333($a1)
+  85D67810  7D531EFD   .word    0x7D531EFD
+  85D67814  D10FCEEF   .word    0xD10FCEEF
+  85D67818  327BB5F7   andi     $k1, $s3, 0xB5F7
+  85D6781C  B0617820   sdl      $at, 30752($v1)
+  85D67820  55AE839B   bnel     $t5, $t6, 0x85D48690
+  85D67824  8A37B302   lwl      $s7, -19710($s1)         ; delay slot
+  85D67828  ED418C2A   .word    0xED418C2A
+  85D6782C  0E56F5D1   jal      0x895BD744
+  85D67830  0B66D5E7   j        0x8D9B579C               ; delay slot
+  85D67834  78A6F011   .word    0x78A6F011               ; delay slot
+  85D67838  316FF720   andi     $t7, $t3, 0xF720
+  85D6783C  3759EDA3   ori      $t9, $k0, 0xEDA3
+  85D67840  D802F87D   .word    0xD802F87D
+  85D67844  A104A760   sb       $a0, -22688($t0)
+  85D67848  40C6141D   cop0     0x0C6141D
+  85D6784C  552CB37B   bnel     $t1, $t4, 0x85D5463C
+  85D67850  A8ED73EB   swl      $t5, 29675($a3)          ; delay slot
+  85D67854  D4C2F4F0   .word    0xD4C2F4F0
+  85D67858  066E6AEB   tnei     $s3
+  85D6785C  E319A41E   sc       $t9, -23522($t8)
+  85D67860  3B83040F   xori     $v1, $gp, 0x040F
+  85D67864  40F40666   cop0     0x0F40666
+  85D67868  4B84E9F6   .word    0x4B84E9F6
+  85D6786C  ADDC94A1   sw       $gp, -27487($t6)
+  85D67870  EC407C9B   .word    0xEC407C9B
+  85D67874  8C807EAD   lw       $zero, 32429($a0)
+  85D67878  52116994   beql     $s0, $s1, 0x85D81ECC
+  85D6787C  0BFCD84C   j        0x8FF36130               ; delay slot
+  85D67880  F5D38CE5   .word    0xF5D38CE5               ; delay slot
+  85D67884  ED3A96AA   .word    0xED3A96AA
+  85D67888  0A46B9D6   j        0x891AE758
+  85D6788C  AA00B0EE   swl      $zero, -20242($s0)       ; delay slot
+  85D67890  7774CA10   .word    0x7774CA10
+  85D67894  C821D665   lwc2     $at, -10651($at)
+  85D67898  30647E2C   andi     $a0, $v1, 0x7E2C
+  85D6789C  EBEB7F0F   swc2     $t3, 32527($ra)
+  85D678A0  4172876F   cop0     0x172876F
+  85D678A4  CCC0429A   pref     0x0, 17050($a2)
+  85D678A8  1804E429   blez     $zero, 0x85D60950
+  85D678AC  0B4E3536   j        0x8D38D4D8               ; delay slot
+  85D678B0  F0F01179   .word    0xF0F01179               ; delay slot
+  85D678B4  19660C7D   blez     $t3, 0x85D6AAAC
+  85D678B8  20CE45C1   addi     $t6, $a2, 17857          ; delay slot
+  85D678BC  3EFB8A0B   lui      $k1, 0x8A0B
+  85D678C0  8D084685   lw       $t0, 18053($t0)
+  85D678C4  06D9AFBB   .word    0x06D9AFBB
+  85D678C8  E3F37B89   sc       $s3, 31625($ra)
+  85D678CC  99156A07   lwr      $s5, 27143($t0)
+  85D678D0  9CB2A2B6   lwu      $s2, -23882($a1)
+  85D678D4  CC15CEE1   pref     0x15, -12575($zero)
+  85D678D8  52ED7A7E   beql     $s7, $t5, 0x85D862D4
+  85D678DC  2340749C   addi     $zero, $k0, 29852        ; delay slot
+  85D678E0  3B5A8798   xori     $k0, $k0, 0x8798
+  85D678E4  97E49061   lhu      $a0, -28575($ra)
+  85D678E8  63DB7B34   .word    0x63DB7B34
+  85D678EC  B98F2384   swr      $t7, 9092($t4)
+  85D678F0  F8A5E6E2   .word    0xF8A5E6E2
+  85D678F4  543FBCAF   bnel     $at, $ra, 0x85D56BB4
+  85D678F8  66148064   .word    0x66148064               ; delay slot
+  85D678FC  53927C38   beql     $gp, $s2, 0x85D869E0
+  85D67900  734BC346   .word    0x734BC346               ; delay slot
+  85D67904  2AF0F571   slti     $s0, $s7, -2703

@@ -1,0 +1,335 @@
+# payload-1
+# file offset 0x0010400  length 0x0015F90  virtual base 0x8FF00000
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: no-code-evidence (confirmed)
+# reason: 0/5 structural signals; prologue upper-tail p=0.158, jr-$31 upper-tail p=1
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  8FF00000  1C8C5CA4   bgtz     $a0, 0x8FF17294
+  8FF00004  2771A983   addiu    $s1, $k1, -22141         ; delay slot
+  8FF00008  4F563461   .word    0x4F563461
+  8FF0000C  372D7F97   ori      $t5, $t9, 0x7F97
+  8FF00010  1B3D4A0D   blez     $t9, 0x8FF12848
+  8FF00014  2A2D5640   slti     $t5, $s1, 22080          ; delay slot
+  8FF00018  DA4D728B   .word    0xDA4D728B
+  8FF0001C  E2FA8F19   sc       $k0, -28903($s7)
+  8FF00020  82E82432   lb       $t0, 9266($s7)
+  8FF00024  B05BEA42   sdl      $k1, -5566($v0)
+  8FF00028  1B1CFD02   blez     $t8, 0x8FEFF434
+  8FF0002C  406A6111   cop0     0x06A6111                ; delay slot
+  8FF00030  BBB96D55   swr      $t9, 27989($sp)
+  8FF00034  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00038  89A96494   lwl      $t1, 25748($t5)
+  8FF0003C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00040  BBB96D55   swr      $t9, 27989($sp)
+  8FF00044  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00048  89A96494   lwl      $t1, 25748($t5)
+  8FF0004C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00050  BBB96D55   swr      $t9, 27989($sp)
+  8FF00054  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00058  89A96494   lwl      $t1, 25748($t5)
+  8FF0005C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00060  BBB96D55   swr      $t9, 27989($sp)
+  8FF00064  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00068  89A96494   lwl      $t1, 25748($t5)
+  8FF0006C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00070  BBB96D55   swr      $t9, 27989($sp)
+  8FF00074  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00078  89A96494   lwl      $t1, 25748($t5)
+  8FF0007C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00080  BBB96D55   swr      $t9, 27989($sp)
+  8FF00084  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00088  89A96494   lwl      $t1, 25748($t5)
+  8FF0008C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00090  BBB96D55   swr      $t9, 27989($sp)
+  8FF00094  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00098  89A96494   lwl      $t1, 25748($t5)
+  8FF0009C  0279ACB6   tne      $s5, $s3, $t9
+  8FF000A0  BBB96D55   swr      $t9, 27989($sp)
+  8FF000A4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF000A8  89A96494   lwl      $t1, 25748($t5)
+  8FF000AC  0279ACB6   tne      $s5, $s3, $t9
+  8FF000B0  BBB96D55   swr      $t9, 27989($sp)
+  8FF000B4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF000B8  89A96494   lwl      $t1, 25748($t5)
+  8FF000BC  0279ACB6   tne      $s5, $s3, $t9
+  8FF000C0  BBB96D55   swr      $t9, 27989($sp)
+  8FF000C4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF000C8  89A96494   lwl      $t1, 25748($t5)
+  8FF000CC  0279ACB6   tne      $s5, $s3, $t9
+  8FF000D0  BBB96D55   swr      $t9, 27989($sp)
+  8FF000D4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF000D8  89A96494   lwl      $t1, 25748($t5)
+  8FF000DC  0279ACB6   tne      $s5, $s3, $t9
+  8FF000E0  BBB96D55   swr      $t9, 27989($sp)
+  8FF000E4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF000E8  89A96494   lwl      $t1, 25748($t5)
+  8FF000EC  0279ACB6   tne      $s5, $s3, $t9
+  8FF000F0  BBB96D55   swr      $t9, 27989($sp)
+  8FF000F4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF000F8  89A96494   lwl      $t1, 25748($t5)
+  8FF000FC  0279ACB6   tne      $s5, $s3, $t9
+  8FF00100  BBB96D55   swr      $t9, 27989($sp)
+  8FF00104  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00108  89A96494   lwl      $t1, 25748($t5)
+  8FF0010C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00110  BBB96D55   swr      $t9, 27989($sp)
+  8FF00114  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00118  89A96494   lwl      $t1, 25748($t5)
+  8FF0011C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00120  BBB96D55   swr      $t9, 27989($sp)
+  8FF00124  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00128  89A96494   lwl      $t1, 25748($t5)
+  8FF0012C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00130  BBB96D55   swr      $t9, 27989($sp)
+  8FF00134  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00138  89A96494   lwl      $t1, 25748($t5)
+  8FF0013C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00140  BBB96D55   swr      $t9, 27989($sp)
+  8FF00144  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00148  89A96494   lwl      $t1, 25748($t5)
+  8FF0014C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00150  BBB96D55   swr      $t9, 27989($sp)
+  8FF00154  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00158  89A96494   lwl      $t1, 25748($t5)
+  8FF0015C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00160  BBB96D55   swr      $t9, 27989($sp)
+  8FF00164  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00168  89A96494   lwl      $t1, 25748($t5)
+  8FF0016C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00170  BBB96D55   swr      $t9, 27989($sp)
+  8FF00174  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF00178  89A96494   lwl      $t1, 25748($t5)
+  8FF0017C  0279ACB6   tne      $s5, $s3, $t9
+  8FF00180  1B3D4A0D   blez     $t9, 0x8FF129B8
+  8FF00184  2A2D5640   slti     $t5, $s1, 22080          ; delay slot
+  8FF00188  DA4D728B   .word    0xDA4D728B
+  8FF0018C  E2FA8F19   sc       $k0, -28903($s7)
+  8FF00190  82E82432   lb       $t0, 9266($s7)
+  8FF00194  B05BEA42   sdl      $k1, -5566($v0)
+  8FF00198  1B1CFD02   blez     $t8, 0x8FEFF5A4
+  8FF0019C  406A6111   cop0     0x06A6111                ; delay slot
+  8FF001A0  A28F5D28   sb       $t7, 23848($s4)
+  8FF001A4  77D2E4D6   .word    0x77D2E4D6
+  8FF001A8  AE0FC147   sw       $t7, -16057($s0)
+  8FF001AC  F1915BA5   .word    0xF1915BA5
+  8FF001B0  596929EB   blezl    $t3, 0x8FF0A960
+  8FF001B4  F5369046   .word    0xF5369046               ; delay slot
+  8FF001B8  3EF18360   lui      $s1, 0x8360
+  8FF001BC  FAC33D56   .word    0xFAC33D56
+  8FF001C0  6F32CFD3   .word    0x6F32CFD3
+  8FF001C4  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF001C8  6BC03D3A   .word    0x6BC03D3A
+  8FF001CC  AB4259FA   swl      $v0, 23034($k0)
+  8FF001D0  6F32CFD3   .word    0x6F32CFD3
+  8FF001D4  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF001D8  6BC03D3A   .word    0x6BC03D3A
+  8FF001DC  AB4259FA   swl      $v0, 23034($k0)
+  8FF001E0  6F32CFD3   .word    0x6F32CFD3
+  8FF001E4  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF001E8  6BC03D3A   .word    0x6BC03D3A
+  8FF001EC  AB4259FA   swl      $v0, 23034($k0)
+  8FF001F0  6F32CFD3   .word    0x6F32CFD3
+  8FF001F4  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF001F8  6BC03D3A   .word    0x6BC03D3A
+  8FF001FC  AB4259FA   swl      $v0, 23034($k0)
+  8FF00200  6F32CFD3   .word    0x6F32CFD3
+  8FF00204  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00208  6BC03D3A   .word    0x6BC03D3A
+  8FF0020C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00210  6F32CFD3   .word    0x6F32CFD3
+  8FF00214  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00218  6BC03D3A   .word    0x6BC03D3A
+  8FF0021C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00220  6F32CFD3   .word    0x6F32CFD3
+  8FF00224  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00228  6BC03D3A   .word    0x6BC03D3A
+  8FF0022C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00230  6F32CFD3   .word    0x6F32CFD3
+  8FF00234  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00238  6BC03D3A   .word    0x6BC03D3A
+  8FF0023C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00240  6F32CFD3   .word    0x6F32CFD3
+  8FF00244  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00248  6BC03D3A   .word    0x6BC03D3A
+  8FF0024C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00250  6F32CFD3   .word    0x6F32CFD3
+  8FF00254  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00258  6BC03D3A   .word    0x6BC03D3A
+  8FF0025C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00260  6F32CFD3   .word    0x6F32CFD3
+  8FF00264  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00268  6BC03D3A   .word    0x6BC03D3A
+  8FF0026C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00270  6F32CFD3   .word    0x6F32CFD3
+  8FF00274  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00278  6BC03D3A   .word    0x6BC03D3A
+  8FF0027C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00280  6F32CFD3   .word    0x6F32CFD3
+  8FF00284  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00288  6BC03D3A   .word    0x6BC03D3A
+  8FF0028C  AB4259FA   swl      $v0, 23034($k0)
+  8FF00290  6F32CFD3   .word    0x6F32CFD3
+  8FF00294  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF00298  6BC03D3A   .word    0x6BC03D3A
+  8FF0029C  AB4259FA   swl      $v0, 23034($k0)
+  8FF002A0  6F32CFD3   .word    0x6F32CFD3
+  8FF002A4  39D591C9   xori     $s5, $t6, 0x91C9
+  8FF002A8  6BC03D3A   .word    0x6BC03D3A
+  8FF002AC  AB4259FA   swl      $v0, 23034($k0)
+  8FF002B0  BC8F3E60   cache    0xF, 15968($a0)
+  8FF002B4  18241130   blez     $at, 0x8FF04778
+  8FF002B8  16749E9E   bne      $s3, $s4, 0x8FEE7D34     ; delay slot
+  8FF002BC  FEAFB3E7   sd       $t7, -19481($s5)         ; delay slot
+  8FF002C0  BBB96D55   swr      $t9, 27989($sp)
+  8FF002C4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF002C8  89A96494   lwl      $t1, 25748($t5)
+  8FF002CC  0279ACB6   tne      $s5, $s3, $t9
+  8FF002D0  BBB96D55   swr      $t9, 27989($sp)
+  8FF002D4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF002D8  89A96494   lwl      $t1, 25748($t5)
+  8FF002DC  0279ACB6   tne      $s5, $s3, $t9
+  8FF002E0  4FA1F1DE   .word    0x4FA1F1DE
+  8FF002E4  F7E754B9   .word    0xF7E754B9
+  8FF002E8  23435446   addi     $v1, $k0, 21574
+  8FF002EC  9786CB43   lhu      $a2, -13501($gp)
+  8FF002F0  04B3E881   bgezall  $a1, 0x8FEFA4F8
+  8FF002F4  AD4D9863   sw       $t5, -26525($t2)         ; delay slot
+  8FF002F8  29278BB4   slti     $a3, $t1, -29772
+  8FF002FC  2F4D1325   sltiu    $t5, $k0, 4901
+  8FF00300  1905BF7A   blez     $t0, 0x8FEF00EC
+  8FF00304  A1DDF99D   sb       $sp, -1635($t6)          ; delay slot
+  8FF00308  EAAD5174   swc2     $t5, 20852($s5)
+  8FF0030C  D92DA5E2   .word    0xD92DA5E2
+  8FF00310  033AB6AA   slt      $s6, $t9, $k0
+  8FF00314  6BE9CB0D   .word    0x6BE9CB0D
+  8FF00318  7932B23A   .word    0x7932B23A
+  8FF0031C  CCC13FCE   pref     0x1, 16334($a2)
+  8FF00320  F4344593   .word    0xF4344593
+  8FF00324  EE7A8865   .word    0xEE7A8865
+  8FF00328  F0C00225   .word    0xF0C00225
+  8FF0032C  DF816B39   ld       $at, 27449($gp)
+  8FF00330  D4FDDE8A   .word    0xD4FDDE8A
+  8FF00334  EB76DA43   swc2     $s6, -9661($k1)
+  8FF00338  079E06C6   .word    0x079E06C6
+  8FF0033C  E082A6A3   sc       $v0, -22877($a0)
+  8FF00340  B986FDF5   swr      $a2, -523($t4)
+  8FF00344  53C7F16D   beql     $fp, $a3, 0x8FEFC8FC
+  8FF00348  AF0FFFC0   sw       $t7, -64($t8)            ; delay slot
+  8FF0034C  804ED228   lb       $t6, -11736($v0)
+  8FF00350  B8646FAF   swr      $a0, 28591($v1)
+  8FF00354  5F2F5BCA   bgtzl    $t9, 0x8FF17280
+  8FF00358  A9A52AA8   swl      $a1, 10920($t5)          ; delay slot
+  8FF0035C  4EF1649C   .word    0x4EF1649C
+  8FF00360  E5DF7C11   swc1     $ra, 31761($t6)
+  8FF00364  526091CD   beql     $s3, $zero, 0x8FEE4A9C
+  8FF00368  1D7A4189   bgtz     $t3, 0x8FF10990          ; delay slot
+  8FF0036C  4CB12177   .word    0x4CB12177               ; delay slot
+  8FF00370  A0E8DDC9   sb       $t0, -8759($a3)
+  8FF00374  5D7E4BA6   bgtzl    $t3, 0x8FF13210
+  8FF00378  5FBDFCBF   bgtzl    $sp, 0x8FEFF678          ; delay slot
+  8FF0037C  65E27378   .word    0x65E27378               ; delay slot
+  8FF00380  3581038C   ori      $at, $t4, 0x038C
+  8FF00384  5CDBCE74   bgtzl    $a2, 0x8FEF3D58
+  8FF00388  5AEA2845   blezl    $s7, 0x8FF0A4A0          ; delay slot
+  8FF0038C  064A4541   tlti     $s2                      ; delay slot
+  8FF00390  00B71D32   tlt      $v1, $a1, $s7
+  8FF00394  1738A0A5   bne      $t9, $t8, 0x8FEE862C
+  8FF00398  D348DE26   .word    0xD348DE26               ; delay slot
+  8FF0039C  A03B412F   sb       $k1, 16687($at)
+  8FF003A0  31FD53F0   andi     $sp, $t7, 0x53F0
+  8FF003A4  E68124F0   swc1     $at, 9456($s4)
+  8FF003A8  B018D333   sdl      $t8, -11469($zero)
+  8FF003AC  40997F20   mtc0     $t9, $t7
+  8FF003B0  9262CE7B   lbu      $v0, -12677($s3)
+  8FF003B4  0A7B8E45   j        0x89EE3914
+  8FF003B8  9ADB5672   lwr      $k1, 22130($s6)          ; delay slot
+  8FF003BC  DAB9E5E3   .word    0xDAB9E5E3
+  8FF003C0  8A6765FC   lwl      $a3, 26108($s3)
+  8FF003C4  A3891800   sb       $t1, 6144($gp)
+  8FF003C8  0C6F950B   jal      0x81BE542C
+  8FF003CC  871B118E   lh       $k1, 4494($t8)           ; delay slot
+  8FF003D0  B6E7A0D7   sdr      $a3, -24361($s7)
+  8FF003D4  711519B3   .word    0x711519B3
+  8FF003D8  DE583D20   ld       $t8, 15648($s2)
+  8FF003DC  9777011B   lhu      $s7, 283($k1)
+  8FF003E0  C5FBAE6A   lwc1     $k1, -20886($t7)
+  8FF003E4  A85AC50D   swl      $k0, -15091($v0)
+  8FF003E8  E7064506   swc1     $a2, 17670($t8)
+  8FF003EC  A8128FF7   swl      $s2, -28681($zero)
+  8FF003F0  90A4AC78   lbu      $a0, -21384($a1)
+  8FF003F4  A5DB189D   sh       $k1, 6301($t6)
+  8FF003F8  F98781E6   .word    0xF98781E6
+  8FF003FC  1B6AA7D5   blez     $k1, 0x8FEEA354
+
+  ... 22,180 words elided (0x0015A90 bytes, file offsets 0x0010800 .. 0x0026290) ...
+
+  8FF15E90  BBB96D55   swr      $t9, 27989($sp)
+  8FF15E94  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF15E98  89A96494   lwl      $t1, 25748($t5)
+  8FF15E9C  0279ACB6   tne      $s5, $s3, $t9
+  8FF15EA0  BBB96D55   swr      $t9, 27989($sp)
+  8FF15EA4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF15EA8  89A96494   lwl      $t1, 25748($t5)
+  8FF15EAC  0279ACB6   tne      $s5, $s3, $t9
+  8FF15EB0  BBB96D55   swr      $t9, 27989($sp)
+  8FF15EB4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF15EB8  89A96494   lwl      $t1, 25748($t5)
+  8FF15EBC  0279ACB6   tne      $s5, $s3, $t9
+  8FF15EC0  B62DB91D   sdr      $t5, -18147($s1)
+  8FF15EC4  54B3B46A   bnel     $a1, $s3, 0x8FF03070
+  8FF15EC8  F3F0A443   .word    0xF3F0A443               ; delay slot
+  8FF15ECC  B0E1980D   sdl      $at, -26611($a3)
+  8FF15ED0  BBB96D55   swr      $t9, 27989($sp)
+  8FF15ED4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF15ED8  89A96494   lwl      $t1, 25748($t5)
+  8FF15EDC  0279ACB6   tne      $s5, $s3, $t9
+  8FF15EE0  BBB96D55   swr      $t9, 27989($sp)
+  8FF15EE4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF15EE8  89A96494   lwl      $t1, 25748($t5)
+  8FF15EEC  0279ACB6   tne      $s5, $s3, $t9
+  8FF15EF0  BBB96D55   swr      $t9, 27989($sp)
+  8FF15EF4  2D7FD392   sltiu    $ra, $t3, -11374
+  8FF15EF8  89A96494   lwl      $t1, 25748($t5)
+  8FF15EFC  0279ACB6   tne      $s5, $s3, $t9
+  8FF15F00  EB5294CC   swc2     $s2, -27444($k0)
+  8FF15F04  CE9343AC   pref     0x13, 17324($s4)
+  8FF15F08  31003FC8   andi     $zero, $t0, 0x3FC8
+  8FF15F0C  CADEDF3A   lwc2     $fp, -8390($s6)
+  8FF15F10  4FBAF719   .word    0x4FBAF719
+  8FF15F14  933A4938   lbu      $k0, 18744($t9)
+  8FF15F18  8CB91F1D   lw       $t9, 7965($a1)
+  8FF15F1C  A991F265   swl      $s1, -3483($t4)
+  8FF15F20  266F2932   addiu    $t7, $s3, 10546
+  8FF15F24  0C9FAE14   jal      0x827EB850
+  8FF15F28  7BE49EAB   .word    0x7BE49EAB               ; delay slot
+  8FF15F2C  B4178871   sdr      $s7, -30607($zero)
+  8FF15F30  C347932C   ll       $a3, -27860($k0)
+  8FF15F34  EA6FB93F   swc2     $t7, -18113($s3)
+  8FF15F38  9DDB25A6   lwu      $k1, 9638($t6)
+  8FF15F3C  56340FA9   bnel     $s1, $s4, 0x8FF19DE4
+  8FF15F40  62852FE1   .word    0x62852FE1               ; delay slot
+  8FF15F44  2E185F68   sltiu    $t8, $s0, 24424
+  8FF15F48  D22B4E1E   .word    0xD22B4E1E
+  8FF15F4C  96907789   lhu      $s0, 30601($s4)
+  8FF15F50  94F266C1   lhu      $s2, 26305($a3)
+  8FF15F54  E8F3CF11   swc2     $s3, -12527($a3)
+  8FF15F58  D2ADBC52   .word    0xD2ADBC52
+  8FF15F5C  A63D37C3   sh       $sp, 14275($s1)
+  8FF15F60  E590B38B   swc1     $s0, -19573($t4)
+  8FF15F64  9CCCE5C0   lwu      $t4, -6720($a2)
+  8FF15F68  34B91651   ori      $t9, $a1, 0x1651
+  8FF15F6C  E9CE249C   swc2     $t6, 9372($t6)
+  8FF15F70  E95C6CE5   swc2     $gp, 27877($t2)
+  8FF15F74  0B817442   j        0x8E05D108
+  8FF15F78  346774A4   ori      $a3, $v1, 0x74A4         ; delay slot
+  8FF15F7C  275E296D   addiu    $fp, $k0, 10605
+  8FF15F80  8440768E   lh       $zero, 30350($v0)
+  8FF15F84  79A89D75   .word    0x79A89D75
+  8FF15F88  EE8036F4   .word    0xEE8036F4
+  8FF15F8C  5690C59B   bnel     $s4, $s0, 0x8FF075FC

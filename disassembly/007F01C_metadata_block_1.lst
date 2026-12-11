@@ -1,0 +1,31 @@
+# metadata-block-1
+# file offset 0x007F01C  length 0x000004D  virtual base (none)
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: structure-plaintext (confirmed)
+# reason: parsed plaintext structure (PHASE 01/02/04); never disassembled
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  00000000  6674004B   .word    0x6674004B
+  00000004  2F3A7074   sltiu    $k0, $t9, 28788
+  00000008  7464632F   .word    0x7464632F
+  0000000C  30707466   andi     $s0, $v1, 0x7466
+  00000010  73752F31   .word    0x73752F31
+  00000014  6E207265   .word    0x6E207265
+  00000018  2F656D61   sltiu    $a1, $k1, 28001
+  0000001C  5F6D6F72   bgtzl    $k1, 0x0001BDE8
+  00000020  5F74656E   bgtzl    $k1, 0x000195DC          ; delay slot
+  00000024  72677075   .word    0x72677075               ; delay slot
+  00000028  2E656461   sltiu    $a1, $s3, 25697
+  0000002C  006E6962   sub      $t5, $v1, $t6
+  00000030  6F6D6564   .word    0x6F6D6564
+  00000034  3035315F   andi     $s5, $at, 0x315F
+  00000038  65640030   .word    0x65640030
+  0000003C  315F6F6D   andi     $ra, $t2, 0x6F6D
+  00000040  40303035   cop0     0x0303035
+  00000044  6D6E7573   .word    0x6D6E7573
+  00000048  61696465   .word    0x61696465

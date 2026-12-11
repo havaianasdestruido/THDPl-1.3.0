@@ -1,0 +1,157 @@
+{
+  "schema": "thdpl/disassembly-index/v1",
+  "phase": "05",
+  "language_id": "MIPS:LE:32:default",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "note": "listings are linear decodes of the stored bytes; no region carries code evidence, so no listing is recovered code",
+  "listings": [
+    {
+      "segment": "head-block-1",
+      "file": "0000000_head_block_1.lst",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "virtual_base": null,
+      "classification": "no-code-evidence",
+      "sha256": "c3bb5023e49f13348398a1ac5c891db22b2d872395b970d5d361c2b92c287b32"
+    },
+    {
+      "segment": "head-block-2",
+      "file": "0001000_head_block_2.lst",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "virtual_base": null,
+      "classification": "no-code-evidence",
+      "sha256": "36a6184adab3a5c18e86c6fe948f3a5468b441e398f508ffb49a2eb75d036ecb"
+    },
+    {
+      "segment": "config-area",
+      "file": "0007E00_config_area.lst",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "virtual_base": null,
+      "classification": "no-code-evidence",
+      "sha256": "e435e0806fc1601932777a57daaf0bc4c0a3f9a606c25ee535acf91fab83cd40"
+    },
+    {
+      "segment": "descriptor-record@0x0010000",
+      "file": "0010000_descriptor_record_0x0010000.lst",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "virtual_base": null,
+      "classification": "no-code-evidence",
+      "sha256": "131387268f1b3a5e2881f9e9f9f7b7b60fec6b52b4403167c883524402cf2f89"
+    },
+    {
+      "segment": "payload-1",
+      "file": "0010400_payload_1.lst",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "virtual_base": "0x8FF00000",
+      "classification": "no-code-evidence",
+      "sha256": "d5883b2db580ec2a0da16619ad56ec9417157a8bf445794751a5886beed86bdc"
+    },
+    {
+      "segment": "descriptor-record@0x0026400",
+      "file": "0026400_descriptor_record_0x0026400.lst",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "virtual_base": null,
+      "classification": "no-code-evidence",
+      "sha256": "b7eacd4477425e1a8781818a6ec2bb040d43e254be122ac2deb3416a578a7328"
+    },
+    {
+      "segment": "payload-2",
+      "file": "0026800_payload_2.lst",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "virtual_base": "0x81600000",
+      "classification": "no-code-evidence",
+      "sha256": "64efc79daff26fbbaac1910be0e41518e40a333d271e1b45b84d31ef5f171981"
+    },
+    {
+      "segment": "mid-payload",
+      "file": "003BC00_mid_payload.lst",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "virtual_base": "0x816B8B40",
+      "classification": "no-code-evidence",
+      "sha256": "fa02d4b94cb4c3506a27f4dff79fd1a6fd67e229e49d00bbf7b03060dde85c02"
+    },
+    {
+      "segment": "loader-record",
+      "file": "0054A78_loader_record.lst",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "virtual_base": null,
+      "classification": "structure-plaintext",
+      "sha256": "8a6ed11981912f7a4e95132796be6cf2fd83a4ef7dcf9afc8722ee2a25eff9db"
+    },
+    {
+      "segment": "metadata-block-1",
+      "file": "007F01C_metadata_block_1.lst",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "virtual_base": null,
+      "classification": "structure-plaintext",
+      "sha256": "6dd1444cfe6396e8e1ff6bfad59b5a09e0366a086907e0d7dc77f997eed2e795"
+    },
+    {
+      "segment": "descriptor-record@0x0080000",
+      "file": "0080000_descriptor_record_0x0080000.lst",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "virtual_base": null,
+      "classification": "no-code-evidence",
+      "sha256": "38b047a1fc28db1e76c5f63db7a3b1fe4f9ca707d2afd4e2e7da87350bb96581"
+    },
+    {
+      "segment": "payload-3",
+      "file": "0081000_payload_3.lst",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "virtual_base": "0x80010000",
+      "classification": "no-code-evidence",
+      "sha256": "accf3a51d941f5a2e6bf8f30718031628e6b8e9bd928842b0e202646894299d0"
+    },
+    {
+      "segment": "bulk-tail",
+      "file": "01FE000_bulk_tail.lst",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "virtual_base": "0x81EBC170",
+      "classification": "no-code-evidence",
+      "sha256": "75e1e64ac019cd9e788bdc5a14905b19a5aec9926ee538cd97e8ac541d175c1b"
+    },
+    {
+      "segment": "pre-header",
+      "file": "0CB9000_pre_header.lst",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "virtual_base": "0x85D67400",
+      "classification": "no-code-evidence",
+      "sha256": "4054168c4b4c622d2bdb9f00a80ba3d5312331ad8739b9d1c6dc94fdd8c98764"
+    },
+    {
+      "segment": "sphe-header-area",
+      "file": "0CBA000_sphe_header_area.lst",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "virtual_base": "0x9E000000",
+      "classification": "structure-plaintext",
+      "sha256": "c5597a6c45992176006c946be9fec98322806805218f6ff2728c4aec4cf09518"
+    },
+    {
+      "segment": "container-trailer",
+      "file": "0CBC000_container_trailer.lst",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "virtual_base": null,
+      "classification": "structure-plaintext",
+      "sha256": "1c645ff5f2ba319984bc9ea90f02a31686d1fb251d5749ae048dec24f55df20b"
+    }
+  ]
+}

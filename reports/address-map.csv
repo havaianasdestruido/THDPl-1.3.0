@@ -1,0 +1,27 @@
+segment,file_offset,file_length,virtual_base,virtual_end,kind,permissions,classification,note
+head-block-1,0x0000000,0x0000318,,,payload,r--,no-code-evidence,no load address declared anywhere in the container; segment addressed by file offset only
+gap@0x0000318,0x0000318,0x0000CE8,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+head-block-2,0x0001000,0x0004CD0,,,payload,r--,no-code-evidence,no load address declared anywhere in the container; segment addressed by file offset only
+gap@0x0005CD0,0x0005CD0,0x0002130,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+config-area,0x0007E00,0x0008000,,,data,r--,no-code-evidence,no load address declared anywhere in the container; segment addressed by file offset only
+gap@0x000FE00,0x000FE00,0x0000200,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+descriptor-record@0x0010000,0x0010000,0x0000400,,,structure,r--,no-code-evidence,no load address declared anywhere in the container; segment addressed by file offset only
+payload-1,0x0010400,0x0015F90,0x8FF00000,0x8FF15F90,payload,r--,no-code-evidence,descriptor field +0x18 (LMA) / +0x1C (unpacked size); PHASE 02 E15 confirmations
+gap@0x0026390,0x0026390,0x0000070,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+descriptor-record@0x0026400,0x0026400,0x0000400,,,structure,r--,no-code-evidence,no load address declared anywhere in the container; segment addressed by file offset only
+payload-2,0x0026800,0x0015058,0x81600000,0x8162F460,payload,r--,no-code-evidence,descriptor field +0x18 (LMA) / +0x1C (unpacked size); PHASE 02 E15 confirmations
+gap@0x003B858,0x003B858,0x00003A8,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+mid-payload,0x003BC00,0x0018E78,0x816B8B40,0x816F7958,payload,r--,no-code-evidence,sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2
+loader-record,0x0054A78,0x0000080,,,structure,r--,structure-plaintext,no load address declared anywhere in the container; segment addressed by file offset only
+gap@0x0054AF8,0x0054AF8,0x002A524,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+metadata-block-1,0x007F01C,0x000004D,,,data,r--,structure-plaintext,no load address declared anywhere in the container; segment addressed by file offset only
+gap@0x007F069,0x007F069,0x0000F97,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+descriptor-record@0x0080000,0x0080000,0x0001000,,,structure,r--,no-code-evidence,no load address declared anywhere in the container; segment addressed by file offset only
+payload-3,0x0081000,0x017CC58,0x80010000,0x803F5538,payload,r--,no-code-evidence,descriptor field +0x18 (LMA) / +0x1C (unpacked size); PHASE 02 E15 confirmations
+gap@0x01FDC58,0x01FDC58,0x00003A8,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+bulk-tail,0x01FE000,0x0ABAE68,0x81EBC170,0x85D67400,payload,r--,no-code-evidence,sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2
+gap@0x0CB8E68,0x0CB8E68,0x0000198,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+pre-header,0x0CB9000,0x0000508,0x85D67400,0x85D67800,payload,r--,no-code-evidence,sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2
+gap@0x0CB9508,0x0CB9508,0x0000AF8,,,unassigned-fill,---,,"constant fill between carved sections; no payload, no address"
+sphe-header-area,0x0CBA000,0x0002000,0x9E000000,0x9E002000,payload,r--,structure-plaintext,sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2
+container-trailer,0x0CBC000,0x0000010,,,structure,r--,structure-plaintext,no load address declared anywhere in the container; segment addressed by file offset only

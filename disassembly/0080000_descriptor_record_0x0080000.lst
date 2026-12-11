@@ -1,0 +1,335 @@
+# descriptor-record@0x0080000
+# file offset 0x0080000  length 0x0001000  virtual base (none)
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: no-code-evidence (confirmed)
+# reason: 0/5 structural signals; prologue upper-tail p=1, jr-$31 upper-tail p=1
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  00000000  644738E5   .word    0x644738E5
+  00000004  00000001   .word    0x00000001
+  00000008  40000000   mfc0     $zero, $zero
+  0000000C  00000000   nop
+  00000010  00081000   sll      $v0, $t0, 0
+  00000014  0017CC58   mult     $zero, $s7
+  00000018  80010000   lb       $at, 0($zero)
+  0000001C  003E5538   .word    0x003E5538
+  00000020  80000002   lb       $zero, 2($zero)
+  00000024  00000000   nop
+  00000028  969A46B2   lhu      $k0, 18098($s4)
+  0000002C  001FE000   sll      $gp, $ra, 0
+  00000030  00ABAE68   .word    0x00ABAE68
+  00000034  81EBC170   lb       $t3, -16016($t7)
+  00000038  03EAB290   mfhi     $s6
+  0000003C  80000002   lb       $zero, 2($zero)
+  00000040  00000000   nop
+  00000044  A645B9CC   sh       $a1, -17972($s2)
+  00000048  00000000   nop
+  0000004C  00000000   nop
+  00000050  00000000   nop
+  00000054  00000000   nop
+  00000058  80000002   lb       $zero, 2($zero)
+  0000005C  00000000   nop
+  00000060  00000000   nop
+  00000064  00000000   nop
+  00000068  00000000   nop
+  0000006C  00000000   nop
+  00000070  00000000   nop
+  00000074  80000002   lb       $zero, 2($zero)
+  00000078  00000000   nop
+  0000007C  00000000   nop
+  00000080  00000000   nop
+  00000084  00000000   nop
+  00000088  00000000   nop
+  0000008C  00000000   nop
+  00000090  80000002   lb       $zero, 2($zero)
+  00000094  00000000   nop
+  00000098  00000000   nop
+  0000009C  00000000   nop
+  000000A0  00000000   nop
+  000000A4  00000000   nop
+  000000A8  00000000   nop
+  000000AC  80000002   lb       $zero, 2($zero)
+  000000B0  00000000   nop
+  000000B4  00000000   nop
+  000000B8  00000000   nop
+  000000BC  00000000   nop
+  000000C0  00000000   nop
+  000000C4  00000000   nop
+  000000C8  80000002   lb       $zero, 2($zero)
+  000000CC  00000000   nop
+  000000D0  00000000   nop
+  000000D4  00000000   nop
+  000000D8  00000000   nop
+  000000DC  00000000   nop
+  000000E0  00000000   nop
+  000000E4  80000002   lb       $zero, 2($zero)
+  000000E8  00000000   nop
+  000000EC  00000000   nop
+  000000F0  00000000   nop
+  000000F4  00000000   nop
+  000000F8  00000000   nop
+  000000FC  00000000   nop
+  00000100  80000002   lb       $zero, 2($zero)
+  00000104  00000000   nop
+  00000108  00000000   nop
+  0000010C  00000000   nop
+  00000110  00000000   nop
+  00000114  00000000   nop
+  00000118  00000000   nop
+  0000011C  80000002   lb       $zero, 2($zero)
+  00000120  00000000   nop
+  00000124  00000000   nop
+  00000128  00000000   nop
+  0000012C  00000000   nop
+  00000130  00000000   nop
+  00000134  00000000   nop
+  00000138  80000002   lb       $zero, 2($zero)
+  0000013C  00000000   nop
+  00000140  00000000   nop
+  00000144  00000000   nop
+  00000148  00000000   nop
+  0000014C  00000000   nop
+  00000150  00000000   nop
+  00000154  80000002   lb       $zero, 2($zero)
+  00000158  00000000   nop
+  0000015C  00000000   nop
+  00000160  00000000   nop
+  00000164  00000000   nop
+  00000168  00000000   nop
+  0000016C  00000000   nop
+  00000170  80000002   lb       $zero, 2($zero)
+  00000174  00000000   nop
+  00000178  00000000   nop
+  0000017C  00000000   nop
+  00000180  00000000   nop
+  00000184  00000000   nop
+  00000188  00000000   nop
+  0000018C  80000002   lb       $zero, 2($zero)
+  00000190  00000000   nop
+  00000194  00000000   nop
+  00000198  00000000   nop
+  0000019C  00000000   nop
+  000001A0  00000000   nop
+  000001A4  00000000   nop
+  000001A8  80000002   lb       $zero, 2($zero)
+  000001AC  00000000   nop
+  000001B0  00000000   nop
+  000001B4  00000000   nop
+  000001B8  00000000   nop
+  000001BC  00000000   nop
+  000001C0  00000000   nop
+  000001C4  80000002   lb       $zero, 2($zero)
+  000001C8  00000000   nop
+  000001CC  00000000   nop
+  000001D0  00000000   nop
+  000001D4  00000000   nop
+  000001D8  00000000   nop
+  000001DC  00000000   nop
+  000001E0  80000002   lb       $zero, 2($zero)
+  000001E4  00000000   nop
+  000001E8  00000000   nop
+  000001EC  00000000   nop
+  000001F0  00000000   nop
+  000001F4  00000000   nop
+  000001F8  00000000   nop
+  000001FC  80000002   lb       $zero, 2($zero)
+  00000200  00000000   nop
+  00000204  00000000   nop
+  00000208  00000000   nop
+  0000020C  00000000   nop
+  00000210  00000000   nop
+  00000214  00000000   nop
+  00000218  80000002   lb       $zero, 2($zero)
+  0000021C  00000000   nop
+  00000220  00000000   nop
+  00000224  00000000   nop
+  00000228  00000000   nop
+  0000022C  00000000   nop
+  00000230  00000000   nop
+  00000234  80000002   lb       $zero, 2($zero)
+  00000238  00000000   nop
+  0000023C  00000000   nop
+  00000240  00000000   nop
+  00000244  00000000   nop
+  00000248  00000000   nop
+  0000024C  00000000   nop
+  00000250  80000002   lb       $zero, 2($zero)
+  00000254  00000000   nop
+  00000258  00000000   nop
+  0000025C  00000000   nop
+  00000260  00000000   nop
+  00000264  00000000   nop
+  00000268  00000000   nop
+  0000026C  80000002   lb       $zero, 2($zero)
+  00000270  00000000   nop
+  00000274  00000000   nop
+  00000278  00000000   nop
+  0000027C  00000000   nop
+  00000280  00000000   nop
+  00000284  00000000   nop
+  00000288  80000002   lb       $zero, 2($zero)
+  0000028C  00000000   nop
+  00000290  00000000   nop
+  00000294  00000000   nop
+  00000298  00000000   nop
+  0000029C  00000000   nop
+  000002A0  00000000   nop
+  000002A4  80000002   lb       $zero, 2($zero)
+  000002A8  00000000   nop
+  000002AC  00000000   nop
+  000002B0  00000000   nop
+  000002B4  00000000   nop
+  000002B8  00000000   nop
+  000002BC  00000000   nop
+  000002C0  80000002   lb       $zero, 2($zero)
+  000002C4  00000000   nop
+  000002C8  00000000   nop
+  000002CC  00000000   nop
+  000002D0  00000000   nop
+  000002D4  00000000   nop
+  000002D8  00000000   nop
+  000002DC  80000002   lb       $zero, 2($zero)
+  000002E0  00000000   nop
+  000002E4  00000000   nop
+  000002E8  00000000   nop
+  000002EC  00000000   nop
+  000002F0  00000000   nop
+  000002F4  00000000   nop
+  000002F8  80000002   lb       $zero, 2($zero)
+  000002FC  00000000   nop
+  00000300  00000000   nop
+  00000304  00000000   nop
+  00000308  00000000   nop
+  0000030C  00000000   nop
+  00000310  00000000   nop
+  00000314  80000002   lb       $zero, 2($zero)
+  00000318  00000000   nop
+  0000031C  00000000   nop
+  00000320  00000000   nop
+  00000324  00000000   nop
+  00000328  00000000   nop
+  0000032C  00000000   nop
+  00000330  80000002   lb       $zero, 2($zero)
+  00000334  00000000   nop
+  00000338  00000000   nop
+  0000033C  00000000   nop
+  00000340  00000000   nop
+  00000344  00000000   nop
+  00000348  00000000   nop
+  0000034C  80000002   lb       $zero, 2($zero)
+  00000350  00000000   nop
+  00000354  00000000   nop
+  00000358  00000000   nop
+  0000035C  00000000   nop
+  00000360  00000000   nop
+  00000364  00000000   nop
+  00000368  80000002   lb       $zero, 2($zero)
+  0000036C  00000000   nop
+  00000370  00000000   nop
+  00000374  00000000   nop
+  00000378  00000000   nop
+  0000037C  00000000   nop
+  00000380  00000000   nop
+  00000384  80000002   lb       $zero, 2($zero)
+  00000388  00000000   nop
+  0000038C  00000000   nop
+  00000390  00000000   nop
+  00000394  00000000   nop
+  00000398  00000000   nop
+  0000039C  00000000   nop
+  000003A0  80000002   lb       $zero, 2($zero)
+  000003A4  00000000   nop
+  000003A8  00000000   nop
+  000003AC  00000000   nop
+  000003B0  00000000   nop
+  000003B4  00000000   nop
+  000003B8  00000000   nop
+  000003BC  80000002   lb       $zero, 2($zero)
+  000003C0  00000000   nop
+  000003C4  00000000   nop
+  000003C8  00000000   nop
+  000003CC  00000000   nop
+  000003D0  00000000   nop
+  000003D4  00000000   nop
+  000003D8  80000002   lb       $zero, 2($zero)
+  000003DC  00000000   nop
+  000003E0  00000000   nop
+  000003E4  00000000   nop
+  000003E8  00000000   nop
+  000003EC  00000000   nop
+  000003F0  00000000   nop
+  000003F4  80000002   lb       $zero, 2($zero)
+  000003F8  00000000   nop
+  000003FC  00000000   nop
+
+  ... 704 words elided (0x0000B00 bytes, file offsets 0x0080400 .. 0x0080F00) ...
+
+  00000F00  FFFFFFFF   sd       $ra, -1($ra)
+  00000F04  FFFFFFFF   sd       $ra, -1($ra)
+  00000F08  FFFFFFFF   sd       $ra, -1($ra)
+  00000F0C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F10  FFFFFFFF   sd       $ra, -1($ra)
+  00000F14  FFFFFFFF   sd       $ra, -1($ra)
+  00000F18  FFFFFFFF   sd       $ra, -1($ra)
+  00000F1C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F20  FFFFFFFF   sd       $ra, -1($ra)
+  00000F24  FFFFFFFF   sd       $ra, -1($ra)
+  00000F28  FFFFFFFF   sd       $ra, -1($ra)
+  00000F2C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F30  FFFFFFFF   sd       $ra, -1($ra)
+  00000F34  FFFFFFFF   sd       $ra, -1($ra)
+  00000F38  FFFFFFFF   sd       $ra, -1($ra)
+  00000F3C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F40  FFFFFFFF   sd       $ra, -1($ra)
+  00000F44  FFFFFFFF   sd       $ra, -1($ra)
+  00000F48  FFFFFFFF   sd       $ra, -1($ra)
+  00000F4C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F50  FFFFFFFF   sd       $ra, -1($ra)
+  00000F54  FFFFFFFF   sd       $ra, -1($ra)
+  00000F58  FFFFFFFF   sd       $ra, -1($ra)
+  00000F5C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F60  FFFFFFFF   sd       $ra, -1($ra)
+  00000F64  FFFFFFFF   sd       $ra, -1($ra)
+  00000F68  FFFFFFFF   sd       $ra, -1($ra)
+  00000F6C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F70  FFFFFFFF   sd       $ra, -1($ra)
+  00000F74  FFFFFFFF   sd       $ra, -1($ra)
+  00000F78  FFFFFFFF   sd       $ra, -1($ra)
+  00000F7C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F80  FFFFFFFF   sd       $ra, -1($ra)
+  00000F84  FFFFFFFF   sd       $ra, -1($ra)
+  00000F88  FFFFFFFF   sd       $ra, -1($ra)
+  00000F8C  FFFFFFFF   sd       $ra, -1($ra)
+  00000F90  FFFFFFFF   sd       $ra, -1($ra)
+  00000F94  FFFFFFFF   sd       $ra, -1($ra)
+  00000F98  FFFFFFFF   sd       $ra, -1($ra)
+  00000F9C  FFFFFFFF   sd       $ra, -1($ra)
+  00000FA0  FFFFFFFF   sd       $ra, -1($ra)
+  00000FA4  FFFFFFFF   sd       $ra, -1($ra)
+  00000FA8  FFFFFFFF   sd       $ra, -1($ra)
+  00000FAC  FFFFFFFF   sd       $ra, -1($ra)
+  00000FB0  FFFFFFFF   sd       $ra, -1($ra)
+  00000FB4  FFFFFFFF   sd       $ra, -1($ra)
+  00000FB8  FFFFFFFF   sd       $ra, -1($ra)
+  00000FBC  FFFFFFFF   sd       $ra, -1($ra)
+  00000FC0  FFFFFFFF   sd       $ra, -1($ra)
+  00000FC4  FFFFFFFF   sd       $ra, -1($ra)
+  00000FC8  FFFFFFFF   sd       $ra, -1($ra)
+  00000FCC  FFFFFFFF   sd       $ra, -1($ra)
+  00000FD0  FFFFFFFF   sd       $ra, -1($ra)
+  00000FD4  FFFFFFFF   sd       $ra, -1($ra)
+  00000FD8  FFFFFFFF   sd       $ra, -1($ra)
+  00000FDC  FFFFFFFF   sd       $ra, -1($ra)
+  00000FE0  FFFFFFFF   sd       $ra, -1($ra)
+  00000FE4  FFFFFFFF   sd       $ra, -1($ra)
+  00000FE8  FFFFFFFF   sd       $ra, -1($ra)
+  00000FEC  FFFFFFFF   sd       $ra, -1($ra)
+  00000FF0  FFFFFFFF   sd       $ra, -1($ra)
+  00000FF4  FFFFFFFF   sd       $ra, -1($ra)
+  00000FF8  FFFFFFFF   sd       $ra, -1($ra)
+  00000FFC  FFFFFFFF   sd       $ra, -1($ra)

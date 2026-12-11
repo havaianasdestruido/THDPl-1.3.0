@@ -1,0 +1,174 @@
+{
+  "schema": "thdpl/ghidra-project/v1",
+  "program_name": "TroyHDPlatinum_v1_3_0",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "language_id": "MIPS:LE:32:default",
+  "processor_family": "MIPS",
+  "processor_variant": "MIPS32R2 (24KE-class), little-endian, 4-byte fixed width",
+  "endianness": "little",
+  "instruction_width": 4,
+  "image_base": "0x80000000",
+  "loader": {
+    "kind": "binary",
+    "note": "This is a vendor container, not an ELF/raw dump with a header. Import as a raw binary and let the block table below place each carved payload at its declared LMA; segments without an LMA are imported as file-only bytes so file offsets stay addressable."
+  },
+  "blocks": [
+    {
+      "name": "file_00000000_head_block_1",
+      "file_offset": "0x0000000",
+      "length": "0x0000318",
+      "address": null,
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "head-block-1: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "file_00001000_head_block_2",
+      "file_offset": "0x0001000",
+      "length": "0x0004CD0",
+      "address": null,
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "head-block-2: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "file_00007E00_config_area",
+      "file_offset": "0x0007E00",
+      "length": "0x0008000",
+      "address": null,
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "config-area: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "file_00010000_descriptor_record_0x0010000",
+      "file_offset": "0x0010000",
+      "length": "0x0000400",
+      "address": null,
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "descriptor-record@0x0010000: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "seg_8FF00000_payload_1",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "address": "0x8FF00000",
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "payload-1: no code evidence; descriptor field +0x18 (LMA) / +0x1C (unpacked size); PHASE 02 E15 confirmations"
+    },
+    {
+      "name": "file_00026400_descriptor_record_0x0026400",
+      "file_offset": "0x0026400",
+      "length": "0x0000400",
+      "address": null,
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "descriptor-record@0x0026400: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "seg_81600000_payload_2",
+      "file_offset": "0x0026800",
+      "length": "0x002F460",
+      "address": "0x81600000",
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "payload-2: no code evidence; descriptor field +0x18 (LMA) / +0x1C (unpacked size); PHASE 02 E15 confirmations"
+    },
+    {
+      "name": "seg_816B8B40_mid_payload",
+      "file_offset": "0x003BC00",
+      "length": "0x003EE18",
+      "address": "0x816B8B40",
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "mid-payload: no code evidence; sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2"
+    },
+    {
+      "name": "file_00054A78_loader_record",
+      "file_offset": "0x0054A78",
+      "length": "0x0000080",
+      "address": null,
+      "permissions": "r--",
+      "classification": "structure-plaintext",
+      "comment": "loader-record: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "file_0007F01C_metadata_block_1",
+      "file_offset": "0x007F01C",
+      "length": "0x000004D",
+      "address": null,
+      "permissions": "r--",
+      "classification": "structure-plaintext",
+      "comment": "metadata-block-1: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "file_00080000_descriptor_record_0x0080000",
+      "file_offset": "0x0080000",
+      "length": "0x0001000",
+      "address": null,
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "descriptor-record@0x0080000: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    },
+    {
+      "name": "seg_80010000_payload_3",
+      "file_offset": "0x0081000",
+      "length": "0x03E5538",
+      "address": "0x80010000",
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "payload-3: no code evidence; descriptor field +0x18 (LMA) / +0x1C (unpacked size); PHASE 02 E15 confirmations"
+    },
+    {
+      "name": "seg_81EBC170_bulk_tail",
+      "file_offset": "0x01FE000",
+      "length": "0x3EAB290",
+      "address": "0x81EBC170",
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "bulk-tail: no code evidence; sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2"
+    },
+    {
+      "name": "seg_85D67400_pre_header",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000400",
+      "address": "0x85D67400",
+      "permissions": "r--",
+      "classification": "no-code-evidence",
+      "comment": "pre-header: no code evidence; sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2"
+    },
+    {
+      "name": "seg_9E000000_sphe_header_area",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "address": "0x9E000000",
+      "permissions": "r--",
+      "classification": "structure-plaintext",
+      "comment": "sphe-header-area: plaintext structure; sub-entry +0x14 (load address) / +0x18 (unpacked size); PHASE 03 §2"
+    },
+    {
+      "name": "file_00CBC000_container_trailer",
+      "file_offset": "0x0CBC000",
+      "length": "0x0000010",
+      "address": null,
+      "permissions": "r--",
+      "classification": "structure-plaintext",
+      "comment": "container-trailer: no load address declared -> import as a FILE-ONLY block (Ghidra 'FileBytes'), not a memory block"
+    }
+  ],
+  "executable_block_count": 0,
+  "disassembly_plan": {
+    "auto_disassemble": false,
+    "regions": [],
+    "note": "No region carries code evidence in this image, so the project is created with every block marked non-executable and auto-analysis disabled. Flipping a block to executable is a PHASE 06 decision that requires decoded bytes first."
+  },
+  "entry_points": [],
+  "entry_point_note": "Unresolved by construction: PHASE 02 ranked candidates (ROM -> first-stage loader -> payload-1 at 0x8FF00000 -> payload-3 at 0x80010000) but no decoded instruction stream exists to confirm any of them, and the exception-vector addresses are covered by no load window (see vectors).",
+  "section_permissions_note": "permissions are r-x only for a region that passes the structural code test; everything else is r-- so a reviewer cannot mistake a high-entropy payload for a function body"
+}

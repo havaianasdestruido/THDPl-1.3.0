@@ -1,0 +1,44 @@
+# loader-record
+# file offset 0x0054A78  length 0x0000080  virtual base (none)
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: structure-plaintext (confirmed)
+# reason: parsed plaintext structure (PHASE 01/02/04); never disassembled
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  00000000  44414F4C   cop1     0x0414F4C
+  00000004  010A5245   .word    0x010A5245
+  00000008  00010000   sll      $zero, $at, 0
+  0000000C  66DF0002   .word    0x66DF0002
+  00000010  E678358E   swc1     $t8, 13710($s3)
+  00000014  07E90002   tgeiu    $ra
+  00000018  07111803   bgezal   $t8, 0x00006028
+  0000001C  1023322F   beq      $at, $v1, 0x0000C8DC     ; delay slot
+  00000020  00620062   sub      $zero, $v1, $v0          ; delay slot
+  00000024  FF000013   sd       $zero, 19($t8)
+  00000028  1105FF04   beq      $t0, $a1, 0x-00003C4
+  0000002C  55443322   bnel     $t2, $a0, 0x0000CCB8     ; delay slot
+  00000030  00887766   xor      $t6, $a0, $t0            ; delay slot
+  00000034  00000800   sll      $at, $zero, 0
+  00000038  00080000   sll      $zero, $t0, 0
+  0000003C  08000000   j        0x00000000
+  00000040  00000000   nop                               ; delay slot
+  00000044  040007F0   bltz     $zero, 0x00002008
+  00000048  00000000   nop                               ; delay slot
+  0000004C  00080000   sll      $zero, $t0, 0
+  00000050  00000000   nop
+  00000054  00000000   nop
+  00000058  00000000   nop
+  0000005C  00000000   nop
+  00000060  00000000   nop
+  00000064  00000000   nop
+  00000068  00000000   nop
+  0000006C  00000000   nop
+  00000070  00000000   nop
+  00000074  00000000   nop
+  00000078  00000000   nop
+  0000007C  00000000   nop

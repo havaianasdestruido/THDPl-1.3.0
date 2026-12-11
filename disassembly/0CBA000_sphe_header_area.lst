@@ -1,0 +1,335 @@
+# sphe-header-area
+# file offset 0x0CBA000  length 0x0002000  virtual base 0x9E000000
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: structure-plaintext (confirmed)
+# reason: parsed plaintext structure (PHASE 01/02/04); never disassembled
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  9E000000  45485053   cop1     0x1485053
+  9E000004  00803531   tgeu     $a2, $a0, $zero
+  9E000008  29644D21   slti     $a0, $t3, 19745
+  9E00000C  00C3A000   sll      $s4, $v1, 0
+  9E000010  180307E9   blez     $zero, 0x9E001FB8
+  9E000014  322F0711   andi     $t7, $s1, 0x0711         ; delay slot
+  9E000018  00621023   subu     $v0, $v1, $v0
+  9E00001C  00620001   .word    0x00620001
+  9E000020  00000013   mtlo     $zero
+  9E000024  000000E0   add      $zero, $zero, $zero
+  9E000028  00000005   .word    0x00000005
+  9E00002C  000000E0   add      $zero, $zero, $zero
+  9E000030  00E00000   sll      $zero, $zero, 0
+  9E000034  00000000   nop
+  9E000038  000000E0   add      $zero, $zero, $zero
+  9E00003C  00E00000   sll      $zero, $zero, 0
+  9E000040  00000000   nop
+  9E000044  000000E0   add      $zero, $zero, $zero
+  9E000048  60000000   .word    0x60000000
+  9E00004C  10000014   beq      $zero, $zero, 0x9E0000A0
+  9E000050  FF000000   sd       $zero, 0($t8)            ; delay slot
+  9E000054  0105FF04   sllv     $ra, $t0, $a1
+  9E000058  00E01000   sll      $v0, $zero, 0
+  9E00005C  B0000268   sdl      $zero, 616($zero)
+  9E000060  044800E9   tgei     $v0
+  9E000064  00000000   nop
+  9E000068  00000000   nop
+  9E00006C  00000000   nop
+  9E000070  00000000   nop
+  9E000074  00000000   nop
+  9E000078  00000000   nop
+  9E00007C  00000000   nop
+  9E000080  00000000   nop
+  9E000084  00000000   nop
+  9E000088  00000000   nop
+  9E00008C  00000000   nop
+  9E000090  00000000   nop
+  9E000094  00000000   nop
+  9E000098  00000000   nop
+  9E00009C  00000000   nop
+  9E0000A0  00000000   nop
+  9E0000A4  00000000   nop
+  9E0000A8  00000000   nop
+  9E0000AC  00000000   nop
+  9E0000B0  00000000   nop
+  9E0000B4  00000000   nop
+  9E0000B8  00000000   nop
+  9E0000BC  00000000   nop
+  9E0000C0  00000000   nop
+  9E0000C4  00000000   nop
+  9E0000C8  00000000   nop
+  9E0000CC  00000000   nop
+  9E0000D0  00000000   nop
+  9E0000D4  00000000   nop
+  9E0000D8  00000000   nop
+  9E0000DC  00000000   nop
+  9E0000E0  00000000   nop
+  9E0000E4  00000000   nop
+  9E0000E8  00000000   nop
+  9E0000EC  00000000   nop
+  9E0000F0  00000000   nop
+  9E0000F4  00000000   nop
+  9E0000F8  00000000   nop
+  9E0000FC  DB1E7B0A   .word    0xDB1E7B0A
+  9E000100  6674004B   .word    0x6674004B
+  9E000104  2F3A7074   sltiu    $k0, $t9, 28788
+  9E000108  7464632F   .word    0x7464632F
+  9E00010C  30707466   andi     $s0, $v1, 0x7466
+  9E000110  73752F31   .word    0x73752F31
+  9E000114  6E207265   .word    0x6E207265
+  9E000118  2F656D61   sltiu    $a1, $k1, 28001
+  9E00011C  5F6D6F72   bgtzl    $k1, 0x9E01BEE8
+  9E000120  5F74656E   bgtzl    $k1, 0x9E0196DC          ; delay slot
+  9E000124  72677075   .word    0x72677075               ; delay slot
+  9E000128  2E656461   sltiu    $a1, $s3, 25697
+  9E00012C  006E6962   sub      $t5, $v1, $t6
+  9E000130  6F6D6564   .word    0x6F6D6564
+  9E000134  3035315F   andi     $s5, $at, 0x315F
+  9E000138  65640030   .word    0x65640030
+  9E00013C  315F6F6D   andi     $ra, $t2, 0x6F6D
+  9E000140  40303035   cop0     0x0303035
+  9E000144  6D6E7573   .word    0x6D6E7573
+  9E000148  61696465   .word    0x61696465
+  9E00014C  FFFFFF00   sd       $ra, -256($ra)
+  9E000150  FFFFFFFF   sd       $ra, -1($ra)
+  9E000154  FFFFFFFF   sd       $ra, -1($ra)
+  9E000158  FFFFFFFF   sd       $ra, -1($ra)
+  9E00015C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000160  FFFFFFFF   sd       $ra, -1($ra)
+  9E000164  FFFFFFFF   sd       $ra, -1($ra)
+  9E000168  FFFFFFFF   sd       $ra, -1($ra)
+  9E00016C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000170  FFFFFFFF   sd       $ra, -1($ra)
+  9E000174  FFFFFFFF   sd       $ra, -1($ra)
+  9E000178  FFFFFFFF   sd       $ra, -1($ra)
+  9E00017C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000180  FFFFFFFF   sd       $ra, -1($ra)
+  9E000184  FFFFFFFF   sd       $ra, -1($ra)
+  9E000188  FFFFFFFF   sd       $ra, -1($ra)
+  9E00018C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000190  FFFFFFFF   sd       $ra, -1($ra)
+  9E000194  FFFFFFFF   sd       $ra, -1($ra)
+  9E000198  FFFFFFFF   sd       $ra, -1($ra)
+  9E00019C  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001A0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001A4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001A8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001AC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001B0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001B4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001B8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001BC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001C0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001C4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001C8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001CC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001D0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001D4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001D8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001DC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001E0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001E4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001E8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001EC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001F0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001F4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001F8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0001FC  FFFFFFFF   sd       $ra, -1($ra)
+  9E000200  FFFFFFFF   sd       $ra, -1($ra)
+  9E000204  FFFFFFFF   sd       $ra, -1($ra)
+  9E000208  FFFFFFFF   sd       $ra, -1($ra)
+  9E00020C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000210  FFFFFFFF   sd       $ra, -1($ra)
+  9E000214  FFFFFFFF   sd       $ra, -1($ra)
+  9E000218  FFFFFFFF   sd       $ra, -1($ra)
+  9E00021C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000220  FFFFFFFF   sd       $ra, -1($ra)
+  9E000224  FFFFFFFF   sd       $ra, -1($ra)
+  9E000228  FFFFFFFF   sd       $ra, -1($ra)
+  9E00022C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000230  FFFFFFFF   sd       $ra, -1($ra)
+  9E000234  FFFFFFFF   sd       $ra, -1($ra)
+  9E000238  FFFFFFFF   sd       $ra, -1($ra)
+  9E00023C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000240  FFFFFFFF   sd       $ra, -1($ra)
+  9E000244  FFFFFFFF   sd       $ra, -1($ra)
+  9E000248  FFFFFFFF   sd       $ra, -1($ra)
+  9E00024C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000250  FFFFFFFF   sd       $ra, -1($ra)
+  9E000254  FFFFFFFF   sd       $ra, -1($ra)
+  9E000258  FFFFFFFF   sd       $ra, -1($ra)
+  9E00025C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000260  FFFFFFFF   sd       $ra, -1($ra)
+  9E000264  FFFFFFFF   sd       $ra, -1($ra)
+  9E000268  FFFFFFFF   sd       $ra, -1($ra)
+  9E00026C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000270  FFFFFFFF   sd       $ra, -1($ra)
+  9E000274  FFFFFFFF   sd       $ra, -1($ra)
+  9E000278  FFFFFFFF   sd       $ra, -1($ra)
+  9E00027C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000280  FFFFFFFF   sd       $ra, -1($ra)
+  9E000284  FFFFFFFF   sd       $ra, -1($ra)
+  9E000288  FFFFFFFF   sd       $ra, -1($ra)
+  9E00028C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000290  FFFFFFFF   sd       $ra, -1($ra)
+  9E000294  FFFFFFFF   sd       $ra, -1($ra)
+  9E000298  FFFFFFFF   sd       $ra, -1($ra)
+  9E00029C  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002A0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002A4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002A8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002AC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002B0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002B4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002B8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002BC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002C0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002C4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002C8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002CC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002D0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002D4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002D8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002DC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002E0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002E4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002E8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002EC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002F0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002F4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002F8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0002FC  FFFFFFFF   sd       $ra, -1($ra)
+  9E000300  FFFFFFFF   sd       $ra, -1($ra)
+  9E000304  FFFFFFFF   sd       $ra, -1($ra)
+  9E000308  FFFFFFFF   sd       $ra, -1($ra)
+  9E00030C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000310  FFFFFFFF   sd       $ra, -1($ra)
+  9E000314  FFFFFFFF   sd       $ra, -1($ra)
+  9E000318  FFFFFFFF   sd       $ra, -1($ra)
+  9E00031C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000320  FFFFFFFF   sd       $ra, -1($ra)
+  9E000324  FFFFFFFF   sd       $ra, -1($ra)
+  9E000328  FFFFFFFF   sd       $ra, -1($ra)
+  9E00032C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000330  FFFFFFFF   sd       $ra, -1($ra)
+  9E000334  FFFFFFFF   sd       $ra, -1($ra)
+  9E000338  FFFFFFFF   sd       $ra, -1($ra)
+  9E00033C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000340  FFFFFFFF   sd       $ra, -1($ra)
+  9E000344  FFFFFFFF   sd       $ra, -1($ra)
+  9E000348  FFFFFFFF   sd       $ra, -1($ra)
+  9E00034C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000350  FFFFFFFF   sd       $ra, -1($ra)
+  9E000354  FFFFFFFF   sd       $ra, -1($ra)
+  9E000358  FFFFFFFF   sd       $ra, -1($ra)
+  9E00035C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000360  FFFFFFFF   sd       $ra, -1($ra)
+  9E000364  FFFFFFFF   sd       $ra, -1($ra)
+  9E000368  FFFFFFFF   sd       $ra, -1($ra)
+  9E00036C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000370  FFFFFFFF   sd       $ra, -1($ra)
+  9E000374  FFFFFFFF   sd       $ra, -1($ra)
+  9E000378  FFFFFFFF   sd       $ra, -1($ra)
+  9E00037C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000380  FFFFFFFF   sd       $ra, -1($ra)
+  9E000384  FFFFFFFF   sd       $ra, -1($ra)
+  9E000388  FFFFFFFF   sd       $ra, -1($ra)
+  9E00038C  FFFFFFFF   sd       $ra, -1($ra)
+  9E000390  FFFFFFFF   sd       $ra, -1($ra)
+  9E000394  FFFFFFFF   sd       $ra, -1($ra)
+  9E000398  FFFFFFFF   sd       $ra, -1($ra)
+  9E00039C  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003A0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003A4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003A8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003AC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003B0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003B4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003B8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003BC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003C0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003C4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003C8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003CC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003D0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003D4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003D8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003DC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003E0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003E4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003E8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003EC  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003F0  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003F4  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003F8  FFFFFFFF   sd       $ra, -1($ra)
+  9E0003FC  FFFFFFFF   sd       $ra, -1($ra)
+
+  ... 1,728 words elided (0x0001B00 bytes, file offsets 0x0CBA400 .. 0x0CBBF00) ...
+
+  9E001F00  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F04  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F08  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F0C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F10  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F14  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F18  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F1C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F20  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F24  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F28  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F2C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F30  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F34  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F38  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F3C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F40  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F44  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F48  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F4C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F50  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F54  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F58  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F5C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F60  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F64  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F68  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F6C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F70  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F74  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F78  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F7C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F80  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F84  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F88  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F8C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F90  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F94  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F98  FFFFFFFF   sd       $ra, -1($ra)
+  9E001F9C  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FA0  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FA4  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FA8  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FAC  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FB0  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FB4  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FB8  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FBC  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FC0  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FC4  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FC8  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FCC  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FD0  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FD4  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FD8  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FDC  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FE0  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FE4  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FE8  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FEC  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FF0  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FF4  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FF8  FFFFFFFF   sd       $ra, -1($ra)
+  9E001FFC  FFFFFFFF   sd       $ra, -1($ra)

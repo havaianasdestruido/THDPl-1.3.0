@@ -1,0 +1,16 @@
+# container-trailer
+# file offset 0x0CBC000  length 0x0000010  virtual base (none)
+# ISA MIPS:LE:32:default  little-endian  4-byte words
+# classification: structure-plaintext (confirmed)
+# reason: parsed plaintext structure (PHASE 01/02/04); never disassembled
+#
+# THIS REGION IS NOT CODE. The listing below is a linear decode of its
+# stored bytes and exists only to document that decode: prologue and
+# epilogue counts, branch targets and delay-slot placement all show the
+# statistical profile of data, not of instructions. Do not read it as
+# recovered firmware. The decoder is pinned by `make phase05`.
+
+  00000000  00000000   nop
+  00000004  00000000   nop
+  00000008  56434221   bnel     $s2, $v1, 0x00010890
+  0000000C  DD35EF53   ld       $s5, -4269($t1)          ; delay slot

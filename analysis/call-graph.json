@@ -1,0 +1,29 @@
+{
+  "schema": "thdpl/call-graph/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258"
+  },
+  "status": "blocked",
+  "function_nodes": [],
+  "call_edges": [],
+  "data_reference_edges": [],
+  "unresolved_control_flow_edges": [],
+  "coverage": {
+    "confirmed_executable_regions": 0,
+    "decoded_instructions": 0,
+    "functions": 0,
+    "call_edges": 0,
+    "manually_reviewed_functions": 0
+  },
+  "blockers": [
+    "PHASE 04: 0 of 16 sections decoded (4 ECB-like, 5 undetermined encodings, no key or unpacker)",
+    "PHASE 05: 0 executable regions, 0 exact instruction anchors in 3,289,531 words across four byte orders",
+    "no OS/library/symbol information to supply indirect edges"
+  ],
+  "requirement": "recover one payload's transform (vendor unpacker, key, or an exact-hardware differential sample), rebuild the PHASE 05 disassembly project, then derive functions and call edges from decoded branch/jal targets",
+  "structural_graph": "analysis/boot-graph.json",
+  "xref_export": "analysis/xrefs.json",
+  "note": "An empty call graph is the correct export for this image. Structural container edges are deliberately kept in a separate graph so they can never be read as function calls."
+}

@@ -48,7 +48,7 @@ jobs:
             disassembly/synthetic-mips-module.jsonl \
             disassembly/synthetic-arm-module.jsonl
 
-      - name: Verify PHASE 05 invariants (deep: re-runs PHASE 04)
+      - name: "Verify PHASE 05 invariants (deep - re-runs PHASE 04)"
         run: make verify05
 
       - name: Run tests

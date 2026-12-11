@@ -260,6 +260,51 @@ Findings from this phase (all re-derived from the bytes and the PHASE 04 verdict
 
 ## PHASE 06 — Reconstruct boot flow, operating-system/runtime boundaries, and module relationships
 
+**Status: complete (structural reconstruction; code-level tasks blocked).** See
+[`reports/boot-flow.md`](reports/boot-flow.md) for the boot graph, evidence
+ledger and task coverage, [`reports/module-map.md`](reports/module-map.md) for
+the module/category map, and
+[`docs/runtime-boundaries.md`](docs/runtime-boundaries.md) for the memory-map
+documentation. Machine-readable exports: `reports/boot-flow.json`,
+`reports/module-map.csv`, `reports/boot-flow-coverage.csv`,
+`analysis/boot-graph.json`, `analysis/boot-flow.dot`, `analysis/xrefs.json`,
+`analysis/call-graph.json`, `analysis/runtime-boundaries.json`, driven by
+`tools/map_bootflow`. Reproduce with `make phase06`.
+
+Findings from this phase (all re-derived from the bytes and the PHASE 04/05
+verdicts, whose input digests are re-hashed against the image on every
+verify):
+
+- the **assembly is recoverable, the behaviour is not**: 3 linked descriptor
+  records + 82 sub-entry slots declare **7 loadable payloads**, and all 16
+  carved sections are accounted for (7 declared, 6 container structures, 3
+  constant-run-bounded blocks); 9 sections remain encoded, so PHASE 07 stays
+  blocked;
+- **runtime placement**: six pairwise-disjoint windows fit a 256 MiB
+  KSEG0-style DRAM view, `bulk-tail` and `pre-header` are exactly adjacent in
+  DRAM (`0x81EBC170 + 0x3EAB290 == 0x85D67400`), and the SPHE15 header's
+  `0x9E000000` window is the single out-of-map anomaly (probable/hypothesis);
+- **51 explicit cross-references** (descriptor fields, LOADER pointers,
+  duplicate plaintext runs, CRC coverage, load adjacency) plus a 10-stage /
+  11-edge structural boot graph with dashed unresolved transitions; the
+  function call graph is exported with **zero nodes/edges and `blocked`
+  status** because no instruction stream exists;
+- **no OS/RTOS, entry point, vector table, driver, scheduler, library
+  fingerprint, global state, function-pointer table or hardware register is
+  claimed**; the SPHE15 header's MMIO-like parameter dwords are recorded as
+  candidates only. All 10 receiver-function categories are unresolved (2
+  `data-only`);
+- the two byte-identical `0x004B`-prefixed TFTP/Sunmedia blocks have **zero**
+  little-endian dword references to any recorded block/prefix/string/context
+  offset, and their adjacent dwords match no CRC-32/Adler-32/sum/XOR probe.
+  Because the payloads are encoded, all four candidate roles (boot parameter,
+  download credentials, diagnostics, unused data) remain **unresolved** — no
+  claim about a reachable host, live credential or update client;
+- a 16-task coverage ledger maps or individually lists every startup, update
+  and failure/recovery path with a blocker and a precise requirement;
+  `make verify06` re-derives 26 invariants and audits all 11 products
+  byte-for-byte (37/37 checks).
+
 **Objective:** establish what each executable component does and how the whole firmware is assembled.
 
 **Tasks**

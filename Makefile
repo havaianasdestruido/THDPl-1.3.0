@@ -12,7 +12,8 @@ PYTHON ?= python3
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
         phase05 project05 verify05 regions05 census05 blocks05 listing05 summary05 phase05-all \
-        clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
+        phase06 map06 verify06 boot06 modules06 xrefs06 graph06 coverage06 strings06 summary06 phase06-all \
+        clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly clean-bootflow
 
 help:
 	@echo "PHASE 00"
@@ -68,11 +69,27 @@ help:
 	@echo "  make listing05 - list a control module (make listing05 NAME=arm)"
 	@echo "  make summary05 - one-screen summary of the PHASE 05 analysis"
 	@echo ""
+	@echo "PHASE 06"
+	@echo "  make map06      - write reports/boot-flow.{md,json}, reports/module-map.{md,csv},"
+	@echo "                    reports/boot-flow-coverage.csv, analysis/{boot-graph,xrefs,"
+	@echo "                    call-graph,runtime-boundaries}.json, analysis/boot-flow.dot"
+	@echo "                    and docs/runtime-boundaries.md"
+	@echo "  make verify06   - re-check every PHASE 06 invariant (and audit products)"
+	@echo "  make phase06    - decode + project05 + map06 + verify06 + tests"
+	@echo "  make boot06     - boot stages and edges"
+	@echo "  make modules06  - module map (add --json via the tool directly)"
+	@echo "  make xrefs06    - cross-reference export"
+	@echo "  make graph06    - structural boot graph as DOT"
+	@echo "  make coverage06 - PHASE 06 task ledger"
+	@echo "  make strings06  - upgrade metadata copies and reference census"
+	@echo "  make summary06  - one-screen summary of the PHASE 06 analysis"
+	@echo ""
 	@echo "  make phase01-all - phase01 together with the PHASE 00 baseline checks"
 	@echo "  make phase02-all - phase02 together with the PHASE 00/01 checks"
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
 	@echo "  make phase05-all - phase05 together with the PHASE 00–04 checks"
+	@echo "  make phase06-all - phase06 together with every earlier phase's checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -205,6 +222,42 @@ summary05:
 
 phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 test
 
+# --- PHASE 06 ---------------------------------------------------------------
+# The scan consumes the committed PHASE 04 verdicts and PHASE 05 executable
+# map. `phase06` regenerates both first; `verify06` re-hashes every verdict
+# against its image slice and audits every PHASE 06 product for staleness.
+
+map06:
+	$(PYTHON) tools/map_bootflow scan
+
+verify06:
+	$(PYTHON) tools/map_bootflow verify
+
+phase06: decode project05 map06 verify06 test
+
+boot06:
+	$(PYTHON) tools/map_bootflow boot
+
+modules06:
+	$(PYTHON) tools/map_bootflow modules
+
+xrefs06:
+	$(PYTHON) tools/map_bootflow xrefs
+
+graph06:
+	$(PYTHON) tools/map_bootflow graph
+
+coverage06:
+	$(PYTHON) tools/map_bootflow coverage
+
+strings06:
+	$(PYTHON) tools/map_bootflow strings
+
+summary06:
+	$(PYTHON) tools/map_bootflow summary
+
+phase06-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 map06 verify06 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -233,3 +286,11 @@ clean-analysis:
 clean-disassembly:
 	rm -f disassembly/index.json
 	find disassembly -maxdepth 1 -name '*.jsonl' -delete
+
+# Remove the generated PHASE 06 products (regenerate with `make map06`).
+clean-bootflow:
+	rm -f reports/boot-flow.json reports/boot-flow.md reports/module-map.csv \
+	      reports/module-map.md reports/boot-flow-coverage.csv \
+	      analysis/boot-graph.json analysis/boot-flow.dot analysis/xrefs.json \
+	      analysis/call-graph.json analysis/runtime-boundaries.json \
+	      docs/runtime-boundaries.md

@@ -260,6 +260,49 @@ Findings from this phase (all re-derived from the bytes and the PHASE 04 verdict
 
 ## PHASE 06 — Reconstruct boot flow, operating-system/runtime boundaries, and module relationships
 
+**Status: complete.** See [`reports/boot-flow.md`](reports/boot-flow.md) for the boot
+contract and [`reports/module-map.md`](reports/module-map.md) for the module map;
+`reports/module-map.json`, `analysis/boot-memory-map.json` and
+`analysis/boot-xrefs.json` are the machine-readable products, and
+`tools/build_bootmap` is the scanner. Reproduce with `make phase06`.
+
+Findings from this phase (all re-derived from the bytes and the PHASE 04/05 results):
+
+- **the boot graph is structural, and that is stated, not hidden**: PHASE 04/05 prove
+  zero decoded regions, so the graph's edges are the container's own declarations
+  (descriptor `+0x0C` chain, sub-entry payload slots, LMA/size fields, plaintext
+  records). Every exported edge carries its source field; no edge is a guess;
+- **three chained descriptor records declare seven load units** — three in the record
+  headers (`payload-1/2/3`), four in sub-entry tables (`mid-payload`, `bulk-tail`,
+  `pre-header`, `sphe-header-area`) — plus a 32 KiB configuration volume and two
+  pre-descriptor tables. Storage order ≠ load order: a loader must sort by LMA;
+- **the declared map is 67.08 MiB of DRAM in six windows**, all inside a 256 MiB
+  KSEG0-style space; `bulk-tail` unpacks to 62.67 MiB (5.84×) and ends exactly where
+  the 1 KiB `pre-header` page starts; the SPHE15 header sits at `0x9E000000`, outside
+  DRAM, so it is an aperture record rather than an image;
+- **the boot/update contract is plaintext and internally consistent**: a 12-byte
+  build stamp identical in `LOADER` (`+0x16`) and `SPHE15` (`+0x10`); `SPHE15 +0x0C` is
+  a relative span that resolves to the SPHE header itself; the update-metadata block
+  (`0x7F01C`, `tftp://cdtftp01/user name/rom_net_upgrade.bin` + `demo_1500` +
+  `demo_1500@sunmedia`) is duplicated byte-for-byte at `0xCBA100`; and the only
+  verified checksum is the `!BCV` CRC-32 trailer;
+- **the update path is mapped and the recovery path is absent**: four declared update
+  steps (metadata → TFTP download → trailer verification → descriptor write) are
+  supported by plaintext, while no recovery string, second image copy, A/B slot or
+  boot counter exists anywhere in the image;
+- **entry points are itemized, not invented**: 12 candidates, 3 resolved structurally
+  (the two plaintext records and the SPHE header record), 9 unresolved with their
+  PHASE 04 blockers. The MIPS reset vector `0xBFC00000` is outside every window the
+  image declares, and no parsed structure contains a jump target;
+- **the module map is a load map with two explicit tiers**: 5 categories are tied to
+  parsed evidence (update/recovery, configuration, candidate code images, bulk volume,
+  SPHE aperture) and 7 (tuner/demod, TS, A/V, UI, RC, storage, networking) are marked
+  `not-evidenced`, because a standalone keyword census finds no driver, codec, OS or
+  library string anywhere outside the parsed records — so no library/RTOS attribution
+  is made;
+- `make verify06` re-runs PHASE 04 from the bytes and audits all five products:
+  **29/29 checks** pass.
+
 **Objective:** establish what each executable component does and how the whole firmware is assembled.
 
 **Tasks**

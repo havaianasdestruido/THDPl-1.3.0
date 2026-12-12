@@ -1,0 +1,344 @@
+{
+  "schema": "thdpl/boot-xrefs/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "windows": [
+    {
+      "name": "sphe-header",
+      "offset": "0x0CBA000",
+      "length": "0x0000100"
+    },
+    {
+      "name": "loader-record",
+      "offset": "0x0054A78",
+      "length": "0x0000080"
+    }
+  ],
+  "cross_references": [
+    {
+      "source": "descriptor@0x0010000",
+      "field": "+0x0C next-record",
+      "target": "0x0026400",
+      "value": "0x0026400",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400",
+      "field": "+0x0C next-record",
+      "target": "0x0080000",
+      "value": "0x0080000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000",
+      "field": "+0x0C next-record",
+      "target": "end-of-chain",
+      "value": "0x0000000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0010000",
+      "field": "sub-entry table (0 slots)",
+      "target": "none",
+      "value": "0 populated",
+      "kind": "structural",
+      "confidence": "confirmed",
+      "note": "slot numbers with a declared payload"
+    },
+    {
+      "source": "descriptor@0x0026400",
+      "field": "sub-entry table (5 slots)",
+      "target": "0",
+      "value": "1 populated",
+      "kind": "structural",
+      "confidence": "confirmed",
+      "note": "slot numbers with a declared payload"
+    },
+    {
+      "source": "descriptor@0x0080000",
+      "field": "sub-entry table (77 slots)",
+      "target": "0, 75, 76",
+      "value": "3 populated",
+      "kind": "structural",
+      "confidence": "confirmed",
+      "note": "slot numbers with a declared payload"
+    },
+    {
+      "source": "descriptor@0x0010000",
+      "field": "+0x10 payload offset",
+      "target": "payload-1 (file offset)",
+      "value": "0x00010400",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0010000",
+      "field": "+0x14 stored length",
+      "target": "payload-1 (stored length)",
+      "value": "0x00015F90",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0010000",
+      "field": "+0x18 load address (LMA)",
+      "target": "payload-1 (LMA)",
+      "value": "0x8FF00000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0010000",
+      "field": "+0x1C unpacked size",
+      "target": "payload-1 (unpacked size)",
+      "value": "0x00015F90",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400",
+      "field": "+0x10 payload offset",
+      "target": "payload-2 (file offset)",
+      "value": "0x00026800",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400",
+      "field": "+0x14 stored length",
+      "target": "payload-2 (stored length)",
+      "value": "0x00015058",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400",
+      "field": "+0x18 load address (LMA)",
+      "target": "payload-2 (LMA)",
+      "value": "0x81600000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400",
+      "field": "+0x1C unpacked size",
+      "target": "payload-2 (unpacked size)",
+      "value": "0x0002F460",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400 slot 0",
+      "field": "+0x0C payload offset",
+      "target": "mid-payload (file offset)",
+      "value": "0x0003BC00",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400 slot 0",
+      "field": "+0x10 stored length",
+      "target": "mid-payload (stored length)",
+      "value": "0x00018E78",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400 slot 0",
+      "field": "+0x14 load address (LMA)",
+      "target": "mid-payload (LMA)",
+      "value": "0x816B8B40",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0026400 slot 0",
+      "field": "+0x18 unpacked size",
+      "target": "mid-payload (unpacked size)",
+      "value": "0x0003EE18",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000",
+      "field": "+0x10 payload offset",
+      "target": "payload-3 (file offset)",
+      "value": "0x00081000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000",
+      "field": "+0x14 stored length",
+      "target": "payload-3 (stored length)",
+      "value": "0x0017CC58",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000",
+      "field": "+0x18 load address (LMA)",
+      "target": "payload-3 (LMA)",
+      "value": "0x80010000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000",
+      "field": "+0x1C unpacked size",
+      "target": "payload-3 (unpacked size)",
+      "value": "0x003E5538",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 0",
+      "field": "+0x0C payload offset",
+      "target": "bulk-tail (file offset)",
+      "value": "0x001FE000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 0",
+      "field": "+0x10 stored length",
+      "target": "bulk-tail (stored length)",
+      "value": "0x00ABAE68",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 0",
+      "field": "+0x14 load address (LMA)",
+      "target": "bulk-tail (LMA)",
+      "value": "0x81EBC170",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 0",
+      "field": "+0x18 unpacked size",
+      "target": "bulk-tail (unpacked size)",
+      "value": "0x03EAB290",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 75",
+      "field": "+0x0C payload offset",
+      "target": "pre-header (file offset)",
+      "value": "0x00CB9000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 75",
+      "field": "+0x10 stored length",
+      "target": "pre-header (stored length)",
+      "value": "0x00000508",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 75",
+      "field": "+0x14 load address (LMA)",
+      "target": "pre-header (LMA)",
+      "value": "0x85D67400",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 75",
+      "field": "+0x18 unpacked size",
+      "target": "pre-header (unpacked size)",
+      "value": "0x00000400",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 76",
+      "field": "+0x0C payload offset",
+      "target": "sphe-header-area (file offset)",
+      "value": "0x00CBA000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 76",
+      "field": "+0x10 stored length",
+      "target": "sphe-header-area (stored length)",
+      "value": "0x00002000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 76",
+      "field": "+0x14 load address (LMA)",
+      "target": "sphe-header-area (LMA)",
+      "value": "0x9E000000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "descriptor@0x0080000 slot 76",
+      "field": "+0x18 unpacked size",
+      "target": "sphe-header-area (unpacked size)",
+      "value": "0x00002000",
+      "kind": "structural",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "loader-record",
+      "field": "+0x08",
+      "target": "descriptor-record@0x0010000 (file offset)",
+      "value": "0x00010000",
+      "kind": "metadata",
+      "confidence": "probable"
+    },
+    {
+      "source": "loader-record",
+      "field": "+0x38",
+      "target": "descriptor-record@0x0080000 (file offset)",
+      "value": "0x00080000",
+      "kind": "metadata",
+      "confidence": "probable"
+    },
+    {
+      "source": "loader-record",
+      "field": "+0x4C",
+      "target": "descriptor-record@0x0080000 (file offset)",
+      "value": "0x00080000",
+      "kind": "metadata",
+      "confidence": "probable"
+    },
+    {
+      "source": "metadata-block-1@0x007F01C",
+      "field": "+0x00 (u16 length + 'tftp://')",
+      "target": "metadata-block-1 (file offset)",
+      "value": "0x007F01C",
+      "kind": "metadata",
+      "confidence": "confirmed"
+    },
+    {
+      "source": "sphe-header-area@0x0CBA100",
+      "field": "+0x00 (u16 length + 'tftp://')",
+      "target": "metadata-block-1 (duplicate copy)",
+      "value": "0x0CBA100",
+      "kind": "metadata",
+      "confidence": "confirmed"
+    }
+  ],
+  "by_kind": {
+    "structural": 34,
+    "metadata": 5,
+    "inconsistent": 0
+  },
+  "note": "one row per reference. 'structural' rows are parsed fields whose value matches the region they declare; 'metadata' rows are literal dwords outside the descriptors that equal a declared boundary; 'inconsistent' rows would flag a descriptor field that disagrees with its region and there are none -- verify fails if one appears"
+}

@@ -12,7 +12,8 @@ PYTHON ?= python3
         phase03 carve verify03 manifest03 segments03 ssummary phase03-all \
         phase04 decode verify04 regions04 digests04 keys04 dsummary phase04-all \
         phase05 project05 verify05 regions05 census05 blocks05 listing05 summary05 phase05-all \
-        clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly
+        phase06 bootmap verify06 stages06 entries06 modules06 xrefs06 memory06 bsummary06 phase06-all \
+        clean-work clean-reports clean-segments clean-decoded clean-analysis clean-disassembly clean-bootmap
 
 help:
 	@echo "PHASE 00"
@@ -73,6 +74,19 @@ help:
 	@echo "  make phase03-all - phase03 together with the PHASE 00/01/02 checks"
 	@echo "  make phase04-all - phase04 together with the PHASE 00/01/02/03 checks"
 	@echo "  make phase05-all - phase05 together with the PHASE 00–04 checks"
+	@echo ""
+	@echo "PHASE 06"
+	@echo "  make bootmap   - write reports/boot-flow.md, reports/module-map.{md,json}"
+	@echo "                   and analysis/boot-{memory-map,xrefs}.json"
+	@echo "  make verify06  - re-check every PHASE 06 invariant (deep: re-runs PHASE 04)"
+	@echo "  make phase06   - bootmap + verify06 + tests"
+	@echo "  make stages06  - the load/boot stages the image declares"
+	@echo "  make entries06 - candidate entry points and their resolution status"
+	@echo "  make modules06 - candidate modules and the evidence for/against each"
+	@echo "  make xrefs06   - the cross-reference export"
+	@echo "  make memory06  - the DRAM/aperture map"
+	@echo "  make bsummary06- one-screen summary of the PHASE 06 analysis"
+	@echo "  make phase06-all - phase06 together with the PHASE 00–05 checks"
 
 init:
 	$(PYTHON) tools/baseline.py init
@@ -205,6 +219,38 @@ summary05:
 
 phase05-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 test
 
+# --- PHASE 06 ---------------------------------------------------------------
+
+bootmap:
+	$(PYTHON) tools/build_bootmap scan
+
+verify06:
+	$(PYTHON) tools/build_bootmap verify
+
+# `verify` is mandatory in this target: the scan layer consumes PHASE 04's
+# committed verdicts, and verify is what re-derives them from the image.
+phase06: bootmap verify06 test
+
+stages06:
+	$(PYTHON) tools/build_bootmap stages
+
+entries06:
+	$(PYTHON) tools/build_bootmap entries
+
+modules06:
+	$(PYTHON) tools/build_bootmap modules
+
+xrefs06:
+	$(PYTHON) tools/build_bootmap xrefs
+
+memory06:
+	$(PYTHON) tools/build_bootmap memory
+
+bsummary06:
+	$(PYTHON) tools/build_bootmap summary
+
+phase06-all: verify scan verify01 identify verify02 carve verify03 decode verify04 project05 verify05 bootmap verify06 test
+
 # Disposable scratch space for later phases (never evidence).
 clean-work:
 	rm -rf work/*
@@ -233,3 +279,8 @@ clean-analysis:
 clean-disassembly:
 	rm -f disassembly/index.json
 	find disassembly -maxdepth 1 -name '*.jsonl' -delete
+
+# Remove the PHASE 06 boot-map products (regenerate with `make bootmap`).
+clean-bootmap:
+	rm -f reports/boot-flow.md reports/module-map.md reports/module-map.json \
+	      analysis/boot-memory-map.json analysis/boot-xrefs.json

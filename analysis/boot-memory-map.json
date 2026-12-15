@@ -1,0 +1,238 @@
+{
+  "schema": "thdpl/boot-memory-map/v1",
+  "phase": "06",
+  "artifact": {
+    "path": "bin/TroyHDPlatinum_v1_3_0.bin",
+    "sha256": "802879fc27016158ef5d65dcc61fc279be6a2db4708dbeedac619b028513b258",
+    "size": 13352976
+  },
+  "container_base": "0xE0000000",
+  "dram": {
+    "windows": [
+      {
+        "region": "payload-3",
+        "start": "0x80010000",
+        "end": "0x803F5538",
+        "length": "0x03E5538",
+        "kind": "dram"
+      },
+      {
+        "region": "payload-2",
+        "start": "0x81600000",
+        "end": "0x8162F460",
+        "length": "0x002F460",
+        "kind": "dram"
+      },
+      {
+        "region": "mid-payload",
+        "start": "0x816B8B40",
+        "end": "0x816F7958",
+        "length": "0x003EE18",
+        "kind": "dram"
+      },
+      {
+        "region": "bulk-tail",
+        "start": "0x81EBC170",
+        "end": "0x85D67400",
+        "length": "0x3EAB290",
+        "kind": "dram"
+      },
+      {
+        "region": "pre-header",
+        "start": "0x85D67400",
+        "end": "0x85D67800",
+        "length": "0x0000400",
+        "kind": "dram"
+      },
+      {
+        "region": "payload-1",
+        "start": "0x8FF00000",
+        "end": "0x8FF15F90",
+        "length": "0x0015F90",
+        "kind": "dram"
+      }
+    ],
+    "window_count": 6,
+    "page_aligned_windows": [
+      "payload-3",
+      "payload-2",
+      "payload-1"
+    ],
+    "sub_page_offsets": {
+      "mid-payload": "0xB40",
+      "bulk-tail": "0x170",
+      "pre-header": "0x400"
+    },
+    "gap_remainders_mod_4k": {
+      "payload-3": "0xAC8",
+      "payload-2": "0x6E0",
+      "mid-payload": "0x818",
+      "pre-header": "0x800"
+    },
+    "gaps": [
+      {
+        "after": "payload-3",
+        "before": "payload-2",
+        "gap_bytes": 18918088,
+        "gap": "0x120AAC8"
+      },
+      {
+        "after": "payload-2",
+        "before": "mid-payload",
+        "gap_bytes": 562912,
+        "gap": "0x896E0"
+      },
+      {
+        "after": "mid-payload",
+        "before": "bulk-tail",
+        "gap_bytes": 8144920,
+        "gap": "0x7C4818"
+      },
+      {
+        "after": "bulk-tail",
+        "before": "pre-header",
+        "gap_bytes": 0,
+        "gap": "0x0"
+      },
+      {
+        "after": "pre-header",
+        "before": "payload-1",
+        "gap_bytes": 169445376,
+        "gap": "0xA198800"
+      }
+    ],
+    "declared_dram_bytes": 70340048,
+    "declared_dram_mib": 67.08,
+    "highest_window_end": "0x8FF15F90",
+    "fits_256_mib_dram": true,
+    "kseg0_window": true,
+    "apertures": [
+      {
+        "name": "SPHE15 header record",
+        "address": "0x9E000000",
+        "length": "0x0002000",
+        "evidence": "descriptor record 3 sub-entry 76 LMA field"
+      },
+      {
+        "name": "container navigation window",
+        "address": "0xE0000000",
+        "length": "0x0CBC010",
+        "evidence": "PHASE 02/05 mapping convention (file offset + base); not declared by the image"
+      }
+    ],
+    "note": "The seven payload LMAs describe a 256 MiB KSEG0-style DRAM map. The windows are declared targets, not proven resident images: no region decodes to code, so the map says where a stage *would* land."
+  },
+  "load_order": [
+    {
+      "stage": "load unit 1 (identity ratio) (DRAM +0xff00000):payload-1",
+      "role": "load unit 1 (identity ratio) (DRAM +0xff00000)",
+      "region": "payload-1",
+      "file_offset": "0x0010400",
+      "length": "0x0015F90",
+      "stored_length": "0x0015F90",
+      "unpacked": "0x0015F90",
+      "load_address": "0x8FF00000",
+      "declared_by": "record @0x0010000 header (+0x10..+0x1C)",
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "confidence": "unresolved",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format"
+    },
+    {
+      "stage": "load unit 2 (2.25x unpacked) (DRAM +0x1600000):payload-2",
+      "role": "load unit 2 (2.25x unpacked) (DRAM +0x1600000)",
+      "region": "payload-2",
+      "file_offset": "0x0026800",
+      "length": "0x0015058",
+      "stored_length": "0x0015058",
+      "unpacked": "0x002F460",
+      "load_address": "0x81600000",
+      "declared_by": "record @0x0026400 header (+0x10..+0x1C)",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "unresolved",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "stage": "load unit 3 (2.52x unpacked) (DRAM +0x16b8b40):mid-payload",
+      "role": "load unit 3 (2.52x unpacked) (DRAM +0x16b8b40)",
+      "region": "mid-payload",
+      "file_offset": "0x003BC00",
+      "length": "0x0018E78",
+      "stored_length": "0x0018E78",
+      "unpacked": "0x003EE18",
+      "load_address": "0x816B8B40",
+      "declared_by": "record @0x0026400 sub-entry 0",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "unresolved",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "stage": "load unit 4 (2.62x unpacked) (DRAM +64 KiB):payload-3",
+      "role": "load unit 4 (2.62x unpacked) (DRAM +64 KiB)",
+      "region": "payload-3",
+      "file_offset": "0x0081000",
+      "length": "0x017CC58",
+      "stored_length": "0x017CC58",
+      "unpacked": "0x03E5538",
+      "load_address": "0x80010000",
+      "declared_by": "record @0x0080000 header (+0x10..+0x1C)",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "unresolved",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "stage": "load unit 5 (5.84x unpacked, largest unit) (DRAM +0x1ebc170):bulk-tail",
+      "role": "load unit 5 (5.84x unpacked, largest unit) (DRAM +0x1ebc170)",
+      "region": "bulk-tail",
+      "file_offset": "0x01FE000",
+      "length": "0x0ABAE68",
+      "stored_length": "0x0ABAE68",
+      "unpacked": "0x3EAB290",
+      "load_address": "0x81EBC170",
+      "declared_by": "record @0x0080000 sub-entry 0",
+      "transform_verdict": "undetermined-encoded",
+      "decode_status": "blocked",
+      "confidence": "unresolved",
+      "blocker": "transform unidentified: rejected by every standard decoder with the declared-size oracle, by the affine (XOR/add/multiply) family, and by word-swap probes; the bytes could be proprietary compression, encryption in a non-ECB mode, or a sequence of both",
+      "requirement": "the Sunplus packer/unpacker (e.g. the Sunplus Info Tool), an older or same-family sample of this container format for differential analysis, or the key if the region is encrypted"
+    },
+    {
+      "stage": "load unit 6 (0.795x unpacked) (DRAM +0x5d67400):pre-header",
+      "role": "load unit 6 (0.795x unpacked) (DRAM +0x5d67400)",
+      "region": "pre-header",
+      "file_offset": "0x0CB9000",
+      "length": "0x0000508",
+      "stored_length": "0x0000508",
+      "unpacked": "0x0000400",
+      "load_address": "0x85D67400",
+      "declared_by": "record @0x0080000 sub-entry 75",
+      "transform_verdict": "ecb-block-cipher",
+      "decode_status": "blocked",
+      "confidence": "unresolved",
+      "blocker": "16-byte block cipher in ECB mode with an unknown key: no candidate key from this image's plaintext regions, string derivations or artifact derivations satisfies the known-plaintext oracle (AES-128/256 and SM4, incl. the post-constant whitening variant)",
+      "requirement": "the AES key or the vendor key-derivation -- from the Sunplus packer/updater tool, the device's bootloader, or a matching unencrypted sample of the same format"
+    },
+    {
+      "stage": "load unit 7 (SPHE aperture, not DRAM):sphe-header-area",
+      "role": "load unit 7 (SPHE aperture, not DRAM)",
+      "region": "sphe-header-area",
+      "file_offset": "0x0CBA000",
+      "length": "0x0002000",
+      "stored_length": "0x0002000",
+      "unpacked": "0x0002000",
+      "load_address": "0x9E000000",
+      "declared_by": "record @0x0080000 sub-entry 76",
+      "transform_verdict": "none-plaintext",
+      "decode_status": "not-applicable-plaintext",
+      "confidence": "probable"
+    }
+  ],
+  "note": "file offset + container base = the address a loader sees for container bytes; payload load addresses are the DRAM/aperture targets the descriptor records declare"
+}

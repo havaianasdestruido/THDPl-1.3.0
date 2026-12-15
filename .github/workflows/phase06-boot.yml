@@ -1,0 +1,72 @@
+name: PHASE 06 boot map
+
+# Enforces the PHASE 06 invariants on every change: the boot-flow report, the
+# module map (markdown + JSON) and the two analysis products (memory map,
+# cross-reference export) must re-derive byte for byte from the supplied image;
+# the descriptor chain must stay a terminated linked list; every payload LMA
+# must stay inside the declared DRAM/aperture map; no entry point may be
+# claimed as decoded code; and no module may be attributed without a parsed
+# region behind it.
+#
+# PHASE 04 products (reports/transform-pipeline.json) are a hard input of the
+# scan layer, so they are regenerated first (`make decode`) -- and PHASE 05's
+# products are regenerated too, because PHASE 06's module map cites the PHASE
+# 05 verdicts. `verify` itself re-derives PHASE 04 from the bytes.
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bootmap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Establish evidence copy and baseline reports
+        run: make init
+
+      # --no-log keeps the append-only evidence ledger out of CI's diff.
+      - name: Re-derive the PHASE 04 verdicts the scan consumes
+        run: python3 tools/decode_payloads scan --no-log
+
+      - name: Re-derive the PHASE 05 products the module map cites
+        run: python3 tools/build_disassembly scan --no-log
+
+      - name: Build the PHASE 06 boot map and module map
+        run: python3 tools/build_bootmap scan --no-log
+
+      # If this step fails, the products are not host-independent.  The diff
+      # summary is echoed as an annotation so the failure is diagnosable from
+      # the PR page even when the raw job log is not reachable.
+      - name: Fail if the committed PHASE 06 products are stale
+        shell: bash
+        run: |
+          products=(
+            reports/boot-flow.md
+            reports/module-map.md
+            reports/module-map.json
+            analysis/boot-memory-map.json
+            analysis/boot-xrefs.json
+          )
+          if git diff --quiet -- "${products[@]}"; then
+            echo "PHASE 06 products are identical on this host."
+            exit 0
+          fi
+          echo "::error::PHASE 06 products are not reproducible on this host; a product embeds a host-dependent value (tool path, timestamp, interpreter version)."
+          git diff --stat -- "${products[@]}"
+          git diff -- "${products[@]}" | head -300
+          exit 1
+
+      - name: "Verify PHASE 06 invariants (deep - re-runs PHASE 04)"
+        run: make verify06
+
+      - name: Run tests
+        run: make test

@@ -45,5 +45,64 @@
       }
     ],
     "note": "PHASE 01 maps structure only; payload content is unresolved until PHASE 03/04."
+  },
+  "phase_06": {
+    "status": "complete",
+    "reports": [
+      "reports/boot-flow.md",
+      "reports/module-map.md"
+    ],
+    "module_map": [
+      "reports/module-map.json"
+    ],
+    "analysis": [
+      "analysis/boot-memory-map.json",
+      "analysis/boot-xrefs.json"
+    ],
+    "scanner": "tools/build_bootmap",
+    "firmware_shape": "multi-stage load container: 3 linked descriptor records + 7 load units + plaintext loader/update records",
+    "descriptor_chain": [
+      "0x0010000",
+      "0x0026400",
+      "0x0080000",
+      "0x0000000"
+    ],
+    "load_units": {
+      "payload-1": "0x8FF00000",
+      "payload-2": "0x81600000",
+      "mid-payload": "0x816B8B40",
+      "payload-3": "0x80010000",
+      "bulk-tail": "0x81EBC170",
+      "pre-header": "0x85D67400",
+      "sphe-header-area": "0x9E000000"
+    },
+    "declared_dram_bytes": 70340048,
+    "declared_dram_mib": 67.08,
+    "entry_points": {
+      "candidates": 12,
+      "resolved": 3,
+      "unresolved": 9
+    },
+    "modules": {
+      "evidenced": 5,
+      "not_evidenced": 7
+    },
+    "build_stamp": "e907031811072f322310",
+    "update_metadata": {
+      "offset": "0x007F01C",
+      "copy": "0x0CBA100",
+      "strings": [
+        "tftp://cdtftp01/user name/rom_net_upgrade.bin",
+        "demo_1500",
+        "demo_1500@sunmedia"
+      ]
+    },
+    "update_path": "mapped from plaintext (metadata -> TFTP -> !BCV CRC-32 -> descriptor write)",
+    "recovery_path": "absent (no recovery string, second copy, A/B slot or boot counter)",
+    "checks": {
+      "deep": 29,
+      "tool": "python3 tools/build_bootmap verify"
+    },
+    "note": "PHASE 06 is structural: no region decodes to code, so no entry point is claimed as executable and no library/RTOS is fingerprinted."
   }
 }
